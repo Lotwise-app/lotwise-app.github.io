@@ -10,6 +10,7 @@ Honest flags for human review before shipping ar / es / ru / pt locales.
 | all | `src/trade/sd-overlay.js` | Tooltip labels, “Plan”, and the message after “Plan” (“check the values and place the practice order yourself”). Note “Lernhilfe, kein Signal” in every language. |
 | all | `src/learn-figs.js` SD5L | Picture labels; ar “خروج قوي 1.5×ATR” avoids a mirrored ≥ sign. |
 | de | Teacher template | Owner wording, verbatim: „Markiere 2 Nachfrage- und 2 Angebotszonen im Replay“. |
+| ar, es, ru, pt | Teacher template labels (`tplLabel`, `tplSd*`), trade toggle `learnAidSd` | Were still English after the first draft; now translated (ar “العرض/الطلب”, es/pt “Oferta/Demanda”, ru “Спрос/Предложение”). |
 
 ## v3.4.2 Learn course fix
 
