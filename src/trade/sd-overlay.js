@@ -97,6 +97,7 @@
     document.getElementById("sdPlan").onclick = function () { plan(z); };
     document.getElementById("sdClose").onclick = hide;
   }
+  function same(a, b) { return !!(a && b && a.kind === b.kind && a.baseStart === b.baseStart && a.top === b.top); }
   function hide() { tip.hidden = true; shown = null; pinned = false; }
 
   /** Fill the order form – nothing is placed. */
@@ -135,10 +136,16 @@
   cv.addEventListener("pointermove", function (e) {
     if (e.pointerType !== "mouse" || pinned || !chart.learnSd || e.buttons) return;
     var p = pt(e), z = hit(p);
-    if (z && z !== shown) show(z, p);
-    else if (!z && shown) hide();
+    if (z) { clearTimeout(hideT); hideT = 0; if (!same(z, shown)) show(z, p); }
+    else if (shown && !hideT) hideT = setTimeout(function () { hideT = 0; if (!pinned) hide(); }, 450);
   });
-  cv.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && !pinned) hide(); });
+  // moving the mouse onto the tooltip keeps it open so "Plan" can be clicked
+  var hideT = 0;
+  tip.addEventListener("pointerenter", function () { clearTimeout(hideT); hideT = 0; if (shown) pinned = true; });
+  cv.addEventListener("pointerleave", function (e) {
+    if (e.pointerType !== "mouse" || pinned || (e.relatedTarget && tip.contains(e.relatedTarget))) return;
+    if (shown && !hideT) hideT = setTimeout(function () { hideT = 0; if (!pinned) hide(); }, 450);
+  });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !tip.hidden) hide(); });
   var box = document.getElementById("learnSd");
   if (box) box.addEventListener("change", function () { if (!box.checked) hide(); });

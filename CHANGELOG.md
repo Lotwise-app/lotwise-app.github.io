@@ -1,3 +1,18 @@
+## v3.5.0 – Supply & Demand
+
+- **New course stage 5 “Supply & Demand”** after stage 4 (SMC). The old stages 5–7 are now stages 6–8.
+  - 7 lessons in 7 languages. Each has: an explanation, 2 pictures (Long + Short) drawn from real candle data with the same detector as the chart overlay (`LearnMath.findSDZones`), a key sentence, a common mistake, 2 quiz questions and its own Replay exercise with the S&D overlay (`ov=d`).
+  - Stage test with 9 questions, 4 of them with pictures.
+  - **Progress migration:** saved progress, stage tests and the “continue” lesson from the old stages 5–7 move to 6–8 on the first visit (`cv: 2`). Nothing is lost; the migration runs once. Old teacher task links with chapters 5–7 still open the right lesson.
+- **Chart overlay “Supply/Demand”** in Practice (Live + Replay):
+  - Base of 1–3 candles, then a displacement candle with a body ≥ 1.5 × ATR 14. Zone = base high–low; the proximal edge is drawn as a line.
+  - Demand green, supply red. Fresh = strong colour, tested = paler, invalid (close beyond the distal edge) = hidden.
+  - Tooltip (hover, or tap on the phone) with pattern, base time, proximal / distal edge, status and “Lernhilfe, kein Signal”.
+  - **“Plan”** fills side, limit price (proximal edge) and stop (distal edge ± 0.1 × ATR, at least 1 tick) into the order form with exact tick arithmetic. Nothing is placed: the learner checks the values and places the practice order.
+  - Unit tests with fixed candles for RBR, DBR, RBD, DBD, tested and invalid (`tests/sd_zones_test.mjs`).
+- **Links:** 8 new lexicon entries (Supply Zone, Demand Zone, RBR, DBR, RBD, DBD, Proximal, Distal) link to the knowledge lesson. The knowledge lesson links to stage 5 and back. New teacher template “Markiere 2 Nachfrage- und 2 Angebotszonen im Replay”.
+- New Playwright section `tests/browser_v350.py` (desktop 1440 px and phone 390 × 844 with touch).
+
 ## v3.4.2 – Learn course fix
 
 - **Lesson 4.5, Displacement & imbalance:** the practical exercise was a copy of 4.4 (liquidity). It now has its own FVG exercise: “Turn on the FVG overlay. Look for a strong move made of 1–3 large candles. Check: did it leave an FVG? Note whether price came back into the gap within the next 20 candles – without calling it right or wrong.” Its Replay link opens with `ov=f` (FVG overlay only).

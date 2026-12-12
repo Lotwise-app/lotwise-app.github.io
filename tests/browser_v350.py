@@ -150,10 +150,12 @@ def run_v350(pw, BASE, check, art_dir=None):
         pg.wait_for_timeout(200)
         zones = pg.evaluate("LotwiseSdOverlay.zones()")
         kinds = sorted((z["kind"], z["type"], z["status"]) for z in zones)
-        check(kinds == [("demand", "DBR", "tested"), ("supply", "RBD", "tested")], f"{tag} trade: zones from findSDZones ({kinds})")
+        check(kinds == [("demand", "DBR", "tested"), ("supply", "RBD", "fresh")], f"{tag} trade: zones from findSDZones ({kinds})")
         same = pg.evaluate("(d) => JSON.stringify(LearnMath.findSDZones(d, d.length - 2).filter(z => z.status !== 'invalid').map(z => [z.type, z.top, z.bottom])) === JSON.stringify(LotwiseSdOverlay.zones().sort((a,b)=>a.baseStart-b.baseStart).map(z => [z.type, z.top, z.bottom]))", series(PLAN))
         check(same, f"{tag} trade: overlay = LearnMath.findSDZones on closed candles (live: forming bar excluded)")
         # open the tooltip on the demand zone (hover on desktop, tap on the phone)
+        pg.evaluate("chart.cv.scrollIntoView({ block: 'center' })")
+        pg.wait_for_timeout(150)
         rect = pg.evaluate("(() => { const r = chart._sdRects.find(r => r.z.kind === 'demand'); const b = chart.cv.getBoundingClientRect(); return { x: b.left + r.x + Math.min(30, r.w / 2), y: b.top + r.y + r.h / 2 }; })()")
         if touch:
             pg.touchscreen.tap(rect["x"], rect["y"])

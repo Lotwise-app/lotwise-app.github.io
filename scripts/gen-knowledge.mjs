@@ -22,7 +22,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "src");
 const SITE = "https://lotwise-app.github.io";
-const VERSION = "3.4.2";
+const VERSION = "3.5.0";
 const SITEMAP_DATE = "2026-12-11";
 
 globalThis.LearnMath = require("../src/learn-math.js");
