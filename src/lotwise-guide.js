@@ -7,7 +7,7 @@
   if (typeof LOTWISE_GUIDE_I18N === "undefined" || typeof LotwiseGuideCore === "undefined") return;
 
   var C = LotwiseGuideCore;
-  var VERSION = "3.5.0";
+  var VERSION = "3.6.0";
   var lang = lwgLang();
   var RTL = lang === "ar";
   var ROOT = lang === "en" ? "/" : "/" + lang + "/";
