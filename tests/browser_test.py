@@ -16,6 +16,7 @@ from browser_v330 import run_v330  # noqa: E402
 from browser_v340 import run_v340  # noqa: E402
 from browser_xss_fuzz import run_xss_fuzz  # noqa: E402
 from browser_v342 import run_v342  # noqa: E402
+from browser_v360 import run_v360  # noqa: E402
 from browser_v350 import run_v350  # noqa: E402
 
 # Repo root = parent of tests/; serve built pages via a tiny local server
@@ -3024,6 +3025,7 @@ with sync_playwright() as _pw:
     if _want("v3.4.0 audit"): print("=== v3.4.0 audit"); _safe(lambda: run_v340(_pw, BASE, check, route_apis, candle, NOW, FAKE_WS, ART_DIR, hyperliquid))
     if _want("xss fuzz"): print("=== xss fuzz"); _safe(lambda: run_xss_fuzz(_pw, BASE, check))
     if _want("v3.4.2 learn fix"): print("=== v3.4.2 learn fix"); _safe(lambda: run_v342(_pw, BASE, check, ART_DIR))
+    if _want("v3.6.0 drawing tools"): print("=== v3.6.0 drawing tools"); _safe(lambda: run_v360(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v3.5.0 supply demand"): print("=== v3.5.0 supply demand"); _safe(lambda: run_v350(_pw, BASE, check, ART_DIR))
 check(csp_harness.report() == 0, "no Content-Security-Policy violations during the whole suite")
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

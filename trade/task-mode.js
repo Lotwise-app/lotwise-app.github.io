@@ -377,6 +377,12 @@
     return;
   }
   var task = dec.task, id = dec.id, KEY = "lw_task_" + id;
+  if (task.draw && LT.unpackDrawings && window.LotwiseChartTools && LotwiseChartTools.setTaskDrawings) {
+    try {
+      LotwiseChartTools.setTaskDrawings(LT.unpackDrawings(task.draw));
+    } catch (e) {
+    }
+  }
   var st = store.get(KEY);
   if (!st || st.id !== id || !Paper.validAccount(st.account)) {
     st = { v: 1, id, name: "", account: Paper.newAccount(String(task.cap)), violations: [], steps: 0, ended: false, quiz: null, result: null };

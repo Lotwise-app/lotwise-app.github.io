@@ -52,8 +52,73 @@
     ["overlay", "o"],
     ["chapter", "h"],
     ["due", "d"],
-    ["cv", "w"]
+    ["cv", "w"],
+    ["draw", "g"]
   ];
+  var DRAW_TYPES = ["trend", "ray", "xline", "vline", "hline", "hray", "channel", "arrow", "rect", "ellipse", "fib", "fibext", "measure", "long", "short", "text", "note", "plabel"];
+  var DRAW_PTS = { hline: 1, vline: 1, hray: 1, text: 1, note: 1, plabel: 1, channel: 3, fibext: 3 };
+  var MAX_DRAW = 20;
+  function validDrawPt(q) {
+    return Array.isArray(q) && q.length === 2 && isNum(q[0]) && isNum(q[1]) && Math.floor(q[0]) === q[0] && q[0] > 0;
+  }
+  function validDraw(arr) {
+    if (!Array.isArray(arr) || arr.length > MAX_DRAW) return false;
+    for (var i = 0; i < arr.length; i++) {
+      var d = arr[i];
+      if (!d || typeof d !== "object" || Array.isArray(d)) return false;
+      for (var k in d) if (Object.prototype.hasOwnProperty.call(d, k) && ["y", "a", "b", "c", "x", "k", "z", "e"].indexOf(k) < 0) return false;
+      if (DRAW_TYPES.indexOf(d.y) < 0 || !validDrawPt(d.a)) return false;
+      var n = DRAW_PTS[d.y] || 2;
+      if (n >= 2 && !validDrawPt(d.b)) return false;
+      if (n === 3 && !validDrawPt(d.c)) return false;
+      if (d.x != null && !isStr(d.x, 80)) return false;
+      if ((d.y === "text" || d.y === "note") && !(typeof d.x === "string" && d.x.trim())) return false;
+      if (d.k != null && !(typeof d.k === "string" && /^#[0-9a-fA-F]{6}$/.test(d.k))) return false;
+      if ((d.y === "long" || d.y === "short") !== isNum(d.z)) return false;
+      if (d.e != null && d.e !== 1) return false;
+    }
+    return true;
+  }
+  function packDrawings(items) {
+    var out = [];
+    (Array.isArray(items) ? items : []).forEach(function(d) {
+      if (!d || DRAW_TYPES.indexOf(d.type) < 0 || d.hidden || out.length >= MAX_DRAW) return;
+      var P = function(q) {
+        return q ? [Math.round(q.t), Number(Number(q.p).toPrecision(10))] : null;
+      };
+      var o = { y: d.type, a: P(d.a) };
+      if (d.b) o.b = P(d.b);
+      if (d.c) o.c = P(d.c);
+      if (d.text) o.x = String(d.text).slice(0, 80);
+      if (d.style && d.style.color) o.k = d.style.color;
+      if (d.tp != null) o.z = Number(Number(d.tp).toPrecision(10));
+      if (d.extend) o.e = 1;
+      if (validDraw([o])) out.push(o);
+    });
+    return out;
+  }
+  function unpackDrawings(arr) {
+    if (!validDraw(arr)) return [];
+    return arr.map(function(d, i) {
+      var P = function(q) {
+        return q ? { t: q[0], p: q[1] } : void 0;
+      };
+      return {
+        id: "task-" + i,
+        type: d.y,
+        a: P(d.a),
+        b: P(d.b),
+        c: P(d.c),
+        text: d.x,
+        tp: d.z,
+        extend: d.e === 1,
+        style: { color: d.k || "#A78BFA" },
+        locked: true,
+        allTf: true,
+        task: true
+      };
+    });
+  }
   function utf8(str2) {
     var out = [];
     for (var i = 0; i < str2.length; i++) {
@@ -252,6 +317,7 @@
     if (t.chapter != null && (typeof t.chapter !== "string" || !/^[1-8]\.[1-9]$/.test(t.chapter))) return fail("CHAPTER", "chapter");
     if (t.cv != null && t.cv !== 2) return fail("FORMAT", "cv");
     if (t.cv == null && t.chapter != null && /^8\./.test(t.chapter)) return fail("CHAPTER", "chapter");
+    if (t.draw != null && (!validDraw(t.draw) || !t.draw.length)) return fail("DRAWINGS", "draw");
     if (t.due != null) {
       if (typeof t.due !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(t.due) || isNaN(Date.parse(t.due + "T00:00:00Z"))) return fail("DUE", "due");
     }
@@ -575,6 +641,9 @@
     decodeTask,
     taskId,
     courseChapter,
+    packDrawings,
+    unpackDrawings,
+    MAX_DRAW,
     checkOrder,
     stopWidened,
     riskPercent,
