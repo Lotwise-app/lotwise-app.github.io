@@ -1,7 +1,263 @@
 {
-  "fetchedAt": "2026-12-12T01:28:26.070Z",
+  "fetchedAt": "2026-12-12T15:59:08.141Z",
   "count": 100,
   "items": [
+    {
+      "title": "Nicht nur Bitcoin-Taproot betroffen: Diese Ledger-Nutzer sollten jetzt handeln",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/ledger-warnt-diese-krypto-anleger-sollten-jetzt-handeln-242444",
+      "publishedAt": "2026-12-12T15:21:13.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Fed’in Uzun Vadeli Faiz Tahmini 11 Yılın Zirvesinde: Kriptoda Ucuz Para Dönemi Geri Döner mi?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/fedin-uzun-vadeli-faiz-tahmini-11-yilin-zirvesinde-kriptoda-ucuz-para-donemi-geri-doner-mi-294813.html",
+      "publishedAt": "2026-12-12T15:20:58.000Z",
+      "lang": "tr",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Gold Has No CEO, No Earnings and No Dividend. Here’s Why Retirees Still Buy It",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/12/gold-has-no-ceo-no-earnings-and-no-dividend-heres-why-retirees-still-buy-it/?.tsrc=rss",
+      "publishedAt": "2026-12-12T15:00:51.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "A 'Darwinian market' is coming, and Fed is the reason",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/opinion/2026/12/12/a-darwinian-market-is-coming-and-fed-is-the-reason",
+      "publishedAt": "2026-12-12T15:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide",
+      "publishedAt": "2026-12-12T13:38:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Ripple ETFs mit roten Zahlen: Wie tief fällt der XRP-Kurs noch?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/ripple-etfs-mit-roten-zahlen-wie-tief-faellt-der-xrp-kurs-242440",
+      "publishedAt": "2026-12-12T13:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Coinbase chief Armstrong says crypto will become preferred currency of AI",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/coinbase-chief-armstrong-says-crypto-will-be-preferred-currency-of-ai?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-12T12:02:00.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitcoin ETFs sammeln 571 Millionen Dollar ein",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-etfs-sammeln-571-millionen-dollar-ein-242438",
+      "publishedAt": "2026-12-12T11:03:56.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Solana antecipa cronograma de proteção criptográfica contra ameaças quânticas",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/solana-antecipa-cronograma-de-protecao-criptografica-contra-ameacas-quanticas",
+      "publishedAt": "2026-12-12T10:46:02.000Z",
+      "lang": "pt",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Bitcoin ohne zentrale Uhr: Diese Idee von Satoshi Nakamoto hält das Netzwerk zusammen",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-zeitrechung-so-funktioniert-die-blockchain-242430",
+      "publishedAt": "2026-12-12T10:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold and Silver Hit Downside Targets: What Comes Next?",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-and-silver-hit-downside-targets-what-comes-next-200693429",
+      "publishedAt": "2026-12-12T09:40:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "Drei Ethereum Wale erwachen – und verschieben 133 Millionen in ETH",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/drei-ethereum-wale-erwachen-neuer-verkaufsdruck-242435",
+      "publishedAt": "2026-12-12T09:19:34.000Z",
+      "lang": "de",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/scaramucci-says-bitcoin-price-may-drop-into-the-low-30000-range-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-12T09:13:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Binance Kopya İşlem Listesinde SOL’de Long Pozisyonlar Öne Çıktı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/binance-kopya-islem-listesinde-solde-long-pozisyonlar-one-cikti-294805.html",
+      "publishedAt": "2026-12-12T09:00:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitcoin-Prognose bis Ende 2027: TD Cowen senkt das BTC-Kursziel",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-prognose-ende-2027-td-cowen-senkt-das-btc-kursziel-242432",
+      "publishedAt": "2026-12-12T08:18:40.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "SDE ep. 59: Residencia, impuestos y bitcoin en Paraguay después del corralito",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/podcasts/sde-ep-59-residencia-impuestos-bitcoin-paraguay-corralito",
+      "publishedAt": "2026-12-12T08:00:00.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "ECB considering adaptable digital euro protected by ‘cryptoagility,’ report says",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/ecb-considering-adaptable-digital-euro-protected-by-cryptoagility-report-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-12T06:44:00.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (12 Aralık 2026)",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-12-aralik-2026-294801.html",
+      "publishedAt": "2026-12-12T06:15:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Texas Makes a Historic Gold Bet With $500 Million, and Other States Follow Suit",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://beincrypto.com/texas-buys-gold-bars-states-central-banks/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+      "publishedAt": "2026-12-12T05:50:06.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Ledger confirms Bitcoin app flaw, BitGo CEO on a Satoshi coin dump, and more",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/newsletters/the-daily/2026-12-12-ledger-confirms-bitcoin-app-flaw-bitgo-ceo-a-satoshi-coin-dump-more-crypto-news-455016",
+      "publishedAt": "2026-12-12T05:40:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Chainlink Balinası Bir Yılı Aşkın Sessizliğini Milyon Dolarlık Satışla Bozdu",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/chainlink-balinasi-bir-yili-askin-sessizligini-milyon-dolarlik-satisla-bozdu-294797.html",
+      "publishedAt": "2026-12-12T02:18:39.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "How Investors Are Reacting To Orezone Gold (TSX:ORE) High Grade Drill Results",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/investors-reacting-orezone-gold-tsx-021000223.html?.tsrc=rss",
+      "publishedAt": "2026-12-12T02:10:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Argentina quiere préstamos con bitcoin, pero una cláusula genera controversia y debate",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/comunidad/argentina-quiere-prestamos-bitcoin-clausula-genera-controversia",
+      "publishedAt": "2026-12-12T01:35:34.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "What Endeavour Silver (TSX:EDR) High Grade Drill Results Mean For Shareholders",
       "source": "Yahoo Finance GC=F",
@@ -849,263 +1105,6 @@
       "lang": "en",
       "topics": [
         "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin von Ledger gestohlen? Entwickler warnt vor möglicher Lücke bei Taproot",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-von-ledger-gestohlen-entwickler-warnt-vor-luecke-242400",
-      "publishedAt": "2026-12-11T11:12:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold Price Today: Gold Rises 1.74% on December 11, 2026",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.usatoday.com/story/money/investing/2026/12/11/gold-price-on-december-11-2026/93187713007/?.tsrc=rss",
-      "publishedAt": "2026-12-11T11:09:06.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin nears record losing streak as quantum computing, AI selloff weigh on crypto",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/11/bitcoin-nears-record-losing-streak-as-quantum-computing-ai-selloff-weigh-on-crypto",
-      "publishedAt": "2026-12-11T11:02:33.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Standard Chartered senkt Goldpreisziel auf 4.300 Dollar",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/standard-chartered-senkt-gold-prognose-2027/banken/263784",
-      "publishedAt": "2026-12-11T10:50:50.000Z",
-      "lang": "de",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin Madencilerinin Gelirinde Tarihi Dip: Satış Baskısı Nereden Gelebilir?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-madencilerinin-gelirinde-tarihi-dip-satis-baskisi-nereden-gelebilir-294744.html",
-      "publishedAt": "2026-12-11T10:47:45.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Krypto-Anleger in Sorge: Wie sich Coinbase und Co. gegen Quantencomputer wappnen",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/krypto-anleger-in-sorge-wie-sich-coinbase-und-co-gegen-quantencomputer-wappnen-242375",
-      "publishedAt": "2026-12-11T10:30:00.000Z",
-      "lang": "de",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Live updates: Bitcoin remains under pressure as interest rate and cryptography fears grow",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/11/live-news-oil-slides-4-as-bitcoin-trades-around-usd48-000",
-      "publishedAt": "2026-12-11T10:27:34.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Gold Heads for Weekly Loss of 3.7% as Stronger Dollar and Further Fed Rate Increases Weigh on Prices",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://investorshub.advfn.com/market-news/article/41660/gold-heads-for-weekly-loss-of-3-7-as-stronger-dollar-and-further-fed-rate-increases-weigh-on-prices?.tsrc=rss",
-      "publishedAt": "2026-12-11T10:06:19.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Blockchain.com among first crypto exchanges registered by Nigerian SEC",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/blockchaincom-secures-nigerian-sec-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-11T10:02:35.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Ledger Confirms Taproot Flaw in Older Bitcoin App, Urges Users to Move Funds Today",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/384994/ledger-users-urged-to-move-taproot-bitcoin-after-researcher-flags-key-exposure-flaw",
-      "publishedAt": "2026-12-11T10:01:56.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin kaufen oder warten? So geht ein Trading-Experte beim Vermögensaufbau vor",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-trading-im-crash-das-raet-ein-experte-242360",
-      "publishedAt": "2026-12-11T10:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Texas kauft 334 Goldbarren – Misstrauen gegenüber dem US-Dollar",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/texas-kauft-gold-500-millionen-dollar/goldreserven/263769",
-      "publishedAt": "2026-12-11T09:41:22.000Z",
-      "lang": "de",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Ledger bajo alerta: se reportan robos de bitcoin en direcciones Taproot",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/seguridad-bitcoin/ledger-alerta-robos-bitcoin-direcciones-taproot",
-      "publishedAt": "2026-12-11T09:28:46.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Washington state judge rules Coinbase staking is not a security",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/washington-judge-rules-coinbase-staking-service-not-securities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-11T09:14:53.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Zacatecas Silver secures Cumaro drill permit in Mexico",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.mining-technology.com/news/zacatecas-silver-cumaro-drill-permit-mexico/?.tsrc=rss",
-      "publishedAt": "2026-12-11T09:14:37.000Z",
-      "lang": "en",
-      "topics": [
-        "silver"
-      ]
-    },
-    {
-      "title": "Инвестиции SBI в XRP-казначейство Evernorth обесценились на $111 млн",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/investitsii-sbi-v-xrp-kaznachejstvo-evernorth-obestsenilis-na-111-mln",
-      "publishedAt": "2026-12-11T09:10:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Japanese conglomerate SBI’s stake in XRP treasury firm Evernorth plunges 57% in value",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-11-japans-sbi-paper-loss-evernorth-454689",
-      "publishedAt": "2026-12-11T09:01:13.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin seit 2011 gehalten: Warum ein Core-Entwickler jetzt den Verkauf erwägt",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-seit-2011-gehalten-warum-ein-core-entwickler-jetzt-den-verkauf-erwaegt-242398",
-      "publishedAt": "2026-12-11T09:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin’de tasfiye dalgası, eski cüzdan hareketleri ve Ethereum balina transferleri",
-      "source": "BTC Haber",
-      "sourceId": "btchaber",
-      "link": "https://www.btchaber.com/bitcoinde-tasfiye-dalgasi-eski-cuzdan-hareketleri-ve-ethereum-balina-transferleri",
-      "publishedAt": "2026-12-11T08:12:34.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "eth"
-      ]
-    },
-    {
-      "title": "Bitcoin extends losses as AI financing fears hit Asian stocks",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-losses-ai-financing-fears-asian-stocks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-11T07:58:36.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Goldpreis startet schwächer – nach größtem Tagesverlust seit sechs Monaten",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/goldpreis-am-freitag-schwaecher-nach-groesstem-tagesverlust-seit-sechs-monaten/marktbericht-gold/263752",
-      "publishedAt": "2026-12-11T07:33:27.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Upbit Bu Altcoin’in İşlem Desteğini Sonlandırıyor: Tarih Açıklandı!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/upbit-bu-altcoinin-islem-destegini-sonlandiriyor-tarih-aciklandi-10-294740.html",
-      "publishedAt": "2026-12-11T07:29:21.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Gold Bounces Off Demand: Real Recovery or Pause Ahead?",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-bounces-off-demand-real-recovery-or-pause-ahead-200693373",
-      "publishedAt": "2026-12-11T07:18:00.000Z",
-      "lang": "en",
-      "topics": [
         "gold"
       ]
     },
