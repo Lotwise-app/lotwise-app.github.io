@@ -273,7 +273,10 @@ var LotwiseGuideCore = (function () {
     } else if (kind === "plan") {
       put("lw_learn_plan", obj.plan);
     } else if (kind === "learn") {
-      put("lw_learn_progress", JSON.stringify({ completed: obj.completed, stageTests: obj.stageTests || {} }));
+      // cv 2 = course numbering with Supply & Demand as stage 5; older files are moved when the Learn page reads them
+      var lp = { completed: obj.completed, stageTests: obj.stageTests || {} };
+      if (obj.cv === 2) lp.cv = 2;
+      put("lw_learn_progress", JSON.stringify(lp));
     }
     return { ok: written > 0, kind: kind, written: written };
   }
@@ -535,7 +538,7 @@ var LotwiseGuideCore = (function () {
   }
   /** Learn chapter that matches a journal setup id / rule-break id. */
   var SETUP_CHAPTER = { sweep_choch: "4.4", bos: "4.2", fvg: "4.6", breakout: "2.4", other: "4.9" };
-  var BREAK_CHAPTER = { early: "4.9", chase: "6.6", movedSl: "6.1", highLev: "1.6", bigRisk: "6.7", revenge: "6.6", ignorePlan: "6.3", overtrade: "6.2" };
+  var BREAK_CHAPTER = { early: "4.9", chase: "7.6", movedSl: "7.1", highLev: "1.6", bigRisk: "7.7", revenge: "7.6", ignorePlan: "7.3", overtrade: "7.2" };
   function chapterHref(id) { var p = String(id).split("."); return "learn/" + p[0] + "/#ch-" + p[0] + "-" + p[1]; }
   /** Learn chapter → feature where it can be applied ("Apply now"). */
   var APPLY = {
@@ -543,12 +546,14 @@ var LotwiseGuideCore = (function () {
     "2.1": "replay", "2.2": "practice", "2.3": "replay", "2.4": "chartTools", "2.5": "chartTools", "2.6": "practice",
     "3.1": "chartTools", "3.2": "chartTools", "3.3": "practice", "3.4": "chartTools", "3.5": "atr", "3.6": "practice", "3.7": "practice",
     "4.1": "overlay", "4.2": "overlay", "4.3": "overlay", "4.4": "overlay", "4.5": "overlay", "4.6": "overlay", "4.7": "overlay", "4.8": "chartTools", "4.9": "overlay",
-    "5.1": "markets", "5.2": "markets", "5.3": "proCorr", "5.4": "markets",
-    "6.1": "calc", "6.2": "review", "6.3": "journal", "6.4": "journal", "6.5": "replay", "6.6": "journalGuide", "6.7": "calc",
-    "7.1": "privacy", "7.2": "privacy", "7.3": "privacy", "7.4": "calc"
+    "5.1": "sdOverlay", "5.2": "sdOverlay", "5.3": "chartTools", "5.4": "sdOverlay", "5.5": "sdOverlay", "5.6": "overlay", "5.7": "sdOverlay",
+    "6.1": "markets", "6.2": "markets", "6.3": "proCorr", "6.4": "markets",
+    "7.1": "calc", "7.2": "review", "7.3": "journal", "7.4": "journal", "7.5": "replay", "7.6": "journalGuide", "7.7": "calc",
+    "8.1": "privacy", "8.2": "privacy", "8.3": "privacy", "8.4": "calc"
   };
   var FEATURE_PATH = {
-    calc: "calculator/", practice: "trade/", replay: "trade/#replay", chartTools: "trade/", overlay: "trade/?mode=replay&learn=1", atr: "calculator/#pro",
+    calc: "calculator/", practice: "trade/", replay: "trade/#replay", chartTools: "trade/", overlay: "trade/?mode=replay&learn=1",
+    sdOverlay: "trade/?from=learn&ex=okx&sym=BTC&tf=1h&ov=d&mode=replay", atr: "calculator/#pro",
     markets: "markets/", proFunding: "pro/#funding", proCorr: "pro/#corr", review: "journal/#review", journal: "journal/",
     journalGuide: "journal/#guide", privacy: "datenschutz/", stats: "journal/#stats", teacher: "teacher/", news: "news/", pro: "pro/", learn: "learn/",
     proCalc: "calculator/#pro", proJournal: "journal/#pro", myData: "#my-data"

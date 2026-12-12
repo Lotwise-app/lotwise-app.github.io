@@ -81,6 +81,11 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .learn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:13px}
 .learn-toggles{display:inline-flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .learn-toggle{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);cursor:pointer}
+.sd-tip{position:absolute;z-index:6;min-width:190px;max-width:260px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:12.5px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.sd-tip b{font-size:13px}.sd-tip .sd-k{color:var(--mute,#94A3B8)}.sd-tip .sd-demand{color:var(--long)}.sd-tip .sd-supply{color:var(--short)}
+.sd-tip .sd-row{display:flex;justify-content:space-between;gap:10px}.sd-tip .sd-note{margin:6px 0 0;font-size:11.5px;color:var(--mute,#94A3B8)}
+.sd-tip .sd-actions{display:flex;gap:8px;margin-top:8px}.sd-tip .btn{min-height:36px;padding:6px 12px}
+@media (pointer:coarse){.sd-tip .btn{min-height:44px}}
 .learn-note{color:var(--muted);flex:1 1 180px}
 .learn-link{color:#7FE0B0;font-weight:600;text-decoration:none;white-space:nowrap}
 @media(max-width:600px){#chart{height:52vh}}
@@ -203,6 +208,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
           <label class="learn-toggle"><input type="checkbox" id="learnStruct"> <span data-i18n="learnAidStruct">Structure</span></label>
           <label class="learn-toggle"><input type="checkbox" id="learnFvg"> <span data-i18n="learnAidFvg">FVG</span></label>
           <label class="learn-toggle"><input type="checkbox" id="learnOb"> <span data-i18n="learnAidOb">Order Blocks</span></label>
+          <label class="learn-toggle"><input type="checkbox" id="learnSd"> <span data-i18n="learnAidSd">Supply/Demand</span></label>
         </span>
         <span class="learn-note" data-i18n="learnAidNote">Detected automatically – learning aid, not a signal.</span>
         <a class="learn-link" href="../learn/" data-i18n="learnMore">Learn →</a>
@@ -323,6 +329,7 @@ const T = {
     learnAidStruct: "Structure",
     learnAidFvg: "FVG",
     learnAidOb: "Order Blocks",
+    learnAidSd: "Supply/Demand",
     learnAidNote: "Detected automatically – learning aid, not a signal.",
     learnMore: "Learn →",
     title: "Practice trading with virtual money",
@@ -501,6 +508,7 @@ const T = {
     learnAidStruct: "Struktur",
     learnAidFvg: "FVG",
     learnAidOb: "Order Blocks",
+    learnAidSd: "Angebot/Nachfrage",
     learnAidNote: "Automatisch erkannt – Lernhilfe, kein Signal.",
     learnMore: "Lernen →",
     title: "Trading üben mit virtuellem Geld",
@@ -679,6 +687,7 @@ const T = {
     learnAidStruct: "Yapı",
     learnAidFvg: "FVG",
     learnAidOb: "Order Blocks",
+    learnAidSd: "Arz/Talep",
     learnAidNote: "Otomatik tespit – öğrenme yardımı, sinyal değil.",
     learnMore: "Öğren →",
     title: "Sanal parayla trading pratiği",
@@ -857,6 +866,7 @@ const T = {
     learnAidStruct: "الهيكل",
     learnAidFvg: "FVG",
     learnAidOb: "Order Blocks",
+    learnAidSd: "Supply/Demand",
     learnAidNote: "يُكتشف تلقائيًا – مساعدة تعلّم وليست إشارة.",
     learnMore: "تعلّم →",
     title: "تدرّب على التداول بأموال افتراضية",
@@ -1057,6 +1067,7 @@ const T = {
     learnAidStruct: "Estructura",
     learnAidFvg: "FVG",
     learnAidOb: "Order Blocks",
+    learnAidSd: "Supply/Demand",
     learnAidNote: "Detectado automáticamente – ayuda de aprendizaje, no una señal.",
     learnMore: "Aprender →",
     title: "Practica trading con dinero virtual",
@@ -1257,6 +1268,7 @@ const T = {
     learnAidStruct: "Структура",
     learnAidFvg: "FVG",
     learnAidOb: "Order Blocks",
+    learnAidSd: "Supply/Demand",
     learnAidNote: "Определяется автоматически – подсказка обучения, не сигнал.",
     learnMore: "Обучение →",
     title: "Практикуйтесь с виртуальными деньгами",
@@ -1457,6 +1469,7 @@ const T = {
     learnAidStruct: "Estrutura",
     learnAidFvg: "FVG",
     learnAidOb: "Order Blocks",
+    learnAidSd: "Supply/Demand",
     learnAidNote: "Detectado automaticamente – ajuda de aprendizado, não um sinal.",
     learnMore: "Aprender →",
     title: "Pratique trading com dinheiro virtual",
@@ -1802,7 +1815,8 @@ Chart.prototype.draw = function () {
     const yo = y(c.o), yc = y(c.c); g.fillRect(xx - bwid / 2, Math.min(yo, yc), bwid, Math.max(1, Math.abs(yc - yo)));
   }
   // Learning aid overlay (closed candles only; cached by asOf)
-  const learnAny = !!(this.learnStruct || this.learnFvg || this.learnOb);
+  const learnAny = !!(this.learnStruct || this.learnFvg || this.learnOb || this.learnSd);
+  if (!learnAny) this._sdRects = [];
   if (learnAny && typeof LearnMath !== "undefined" && n > 4) {
     // Live: exclude forming last bar; Replay visible series is already as-of
     const asOf = (typeof mode !== "undefined" && mode === "live") ? n - 2 : n - 1;
@@ -1832,6 +1846,30 @@ Chart.prototype.draw = function () {
         }
         return false;
       };
+      // v3.5.0 Supply/Demand zones (LearnMath.findSDZones – same rule as the Learn stage 5 pictures):
+      // newest 3 valid zones per side, demand green / supply red, fresh = strong colour, tested = paler, invalid = hidden.
+      this._sdRects = [];
+      if (this.learnSd && LearnMath.findSDZones) {
+        const sdKey = asOf + ":" + n + ":" + this.data[asOf].t;
+        if (this._sdKey !== sdKey) { this._sdZones = LearnMath.findSDZones(this.data, asOf); this._sdKey = sdKey; }
+        const live = (this._sdZones || []).filter(z => z.status !== "invalid");
+        ["demand", "supply"].forEach(kind => live.filter(z => z.kind === kind).slice(-3).forEach(z => {
+          const x0 = xOf(z.baseStart) - bwid / 2, xEnd = xOf(lastI) + bwid / 2;
+          if (xEnd < 0) return;
+          const topY = y(z.top), botY = y(z.bottom), proxY = Math.round(y(z.proximal)) + .5;
+          const fresh = z.status === "fresh", rgb = kind === "demand" ? "53,201,130" : "239,68,68";
+          const w = Math.max(this.bw, xEnd - x0), yy0 = Math.min(topY, botY), hh = Math.max(2, Math.abs(botY - topY));
+          g.fillStyle = "rgba(" + rgb + "," + (fresh ? ".22" : ".09") + ")";
+          g.fillRect(x0, yy0, w, hh);
+          g.strokeStyle = "rgba(" + rgb + "," + (fresh ? ".95" : ".45") + ")";
+          g.lineWidth = 2; g.beginPath(); g.moveTo(x0, proxY); g.lineTo(x0 + w, proxY); g.stroke(); g.lineWidth = 1;
+          if (z.baseStart >= first && z.baseStart <= last) {
+            if (kind === "demand") label(z.type, x0 + 2, Math.max(topY, botY) + 11, g.strokeStyle, z.baseStart, 1);
+            else label(z.type, x0 + 2, yy0 - 3, g.strokeStyle, z.baseStart, -1);
+          }
+          this._sdRects.push({ z: z, x: x0, y: yy0, w: w, h: hh });
+        }));
+      }
       // FVG boxes first (behind markers): newest 5 open FVGs, box until now (filled ones disappear)
       if (this.learnFvg) (an.openFvgs || []).slice(0, 5).forEach(f => {
         const x1 = xOf(f.c1), xEnd = xOf(lastI);
@@ -3368,28 +3406,31 @@ else if (location.hash === "#replay") setMode("replay"); else setMode("live");
   const boxS = $("#learnStruct");
   const boxF = $("#learnFvg");
   const boxO = $("#learnOb");
-  if (!boxS || !boxF || !boxO) return;
+  const boxD = $("#learnSd");
+  if (!boxS || !boxF || !boxO || !boxD) return;
   function loadFlags() {
-    let s = false, f = false, o = false;
+    let s = false, f = false, o = false, d = false;
     try {
       const raw = localStorage.getItem("lw_learn_overlay");
       if (raw === "1") { s = f = o = true; }
       else if (raw && raw.charAt(0) === "{") {
         const j = JSON.parse(raw);
-        s = !!j.struct; f = !!j.fvg; o = !!j.ob;
+        s = !!j.struct; f = !!j.fvg; o = !!j.ob; d = !!j.sd;
       }
     } catch (e) {}
-    return { s, f, o };
+    return { s, f, o, d };
   }
   function saveFlags() {
-    const j = { struct: !!boxS.checked, fvg: !!boxF.checked, ob: !!boxO.checked };
+    const j = { struct: !!boxS.checked, fvg: !!boxF.checked, ob: !!boxO.checked, sd: !!boxD.checked };
     try { localStorage.setItem("lw_learn_overlay", JSON.stringify(j)); } catch (e) {}
   }
   function applyToChart() {
     chart.learnStruct = !!boxS.checked;
     chart.learnFvg = !!boxF.checked;
     chart.learnOb = !!boxO.checked;
-    chart.learnOn = !!(chart.learnStruct || chart.learnFvg || chart.learnOb);
+    chart.learnSd = !!boxD.checked;
+    chart.learnOn = !!(chart.learnStruct || chart.learnFvg || chart.learnOb || chart.learnSd);
+    chart._sdKey = null;
     chart._learnCache = null;
     chart._learnAsOf = -1;
     chart.draw();
@@ -3397,9 +3438,9 @@ else if (location.hash === "#replay") setMode("replay"); else setMode("live");
   let flags = loadFlags();
   let qs = {};
   try { qs = Object.fromEntries(new URLSearchParams(location.search)); } catch (e) {}
-  if (qs.from === "learn" && typeof qs.ov === "string" && /^(none|[sfo]{1,3})$/.test(qs.ov)) {
+  if (qs.from === "learn" && typeof qs.ov === "string" && /^(none|[sfod]{1,4})$/.test(qs.ov)) {
     /* preset from a Learn exercise – applied for this visit only, the saved choice stays untouched */
-    flags = { s: qs.ov.indexOf("s") >= 0, f: qs.ov.indexOf("f") >= 0, o: qs.ov.indexOf("o") >= 0 };
+    flags = { s: qs.ov.indexOf("s") >= 0, f: qs.ov.indexOf("f") >= 0, o: qs.ov.indexOf("o") >= 0, d: qs.ov.indexOf("d") >= 0 };
   } else if (qs.learn === "1" || qs.learn === "true") {
     flags = { s: true, f: true, o: true };
     try { localStorage.setItem("lw_learn_overlay", JSON.stringify({ struct: true, fvg: true, ob: true })); } catch (e) {}
@@ -3410,8 +3451,9 @@ else if (location.hash === "#replay") setMode("replay"); else setMode("live");
   boxS.checked = !!flags.s;
   boxF.checked = !!flags.f;
   boxO.checked = !!flags.o;
+  boxD.checked = !!flags.d;
   applyToChart();
-  [boxS, boxF, boxO].forEach(b => b.addEventListener("change", () => { saveFlags(); applyToChart(); }));
+  [boxS, boxF, boxO, boxD].forEach(b => b.addEventListener("change", () => { saveFlags(); applyToChart(); }));
   // Invalidate learn cache when series is replaced
   const _setData = chart.setData.bind(chart);
   chart.setData = function (arr, tf) {
@@ -3440,6 +3482,7 @@ else if (location.hash === "#replay") setMode("replay"); else setMode("live");
 <script src="/trade/chart-tools.js"></script>
 <script src="/trade/chart-mobile.js"></script>
 <script src="/trade/sd-exercise.js"></script>
+<script src="/trade/sd-overlay.js"></script>
 <script src="../teacher-core.js"></script>
 <script src="/trade/task-mode.js"></script>
 

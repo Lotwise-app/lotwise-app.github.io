@@ -38,12 +38,17 @@
   function loadLast() {
     try {
       var j = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
+      if (j && ACAD && ACAD.migrateLast) {
+        var ml = ACAD.migrateLast(j);
+        j = ml.last;
+        if (ml.changed && j) localStorage.setItem(LAST_KEY, JSON.stringify(j));
+      }
       return j && typeof j.ch === "string" && COURSE && COURSE.chapters[j.ch] ? j : null;
     } catch (e) { return null; }
   }
 
   function saveLast(id) {
-    try { localStorage.setItem(LAST_KEY, JSON.stringify({ ch: id, at: new Date().toISOString() })); } catch (e) {}
+    try { localStorage.setItem(LAST_KEY, JSON.stringify({ ch: id, at: new Date().toISOString(), cv: 2 })); } catch (e) {}
   }
 
   function stageOfChapter(id) {
@@ -101,6 +106,7 @@
       if (e.ov.indexOf("s") >= 0) ov.push(A("ovS"));
       if (e.ov.indexOf("f") >= 0) ov.push(A("ovF"));
       if (e.ov.indexOf("o") >= 0) ov.push(A("ovO"));
+      if (e.ov.indexOf("d") >= 0) ov.push(A("ovD"));
       html += '<p class="ac-preset"><span>' + esc(A("exPreset", { sym: e.sym, tf: e.tf })) + "</span>" +
         (ov.length ? '<span class="ac-preset-ov">' + esc(A("exOv", { list: ov.join(", ") })) + "</span>" : "") + "</p>";
       html += '<div class="actions"><a class="btn primary ac-ex-btn" data-ex-ch="' + esc(ch.id) + '" href="' + basePrefix() + "trade/?" + ACAD.replayQuery(e) + '">' +
@@ -153,20 +159,28 @@
   function loadProgress() {
     try {
       var raw = localStorage.getItem(PROGRESS_KEY);
-      if (!raw) return { completed: {}, stageTests: {} };
+      if (!raw) return { cv: 2, completed: {}, stageTests: {} };
       var j = JSON.parse(raw);
-      if (!j || typeof j !== "object") return { completed: {}, stageTests: {} };
+      if (!j || typeof j !== "object") return { cv: 2, completed: {}, stageTests: {} };
+      if (ACAD && ACAD.migrateProgress) {
+        var mp = ACAD.migrateProgress(j);
+        j = mp.progress;
+        // keep the old shape safe: the migrated copy is written once, nothing is dropped
+        if (mp.changed) localStorage.setItem(PROGRESS_KEY, JSON.stringify({ cv: j.cv, completed: plainFlags(j.completed), stageTests: plainFlags(j.stageTests) }));
+      }
       return {
+        cv: 2,
         completed: plainFlags(j.completed),
         stageTests: plainFlags(j.stageTests)
       };
     } catch (e) {
-      return { completed: {}, stageTests: {} };
+      return { cv: 2, completed: {}, stageTests: {} };
     }
   }
 
   function saveProgress(p) {
     try {
+      p.cv = 2; // course numbering with Supply & Demand as stage 5 (see LotwiseAcademy.migrateProgress)
       localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
     } catch (e) {}
   }
@@ -197,16 +211,19 @@
   /* v3.3.0: lexicon terms with a full knowledge lesson + the knowledge-centre card on the overview */
   var LEX_LESSON = { "Commission": "commission", "Contract size": "lot-contract-size", "Drawdown": "drawdown-risk-of-ruin", "Funding": "funding",
     "Liquidation": "liquidation", "Lot": "lot-contract-size", "Margin": "margin", "Mark vs Last": "market-price-order-types",
-    "Pip": "pip-tick", "R:R": "risk-reward", "Spread": "spread", "Swap": "swap-overnight" };
+    "Pip": "pip-tick", "R:R": "risk-reward",
+    "Supply Zone": "supply-demand-zones", "Demand Zone": "supply-demand-zones", "RBR": "supply-demand-zones", "DBR": "supply-demand-zones",
+    "RBD": "supply-demand-zones", "DBD": "supply-demand-zones", "Proximal": "supply-demand-zones", "Distal": "supply-demand-zones", "Spread": "spread", "Swap": "swap-overnight" };
   var KN_UI = {
-    en: { t: "Knowledge centre", p: "24 full lessons: trading basics, risk, costs and supply & demand zones – with charts, calculators and quizzes.", go: "Open the knowledge centre", lesson: "Full lesson →" },
-    de: { t: "Wissenszentrum", p: "24 ausführliche Lektionen: Trading-Grundlagen, Risiko, Kosten und Angebots-/Nachfragezonen – mit Charts, Rechnern und Quiz.", go: "Wissenszentrum öffnen", lesson: "Ganze Lektion →" },
-    tr: { t: "Bilgi Merkezi", p: "24 kapsamlı ders: trading temelleri, risk, maliyetler ve arz/talep bölgeleri – grafikler, hesaplayıcılar ve testlerle.", go: "Bilgi Merkezini aç", lesson: "Dersin tamamı →" },
-    ar: { t: "مركز المعرفة", p: "24 درسًا كاملًا: أساسيات التداول والمخاطرة والتكاليف ومناطق العرض والطلب – مع رسوم وحاسبات واختبارات.", go: "افتح مركز المعرفة", lesson: "الدرس كاملًا ←" },
-    es: { t: "Centro de conocimiento", p: "24 lecciones completas: bases del trading, riesgo, costes y zonas de oferta y demanda, con gráficos, calculadoras y tests.", go: "Abrir el centro de conocimiento", lesson: "Lección completa →" },
-    ru: { t: "База знаний", p: "24 подробных урока: основы трейдинга, риск, издержки и зоны спроса и предложения – с графиками, калькуляторами и тестами.", go: "Открыть базу знаний", lesson: "Весь урок →" },
-    pt: { t: "Central de conhecimento", p: "24 lições completas: bases do trading, risco, custos e zonas de oferta e demanda – com gráficos, calculadoras e quizzes.", go: "Abrir a central de conhecimento", lesson: "Lição completa →" }
+    en: { t: "Knowledge centre", p: "24 full lessons: trading basics, risk, costs and supply & demand zones – with charts, calculators and quizzes.", go: "Open the knowledge centre", deep: "Go deeper in the knowledge centre:", sdT: "Supply and demand zones", lesson: "Full lesson →" },
+    de: { t: "Wissenszentrum", p: "24 ausführliche Lektionen: Trading-Grundlagen, Risiko, Kosten und Angebots-/Nachfragezonen – mit Charts, Rechnern und Quiz.", go: "Wissenszentrum öffnen", deep: "Mehr im Wissenszentrum:", sdT: "Angebots- und Nachfragezonen", lesson: "Ganze Lektion →" },
+    tr: { t: "Bilgi Merkezi", p: "24 kapsamlı ders: trading temelleri, risk, maliyetler ve arz/talep bölgeleri – grafikler, hesaplayıcılar ve testlerle.", go: "Bilgi Merkezini aç", deep: "Bilgi Merkezinde daha fazlası:", sdT: "Arz ve talep bölgeleri", lesson: "Dersin tamamı →" },
+    ar: { t: "مركز المعرفة", p: "24 درسًا كاملًا: أساسيات التداول والمخاطرة والتكاليف ومناطق العرض والطلب – مع رسوم وحاسبات واختبارات.", go: "افتح مركز المعرفة", deep: "المزيد في مركز المعرفة:", sdT: "مناطق العرض والطلب", lesson: "الدرس كاملًا ←" },
+    es: { t: "Centro de conocimiento", p: "24 lecciones completas: bases del trading, riesgo, costes y zonas de oferta y demanda, con gráficos, calculadoras y tests.", go: "Abrir el centro de conocimiento", deep: "Más en el centro de conocimiento:", sdT: "Zonas de oferta y demanda", lesson: "Lección completa →" },
+    ru: { t: "База знаний", p: "24 подробных урока: основы трейдинга, риск, издержки и зоны спроса и предложения – с графиками, калькуляторами и тестами.", go: "Открыть базу знаний", deep: "Подробнее в базе знаний:", sdT: "Зоны спроса и предложения", lesson: "Весь урок →" },
+    pt: { t: "Central de conhecimento", p: "24 lições completas: bases do trading, risco, custos e zonas de oferta e demanda – com gráficos, calculadoras e quizzes.", go: "Abrir a central de conhecimento", deep: "Mais na central de conhecimento:", sdT: "Zonas de oferta e demanda", lesson: "Lição completa →" }
   };
+  var STAGE_LESSON = { 5: { slug: "supply-demand-zones", key: "sdT" } };
   function kn(key) { var p = KN_UI[pageLang()] || KN_UI.en; return p[key]; }
 
   function learnRoot() {
@@ -257,17 +274,23 @@
   }
 
   /** Candle-data figures (LearnFigs) – null when this fig is schematic only. */
-  var DATA_FIGS = { bos: "bos", choch: "choch", swings: "swings", liq: "liq", fvg: "fvg", disp: "disp", ob: "ob", flow: "flow", candles: "candle" };
+  var DATA_FIGS = { bos: "bos", choch: "choch", swings: "swings", liq: "liq", fvg: "fvg", disp: "disp", ob: "ob", flow: "flow", candles: "candle",
+    sd5Dbr: "sd5Dbr", sd5Draw: "sd5Draw", sd5Quality: "sd5Quality", sd5Plan: "sd5Plan", sd5All: "sd5All", sd5Bad: "sd5Bad", sd5Patterns: "sd5Dbr" };
   function dataFigHtml(fig, longL, shortL) {
     var LF = window.LearnFigs;
     if (!LF) return null;
     function one(name, side, cap, extra) {
-      var svg = LF.render(name, side, { aria: cap, labels: { noBos: figTxt("noBos") } });
+      var svg = LF.render(name, side, { aria: cap, lang: pageLang(), labels: { noBos: figTxt("noBos") } });
       return '<div class="fig" data-fig="' + esc(name + "-" + side) + '"' + (extra || "") + ">" + svg + '<p class="fig-cap">' + esc(cap) + "</p></div>";
     }
     if (fig === "patterns") {
       return '<div class="quad">' + one("bullEngulfing", "long", figTxt("engulf")) + one("bullPin", "long", figTxt("pin")) +
         one("doji", "long", figTxt("doji")) + one("insideBar", "long", figTxt("inside")) + "</div>";
+    }
+    if (fig === "sd5Patterns" && LF.sd5Label) {
+      var lg = pageLang(), D = LF.sd5Label(lg, "demand"), S = LF.sd5Label(lg, "supply");
+      return '<div class="quad">' + one("sd5Dbr", "long", "DBR · " + D) + one("sd5Rbr", "long", "RBR · " + D) +
+        one("sd5Dbr", "short", "RBD · " + S) + one("sd5Rbr", "short", "DBD · " + S) + "</div>";
     }
     var name = DATA_FIGS[fig];
     if (!name) return null;
@@ -284,7 +307,7 @@
     var QF = window.LearnQuizFigs;
     var svg = null;
     if (QF && QF[spec.fig]) svg = QF[spec.fig](spec, pageLang());
-    else if (LF) svg = LF.render(spec.fig, spec.side || "long", { bare: spec.bare !== false, letters: spec.letters, labels: { noBos: figTxt("noBos") } });
+    else if (LF) svg = LF.render(spec.fig, spec.side || "long", { bare: spec.bare !== false, letters: spec.letters, lang: pageLang(), labels: { noBos: figTxt("noBos") } });
     return svg ? '<div class="fig qfig">' + svg + "</div>" : "";
   }
 
@@ -453,7 +476,7 @@
     html += '<button type="button" class="btn mark-done" data-ch="' + esc(ch.id) + '">' + esc(done ? ui("done") : ui("markDone")) + "</button>";
     html += "</div>";
     html += '<p class="ch-lead" style="font-size:13px">' + esc(ui("overlayHint")) + "</p>";
-    if (ch.id === "6.3") {
+    if (ch.id === "7.3") {
       html += planWidget();
     }
     html += "</article>";
@@ -749,6 +772,9 @@
       '</div><div class="progress-track"><div class="progress-bar" id="learnProgressBar" style="width:' +
       (c.y ? Math.round((c.x / c.y) * 100) : 0) + '%"></div></div></div>';
     html += '<p><a class="btn" href="' + learnRoot() + '">' + esc(ui("overview")) + "</a></p>";
+    // v3.5.0: stage ↔ knowledge lesson (the lesson links back to this stage)
+    var deep = STAGE_LESSON[stageN];
+    if (deep) html += '<p class="kn-stage-link" id="stageLesson">' + esc(kn("deep")) + ' <a href="' + learnRoot() + "../knowledge/" + deep.slug + '/">' + esc(kn(deep.key)) + " →</a></p>";
     var sc = stageCounts(st, prog);
     var last = loadLast();
     if (ACAD) html += '<div class="ac-stagehead">' + ringHtml(sc.y ? (sc.x / sc.y) * 100 : 0, "ac-ring-lg") + "<div>";

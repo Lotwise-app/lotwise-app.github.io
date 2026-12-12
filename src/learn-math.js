@@ -657,6 +657,123 @@
     return out;
   }
 
+  // ── v3.5.0 Supply / Demand overlay + course stage 5 (one rule for the chart overlay and the learn figures) ──
+  // Base = 1–3 candles whose body is at most half their range. Displacement = a leg-out candle (one of the first
+  // three after the base) whose body is at least atrMult × ATR14 and which closes beyond the proximal edge.
+  // Zone = high–low of the base candles. Demand: proximal = top, distal = bottom. Supply: proximal = bottom, distal = top.
+  // Status: fresh (not touched since), tested (price came back to the proximal edge), invalid (a close beyond the distal edge).
+
+  /** Average true range of the n candles ending at index j (fewer at the start of the data). Uses only candles ≤ j. */
+  function atrAt(candles, j, n) {
+    var len = n || 14, sum = 0, cnt = 0;
+    for (var i = Math.max(0, j - len + 1); i <= j; i++) {
+      var c = candles[i], h = Number(c.h), l = Number(c.l), tr = h - l;
+      if (i > 0) { var pc = Number(candles[i - 1].c); tr = Math.max(tr, Math.abs(h - pc), Math.abs(l - pc)); }
+      if (isFinite(tr)) { sum += tr; cnt += 1; }
+    }
+    return cnt ? sum / cnt : 0;
+  }
+
+  /**
+   * opts: { maxBase: 3, atrMult: 1.5, atrLen: 14, maxLegOut: 3 }.
+   * Returns [{ kind, type, legIn, baseStart, baseEnd, legOutStart, legOutEnd, dispI, top, bottom, proximal, distal,
+   *            atr, dispBody, touches, firstTouch, status: fresh|tested|invalid, invalidAt, t }] ordered by baseStart.
+   */
+  function findSDZones(candles, lastInclusive, opts) {
+    var o = opts || {};
+    var maxBase = o.maxBase == null ? 3 : o.maxBase;
+    var mult = o.atrMult == null ? 1.5 : o.atrMult;
+    var atrLen = o.atrLen == null ? 14 : o.atrLen;
+    var maxLeg = o.maxLegOut == null ? 3 : o.maxLegOut;
+    var end = clampAsOf(candles, lastInclusive);
+    var out = [];
+    if (end < 2) return out;
+    var kinds = [];
+    for (var k = 0; k <= end; k++) kinds.push(sdKind(candles[k]));
+    for (var s = 1; s <= end; s++) {
+      if (kinds[s] !== "base" || kinds[s - 1] === "base") continue;
+      var n = 0;
+      while (s + n <= end && kinds[s + n] === "base") n += 1;
+      var lo = s + n;
+      if (lo > end || n > maxBase) { s = lo; continue; }
+      var top = -Infinity, bottom = Infinity, i;
+      for (i = s; i < lo; i++) { top = Math.max(top, Number(candles[i].h)); bottom = Math.min(bottom, Number(candles[i].l)); }
+      if (!(top > bottom)) continue;
+      var atr = atrAt(candles, lo - 1, atrLen);
+      var dir = null, dispI = null, dispBody = 0, le = lo - 1;
+      for (i = lo; i <= Math.min(end, lo + maxLeg - 1); i++) {
+        var kd = kinds[i];
+        if (kd === "base") break;
+        if (dir && kd !== dir) break;
+        dir = kd; le = i;
+        var p = parts(candles[i]);
+        var beyond = dir === "up" ? p.c > top : p.c < bottom;
+        if (p.body >= mult * atr && beyond) { dispI = i; dispBody = p.body; break; }
+      }
+      if (dispI === null || !(atr > 0)) continue;
+      while (le + 1 <= end && kinds[le + 1] === dir && le + 1 - lo < 5) le += 1;
+      var demand = dir === "up";
+      var legInUp = kinds[s - 1] === "up";
+      var type = demand ? (legInUp ? "RBR" : "DBR") : (legInUp ? "RBD" : "DBD");
+      var touches = 0, firstTouch = null, inside = false, invalidAt = null;
+      for (i = le + 1; i <= end; i++) {
+        var c = candles[i];
+        var hit = demand ? Number(c.l) <= top : Number(c.h) >= bottom;
+        if (demand ? Number(c.c) < bottom : Number(c.c) > top) { invalidAt = i; break; }
+        if (hit && !inside) { touches += 1; if (firstTouch === null) firstTouch = i; }
+        inside = hit;
+      }
+      out.push({
+        kind: demand ? "demand" : "supply", type: type, legIn: s - 1, baseStart: s, baseEnd: lo - 1,
+        legOutStart: lo, legOutEnd: le, dispI: dispI, top: top, bottom: bottom,
+        proximal: demand ? top : bottom, distal: demand ? bottom : top,
+        atr: atr, dispBody: dispBody, touches: touches, firstTouch: firstTouch,
+        status: invalidAt !== null ? "invalid" : touches === 0 ? "fresh" : "tested", invalidAt: invalidAt,
+        t: candles[s].t != null ? candles[s].t : null
+      });
+      s = lo - 1;
+    }
+    return out;
+  }
+
+  /**
+   * Plan from a zone (learning aid, the user confirms): entry at the proximal edge, stop behind the distal edge
+   * + buffer, optional target. Values as numbers; the calculator recomputes them exactly.
+   */
+  function sdPlan(zone, buffer, target) {
+    if (!zone) return null;
+    var dem = zone.kind === "demand", b = Number(buffer) || 0;
+    // round away binary noise (prices have at most 10 decimals here); the calculator recomputes with exact decimals
+    var q = function (x) { return Math.round(x * 1e10) / 1e10; };
+    var entry = zone.proximal, stop = q(dem ? zone.distal - b : zone.distal + b);
+    var risk = q(Math.abs(entry - stop));
+    var plan = { side: dem ? "LONG" : "SHORT", entry: entry, stop: stop, risk: risk, tp: null, rr: null };
+    if (target != null && isFinite(Number(target))) {
+      plan.tp = Number(target);
+      plan.reward = q(Math.abs(plan.tp - entry));
+      plan.rr = risk > 0 ? q(plan.reward / risk) : null;
+    }
+    return plan;
+  }
+
+  /**
+   * Order values for the chart "Plan" button, exact in tick units: entry = proximal edge, stop = distal edge ∓ buffer,
+   * buffer = bufAtr × ATR14 of the zone rounded UP to whole ticks (at least 1 tick). decimals = price decimals of the market.
+   * Returns strings so the order form gets exactly these digits: { side, entry, stop, buffer }.
+   */
+  function sdPlanOrder(zone, decimals, bufAtr) {
+    if (!zone || !isFinite(zone.proximal) || !isFinite(zone.distal)) return null;
+    var dec = Math.max(0, Math.min(8, Math.floor(Number(decimals)) || 0)), scale = Math.pow(10, dec);
+    var k = bufAtr == null ? 0.1 : Number(bufAtr);
+    var toInt = function (x) { return Math.round(Number(x) * scale); };
+    var bufTicks = Math.max(1, Math.ceil(Math.round(k * Number(zone.atr || 0) * scale * 1e6) / 1e6));
+    var dem = zone.kind === "demand";
+    var stopInt = dem ? toInt(zone.distal) - bufTicks : toInt(zone.distal) + bufTicks;
+    var str = function (i) { var neg = i < 0, a = Math.abs(i), w = Math.floor(a / scale), f = a - w * scale;
+      return (neg ? "-" : "") + w + (dec ? "." + String(f + scale).slice(1) : ""); };
+    return { side: dem ? "LONG" : "SHORT", entry: str(toInt(zone.proximal)), stop: str(stopInt), buffer: str(bufTicks) };
+  }
+
   /** Overlap of two price ranges divided by their union (0…1). */
   function rangeIou(aTop, aBottom, bTop, bBottom) {
     var t1 = Math.max(aTop, aBottom), b1 = Math.min(aTop, aBottom);
@@ -745,6 +862,10 @@
     fvgFillIndex: fvgFillIndex,
     sdKind: sdKind,
     findSupplyDemandZones: findSupplyDemandZones,
+    atrAt: atrAt,
+    findSDZones: findSDZones,
+    sdPlan: sdPlan,
+    sdPlanOrder: sdPlanOrder,
     rangeIou: rangeIou,
     compareZone: compareZone
   };

@@ -277,41 +277,41 @@ export const PAGE_SPECS = [
       en: {
         title: "Lotwise – Learn trading – beginner course",
         description:
-          "Seven-stage beginner course: basics, charts, indicators, market structure, sessions, risk and safety. Concepts for reading charts – not trading signals.",
+          "Eight-stage beginner course: basics, charts, indicators, market structure, supply & demand, sessions, risk and safety. Concepts for reading charts – not trading signals.",
       },
       de: {
         title: "Lotwise – Trading lernen – Kurs für Anfänger",
         description:
-          "Siebenstufiger Anfängerkurs: Basics, Charts, Indikatoren, Marktstruktur, Sessions, Risiko und Sicherheit. Konzepte zum Chartlesen – keine Trading-Signale.",
+          "Achtstufiger Anfängerkurs: Basics, Charts, Indikatoren, Marktstruktur, Supply & Demand, Sessions, Risiko und Sicherheit. Konzepte zum Chartlesen – keine Trading-Signale.",
       },
       tr: {
         title: "Lotwise – Trading öğren – başlangıç kursu",
         description:
-          "Yedi aşamalı başlangıç kursu: temeller, grafikler, göstergeler, piyasa yapısı, seanslar, risk ve güvenlik. Grafik okuma kavramları – alım-satım sinyali yok.",
+          "Sekiz aşamalı başlangıç kursu: temeller, grafikler, göstergeler, piyasa yapısı, arz ve talep, seanslar, risk ve güvenlik. Grafik okuma kavramları – alım-satım sinyali yok.",
       },
       ar: {
         title: "Lotwise – تعلّم التداول – دورة للمبتدئين",
         description:
-          "دورة من سبع مراحل للمبتدئين: الأساسيات والرسوم والمؤشرات وهيكل السوق والجلسات والمخاطر والأمان. مفاهيم لقراءة الرسوم – بلا إشارات تداول.",
+          "دورة من ثماني مراحل للمبتدئين: الأساسيات والرسوم والمؤشرات وهيكل السوق والعرض والطلب والجلسات والمخاطر والأمان. مفاهيم لقراءة الرسوم – بلا إشارات تداول.",
       },
       es: {
         title: "Lotwise – Aprender trading – curso para principiantes",
         description:
-          "Curso de siete etapas para principiantes: bases, gráficos, indicadores, estructura, sesiones, riesgo y seguridad. Conceptos para leer gráficos – sin señales de trading.",
+          "Curso de ocho etapas para principiantes: bases, gráficos, indicadores, estructura, oferta y demanda, sesiones, riesgo y seguridad. Conceptos para leer gráficos – sin señales de trading.",
       },
       ru: {
         title: "Lotwise – Обучение трейдингу – курс для начинающих",
         description:
-          "Семиступенчатый курс: основы, графики, индикаторы, структура рынка, сессии, риск и безопасность. Понятия для чтения графиков – без торговых сигналов.",
+          "Восьмиступенчатый курс: основы, графики, индикаторы, структура рынка, спрос и предложение, сессии, риск и безопасность. Понятия для чтения графиков – без торговых сигналов.",
       },
       pt: {
         title: "Lotwise – Aprender trading – curso para iniciantes",
         description:
-          "Curso de sete etapas para iniciantes: bases, gráficos, indicadores, estrutura, sessões, risco e segurança. Conceitos para ler gráficos – sem sinais de trading.",
+          "Curso de oito etapas para iniciantes: bases, gráficos, indicadores, estrutura, oferta e demanda, sessões, risco e segurança. Conceitos para ler gráficos – sem sinais de trading.",
       },
     },
   },
-  ...[1, 2, 3, 4, 5, 6, 7].map((n) => ({
+  ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
     src: path.join("learn", String(n), "index.html"),
     key: "learn",
     enPath: `/learn/${n}/`,

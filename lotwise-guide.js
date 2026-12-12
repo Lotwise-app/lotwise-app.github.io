@@ -264,7 +264,7 @@
     ["sessions", "markets/"],
     ["teacherTask", "teacher/#create"],
     ["teacherReview", "teacher/#review"],
-    ["plan", "learn/6/#ch-6-3"],
+    ["plan", "learn/7/#ch-7-3"],
     ["lexicon", "learn/#lexSearch"],
     ["tours", "calculator/?tour=1"],
     ["myData", "#my-data"],
@@ -570,7 +570,7 @@
       n.remove();
     });
   }
-  var STEP_LINK = { calc: "calculator/", practice: "trade/", journal: "journal/", stats: "journal/#stats", learn: "learn/", plan: "learn/6/#ch-6-3", backup: "#my-data" };
+  var STEP_LINK = { calc: "calculator/", practice: "trade/", journal: "journal/", stats: "journal/#stats", learn: "learn/", plan: "learn/7/#ch-7-3", backup: "#my-data" };
   var CARD = { learn: ["cLearn", "learn/"], practice: ["cPractice", "trade/"], journal: ["cJournal", "journal/"], markets: ["cMarkets", "markets/"], pro: ["cPro", "pro/"], teacher: ["cTeacher", "teacher/"] };
   var ORDER = {
     beginner: ["learn", "practice", "journal", "markets", "teacher", "pro"],

@@ -403,6 +403,13 @@ export function renderLesson(model, les, lang) {
     });
     body += "</section>";
   }
+  if (les.learnStage) {
+    // v3.5.0: link to the matching stage of the beginner course (the stage links back here)
+    const ls = les.learnStage;
+    body += `\n<section class="kn-practice card" id="learn-stage" aria-labelledby="learn-stage-h"><h2 id="learn-stage-h">${esc(UI.learnStageTitle[lang])}</h2>` +
+      `<p>${esc(fill(UI.learnStageText[lang], { n: ls.n, t: ls.t[lang] }))}</p>` +
+      `<a class="btn" data-learn-stage="${ls.n}" href="../../learn/${ls.n}/">${esc(fill(UI.learnStageGo[lang], { n: ls.n }))}</a></section>`;
+  }
   body += `\n<div class="kn-actions kn-end"><button type="button" class="btn" data-done="${les.slug}">${esc(UI.markDone[lang])}</button>` +
     `<a class="btn" href="../#quiz-${les.area}">${esc(fill(UI.quizLink[lang], { area: AREAS[les.area].t[lang] }))}</a></div>`;
   if (les.related && les.related.length) {

@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 PAGES = ["", "calculator/", "trade/", "journal/", "learn/", "learn/1/", "learn/2/", "learn/3/", "learn/4/", "learn/5/",
-         "learn/6/", "learn/7/", "markets/", "news/", "pro/", "teacher/", "kontakt/", "datenschutz/", "brokers/"]
+         "learn/6/", "learn/7/", "learn/8/", "markets/", "news/", "pro/", "teacher/", "kontakt/", "datenschutz/", "brokers/"]
 LANGS = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
 PALETTE = {"--lw-black": "#101412", "--lw-emerald": "#153D2B", "--lw-green": "#35C982", "--lw-grey": "#A1AAA3", "--lw-white": "#F2F4F2"}
 MAIN_NAV = ["home", "trade", "learn", "journal", "markets", "news", "teacher", "contact"]

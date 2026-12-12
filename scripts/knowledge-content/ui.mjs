@@ -46,7 +46,7 @@ export const HUB = {
     "Каждый тест проверяет одну тему. Некоторые вопросы показывают график. Лучший результат сохраняется в этом браузере.",
     "Cada quiz verifica uma área. Algumas perguntas mostram um gráfico. Seu melhor resultado fica salvo neste navegador."),
   lessons: L("lessons", "Lektionen", "ders", "دروس", "lecciones", "уроков", "lições"),
-  learnLink: L("Short course: Learn (7 stages) →", "Kurzkurs: Lernen (7 Stufen) →", "Kısa kurs: Öğren (7 aşama) →", "الدورة القصيرة: تعلّم (7 مراحل) →", "Curso corto: Aprender (7 etapas) →", "Короткий курс: Обучение (7 ступеней) →", "Curso curto: Aprender (7 etapas) →"),
+  learnLink: L("Short course: Learn (8 stages) →", "Kurzkurs: Lernen (8 Stufen) →", "Kısa kurs: Öğren (8 aşama) →", "الدورة القصيرة: تعلّم (8 مراحل) →", "Curso corto: Aprender (8 etapas) →", "Короткий курс: Обучение (8 ступеней) →", "Curso curto: Aprender (8 etapas) →"),
 };
 
 export const AREAS = {
@@ -89,6 +89,9 @@ export const UI = {
   markDone: L("Mark lesson as done", "Lektion als erledigt markieren", "Dersi tamamlandı olarak işaretle", "علّم الدرس كمنجز", "Marcar lección como hecha", "Отметить урок как пройденный", "Marcar lição como concluída"),
   done: L("Done ✓", "Erledigt ✓", "Tamamlandı ✓", "أُنجز ✓", "Hecha ✓", "Пройдено ✓", "Concluída ✓"),
   practice: L("Practice in Replay →", "Im Replay üben →", "Replay'de pratik yap →", "تدرّب في Replay ←", "Practicar en Replay →", "Потренироваться в Replay →", "Praticar no Replay →"),
+  learnStageTitle: L("In the beginner course", "Im Anfängerkurs", "Başlangıç kursunda", "في دورة المبتدئين", "En el curso para principiantes", "В курсе для начинающих", "No curso para iniciantes"),
+  learnStageText: L("Step by step with pictures, quizzes and Replay exercises: Learn stage {n} – {t}.", "Schritt für Schritt mit Bildern, Quiz und Replay-Übungen: Lernen Stufe {n} – {t}.", "Resimler, testler ve Replay alıştırmalarıyla adım adım: Öğren aşama {n} – {t}.", "خطوة بخطوة مع صور واختبارات وتمارين Replay: تعلّم المرحلة {n} – {t}.", "Paso a paso con imágenes, tests y ejercicios en Replay: Aprender etapa {n} – {t}.", "Шаг за шагом с картинками, тестами и упражнениями в Replay: Обучение, ступень {n} – {t}.", "Passo a passo com imagens, quizzes e exercícios no Replay: Aprender etapa {n} – {t}."),
+  learnStageGo: L("Open stage {n} →", "Stufe {n} öffnen →", "Aşama {n}’i aç →", "افتح المرحلة {n} ←", "Abrir etapa {n} →", "Открыть ступень {n} →", "Abrir etapa {n} →"),
   practiceTitle: L("Practical exercise", "Praktische Übung", "Pratik alıştırma", "تمرين عملي", "Ejercicio práctico", "Практическое упражнение", "Exercício prático"),
   preset: L("Opens Replay with {sym} · {tf}", "Öffnet Replay mit {sym} · {tf}", "Replay'i {sym} · {tf} ile açar", "يفتح Replay على {sym} · {tf}", "Abre Replay con {sym} · {tf}", "Откроет Replay: {sym} · {tf}", "Abre o Replay com {sym} · {tf}"),
   quizLink: L("Test yourself: {area} quiz →", "Teste dich: Quiz {area} →", "Kendini dene: {area} testi →", "اختبر نفسك: اختبار {area} ←", "Ponte a prueba: test de {area} →", "Проверьте себя: тест «{area}» →", "Teste-se: quiz de {area} →"),

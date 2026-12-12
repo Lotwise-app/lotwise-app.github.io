@@ -637,17 +637,18 @@
     var make = el("button", { class: "btn primary", type: "button", id: "taskCreate" }, tt("createResult"));
     var msg = el("p", { class: "task-viol", role: "alert" });
     var quizItems = null;
-    if (task.chapter) {
+    var chId = LT.courseChapter ? LT.courseChapter(task) : task.chapter;
+    if (chId) {
       qWrap.appendChild(el("p", { class: "task-local" }, "\u2026"));
       loadCourse().then(function(C) {
         qWrap.textContent = "";
-        var ch = C && C.chapters && C.chapters[task.chapter];
+        var ch = C && C.chapters && C.chapters[chId];
         if (!ch || !ch.quiz || !ch.quiz.length) {
           qWrap.appendChild(el("p", { class: "task-local" }, tt("quizNoData")));
           return;
         }
         quizItems = ch.quiz;
-        qWrap.appendChild(el("h3", null, tt("quizTitle", { ch: task.chapter + " " + (ch.title[L] || ch.title.en) })));
+        qWrap.appendChild(el("h3", null, tt("quizTitle", { ch: chId + " " + (ch.title[L] || ch.title.en) })));
         ch.quiz.forEach(function(q, qi) {
           var fs = el("fieldset", { class: "task-q" });
           fs.style.border = "0";

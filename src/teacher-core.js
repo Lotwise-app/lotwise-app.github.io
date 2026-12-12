@@ -21,7 +21,7 @@
   var VIOLATIONS = ["noSl", "riskOver", "levOver", "slWidened", "noNote"];
   // wire format: short keys, fixed order
   var KEYS = [["v", "v"], ["title", "t"], ["instr", "i"], ["school", "s"], ["color", "c"], ["ex", "e"], ["sym", "m"], ["tf", "f"],
-    ["start", "a"], ["n", "n"], ["cap", "k"], ["risk", "r"], ["lev", "l"], ["slReq", "q"], ["overlay", "o"], ["chapter", "h"], ["due", "d"]];
+    ["start", "a"], ["n", "n"], ["cap", "k"], ["risk", "r"], ["lev", "l"], ["slReq", "q"], ["overlay", "o"], ["chapter", "h"], ["due", "d"], ["cv", "w"]];
 
   /* ───────────── UTF-8 + base64url ───────────── */
   function utf8(str) {
@@ -183,7 +183,10 @@
     if (!isNum(t.lev) || Math.floor(t.lev) !== t.lev || t.lev < LIMITS.minLev || t.lev > LIMITS.maxLev) return fail("LEVERAGE", "lev");
     if (typeof t.slReq !== "boolean") return fail("FORMAT", "slReq");
     if (typeof t.overlay !== "boolean") return fail("FORMAT", "overlay");
-    if (t.chapter != null && (typeof t.chapter !== "string" || !/^[1-7]\.[1-9]$/.test(t.chapter))) return fail("CHAPTER", "chapter");
+    if (t.chapter != null && (typeof t.chapter !== "string" || !/^[1-8]\.[1-9]$/.test(t.chapter))) return fail("CHAPTER", "chapter");
+    // cv = course numbering. Missing = the old 7-stage course (stages 5–7 are now 6–8), 2 = 8 stages with Supply & Demand as stage 5.
+    if (t.cv != null && t.cv !== 2) return fail("FORMAT", "cv");
+    if (t.cv == null && t.chapter != null && /^8\./.test(t.chapter)) return fail("CHAPTER", "chapter");
     if (t.due != null) {
       if (typeof t.due !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(t.due) || isNaN(Date.parse(t.due + "T00:00:00Z"))) return fail("DUE", "due");
     }
@@ -191,6 +194,16 @@
     KEYS.forEach(function (k) { if (t[k[0]] !== undefined && t[k[0]] !== null && t[k[0]] !== "") out[k[0]] = t[k[0]]; });
     out.title = cleanText(out.title); out.instr = cleanText(t.instr || ""); out.school = cleanText(t.school || "");
     return { ok: true, task: out };
+  }
+
+  /** Chapter id in today's course numbering. Old task links (no cv) were made when stages 5–7 had the numbers that are 6–8 now. */
+  function courseChapter(task) {
+    if (!task || typeof task.chapter !== "string") return null;
+    if (task.cv === 2) return task.chapter;
+    var m = /^([1-7])\.([1-9])$/.exec(task.chapter);
+    if (!m) return null;
+    var n = +m[1];
+    return (n >= 5 ? n + 1 : n) + "." + m[2];
   }
 
   function taskId(task) { return hashHex(canon(task), 10); }
@@ -403,7 +416,7 @@
   var api = {
     FORMAT: FORMAT, RESULT_PREFIX: RESULT_PREFIX, COLORS: COLORS, TFS: TFS, LIMITS: LIMITS, VIOLATIONS: VIOLATIONS,
     pack: pack, unpack: unpack, hashHex: hashHex, canon: canon,
-    validateTask: validateTask, encodeTask: encodeTask, decodeTask: decodeTask, taskId: taskId,
+    validateTask: validateTask, encodeTask: encodeTask, decodeTask: decodeTask, taskId: taskId, courseChapter: courseChapter,
     checkOrder: checkOrder, stopWidened: stopWidened, riskPercent: riskPercent,
     metrics: metrics, buildResult: buildResult, resultCode: resultCode, resultFileName: resultFileName, parseResult: parseResult,
     violationCounts: violationCounts, quizPct: quizPct, classSummary: classSummary, buildCsv: buildCsv, csvSep: csvSep,

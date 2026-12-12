@@ -1,6 +1,6 @@
-// Stage tests 5–7: own questions (not copies of the chapter quizzes).
+// Stage tests 6–8: own questions (not copies of the chapter quizzes).
 export default {
-  5: [
+  6: [
     { fig: { fig: "sessions" }, c: 1,
       en: ["Which box shows the London session (about 07:00–16:00 UTC)?", ["A", "B", "C"], "B runs from about 07:00 to 16:00 UTC – London."],
       de: ["Welcher Kasten zeigt die London-Sitzung (etwa 07:00–16:00 UTC)?", ["A", "B", "C"], "B läuft etwa von 07:00 bis 16:00 UTC – London."],
@@ -75,7 +75,7 @@ export default {
       pt: ["O que é típico no trading cripto nos fins de semana?", ["Sempre mais volume que nos dias úteis", "Muitas vezes menos liquidez e às vezes movimentos bruscos", "Os preços não mudam"], "Menos participantes podem significar livros mais finos e saltos."] },
   ],
 
-  6: [
+  7: [
     { fig: { fig: "position", side: "long", e: 100, s: 98, t: 106 }, c: 1,
       en: ["What is the reward-to-risk ratio (R:R) in this picture?", ["1 : 2", "1 : 3", "1 : 6"], "Risk 100 − 98 = 2, reward 106 − 100 = 6 → 6 / 2 = 3."],
       de: ["Wie ist das Chance-Risiko-Verhältnis (R:R) in diesem Bild?", ["1 : 2", "1 : 3", "1 : 6"], "Risiko 100 − 98 = 2, Chance 106 − 100 = 6 → 6 / 2 = 3."],
@@ -150,7 +150,7 @@ export default {
       pt: ["Depois de três perdas seguidas você quer recuperar agora. Qual o melhor primeiro passo?", ["Pausar, reler os limites e anotar o impulso no diário", "Abrir já um trade maior", "Mudar para candles de 1 minuto para ser mais rápido"], "Reconhecer o impulso e pausar interrompe o ciclo de vingança."] },
   ],
 
-  7: [
+  8: [
     { fig: { fig: "url", u: "binance-secure-login.com/verify" }, c: 1,
       en: ["The browser shows a padlock. Is this page safe to log in?", ["Yes – the padlock proves it is the exchange", "Not necessarily – the address is not the official domain", "Yes, because it uses https"], "The padlock only means the connection is encrypted – also to a fake site."],
       de: ["Der Browser zeigt ein Schloss. Ist diese Seite sicher zum Einloggen?", ["Ja – das Schloss beweist, dass es die Börse ist", "Nicht unbedingt – die Adresse ist nicht die offizielle Domain", "Ja, weil sie https nutzt"], "Das Schloss heißt nur, dass die Verbindung verschlüsselt ist – auch zu einer Fälschung."],

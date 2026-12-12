@@ -8,7 +8,7 @@ var LotwiseAcademy = (function () {
     en: {
       continueTitle: "Continue where you left off", continueBtn: "Continue: {ch}", startBtn: "Start with lesson 1.1",
       allDone: "You have finished all lessons. Repeat a stage test or practise in Replay.",
-      beginnerPath: "New to trading? Go through the stages in order, 1 → 7. Each lesson: read, look at the figures, answer the questions, then do the exercise in Replay.",
+      beginnerPath: "New to trading? Go through the stages in order, 1 → 8. Each lesson: read, look at the figures, answer the questions, then do the exercise in Replay.",
       overall: "Overall progress", chaptersDone: "{x} of {y} lessons done", testsPassed: "{x} of {y} stage tests passed",
       stNew: "Not started", stProgress: "In progress", stDone: "All lessons done", stTest: "Stage test passed", recommended: "Recommended next",
       stageLessons: "{x}/{y} lessons", lessonOf: "Lesson {id}", chDone: "Done", chOpen: "Open", chLast: "Last opened",
@@ -16,7 +16,7 @@ var LotwiseAcademy = (function () {
       comprehension: "Check your understanding", compQ: "Is this a sound habit?", compYes: "Yes", compNo: "No",
       compRight: "Right – this is a common mistake.", compWrong: "Not quite – this is a common mistake.",
       exTitle: "Practical exercise", exBtn: "Practice in Replay", exPreset: "Opens Replay with {sym} · {tf}", exOv: "Overlay: {list}",
-      ovS: "Structure", ovF: "FVG", ovO: "Order Blocks", exJournalBtn: "Open the journal",
+      ovS: "Structure", ovF: "FVG", ovO: "Order Blocks", ovD: "Supply/Demand", ex_sd: "Turn on the Supply/Demand overlay. Step through 30 candles and note for one zone: base candles, edges and whether price came back – without calling it right or wrong.", exJournalBtn: "Open the journal",
       exNote: "Virtual money only. Replay shows no future candles. Overlays are readings of a model – not facts, not signals.",
       ex_order: "Open one practice trade with a stop-loss and a risk of 1 % of the virtual account. Before you click, write down entry, stop and the loss at the stop. Close the trade and compare the result with your note.",
       ex_candles: "Step through 20 candles one by one. For each candle say: green or red, where it closed, how long the wicks are. Find three patterns from this lesson.",
@@ -35,7 +35,7 @@ var LotwiseAcademy = (function () {
     de: {
       continueTitle: "Weitermachen, wo du aufgehört hast", continueBtn: "Weiter: {ch}", startBtn: "Mit Lektion 1.1 starten",
       allDone: "Du hast alle Lektionen abgeschlossen. Wiederhole einen Stufentest oder übe im Replay.",
-      beginnerPath: "Neu im Trading? Geh die Stufen der Reihe nach durch, 1 → 7. Jede Lektion: lesen, Abbildungen ansehen, Fragen beantworten, dann die Übung im Replay machen.",
+      beginnerPath: "Neu im Trading? Geh die Stufen der Reihe nach durch, 1 → 8. Jede Lektion: lesen, Abbildungen ansehen, Fragen beantworten, dann die Übung im Replay machen.",
       overall: "Gesamtfortschritt", chaptersDone: "{x} von {y} Lektionen erledigt", testsPassed: "{x} von {y} Stufentests bestanden",
       stNew: "Noch nicht begonnen", stProgress: "Begonnen", stDone: "Alle Lektionen erledigt", stTest: "Stufentest bestanden", recommended: "Als Nächstes empfohlen",
       stageLessons: "{x}/{y} Lektionen", lessonOf: "Lektion {id}", chDone: "Erledigt", chOpen: "Offen", chLast: "Zuletzt geöffnet",
@@ -43,7 +43,7 @@ var LotwiseAcademy = (function () {
       comprehension: "Verständnis prüfen", compQ: "Ist das eine gute Gewohnheit?", compYes: "Ja", compNo: "Nein",
       compRight: "Richtig – das ist ein häufiger Fehler.", compWrong: "Nicht ganz – das ist ein häufiger Fehler.",
       exTitle: "Praktische Übung", exBtn: "Im Replay üben", exPreset: "Öffnet Replay mit {sym} · {tf}", exOv: "Overlay: {list}",
-      ovS: "Struktur", ovF: "FVG", ovO: "Order Blocks", exJournalBtn: "Journal öffnen",
+      ovS: "Struktur", ovF: "FVG", ovO: "Order Blocks", ovD: "Angebot/Nachfrage", ex_sd: "Schalte das Supply/Demand-Overlay ein. Geh 30 Kerzen weiter und notiere für eine Zone: Basiskerzen, Kanten und ob der Preis zurückkam – ohne es richtig oder falsch zu nennen.", exJournalBtn: "Journal öffnen",
       exNote: "Nur virtuelles Geld. Replay zeigt keine zukünftigen Kerzen. Overlays sind Lesarten eines Modells – keine Fakten, keine Signale.",
       ex_order: "Eröffne einen Übungstrade mit Stop-Loss und 1 % Risiko des virtuellen Kontos. Schreib vor dem Klick Einstieg, Stop und den Verlust am Stop auf. Schließe den Trade und vergleiche das Ergebnis mit deiner Notiz.",
       ex_candles: "Geh 20 Kerzen einzeln durch. Sag bei jeder Kerze: grün oder rot, wo sie geschlossen hat, wie lang die Dochte sind. Finde drei Muster aus dieser Lektion.",
@@ -62,7 +62,7 @@ var LotwiseAcademy = (function () {
     tr: {
       continueTitle: "Kaldığın yerden devam et", continueBtn: "Devam: {ch}", startBtn: "Ders 1.1 ile başla",
       allDone: "Tüm dersleri bitirdin. Bir aşama testini tekrarla veya Replay'de pratik yap.",
-      beginnerPath: "Trading'de yeni misin? Aşamaları sırayla geç, 1 → 7. Her ders: oku, şekillere bak, soruları cevapla, sonra Replay'de alıştırmayı yap.",
+      beginnerPath: "Trading'de yeni misin? Aşamaları sırayla geç, 1 → 8. Her ders: oku, şekillere bak, soruları cevapla, sonra Replay'de alıştırmayı yap.",
       overall: "Genel ilerleme", chaptersDone: "{y} dersten {x} tanesi tamam", testsPassed: "{y} aşama testinden {x} tanesi geçildi",
       stNew: "Başlanmadı", stProgress: "Devam ediyor", stDone: "Tüm dersler tamam", stTest: "Aşama testi geçildi", recommended: "Sıradaki önerilen",
       stageLessons: "{x}/{y} ders", lessonOf: "Ders {id}", chDone: "Tamam", chOpen: "Açık", chLast: "Son açılan",
@@ -70,7 +70,7 @@ var LotwiseAcademy = (function () {
       comprehension: "Anladığını kontrol et", compQ: "Bu iyi bir alışkanlık mı?", compYes: "Evet", compNo: "Hayır",
       compRight: "Doğru – bu sık yapılan bir hata.", compWrong: "Tam değil – bu sık yapılan bir hata.",
       exTitle: "Pratik alıştırma", exBtn: "Replay'de pratik yap", exPreset: "Replay'i {sym} · {tf} ile açar", exOv: "Katman: {list}",
-      ovS: "Yapı", ovF: "FVG", ovO: "Order Block", exJournalBtn: "Günlüğü aç",
+      ovS: "Yapı", ovF: "FVG", ovO: "Order Block", ovD: "Arz/Talep", ex_sd: "Supply/Demand overlay’ini aç. 30 mum ilerle ve bir bölge için not et: taban mumları, kenarlar ve fiyatın geri gelip gelmediği – doğru ya da yanlış demeden.", exJournalBtn: "Günlüğü aç",
       exNote: "Yalnızca sanal para. Replay gelecekteki mumları göstermez. Katmanlar bir modelin okumalarıdır – gerçek değil, sinyal değil.",
       ex_order: "Stop-loss ve sanal hesabın %1'i risk ile bir pratik işlem aç. Tıklamadan önce giriş, stop ve stop'taki kaybı yaz. İşlemi kapat ve sonucu notunla karşılaştır.",
       ex_candles: "20 mumu tek tek geç. Her mum için söyle: yeşil mi kırmızı mı, nerede kapandı, fitiller ne kadar uzun. Bu dersten üç formasyon bul.",
@@ -97,7 +97,7 @@ var LotwiseAcademy = (function () {
       comprehension: "تحقّق من فهمك", compQ: "هل هذه عادة سليمة؟", compYes: "نعم", compNo: "لا",
       compRight: "صحيح – هذا خطأ شائع.", compWrong: "ليس تمامًا – هذا خطأ شائع.",
       exTitle: "تمرين عملي", exBtn: "تدرّب في Replay", exPreset: "يفتح Replay على {sym} · {tf}", exOv: "الطبقة: {list}",
-      ovS: "الهيكل", ovF: "FVG", ovO: "Order Blocks", exJournalBtn: "افتح اليومية",
+      ovS: "الهيكل", ovF: "FVG", ovO: "Order Blocks", ovD: "العرض/الطلب", ex_sd: "شغّل طبقة Supply/Demand. تقدّم 30 شمعة ودوّن لمنطقة واحدة: شموع القاعدة والحواف وهل عاد السعر – دون وصفه بالصواب أو الخطأ.", exJournalBtn: "افتح اليومية",
       exNote: "أموال افتراضية فقط. Replay لا يعرض شموعًا مستقبلية. الطبقات قراءات لنموذج – ليست حقائق ولا إشارات.",
       ex_order: "افتح صفقة تدريبية بوقف خسارة ومخاطرة 1 % من الحساب الافتراضي. قبل النقر اكتب الدخول والوقف والخسارة عند الوقف. أغلق الصفقة وقارن النتيجة بملاحظتك.",
       ex_candles: "تقدّم 20 شمعة واحدة تلو الأخرى. قل لكل شمعة: خضراء أم حمراء، أين أغلقت، وكم طول الذيول. جد ثلاثة أنماط من هذا الدرس.",
@@ -116,7 +116,7 @@ var LotwiseAcademy = (function () {
     es: {
       continueTitle: "Continúa donde lo dejaste", continueBtn: "Continuar: {ch}", startBtn: "Empezar con la lección 1.1",
       allDone: "Has terminado todas las lecciones. Repite un test de etapa o practica en Replay.",
-      beginnerPath: "¿Nuevo en el trading? Sigue las etapas en orden, 1 → 7. Cada lección: lee, mira las figuras, responde las preguntas y luego haz el ejercicio en Replay.",
+      beginnerPath: "¿Nuevo en el trading? Sigue las etapas en orden, 1 → 8. Cada lección: lee, mira las figuras, responde las preguntas y luego haz el ejercicio en Replay.",
       overall: "Progreso total", chaptersDone: "{x} de {y} lecciones hechas", testsPassed: "{x} de {y} tests de etapa aprobados",
       stNew: "Sin empezar", stProgress: "En curso", stDone: "Todas las lecciones hechas", stTest: "Test de etapa aprobado", recommended: "Siguiente recomendado",
       stageLessons: "{x}/{y} lecciones", lessonOf: "Lección {id}", chDone: "Hecha", chOpen: "Pendiente", chLast: "Abierta por última vez",
@@ -124,7 +124,7 @@ var LotwiseAcademy = (function () {
       comprehension: "Comprueba lo que entendiste", compQ: "¿Es un buen hábito?", compYes: "Sí", compNo: "No",
       compRight: "Correcto – es un error frecuente.", compWrong: "No exactamente – es un error frecuente.",
       exTitle: "Ejercicio práctico", exBtn: "Practicar en Replay", exPreset: "Abre Replay con {sym} · {tf}", exOv: "Capa: {list}",
-      ovS: "Estructura", ovF: "FVG", ovO: "Order Blocks", exJournalBtn: "Abrir el diario",
+      ovS: "Estructura", ovF: "FVG", ovO: "Order Blocks", ovD: "Oferta/Demanda", ex_sd: "Activa el overlay Supply/Demand. Avanza 30 velas y anota para una zona: velas de base, bordes y si el precio volvió, sin llamarlo correcto o incorrecto.", exJournalBtn: "Abrir el diario",
       exNote: "Solo dinero virtual. Replay no muestra velas futuras. Las capas son lecturas de un modelo – no hechos ni señales.",
       ex_order: "Abre un trade de práctica con stop-loss y un riesgo del 1 % de la cuenta virtual. Antes de hacer clic, anota entrada, stop y la pérdida en el stop. Cierra el trade y compara el resultado con tu nota.",
       ex_candles: "Avanza 20 velas una a una. En cada vela di: verde o roja, dónde cerró, qué largo tienen las mechas. Encuentra tres patrones de esta lección.",
@@ -143,7 +143,7 @@ var LotwiseAcademy = (function () {
     ru: {
       continueTitle: "Продолжить с того места, где вы остановились", continueBtn: "Продолжить: {ch}", startBtn: "Начать с урока 1.1",
       allDone: "Вы прошли все уроки. Повторите тест ступени или потренируйтесь в Replay.",
-      beginnerPath: "Новичок в трейдинге? Проходите ступени по порядку, 1 → 7. Каждый урок: прочитать, посмотреть рисунки, ответить на вопросы, затем сделать упражнение в Replay.",
+      beginnerPath: "Новичок в трейдинге? Проходите ступени по порядку, 1 → 8. Каждый урок: прочитать, посмотреть рисунки, ответить на вопросы, затем сделать упражнение в Replay.",
       overall: "Общий прогресс", chaptersDone: "Пройдено уроков: {x} из {y}", testsPassed: "Сдано тестов ступеней: {x} из {y}",
       stNew: "Не начато", stProgress: "В процессе", stDone: "Все уроки пройдены", stTest: "Тест ступени сдан", recommended: "Рекомендуем дальше",
       stageLessons: "{x}/{y} уроков", lessonOf: "Урок {id}", chDone: "Пройден", chOpen: "Не пройден", chLast: "Открыт последним",
@@ -151,7 +151,7 @@ var LotwiseAcademy = (function () {
       comprehension: "Проверьте понимание", compQ: "Это хорошая привычка?", compYes: "Да", compNo: "Нет",
       compRight: "Верно – это частая ошибка.", compWrong: "Не совсем – это частая ошибка.",
       exTitle: "Практическое упражнение", exBtn: "Потренироваться в Replay", exPreset: "Откроет Replay: {sym} · {tf}", exOv: "Слой: {list}",
-      ovS: "Структура", ovF: "FVG", ovO: "Order Blocks", exJournalBtn: "Открыть журнал",
+      ovS: "Структура", ovF: "FVG", ovO: "Order Blocks", ovD: "Спрос/Предложение", ex_sd: "Включите overlay Supply/Demand. Пройдите 30 свечей и запишите для одной зоны: свечи базы, границы и вернулась ли цена – не называя это правильным или неправильным.", exJournalBtn: "Открыть журнал",
       exNote: "Только виртуальные деньги. Replay не показывает будущие свечи. Слои – это прочтения модели, а не факты и не сигналы.",
       ex_order: "Откройте учебную сделку со стоп-лоссом и риском 1 % виртуального счёта. До нажатия запишите вход, стоп и убыток на стопе. Закройте сделку и сравните результат с записью.",
       ex_candles: "Пройдите 20 свечей по одной. Для каждой скажите: зелёная или красная, где закрылась, какой длины тени. Найдите три паттерна из этого урока.",
@@ -170,7 +170,7 @@ var LotwiseAcademy = (function () {
     pt: {
       continueTitle: "Continue de onde parou", continueBtn: "Continuar: {ch}", startBtn: "Começar pela lição 1.1",
       allDone: "Você concluiu todas as lições. Refaça um teste de etapa ou pratique no Replay.",
-      beginnerPath: "Novo no trading? Siga as etapas em ordem, 1 → 7. Cada lição: leia, veja as figuras, responda às perguntas e depois faça o exercício no Replay.",
+      beginnerPath: "Novo no trading? Siga as etapas em ordem, 1 → 8. Cada lição: leia, veja as figuras, responda às perguntas e depois faça o exercício no Replay.",
       overall: "Progresso geral", chaptersDone: "{x} de {y} lições concluídas", testsPassed: "{x} de {y} testes de etapa aprovados",
       stNew: "Não iniciada", stProgress: "Em andamento", stDone: "Todas as lições concluídas", stTest: "Teste de etapa aprovado", recommended: "Próxima recomendada",
       stageLessons: "{x}/{y} lições", lessonOf: "Lição {id}", chDone: "Concluída", chOpen: "Aberta", chLast: "Aberta por último",
@@ -178,7 +178,7 @@ var LotwiseAcademy = (function () {
       comprehension: "Verifique o que entendeu", compQ: "Isto é um bom hábito?", compYes: "Sim", compNo: "Não",
       compRight: "Certo – é um erro comum.", compWrong: "Não exatamente – é um erro comum.",
       exTitle: "Exercício prático", exBtn: "Praticar no Replay", exPreset: "Abre o Replay com {sym} · {tf}", exOv: "Camada: {list}",
-      ovS: "Estrutura", ovF: "FVG", ovO: "Order Blocks", exJournalBtn: "Abrir o diário",
+      ovS: "Estrutura", ovF: "FVG", ovO: "Order Blocks", ovD: "Oferta/Demanda", ex_sd: "Ligue o overlay Supply/Demand. Avance 30 velas e anote para uma zona: velas da base, bordas e se o preço voltou – sem chamar de certo ou errado.", exJournalBtn: "Abrir o diário",
       exNote: "Só dinheiro virtual. O Replay não mostra velas futuras. As camadas são leituras de um modelo – não fatos nem sinais.",
       ex_order: "Abra um trade de prática com stop-loss e risco de 1 % da conta virtual. Antes de clicar, anote entrada, stop e a perda no stop. Feche o trade e compare o resultado com sua anotação.",
       ex_candles: "Avance 20 velas uma a uma. Para cada vela diga: verde ou vermelha, onde fechou, qual o tamanho dos pavios. Encontre três padrões desta lição.",
@@ -200,7 +200,7 @@ var LotwiseAcademy = (function () {
   var T = {
     order: { sym: "BTC", tf: "15m", ov: "" }, candles: { sym: "BTC", tf: "1h", ov: "" }, mtf: { sym: "BTC", tf: "4h", ov: "" },
     levels: { sym: "ETH", tf: "1h", ov: "" }, indicator: { sym: "BTC", tf: "1h", ov: "" }, structure: { sym: "BTC", tf: "15m", ov: "s" },
-    liquidity: { sym: "BTC", tf: "15m", ov: "s" }, fvg: { sym: "BTC", tf: "15m", ov: "f" }, ob: { sym: "BTC", tf: "15m", ov: "so" },
+    liquidity: { sym: "BTC", tf: "15m", ov: "s" }, fvg: { sym: "BTC", tf: "15m", ov: "f" }, ob: { sym: "BTC", tf: "15m", ov: "so" }, sd: { sym: "BTC", tf: "1h", ov: "d" },
     sessions: { sym: "BTC", tf: "1h", ov: "" }, corr: { sym: "ETH", tf: "1h", ov: "" }, metals: { sym: "XAU", tf: "1h", ov: "" },
     journal: { journal: true }
   };
@@ -209,8 +209,9 @@ var LotwiseAcademy = (function () {
     "2.1": "candles", "2.2": "mtf", "2.3": "candles", "2.4": "levels", "2.5": "levels", "2.6": "levels",
     "3.1": "indicator", "3.2": "indicator", "3.3": "indicator", "3.4": "indicator", "3.5": "indicator", "3.6": "indicator", "3.7": "indicator",
     "4.1": "structure", "4.2": "structure", "4.3": "structure", "4.4": "liquidity", "4.5": "fvg", "4.6": "fvg", "4.7": "ob",
-    "4.8": "structure", "4.9": "order", "5.1": "sessions", "5.3": "corr", "5.4": "metals",
-    "6.1": "order", "6.4": "journal", "6.5": "order", "6.7": "order"
+    "4.8": "structure", "4.9": "order",
+    "5.1": "sd", "5.2": "sd", "5.3": "sd", "5.4": "sd", "5.5": "sd", "5.6": "sd", "5.7": "sd", "6.1": "sessions", "6.3": "corr", "6.4": "metals",
+    "7.1": "order", "7.4": "journal", "7.5": "order", "7.7": "order"
   };
   var OV_49 = "sfo";
 
@@ -251,6 +252,39 @@ var LotwiseAcademy = (function () {
     return s;
   }
 
-  return { UI: UI, MAP: MAP, exercise: exercise, exText: exText, replayQuery: replayQuery, ui: ui };
+
+  /* v3.5.0: Supply & Demand became stage 5, the old stages 5–7 are now 6–8.
+     Progress saved before carries no cv; it is moved once (chapter ids, stage tests, last lesson).
+     Ids that only exist in the new course (5.5–5.7, 8.x, test 8) mark data as already new. */
+  var COURSE_V = 2;
+  function shiftId(id) {
+    var m = /^([5-7])\.(\d+)$/.exec(String(id));
+    return m ? (+m[1] + 1) + "." + m[2] : String(id);
+  }
+  function isNewShape(p) {
+    var c = p.completed || {}, t = p.stageTests || {};
+    return Object.keys(c).some(function (k) { return /^8\.|^5\.[5-9]$/.test(k); }) || Object.prototype.hasOwnProperty.call(t, "8");
+  }
+  /** Returns { progress, changed }. progress always carries cv: 2. */
+  function migrateProgress(p) {
+    var src = p && typeof p === "object" && !Array.isArray(p) ? p : {};
+    var completed = src.completed && typeof src.completed === "object" ? src.completed : {};
+    var tests = src.stageTests && typeof src.stageTests === "object" ? src.stageTests : {};
+    if (src.cv === COURSE_V || isNewShape(src)) {
+      return { progress: { cv: COURSE_V, completed: completed, stageTests: tests }, changed: src.cv !== COURSE_V };
+    }
+    var c2 = {}, t2 = {};
+    Object.keys(completed).forEach(function (k) { c2[shiftId(k)] = completed[k]; });
+    Object.keys(tests).forEach(function (k) { var n = +k; t2[n >= 5 && n <= 7 ? String(n + 1) : k] = tests[k]; });
+    return { progress: { cv: COURSE_V, completed: c2, stageTests: t2 }, changed: true };
+  }
+  /** Last opened lesson { ch, at } – moved like the progress when it has no cv. */
+  function migrateLast(l) {
+    if (!l || typeof l !== "object" || typeof l.ch !== "string") return { last: null, changed: false };
+    if (l.cv === COURSE_V) return { last: l, changed: false };
+    return { last: { ch: shiftId(l.ch), at: l.at, cv: COURSE_V }, changed: true };
+  }
+  return { COURSE_V: COURSE_V, migrateProgress: migrateProgress, migrateLast: migrateLast, shiftId: shiftId,
+    UI: UI, MAP: MAP, exercise: exercise, exText: exText, replayQuery: replayQuery, ui: ui };
 })();
 if (typeof module !== "undefined") module.exports = LotwiseAcademy;
