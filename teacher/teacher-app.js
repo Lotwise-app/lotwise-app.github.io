@@ -132,7 +132,17 @@
     "8.1",
     "8.2",
     "8.3",
-    "8.4"
+    "8.4",
+    "9.1",
+    "9.2",
+    "9.3",
+    "9.4",
+    "10.1",
+    "10.2",
+    "10.3",
+    "10.4",
+    "10.5",
+    "10.6"
   ];
   CH.forEach(function(id) {
     chSel.appendChild(el("option", { value: id }, id));
@@ -171,6 +181,26 @@
     $("#fOverlay").checked = false;
     chSel.value = "5.3";
     $("#fTitle").focus();
+  });
+  function tplPattern(kind) {
+    $("#fTitle").value = t(kind === "chart" ? "tplPatTitle" : "tplCandleTitle");
+    instr.value = t(kind === "chart" ? "tplPatInstr" : "tplCandleInstr").slice(0, 500);
+    count();
+    var tf = kind === "chart" ? "4h" : "1h";
+    if (Array.prototype.some.call(tfSel.options, function(o) {
+      return o.value === tf;
+    })) tfSel.value = tf;
+    $("#fN").value = kind === "chart" ? "200" : "150";
+    $("#fOverlay").checked = false;
+    chSel.value = kind === "chart" ? "10.2" : "10.4";
+    $("#fTitle").focus();
+  }
+  var tpP = $("#tplPat"), tpC = $("#tplCandle");
+  if (tpP) tpP.addEventListener("click", function() {
+    tplPattern("chart");
+  });
+  if (tpC) tpC.addEventListener("click", function() {
+    tplPattern("candle");
   });
   var freeEx = $("#freeExBtn");
   if (freeEx) freeEx.addEventListener("click", function() {

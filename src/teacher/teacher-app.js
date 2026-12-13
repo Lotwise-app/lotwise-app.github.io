@@ -48,7 +48,8 @@
   // chapter list: ids first, titles once the course data is there (it is cached by the app)
   var chSel = $("#fChapter");
   var CH = ["1.1","1.2","1.3","1.4","1.5","1.6","1.7","2.1","2.2","2.3","2.4","2.5","2.6","3.1","3.2","3.3","3.4","3.5","3.6","3.7",
-    "4.1","4.2","4.3","4.4","4.5","4.6","4.7","4.8","4.9","5.1","5.2","5.3","5.4","5.5","5.6","5.7","6.1","6.2","6.3","6.4","7.1","7.2","7.3","7.4","7.5","7.6","7.7","8.1","8.2","8.3","8.4"];
+    "4.1","4.2","4.3","4.4","4.5","4.6","4.7","4.8","4.9","5.1","5.2","5.3","5.4","5.5","5.6","5.7","6.1","6.2","6.3","6.4","7.1","7.2","7.3","7.4","7.5","7.6","7.7","8.1","8.2","8.3","8.4",
+    "9.1","9.2","9.3","9.4","10.1","10.2","10.3","10.4","10.5","10.6"];
   CH.forEach(function (id) { chSel.appendChild(el("option", { value: id }, id)); });
   function loadCourse(cb) {
     if (window.LotwiseLearnCourse) return cb(window.LotwiseLearnCourse);
@@ -77,6 +78,20 @@
     chSel.value = "5.3";
     $("#fTitle").focus();
   });
+  /* v4.0.0 templates: chart patterns / candle patterns (Learn stage 10). Students switch on the "Patterns" layer themselves. */
+  function tplPattern(kind) {
+    $("#fTitle").value = t(kind === "chart" ? "tplPatTitle" : "tplCandleTitle");
+    instr.value = t(kind === "chart" ? "tplPatInstr" : "tplCandleInstr").slice(0, 500); count();
+    var tf = kind === "chart" ? "4h" : "1h";
+    if (Array.prototype.some.call(tfSel.options, function (o) { return o.value === tf; })) tfSel.value = tf;
+    $("#fN").value = kind === "chart" ? "200" : "150";
+    $("#fOverlay").checked = false;
+    chSel.value = kind === "chart" ? "10.2" : "10.4";
+    $("#fTitle").focus();
+  }
+  var tpP = $("#tplPat"), tpC = $("#tplCandle");
+  if (tpP) tpP.addEventListener("click", function () { tplPattern("chart"); });
+  if (tpC) tpC.addEventListener("click", function () { tplPattern("candle"); });
   /* v3.8.0 "Free for your students": the example task fills the form with the S&D template and jumps to it */
   var freeEx = $("#freeExBtn");
   if (freeEx) freeEx.addEventListener("click", function () {

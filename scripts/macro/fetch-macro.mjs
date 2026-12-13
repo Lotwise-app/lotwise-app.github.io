@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SERIES, fetchUrl, parseFredCsv, parseEcbCsv, buildEntry, validateMacro } from "./macro-lib.mjs";
+import { SERIES, fetchUrl, parseFredCsv, parseEcbCsv, buildEntry, validateMacro, EVENTS_URL, parseBlsIcs } from "./macro-lib.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const OUT = path.join(ROOT, "data", "macro.json");
@@ -39,6 +39,13 @@ for (const def of SERIES) {
   }
 }
 const out = { version: 1, generatedAt: series.length ? now : null, series };
+// v4.0.0: release calendar (keyless BLS iCalendar). If it fails, no events are written → the page says "data currently unavailable".
+try {
+  const events = parseBlsIcs(await get(EVENTS_URL), Date.now());
+  if (events.length) { out.events = events; out.eventsFetchedAt = now; } else console.warn("no events");
+} catch (e) {
+  console.warn("skip events", String(e && e.message || e));
+}
 validateMacro(out);
 if (process.argv.includes("--dry-run")) { console.log(JSON.stringify(out, null, 2)); process.exit(0); }
 fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");

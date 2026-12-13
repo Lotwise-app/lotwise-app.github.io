@@ -51,6 +51,12 @@ bad.forEach(([k, v, want]) => {
   const t = Object.assign({}, base, { [k]: v });
   eq(T.validateTask(t, opts).error, want, "reject " + k + "=" + JSON.stringify(v).slice(0, 20));
 });
+// v4.0.0: stage 9 and 10 chapters only with today's numbering (cv 2); old links (no cv) never point there
+["9.1", "10.2", "10.6"].forEach(c => {
+  ok(T.validateTask(Object.assign({}, base, { chapter: c, cv: 2 }), opts).ok, "chapter " + c + " with cv 2 is valid");
+  eq(T.validateTask(Object.assign({}, base, { chapter: c, cv: undefined }), opts).error, "CHAPTER", "chapter " + c + " without cv is rejected");
+});
+eq(T.validateTask(Object.assign({}, base, { chapter: "11.1", cv: 2 }), opts).error, "CHAPTER", "chapter 11.1 does not exist");
 eq(T.validateTask(Object.assign({}, base, { evil: 1 }), opts).error, "UNKNOWN_FIELD", "reject unknown fields");
 eq(T.validateTask(null).error, "FORMAT", "reject null");
 // Broken links never throw

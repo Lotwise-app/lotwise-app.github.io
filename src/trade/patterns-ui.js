@@ -238,7 +238,7 @@
     if (newsState !== "idle") return;
     newsState = "loading";
     fetch("/data/macro.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      news = j && Array.isArray(j.events) ? j.events.filter(function (x) { return x && isFinite(Date.parse(x.time)); }).map(function (x) { return { t: Date.parse(x.time), name: x.name || x.id, id: x.id, source: x.source }; }) : [];
+      news = j && Array.isArray(j.events) ? j.events.filter(function (x) { return x && isFinite(Date.parse(x.time)); }).map(function (x) { return { t: Date.parse(x.time), name: (x.name || x.id) + (x.source ? " · " + x.source : ""), id: x.id, source: x.source }; }) : [];
       newsState = "done"; chart.draw();
     }).catch(function () { news = []; newsState = "done"; chart.draw(); });
   }
