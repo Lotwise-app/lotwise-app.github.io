@@ -38,13 +38,13 @@
     note: "N",
     plabel: "$"
   };
-  var QUICK = ["move", "trend", "hline", "rect", "fib", "measure", "long", "short", "text"];
   var MENUS = [
-    { id: "lines", key: "g_lines", icon: "\u2572\u25BE", tools: ["ray", "xline", "hray", "vline", "channel", "arrow"] },
-    { id: "shapes", key: "g_shapes", icon: "\u25EF\u25BE", tools: ["ellipse", "brush"] },
-    { id: "fib", key: "g_fib", icon: "Fib\u25BE", tools: ["fibext"] },
-    { id: "text", key: "g_text", icon: "T\u25BE", tools: ["note", "plabel"] }
+    { id: "lines", key: "g_lines", tools: ["trend", "ray", "xline", "hline", "hray", "vline", "channel", "arrow"] },
+    { id: "shapes", key: "g_shapes", tools: ["rect", "ellipse", "brush"] },
+    { id: "fib", key: "g_fib", tools: ["fib", "fibext"] },
+    { id: "text", key: "g_text", tools: ["text", "note", "plabel"] }
   ];
+  var BAR_ORDER = ["move", "@lines", "@shapes", "@fib", "measure", "long", "short", "@text"];
   function ls(k, def) {
     try {
       var v = JSON.parse(localStorage.getItem(k));
@@ -1334,17 +1334,22 @@
   bar.id = "ctBar";
   bar.setAttribute("aria-label", t("c_tools"));
   var h = "";
-  QUICK.forEach(function(id, i) {
-    h += toolBtn(id);
-    if (i === 2) MENUS.slice(0, 2).forEach(function(m) {
-      h += menuHtml(m);
+  var grpLast = ls("lw_chart_grp", {});
+  function grpTool(m) {
+    return m.tools.indexOf(grpLast[m.id]) >= 0 ? grpLast[m.id] : m.tools[0];
+  }
+  BAR_ORDER.forEach(function(x) {
+    if (x.charAt(0) !== "@") {
+      h += toolBtn(x);
+      return;
+    }
+    MENUS.forEach(function(m) {
+      if ("@" + m.id === x) h += menuHtml(m);
     });
-    if (i === 4) h += menuHtml(MENUS[2]);
   });
-  h += menuHtml(MENUS[3]);
   function menuHtml(m) {
     var lab = esc(dt(m.key));
-    var s = '<span class="ct-grp"><button type="button" class="ctb" id="ctMenu_' + m.id + '" aria-haspopup="menu" aria-expanded="false" aria-controls="ctPop_' + m.id + '" title="' + lab + '" aria-label="' + lab + '">' + m.icon + '</button><span class="ct-pop" id="ctPop_' + m.id + '" role="menu" aria-label="' + lab + '" hidden>';
+    var s = '<span class="ct-grp"><button type="button" class="ctb" id="ctMenu_' + m.id + '" data-group="' + m.id + '" aria-haspopup="menu" aria-expanded="false" aria-pressed="false" aria-controls="ctPop_' + m.id + '" title="' + lab + '" aria-label="' + lab + '"><span class="ct-gi">' + ICON[grpTool(m)] + '</span>\u25BE</button><span class="ct-pop" id="ctPop_' + m.id + '" role="menu" aria-label="' + lab + '" hidden>';
     m.tools.forEach(function(id) {
       s += toolBtn(id, true);
     });
@@ -1425,6 +1430,21 @@
       if (b) b.setAttribute("aria-expanded", "false");
     });
   }
+  function fitPop(pp) {
+    pp.style.transform = "";
+    var lo = 0, hi = document.documentElement.clientWidth, el = pp.parentElement;
+    for (; el && el !== document.body; el = el.parentElement) {
+      if (getComputedStyle(el).overflowX !== "visible") {
+        var er = el.getBoundingClientRect();
+        lo = Math.max(lo, er.left);
+        hi = Math.min(hi, er.right);
+      }
+    }
+    var r = pp.getBoundingClientRect(), dx = 0;
+    if (r.right > hi - 4) dx = hi - 4 - r.right;
+    if (r.left + dx < lo + 4) dx = lo + 4 - r.left;
+    if (dx) pp.style.transform = "translateX(" + Math.round(dx) + "px)";
+  }
   MENUS.forEach(function(m) {
     var b = document.getElementById("ctMenu_" + m.id), pp = document.getElementById("ctPop_" + m.id);
     b.addEventListener("click", function(e) {
@@ -1434,6 +1454,7 @@
       pp.hidden = !open;
       b.setAttribute("aria-expanded", open ? "true" : "false");
       if (open) {
+        fitPop(pp);
         var f = pp.querySelector(".ctb");
         if (f) f.focus();
       }
@@ -1460,8 +1481,17 @@
       b.setAttribute("aria-pressed", b.getAttribute("data-tool") === S.tool ? "true" : "false");
     });
     MENUS.forEach(function(m) {
-      var b = document.getElementById("ctMenu_" + m.id);
-      if (b) b.setAttribute("aria-pressed", m.tools.indexOf(S.tool) >= 0 ? "true" : "false");
+      var b = document.getElementById("ctMenu_" + m.id), on = m.tools.indexOf(S.tool) >= 0;
+      if (!b) return;
+      if (on && grpLast[m.id] !== S.tool) {
+        grpLast[m.id] = S.tool;
+        lsSet("lw_chart_grp", grpLast);
+      }
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      var gi = b.querySelector(".ct-gi");
+      if (gi) gi.textContent = ICON[grpTool(m)];
+      var lab = dt(m.key) + " \xB7 " + dt("t_" + grpTool(m));
+      b.title = lab;
     });
     var del = $("#ctDel");
     if (del) del.disabled = !S.sel;
