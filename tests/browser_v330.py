@@ -264,7 +264,7 @@ def run_v330(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
     if zone:
         def draw(top, bottom, i0, i1):
             if pg.get_attribute("[data-tool=rect]", "aria-pressed") != "true":
-                pg.click("[data-tool=rect]")
+                pg.click("#ctMenu_shapes"); pg.click("#ctPop_shapes [data-tool=rect]")
             pg.evaluate("chart.cv.scrollIntoView({block: 'center'})")
             pts = pg.evaluate("""([top, bottom, i0, i1]) => { const g = chart.geo, r = chart.cv.getBoundingClientRect();
                 return [[r.left + g.xOf(i0), r.top + g.y(top)], [r.left + g.xOf(i1), r.top + g.y(bottom)]]; }""", [top, bottom, i0, i1])

@@ -25,13 +25,14 @@
   ];
   var ICON = { move: "↖", trend: "╱", ray: "↗", xline: "⤢", vline: "│", hline: "―", hray: "→", channel: "⫽", arrow: "➚", rect: "▭", ellipse: "◯",
     brush: "✎", fib: "Fib", fibext: "Ext", measure: "⇕", long: "L▲", short: "S▼", text: "T", note: "N", plabel: "$" };
-  var QUICK = ["move", "trend", "hline", "rect", "fib", "measure", "long", "short", "text"];
+  // one button per group (with its submenu); the group button shows the tool last chosen in that group
   var MENUS = [
-    { id: "lines", key: "g_lines", icon: "╲▾", tools: ["ray", "xline", "hray", "vline", "channel", "arrow"] },
-    { id: "shapes", key: "g_shapes", icon: "◯▾", tools: ["ellipse", "brush"] },
-    { id: "fib", key: "g_fib", icon: "Fib▾", tools: ["fibext"] },
-    { id: "text", key: "g_text", icon: "T▾", tools: ["note", "plabel"] }
+    { id: "lines", key: "g_lines", tools: ["trend", "ray", "xline", "hline", "hray", "vline", "channel", "arrow"] },
+    { id: "shapes", key: "g_shapes", tools: ["rect", "ellipse", "brush"] },
+    { id: "fib", key: "g_fib", tools: ["fib", "fibext"] },
+    { id: "text", key: "g_text", tools: ["text", "note", "plabel"] }
   ];
+  var BAR_ORDER = ["move", "@lines", "@shapes", "@fib", "measure", "long", "short", "@text"];
   function ls(k, def) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var S = {
@@ -862,15 +863,16 @@
   bar.className = "ct-bar"; bar.setAttribute("role", "toolbar"); bar.id = "ctBar";
   bar.setAttribute("aria-label", t("c_tools"));
   var h = "";
-  QUICK.forEach(function (id, i) {
-    h += toolBtn(id);
-    if (i === 2) MENUS.slice(0, 2).forEach(function (m) { h += menuHtml(m); });
-    if (i === 4) h += menuHtml(MENUS[2]);
+  var grpLast = ls("lw_chart_grp", {});
+  function grpTool(m) { return m.tools.indexOf(grpLast[m.id]) >= 0 ? grpLast[m.id] : m.tools[0]; }
+  BAR_ORDER.forEach(function (x) {
+    if (x.charAt(0) !== "@") { h += toolBtn(x); return; }
+    MENUS.forEach(function (m) { if ("@" + m.id === x) h += menuHtml(m); });
   });
-  h += menuHtml(MENUS[3]);
   function menuHtml(m) {
     var lab = esc(dt(m.key));
-    var s = '<span class="ct-grp"><button type="button" class="ctb" id="ctMenu_' + m.id + '" aria-haspopup="menu" aria-expanded="false" aria-controls="ctPop_' + m.id + '" title="' + lab + '" aria-label="' + lab + '">' + m.icon + "</button>" +
+    var s = '<span class="ct-grp"><button type="button" class="ctb" id="ctMenu_' + m.id + '" data-group="' + m.id + '" aria-haspopup="menu" aria-expanded="false" aria-pressed="false" aria-controls="ctPop_' + m.id + '" title="' + lab + '" aria-label="' + lab + '">' +
+      '<span class="ct-gi">' + ICON[grpTool(m)] + "</span>▾</button>" +
       '<span class="ct-pop" id="ctPop_' + m.id + '" role="menu" aria-label="' + lab + '" hidden>';
     m.tools.forEach(function (id) { s += toolBtn(id, true); });
     return s + "</span></span>";
@@ -960,8 +962,14 @@
   function updateUi() {
     bar.querySelectorAll("[data-tool]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-tool") === S.tool ? "true" : "false"); });
     MENUS.forEach(function (m) {
-      var b = document.getElementById("ctMenu_" + m.id);
-      if (b) b.setAttribute("aria-pressed", m.tools.indexOf(S.tool) >= 0 ? "true" : "false");
+      var b = document.getElementById("ctMenu_" + m.id), on = m.tools.indexOf(S.tool) >= 0;
+      if (!b) return;
+      if (on && grpLast[m.id] !== S.tool) { grpLast[m.id] = S.tool; lsSet("lw_chart_grp", grpLast); }
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      var gi = b.querySelector(".ct-gi");
+      if (gi) gi.textContent = ICON[grpTool(m)];
+      var lab = dt(m.key) + " · " + dt("t_" + grpTool(m));
+      b.title = lab;
     });
     var del = $("#ctDel");
     if (del) del.disabled = !S.sel;
