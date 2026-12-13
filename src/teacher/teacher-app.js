@@ -77,6 +77,26 @@
     chSel.value = "5.3";
     $("#fTitle").focus();
   });
+  /* v3.6.0: drawings from the chart tools (JSON export) attached to the task – compact, at most 20, shown locked to students */
+  var attached = null;
+  function drawMsg(text) { $("#fDrawMsg").textContent = text || ""; $("#fDrawRemove").hidden = !attached; }
+  var fDraw = $("#fDraw");
+  if (fDraw) {
+    fDraw.addEventListener("change", function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      if (f.size > 2e6 || typeof LotwiseDraw === "undefined") { attached = null; drawMsg(t("drawBad")); return; }
+      var rd = new FileReader();
+      rd.onload = function () {
+        var packed = [];
+        try { packed = LT.packDrawings(LotwiseDraw.importJson(String(rd.result || "")).items); } catch (e) { packed = []; }
+        attached = packed.length ? packed : null;
+        drawMsg(attached ? t("drawOk").replace("{n}", attached.length) : t("drawBad"));
+      };
+      rd.readAsText(f);
+    });
+    $("#fDrawRemove").addEventListener("click", function () { attached = null; fDraw.value = ""; drawMsg(""); });
+  }
   function readForm() {
     var color = (document.querySelector("input[name=color]:checked") || {}).value;
     var task = {
@@ -87,6 +107,7 @@
     };
     if (chSel.value) { task.chapter = chSel.value; task.cv = 2; }
     if ($("#fDue").value) task.due = $("#fDue").value;
+    if (attached && attached.length) task.draw = attached;
     if (isFinite(task.start)) task.start = P.tfFloor ? P.tfFloor(task.start, task.tf) : Math.floor(task.start / LT.TFS[task.tf]) * LT.TFS[task.tf];
     return task;
   }

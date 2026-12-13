@@ -1,3 +1,40 @@
+## v3.6.0 – Drawing tools
+
+New drawing tools in Practice (Live + Replay), like in a charting app. Everything stays in this browser.
+- **Lines:** trend line, ray, extended line, vertical line, horizontal line, horizontal ray, parallel channel (3 points), arrow.
+- **Shapes:** rectangle with “extend to the right”, ellipse, brush (freehand).
+- **Fibonacci:** retracement and extension (3 points). Each level can be switched on and off.
+- **Measure:** Δ price, Δ %, number of candles and duration (exact decimals).
+- **Long / Short position:** drag entry, stop, target and the right edge.
+  - The box shows CRV (also net of costs), distance in price and in %, risk in USDT and in your own currency, and the quantity.
+  - The numbers come from the same engine as the calculator and the order form: account, risk %, fees, slippage and the exchange's quantity step. A unit test and a browser test check that they are exactly equal, for Long and Short.
+  - **“Als Übungsorder übernehmen”** fills side, limit price, stop, target and quantity into the order form. Nothing is placed: the learner checks the values and places the practice order.
+  - It is a learning aid, not a signal.
+- **Text, note, price label.**
+- **Editing:**
+  - undo / redo (Ctrl/⌘+Z, Ctrl/⌘+Shift+Z or Ctrl+Y, plus buttons);
+  - copy / paste (Ctrl/⌘+C / V), duplicate (Ctrl/⌘+D);
+  - lock, hide, bring forward / send backward;
+  - magnet weak / strong (snaps to the candle's open, high, low or close);
+  - style per drawing: colour, width, solid / dashed / dotted, opacity, text size;
+  - “show on all timeframes”;
+  - object list with show / hide / delete.
+- **Phone:**
+  - draw with one finger (drag), with a magnifier that shows the exact point and price;
+  - handles are at least 44 px;
+  - a long press on a drawing opens its menu;
+  - the page does not scroll while drawing, and a hint recommends full screen;
+  - every button is at least 44 px.
+- **Storage:** drawings are saved per market (`lw_drawings_<exchange>_<market>`); each drawing remembers its timeframe.
+  - Old drawings (`lw_draw_<exchange>_<market>_<timeframe>`) are moved once and automatically, keeping timeframe and colour. The old keys are removed only after the new store was saved; if the storage is full, they stay.
+  - JSON export / import in the object list.
+- **Teachers** can attach up to 20 drawings (a JSON file exported in Practice) to a task. Students see them locked, on every timeframe, apart from their own drawings.
+- Fix: the chart no longer jumps while drawing. The style panel sits below the chart, and the placing hint sits on the chart.
+- New files:
+  - `src/trade/draw-core.js` (pure logic, tested by `tests/draw_core_test.mjs`, 103 checks);
+  - `src/trade/draw-i18n.js` (7 languages);
+  - Playwright section `tests/browser_v360.py`.
+
 ## v3.5.0 – Supply & Demand
 
 - **New course stage 5 “Supply & Demand”** after stage 4 (SMC). The old stages 5–7 are now stages 6–8.

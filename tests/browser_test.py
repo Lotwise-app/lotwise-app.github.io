@@ -16,6 +16,7 @@ from browser_v330 import run_v330  # noqa: E402
 from browser_v340 import run_v340  # noqa: E402
 from browser_xss_fuzz import run_xss_fuzz  # noqa: E402
 from browser_v342 import run_v342  # noqa: E402
+from browser_v360 import run_v360  # noqa: E402
 from browser_v350 import run_v350  # noqa: E402
 
 # Repo root = parent of tests/; serve built pages via a tiny local server
@@ -1906,7 +1907,7 @@ def run_v180_learn():
     check((ROOT / "learn-math.js").is_file(), "learn-math.js built")
     sw = (ROOT / "sw.js").read_text()
     check("/learn/" in sw and "learn-math.js" in sw and "course-data.js" in sw, "SW precaches learn")
-    check("lotwise-v3.5.0" in sw, "SW cache lotwise-v3.5.0")
+    check("lotwise-v3.6.0" in sw, "SW cache lotwise-v3.6.0")
     langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
     with sync_playwright() as pw:
         b = pw.chromium.launch()
@@ -2514,8 +2515,8 @@ def run_v200_pro():
         pg.mouse.click(box["x"] + box["width"]*0.7, box["y"] + box["height"]*0.6)
         kinds = pg.evaluate("LotwiseChartTools.state.drawings.map(d => d.type)")
         check("hline" in kinds and "fib" in kinds, f"chart tools: hline + fib drawn ({kinds})")
-        keys = [k for k in pg.evaluate("Object.keys(localStorage)") if k.startswith("lw_draw_")]
-        check(len(keys) == 1, f"chart tools: drawings saved per market+TF ({keys})")
+        keys = [k for k in pg.evaluate("Object.keys(localStorage)") if k.startswith("lw_drawings_")]
+        check(len(keys) == 1, f"chart tools: drawings saved per market (v3.6: lw_drawings_…, timeframe per drawing) ({keys})")
         pg.keyboard.press("?"); check(pg.is_visible("#ctKeys"), "chart tools: '?' shows the shortcut list")
         pg.keyboard.press("Escape"); check(not pg.is_visible("#ctKeys"), "chart tools: Esc closes it")
         pg.fill("#osl", ""); pg.focus("#osl"); pg.keyboard.press("b")
@@ -3024,6 +3025,7 @@ with sync_playwright() as _pw:
     if _want("v3.4.0 audit"): print("=== v3.4.0 audit"); _safe(lambda: run_v340(_pw, BASE, check, route_apis, candle, NOW, FAKE_WS, ART_DIR, hyperliquid))
     if _want("xss fuzz"): print("=== xss fuzz"); _safe(lambda: run_xss_fuzz(_pw, BASE, check))
     if _want("v3.4.2 learn fix"): print("=== v3.4.2 learn fix"); _safe(lambda: run_v342(_pw, BASE, check, ART_DIR))
+    if _want("v3.6.0 drawing tools"): print("=== v3.6.0 drawing tools"); _safe(lambda: run_v360(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v3.5.0 supply demand"): print("=== v3.5.0 supply demand"); _safe(lambda: run_v350(_pw, BASE, check, ART_DIR))
 check(csp_harness.report() == 0, "no Content-Security-Policy violations during the whole suite")
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

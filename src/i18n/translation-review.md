@@ -2,6 +2,14 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v3.6.0 Drawing tools
+
+| Language | Key / place | Note |
+|---|---|---|
+| all | `src/trade/draw-i18n.js` | Tool names, groups, edit buttons, hints. Fibonacci, CRV, Long / Short stay as in the calculator. The position box says “netto” per language (`net`). |
+| all | Teacher page `fDraw*`, `drawOk`, `drawBad`, `drawRemove` | Attaching drawings (JSON from Practice) to a task. |
+| ar | Toolbar | Icons are not mirrored; text runs RTL. |
+
 ## v3.5.0 Supply & Demand
 
 | Language | Key / place | Note |
