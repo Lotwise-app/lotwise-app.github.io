@@ -49,7 +49,18 @@ export function decode(w) {
 
 const series = loadSeries();
 const chartEx = {}, candleEx = {}, chartStats = {}, candleStats = {};
-const cTry = {}, kTry = {};
+const cTry = {}, kTry = {}, cand = {};
+/** How clearly a picture shows its pattern (higher = clearer). Only used to choose ONE example among real hits. */
+function clarity(p) {
+  const A = p.atr || 1, span = p.last - p.from;
+  let sc = -Math.abs(span - 35) / 35;
+  const dU = p.upper ? Math.abs(p.upper.b.p - p.upper.a.p) / A : 0, dL = p.lower ? Math.abs(p.lower.b.p - p.lower.a.p) / A : 0;
+  if (p.id === "ascTriangle" || p.id === "descTriangle") sc += 2 * (Math.max(dU, dL) - 3 * Math.min(dU, dL));
+  if (p.id === "symTriangle") sc += Math.min(dU, dL) - Math.abs(dU - dL);
+  if (/Flag$|Pennant$/.test(p.id)) { const pole = Math.abs(p.points[1].p - p.points[0].p); const rest = p.points.slice(2).map(q => q.p); sc += 2 * pole / ((Math.max(...rest) - Math.min(...rest)) || A); }
+  if (p.id === "rectangle") sc -= dU + dL;
+  return sc;
+}
 
 for (const S of series) {
   const cs = S.cs, tfMs = TF_MS[S.tf];
@@ -63,10 +74,9 @@ for (const S of series) {
   for (const p of list) {
     if (p.confirmedAt == null) continue;
     const key = p.id + (CP.DEF[p.id][1] === "both" ? ":" + p.breakDir : "");
-    if (chartEx[key]) continue;
+    if ((cand[key] || []).length >= 40) continue;
     const span = p.last - p.from;
     if (span < 12 || span > 70) continue;
-    if ((cTry[key] = (cTry[key] || 0) + 1) > 400) continue;
     const a = Math.max(0, p.from - 45), end = p.exit != null && p.endedAt != null ? p.endedAt : p.confirmedAt + 12;
     const b = Math.min(cs.length - 1, Math.max(end, p.confirmedAt + 6) + 4);
     if (b - a > 150) continue;
@@ -74,7 +84,7 @@ for (const S of series) {
     const again = CP.analyze(decode(w)).find(q => q.id === p.id && q.from === p.from - a && q.last === p.last - a && q.confirmedAt === p.confirmedAt - a);
     if (!again || again.status !== p.status) continue;
     w.from = p.from - a; w.last = p.last - a; w.at = p.confirmedAt - a; w.status = p.status; w.breakDir = p.breakDir;
-    chartEx[key] = w;
+    (cand[key] ||= []).push({ w, score: clarity(again) });
   }
   // ——— candle patterns (gap patterns included here; the chart only runs them on markets with real gaps)
   const hits = CA.scan(cs, { gaps: true });
@@ -93,6 +103,8 @@ for (const S of series) {
     candleEx[key] = w;
   }
 }
+
+for (const key of Object.keys(cand)) chartEx[key] = cand[key].sort((x, y) => y.score - x.score)[0].w;
 
 function merge(arr) {
   const o = { found: 0, confirmed: 0, target: 0, stop: 0, closed: 0, sumR: 0 };
