@@ -5,7 +5,7 @@
 <script>if(location.pathname.indexOf("/src/")===0){try{window.stop()}catch(e){}location.replace("/")}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lotwise – Privacy</title>
-<meta name="description" content="Lotwise privacy: GitHub Pages hosting, market data from Binance, OKX, Bybit and others in your browser, journal and paper trading stay in localStorage. No cookies, no tracking, no login.">
+<meta name="description" content="Lotwise privacy: GitHub Pages hosting, market data from Binance, OKX, Bybit and others in your browser, journal and paper trading stay in localStorage. No cookies, no login; anonymous, cookieless statistics with GoatCounter (opt-out under Your data).">
 <link rel="canonical" href="https://lotwise-app.github.io/datenschutz/">
 <link rel="alternate" hreflang="en" href="https://lotwise-app.github.io/datenschutz/">
 <link rel="alternate" hreflang="de" href="https://lotwise-app.github.io/de/datenschutz/">
@@ -75,7 +75,14 @@ footer a{color:var(--ink)}
   </section>
   <section class="card">
     <h2 data-i18n="h4">Cookies, tracking, login</h2>
-    <p data-i18n="p4">No cookies for tracking, no analytics pixels, no account login.</p>
+    <p data-i18n="p4">No cookies. No login. No tracking across pages or sites. Only the anonymous statistics described below.</p>
+  </section>
+  <section class="card" id="stats">
+    <h2 data-i18n="hStats">Anonymous statistics (GoatCounter)</h2>
+    <p data-i18n="pStats">To see whether Lotwise is useful, page views are counted with GoatCounter, an open-source statistics service with a free plan. Lotwise sets no cookies and sends no ID, so visits cannot be linked to a person or followed across pages.</p>
+    <p data-i18n="pStats2">What is sent: the page address (without anything after &ldquo;?&rdquo;), the page title, where the visit came from (only the website name, e.g. google or tiktok, or the ?ref= value of a shared link), the screen width class and six counters: calculation done, paper trade opened, replay started, lesson done, teacher task created, trade card shared. Once a day a category is sent: new, back within 7 days, back within 30 days or later – from a date that stays only in your browser (lw_last_use). GoatCounter derives country and device type from the request; according to GoatCounter it does not store IP addresses. Never sent: journal entries, trades, amounts, names.</p>
+    <p data-i18n="pStats3">You can switch it off at any time under &ldquo;Your data&rdquo; (setting lw_stats_optout). It is also off when your browser sends Do Not Track or Global Privacy Control. The figures are only viewed in aggregate.</p>
+    <p id="pStatsStatus" class="lead" aria-live="polite"></p>
   </section>
   <section class="card">
     <h2 id="hChat" data-i18n="hChat">Live chat</h2>
@@ -102,7 +109,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v3.7.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v3.8.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script>
@@ -132,7 +139,11 @@ const T = {
     h3: "Journal and paper trading",
     p3: "Journal entries and paper-trading state stay only in your browser (localStorage). They are not sent to us.",
     h4: "Cookies, tracking, login",
-    p4: "No cookies for tracking, no analytics pixels, no account login.",
+    p4: "No cookies. No login. No tracking across pages or sites. Only the anonymous statistics described below.",
+    hStats: "Anonymous statistics (GoatCounter)",
+    pStats: "To see whether Lotwise is useful, page views are counted with GoatCounter, an open-source statistics service with a free plan. Lotwise sets no cookies and sends no ID, so visits cannot be linked to a person or followed across pages.",
+    pStats2: "What is sent: the page address (without anything after “?”), the page title, where the visit came from (only the website name, e.g. google or tiktok, or the ?ref= value of a shared link), the screen width class and six counters: calculation done, paper trade opened, replay started, lesson done, teacher task created, trade card shared. Once a day a category is sent: new, back within 7 days, back within 30 days or later – from a date that stays only in your browser (lw_last_use). GoatCounter derives country and device type from the request; according to GoatCounter it does not store IP addresses. Never sent: journal entries, trades, amounts, names.",
+    pStats3: "You can switch it off at any time under “Your data” (setting lw_stats_optout). It is also off when your browser sends Do Not Track or Global Privacy Control. The figures are only viewed in aggregate.",
     h5: "Contact",
     toContact: "Go to Contact →",
     hChat: "Live chat",
@@ -168,7 +179,11 @@ const T = {
     h3: "Journal und Paper Trading",
     p3: "Journal- und Paper-Trading-Daten bleiben nur in deinem Browser (localStorage) und werden nicht an uns gesendet.",
     h4: "Cookies, Tracking, Anmeldung",
-    p4: "Keine Cookies zum Tracking, keine Analyse-Pixel, keine Anmeldung.",
+    p4: "Keine Cookies. Keine Anmeldung. Kein Tracking über Seiten oder Websites hinweg. Nur die unten beschriebene anonyme Statistik.",
+    hStats: "Anonyme Statistik (GoatCounter)",
+    pStats: "Um zu sehen, ob Lotwise hilft, zählen wir Seitenaufrufe mit GoatCounter, einem Open-Source-Statistikdienst mit kostenlosem Tarif. Lotwise setzt keine Cookies und sendet keine ID – Besuche lassen sich keiner Person zuordnen und nicht über Seiten hinweg verfolgen.",
+    pStats2: "Was gesendet wird: die Seitenadresse (ohne alles nach „?“), der Seitentitel, woher der Besuch kam (nur der Name der Website, z. B. google oder tiktok, oder der ?ref=-Wert eines geteilten Links), eine Bildschirmbreiten-Klasse und sechs Zähler: Rechnung ausgeführt, Paper-Trade eröffnet, Replay gestartet, Lektion erledigt, Lehrer-Aufgabe erstellt, Trade-Karte geteilt. Einmal am Tag wird eine Kategorie gesendet: neu, wieder innerhalb von 7 Tagen, innerhalb von 30 Tagen oder später – aus einem Datum, das nur in deinem Browser liegt (lw_last_use). Land und Gerätetyp leitet GoatCounter aus der Anfrage ab; laut GoatCounter werden keine IP-Adressen gespeichert. Nie gesendet: Journal-Einträge, Trades, Beträge, Namen.",
+    pStats3: "Du kannst die Statistik jederzeit unter „Deine Daten“ abschalten (Einstellung lw_stats_optout). Sie ist auch aus, wenn dein Browser Do Not Track oder Global Privacy Control sendet. Die Zahlen werden nur zusammengefasst angesehen.",
     h5: "Kontakt",
     toContact: "Zum Kontakt →",
     hChat: "Live-Chat",
@@ -204,7 +219,11 @@ const T = {
     h3: "Günlük ve kâğıt işlem",
     p3: "Günlük ve kâğıt işlem verileri yalnızca tarayıcınızda (localStorage) kalır; bize gönderilmez.",
     h4: "Çerezler, izleme, giriş",
-    p4: "İzleme çerezi yok, analitik pikseli yok, hesap girişi yok.",
+    p4: "Çerez yok. Giriş yok. Sayfalar veya siteler arasında izleme yok. Yalnızca aşağıda anlatılan anonim istatistik.",
+    hStats: "Anonim istatistik (GoatCounter)",
+    pStats: "Lotwise'ın işe yarayıp yaramadığını görmek için sayfa görüntülemeleri, ücretsiz tarifesi olan açık kaynaklı istatistik hizmeti GoatCounter ile sayılır. Lotwise çerez koymaz ve kimlik göndermez; ziyaretler bir kişiye bağlanamaz ve sayfalar arasında izlenemez.",
+    pStats2: "Gönderilenler: sayfa adresi (“?” sonrası olmadan), sayfa başlığı, ziyaretin nereden geldiği (yalnızca sitenin adı, ör. google veya tiktok, ya da paylaşılan bağlantının ?ref= değeri), ekran genişliği sınıfı ve altı sayaç: hesaplama yapıldı, paper işlem açıldı, replay başlatıldı, ders bitti, öğretmen görevi oluşturuldu, işlem kartı paylaşıldı. Günde bir kez bir kategori gönderilir: yeni, 7 gün içinde geri, 30 gün içinde geri veya daha sonra – yalnızca tarayıcında duran bir tarihten (lw_last_use). Ülke ve cihaz türünü GoatCounter istekten çıkarır; GoatCounter'a göre IP adresleri saklanmaz. Asla gönderilmez: günlük kayıtları, işlemler, tutarlar, isimler.",
+    pStats3: "İstatistiği istediğin zaman “Verilerin” altında kapatabilirsin (lw_stats_optout ayarı). Tarayıcın Do Not Track veya Global Privacy Control gönderirse de kapalıdır. Rakamlara yalnızca toplu olarak bakılır.",
     h5: "İletişim",
     toContact: "İletişime git →",
     hChat: "Canlı sohbet",
@@ -241,6 +260,10 @@ const T = {
     p3: "إدخالات اليومية وحالة Paper trading تبقى في متصفحك فقط (localStorage). لا تُرسل إلينا.",
     h4: "ملفات تعريف الارتباط والتتبع وتسجيل الدخول",
     p4: "لا ملفات تعريف ارتباط للتتبع، ولا بكسلات تحليلات، ولا تسجيل دخول لحساب.",
+    hStats: "إحصاءات مجهولة (GoatCounter)",
+    pStats: "لمعرفة ما إذا كان Lotwise مفيدًا، تُحصى مشاهدات الصفحات عبر GoatCounter، وهي خدمة إحصاءات مفتوحة المصدر بخطة مجانية. لا يضع Lotwise ملفات تعريف ارتباط ولا يرسل أي معرّف، لذلك لا يمكن ربط الزيارات بشخص ولا تتبّعها عبر الصفحات.",
+    pStats2: "ما يُرسل: عنوان الصفحة (دون أي شيء بعد «?»)، وعنوانها، ومن أين جاءت الزيارة (اسم الموقع فقط مثل google أو tiktok، أو قيمة ?ref= لرابط مُشارَك)، وفئة عرض الشاشة، وستة عدّادات: تم الحساب، فُتحت صفقة تجريبية، بدأ Replay، اكتمل درس، أُنشئت مهمة معلّم، شوركت بطاقة صفقة. ومرة في اليوم تُرسل فئة: جديد، عاد خلال 7 أيام، عاد خلال 30 يومًا أو لاحقًا – من تاريخ يبقى في متصفحك فقط (lw_last_use). يستنتج GoatCounter البلد ونوع الجهاز من الطلب؛ ووفقًا لـ GoatCounter لا تُخزَّن عناوين IP. لا يُرسل أبدًا: قيود اليومية أو الصفقات أو المبالغ أو الأسماء.",
+    pStats3: "يمكنك إيقافها في أي وقت ضمن «بياناتك» (الإعداد lw_stats_optout). وهي متوقفة أيضًا عندما يرسل متصفحك Do Not Track أو Global Privacy Control. تُعرض الأرقام مجمّعة فقط.",
     h5: "الاتصال",
     toContact: "اذهب إلى اتصل بنا →",
     hChat: "محادثة مباشرة",
@@ -299,6 +322,10 @@ const T = {
     p3: "Las entradas del diario y el estado del paper trading solo viven en tu navegador (localStorage). No se nos envían.",
     h4: "Cookies, seguimiento e inicio de sesión",
     p4: "Sin cookies de seguimiento, sin píxeles de analítica, sin cuenta ni login.",
+    hStats: "Estadística anónima (GoatCounter)",
+    pStats: "Para saber si Lotwise es útil, las visitas se cuentan con GoatCounter, un servicio de estadísticas de código abierto con plan gratuito. Lotwise no usa cookies ni envía ningún ID, así que las visitas no se pueden vincular a una persona ni seguir entre páginas.",
+    pStats2: "Qué se envía: la dirección de la página (sin nada después de «?»), el título, de dónde vino la visita (solo el nombre del sitio, p. ej. google o tiktok, o el valor ?ref= de un enlace compartido), la clase de ancho de pantalla y seis contadores: cálculo hecho, operación de práctica abierta, replay iniciado, lección terminada, tarea de profesor creada, tarjeta compartida. Una vez al día se envía una categoría: nuevo, vuelve en 7 días, vuelve en 30 días o más tarde, a partir de una fecha que solo queda en tu navegador (lw_last_use). GoatCounter deduce país y tipo de dispositivo de la petición; según GoatCounter no guarda direcciones IP. Nunca se envía: entradas del diario, operaciones, importes, nombres.",
+    pStats3: "Puedes desactivarla cuando quieras en «Tus datos» (ajuste lw_stats_optout). También está desactivada si tu navegador envía Do Not Track o Global Privacy Control. Las cifras solo se ven agregadas.",
     h5: "Contacto",
     toContact: "Ir a Contacto →",
     hChat: "Chat en vivo",
@@ -357,6 +384,10 @@ const T = {
     p3: "Записи журнала и состояние paper trading остаются только в браузере (localStorage). К нам они не отправляются.",
     h4: "Cookies, трекинг, вход",
     p4: "Нет трекинг-cookies, нет пикселей аналитики, нет входа в аккаунт.",
+    hStats: "Анонимная статистика (GoatCounter)",
+    pStats: "Чтобы понять, полезен ли Lotwise, просмотры страниц считаются через GoatCounter – статистический сервис с открытым кодом и бесплатным тарифом. Lotwise не ставит cookies и не отправляет ID, поэтому визиты нельзя связать с человеком или отследить между страницами.",
+    pStats2: "Что отправляется: адрес страницы (без всего после «?»), заголовок, откуда пришёл визит (только имя сайта, например google или tiktok, или значение ?ref= из ссылки), класс ширины экрана и шесть счётчиков: расчёт выполнен, учебная сделка открыта, replay запущен, урок пройден, задание преподавателя создано, карточка сделки отправлена. Раз в день отправляется категория: новый, вернулся в течение 7 дней, в течение 30 дней или позже – по дате, которая хранится только в вашем браузере (lw_last_use). Страну и тип устройства GoatCounter определяет по запросу; по словам GoatCounter, IP-адреса не сохраняются. Никогда не отправляется: записи журнала, сделки, суммы, имена.",
+    pStats3: "Её можно выключить в любой момент в разделе «Ваши данные» (настройка lw_stats_optout). Она также выключена, если браузер отправляет Do Not Track или Global Privacy Control. Цифры просматриваются только в сумме.",
     h5: "Контакты",
     toContact: "Перейти в Контакты →",
     hChat: "Онлайн-чат",
@@ -415,6 +446,10 @@ const T = {
     p3: "Entradas do diário e o estado do paper trading ficam só no navegador (localStorage). Não são enviados a nós.",
     h4: "Cookies, rastreamento e login",
     p4: "Sem cookies de rastreamento, sem pixels de analytics, sem login de conta.",
+    hStats: "Estatística anônima (GoatCounter)",
+    pStats: "Para saber se o Lotwise é útil, as visualizações são contadas com o GoatCounter, um serviço de estatística de código aberto com plano gratuito. O Lotwise não usa cookies nem envia ID, então as visitas não podem ser ligadas a uma pessoa nem seguidas entre páginas.",
+    pStats2: "O que é enviado: o endereço da página (sem nada depois de “?”), o título, de onde veio a visita (só o nome do site, ex. google ou tiktok, ou o valor ?ref= de um link compartilhado), a classe de largura da tela e seis contadores: cálculo feito, operação de prática aberta, replay iniciado, lição concluída, tarefa de professor criada, cartão compartilhado. Uma vez por dia é enviada uma categoria: novo, voltou em 7 dias, voltou em 30 dias ou depois – a partir de uma data que fica só no seu navegador (lw_last_use). O GoatCounter deduz país e tipo de dispositivo da requisição; segundo o GoatCounter, endereços IP não são armazenados. Nunca enviado: entradas do diário, operações, valores, nomes.",
+    pStats3: "Você pode desligá-la a qualquer momento em “Seus dados” (configuração lw_stats_optout). Ela também fica desligada se o navegador enviar Do Not Track ou Global Privacy Control. Os números só são vistos de forma agregada.",
     h5: "Contato",
     toContact: "Ir para Contato →",
     hChat: "Chat ao vivo",

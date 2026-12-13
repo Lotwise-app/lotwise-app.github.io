@@ -127,3 +127,17 @@ html[dir="rtl"] .kn-wout dd{text-align:end}
   .kn-tbl td[data-h]::before{content:attr(data-h) ": ";color:var(--lw-text-dim);font-size:12px;font-weight:700}
   .kn-main code{white-space:normal}
 }
+
+/* v3.8.0 landing pages (/tools/…) */
+.lp { max-width: 760px; margin: 0 auto; }
+.lp-kw { color: var(--muted, #94A3B8); font-size: 13.5px; margin: 0 0 6px; }
+.lp-lead { font-size: 17px; line-height: 1.6; }
+.lp-card { margin: 16px 0; }
+.lp-steps { padding-inline-start: 22px; line-height: 1.6; }
+.lp-steps li { margin: 6px 0; }
+.lp-ex p { line-height: 1.7; }
+.lp-faq { border-top: 1px solid var(--line, #2a332e); padding: 10px 0; }
+.lp-faq summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.lp-cta { min-height: 48px; display: inline-flex; align-items: center; font-size: 16px; }
+.lp-more ul { padding-inline-start: 20px; line-height: 1.9; }
+.lp-disc { color: var(--muted, #94A3B8); font-size: 13px; margin-top: 20px; }

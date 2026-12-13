@@ -1,0 +1,5 @@
+{
+  "_note": "Central site settings. origin = the public address of the site (used for canonical links, hreflang, sitemap, structured data). To move to an own domain: set origin to e.g. https://lotwise.app, put the domain into CNAME (see docs/domain.md) and run npm run build. goatcounter = the code of your free GoatCounter site (https://CODE.goatcounter.com) – empty = statistics off.",
+  "origin": "https://lotwise-app.github.io",
+  "goatcounter": ""
+}

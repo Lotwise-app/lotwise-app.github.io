@@ -172,6 +172,15 @@
     chSel.value = "5.3";
     $("#fTitle").focus();
   });
+  var freeEx = $("#freeExBtn");
+  if (freeEx) freeEx.addEventListener("click", function() {
+    $("#tplSd").click();
+    $("#fRisk").value = "1";
+    $("#fSlReq").checked = true;
+    var c = $("#create");
+    if (c && c.scrollIntoView) c.scrollIntoView({ block: "start" });
+    $("#fTitle").focus({ preventScroll: true });
+  });
   var attached = null;
   function drawMsg(text) {
     $("#fDrawMsg").textContent = text || "";
@@ -294,6 +303,10 @@
     var code = LT.encodeTask(v.task, opts), id = LT.taskId(v.task);
     store(LAST_KEY, { code, id });
     showTask(code, id);
+    try {
+      window.LotwiseStats && LotwiseStats.event("teacher-task");
+    } catch (e) {
+    }
     if (!$("#revTask").value) {
       $("#revTask").value = taskUrl(code);
       setTaskRef();

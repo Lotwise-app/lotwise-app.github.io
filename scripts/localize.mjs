@@ -6,7 +6,7 @@ import path from "node:path";
 import { applyChrome } from "./chrome.mjs";
 import { TRUST_SPECS } from "./gen-trust-pages.mjs";
 
-const SITE = "https://lotwise-app.github.io";
+import { ORIGIN as SITE } from "./site-config.mjs";
 
 export const LOCALES = ["de", "tr", "ar", "es", "ru", "pt"];
 
@@ -473,37 +473,37 @@ export const PAGE_SPECS = [
       en: {
         title: "Lotwise – Privacy",
         description:
-          "Lotwise privacy: GitHub Pages hosting, market data from Binance and OKX in your browser, journal and paper trading stay in localStorage. No cookies, no tracking, no login.",
+          "Lotwise privacy: GitHub Pages hosting, market data from Binance and OKX in your browser, journal and paper trading stay in localStorage. No cookies, no login; only anonymous, cookieless statistics (GoatCounter, opt-out possible).",
       },
       de: {
         title: "Lotwise – Datenschutz",
         description:
-          "Datenschutz bei Lotwise: Hosting über GitHub Pages, Marktdaten direkt im Browser bei Binance und OKX, Journal und Paper Trading nur in localStorage. Keine Cookies, kein Tracking, keine Anmeldung.",
+          "Datenschutz bei Lotwise: Hosting über GitHub Pages, Marktdaten direkt im Browser bei Binance und OKX, Journal und Paper Trading nur in localStorage. Keine Cookies, keine Anmeldung; nur anonyme, cookielose Statistik (GoatCounter, abschaltbar).",
       },
       tr: {
         title: "Lotwise – Gizlilik",
         description:
-          "Lotwise gizlilik: GitHub Pages barındırma, Binance ve OKX piyasa verileri tarayıcıda, günlük ve kâğıt işlem yalnızca localStorage'da. Çerez yok, izleme yok, giriş yok.",
+          "Lotwise gizlilik: GitHub Pages barındırma, Binance ve OKX piyasa verileri tarayıcıda, günlük ve kâğıt işlem yalnızca localStorage'da. Çerez yok, giriş yok; yalnızca anonim, çerezsiz istatistik (GoatCounter, kapatılabilir).",
       },
       ar: {
         title: "Lotwise – الخصوصية",
         description:
-          "خصوصية Lotwise: استضافة GitHub Pages، بيانات السوق من Binance وOKX في متصفحك، واليومية والتداول الورقي في localStorage فقط. بلا ملفات تعريف وبلا تتبّع وبلا تسجيل.",
+          "خصوصية Lotwise: استضافة GitHub Pages، بيانات السوق من Binance وOKX في متصفحك، واليومية والتداول الورقي في localStorage فقط. بلا ملفات تعريف ارتباط وبلا تسجيل؛ فقط إحصاءات مجهولة دون ملفات تعريف (GoatCounter، يمكن إيقافها).",
       },
       es: {
         title: "Lotwise – Privacidad",
         description:
-          "Privacidad de Lotwise: hosting en GitHub Pages, datos de mercado de Binance y OKX en tu navegador, diario y paper trading solo en localStorage. Sin cookies, sin tracking, sin login.",
+          "Privacidad de Lotwise: hosting en GitHub Pages, datos de mercado de Binance y OKX en tu navegador, diario y paper trading solo en localStorage. Sin cookies ni login; solo estadística anónima sin cookies (GoatCounter, se puede desactivar).",
       },
       ru: {
         title: "Lotwise – Конфиденциальность",
         description:
-          "Конфиденциальность Lotwise: хостинг GitHub Pages, рыночные данные Binance и OKX в браузере, журнал и бумажная торговля только в localStorage. Без cookie, без трекинга, без входа.",
+          "Конфиденциальность Lotwise: хостинг GitHub Pages, рыночные данные Binance и OKX в браузере, журнал и бумажная торговля только в localStorage. Без cookie и входа; только анонимная статистика без cookie (GoatCounter, можно отключить).",
       },
       pt: {
         title: "Lotwise – Privacidade",
         description:
-          "Privacidade Lotwise: hospedagem no GitHub Pages, dados de mercado da Binance e OKX no navegador, diário e paper trading só no localStorage. Sem cookies, sem tracking, sem login.",
+          "Privacidade Lotwise: hospedagem no GitHub Pages, dados de mercado da Binance e OKX no navegador, diário e paper trading só no localStorage. Sem cookies nem login; só estatística anônima sem cookies (GoatCounter, pode ser desligada).",
       },
     },
   },

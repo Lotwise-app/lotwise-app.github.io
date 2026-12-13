@@ -7,6 +7,7 @@
  */
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
+import { HOST, GOATCOUNTER_HOST } from "./site-config.mjs";
 
 const require = createRequire(import.meta.url);
 
@@ -24,7 +25,9 @@ export const CONNECT_HOSTS = [
   "https://api.frankfurter.dev",
 ];
 
-const SITE_HOST = "lotwise-app.github.io";
+const SITE_HOST = HOST;
+/** GoatCounter (cookieless statistics) is only allowed once a code is set in config/site.json. */
+const STATS = GOATCOUNTER_HOST ? [GOATCOUNTER_HOST] : [];
 
 /** tawk.to hosts are only allowed once a property id is configured in src/lotwise-config.js. */
 export function chatEnabled() {
@@ -56,9 +59,9 @@ export function cspFor(html, opts = {}) {
     "default-src 'self'",
     dir("script-src 'self'", ...inlineScriptHashes(html), ...t.script),
     "style-src 'self' 'unsafe-inline'",
-    dir("img-src 'self' data: blob:", ...t.other, ...(chat ? ["https://cdn.jsdelivr.net"] : [])),
+    dir("img-src 'self' data: blob:", ...STATS, ...t.other, ...(chat ? ["https://cdn.jsdelivr.net"] : [])),
     dir("font-src 'self'", ...t.other),
-    dir("connect-src 'self'", ...CONNECT_HOSTS, ...t.other, ...t.ws),
+    dir("connect-src 'self'", ...CONNECT_HOSTS, ...STATS, ...t.other, ...t.ws),
     chat ? dir("frame-src", ...t.other) : "frame-src 'none'",
     dir("media-src 'self'", ...t.other),
     "worker-src 'self'",

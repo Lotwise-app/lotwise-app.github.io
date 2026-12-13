@@ -21,8 +21,8 @@ const require = createRequire(import.meta.url);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "src");
-const SITE = "https://lotwise-app.github.io";
-const VERSION = "3.7.0";
+import { ORIGIN as SITE } from "./site-config.mjs";
+const VERSION = "3.8.0";
 const SITEMAP_DATE = "2026-12-11";
 
 globalThis.LearnMath = require("../src/learn-math.js");
@@ -283,7 +283,7 @@ function chromeT() {
   return CHROME;
 }
 
-export function pageShell({ lang, enPath, srcRel, title, desc, body, bodyAttrs, scripts }) {
+export function pageShell({ lang, enPath, srcRel, title, desc, body, bodyAttrs, scripts, head = "", ogType = "article" }) {
   const L = NAV_I18N[lang];
   const C = chromeT()[lang] || chromeT().en;
   const url = SITE + "/" + localePrefix(lang) + enPath.replace(/^\//, "");
@@ -304,12 +304,12 @@ export function pageShell({ lang, enPath, srcRel, title, desc, body, bodyAttrs, 
 <meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:type" content="article">
+<meta property="og:type" content="${ogType}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/img/lotwise.png">
 <link rel="canonical" href="${url}">
 ${headLinks(enPath)}
-<link rel="manifest" href="/manifest.webmanifest">
+${head}<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#101412">
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">

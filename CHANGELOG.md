@@ -1,3 +1,26 @@
+## v3.8.0 – Measurable growth + sharing (no accounts, no server)
+
+- **Anonymous statistics (GoatCounter, cookieless)** – `src/lotwise-stats.js`, `docs/metrics.md`.
+  - Page views with source (TikTok / Google / direct …, or `?ref=` of a shared link), screen width class; country and device come from GoatCounter. No cookies, no ID, no query strings, no cross-page tracking.
+  - Six anonymous events: calculation done, paper trade opened, replay started, lesson done, teacher task created, trade card shared.
+  - Returning visitors as a category (new / 7 days / 30 days / later) from a local date only (`lw_last_use`), never an ID.
+  - Off without a configured code (default), on DNT / Global Privacy Control, on `/staging/`, locally – and with the new switch on **“My data”** (`lw_stats_optout`).
+  - CSP is extended by the one GoatCounter host only once a code is set in `config/site.json`.
+  - Privacy page: new section “Anonymous statistics” in 7 languages with a live status line; the meta descriptions mention it.
+- **Trade cards “Share as image”** – `src/trade-card.js`.
+  - In the journal list, the practice journal (paper and replay trades) and the calculator result (plan card).
+  - Local PNG in 9:16 (1080×1920) and 1:1 (1080×1080): market, Long/Short, entry / stop / target / exit, CRV, result in R, mini chart, small logo, site address, “Paper trading – no real money”.
+  - Money result only when ticked; “Hide prices” keeps only R and CRV. No name, no note, no account size.
+  - Web Share API (phone share sheet) or download. 7 languages.
+- **/teacher/: “Free for your students”** – 3 advantages, an example task (fills the form), contact via the contact page. `docs/coach_outreach.md` (de / tr / en, honest, no promises).
+  - Fix: the supply & demand template texts were still English in ar / es / ru / pt (they were edited in the page instead of `src/i18n/teacher.json`); now translated.
+- **SEO landing pages** `/tools/…` in 7 languages: position size calculator crypto, paper trading free, trading journal free, replay trading free.
+  - Real content, an example calculation computed by the calculator engine, FAQ, tool link.
+  - Own title / description per language, canonical + hreflang, JSON-LD (WebApplication, FAQPage, BreadcrumbList), sitemap with hreflang alternates.
+- **Own domain = one setting**: `config/site.json` → `origin` (canonical, hreflang, sitemap, JSON-LD, cards); CNAME is written automatically. Steps, DNS, redirects and the localStorage caveat: `docs/domain.md`.
+- **Test copy `/staging/`** – `scripts/build-staging.mjs`: noindex, test bar, all paths inside `/staging/`, statistics off; `robots.txt` disallows `/staging/`.
+- Tests: `tests/stats_test.mjs`, `tests/trade_card_test.mjs`, `tests/landing_test.mjs`, Playwright `tests/browser_v380.py` (desktop + phone).
+- Test fixes: the reference-price mock no longer ages (index cards failed 4 days after the fixed mock date); phone long-press waits for the menu instead of a fixed 750 ms.
 ## v3.7.0 – SMC upgrade: detect correctly, draw cleanly, explain
 
 One SMC library for everything: `src/smc.js` (built on `learn-math.js`). Course pictures, chart overlay, “Why?” panel, “Read the chart”, Replay, lessons, lexicon and the new methodology page use the same engine, and a unit test checks this. Learning aid – a model's reading, not a signal.

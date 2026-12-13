@@ -332,13 +332,14 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Public market data from Binance, OKX, Bybit and other exchanges.</p>
-    <p>Lotwise v3.7.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
+    <p>Lotwise v3.8.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
   </div>
 </footer>
 
 <script src="../lotwise-state.js"></script>
 <script src="../engine.js"></script>
 <script src="../paper.js"></script>
+<script src="../trade-card.js"></script>
 <script src="../brokers-data.js"></script>
 <script src="../cfd-math.js"></script>
 <script src="../refdata.js"></script>
@@ -2868,6 +2869,7 @@ async function loadReplay() {
   setStatus(t("stLoading"));
   try {
     await finishReplayLoad(token, startMs, ms);
+    try { window.LotwiseStats && LotwiseStats.event("replay-start"); } catch (e) {}
     if (token === loadToken) noteTfBuilt();
   } catch (e) {
     if (token !== loadToken) return;
@@ -2976,6 +2978,7 @@ function placeOrder() {
     else if (otype === "stop") { Paper.stopOrder(a, o, lastPrice, lastTime || Date.now()); message(t("stopPlaced", { price: fmt(o.price, pd()) }), true); }
     else { Paper.limitOrder(a, o, lastTime || Date.now()); message(t("limitPlaced", { price: fmt(o.price, pd()) }), true); }
     a.lastTime = mode === "live" ? Date.now() : a.lastTime; save();
+    try { window.LotwiseStats && LotwiseStats.event("paper-open"); } catch (e) {}
     ["#oqty", "#osl", "#otp", "#otrail"].forEach(id => { $(id).value = ""; });
   } catch (e) { message(errText(e)); }
   renderAll();
@@ -3237,11 +3240,20 @@ function renderJournal() {
       <td class="num">${tr.lots ? fmt(tr.lots, 2) + " " + esc(ct("lots")) : fmt(tr.qty, 4)}</td><td class="num">${fmt(tr.entry, pd())}</td><td class="num"${tr.exits ? ` title="${esc(tr.exits.map(x => fmt(x.qty, 4) + " @ " + fmt(x.price, pd())).join(" · "))}"` : ""}>${tr.exits ? "Ø " : ""}${fmt(tr.exit, pd())}${tr.exits ? `<br><small>${esc(t("exitsN", { n: tr.exits.length }))}</small>` : ""}</td>
       <td class="num ${net.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(net, 2)}</td><td class="num">${tr.r ? fmt(tr.r, 2) : "–"}</td>
       <td>${esc(t("r" + tr.reason))}${tr.uncertain ? `<span class="tag" title="${esc(t("uncertainTip"))}">${esc(t("uncertain"))}</span>` : ""}</td>
-      <td class="l"><input data-note="${esc(String(tr.id))}" value="${esc(tr.note || "")}" placeholder="${esc(t("notePh"))}"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="${esc(String(tr.id))}" data-lwg="toJournalPractice"></button></td></tr>`;
+      <td class="l"><input data-note="${esc(String(tr.id))}" value="${esc(tr.note || "")}" placeholder="${esc(t("notePh"))}"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="${esc(String(tr.id))}" data-lwg="toJournalPractice"></button>${window.LotwiseCard ? `<button type="button" class="btn lw-card-btn" data-card="${esc(String(tr.id))}">${esc(LotwiseCard.t("share"))}</button>` : ""}</td></tr>`;
   });
   $("#jt").innerHTML = html + "</tbody>";
   $("#jt").querySelectorAll("[data-note]").forEach(inp => inp.addEventListener("change", () => {
     const tr = a.trades.filter(x => String(x.id) === inp.dataset.note)[0]; if (tr) { tr.note = inp.value.slice(0, 500); save(); } }));
+  $("#jt").querySelectorAll("[data-card]").forEach(b => b.addEventListener("click", () => {
+    const tr = a.trades.filter(x => String(x.id) === b.dataset.card)[0]; if (!tr) return;
+    const span = Math.max(1, (tr.closeTime || 0) - (tr.openTime || 0));
+    const candles = (chart.data || []).filter(c => c.t >= tr.openTime - span * 3 && c.t <= tr.closeTime + span).slice(-60);
+    LotwiseCard.open({ kind: mode === "replay" ? "replay" : "paper", market: Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : tr.symbol,
+      exchange: Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange, side: tr.side,
+      entry: String(tr.entry), stop: tr.sl != null ? String(tr.sl) : "", tp: tr.tp != null ? String(tr.tp) : "", exit: String(tr.exit),
+      r: tr.r != null ? tr.r : null, pnl: tr.net != null ? String(tr.net) : "", ccy: quoteCcy(), dec: pd() }, { candles });
+  }));
   if (window.LotwiseGuide) window.LotwiseGuide.onPracticeJournal(a.trades.length);
 }
 function marketLabel(m) {

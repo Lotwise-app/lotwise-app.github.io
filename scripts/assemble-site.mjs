@@ -16,7 +16,7 @@ const OUT = path.resolve(process.argv[2] || path.join(ROOT, "_site"));
 
 export const SITE_DIRS = [
   "about", "brokers", "calculator", "datenschutz", "faq", "journal", "knowledge", "kontakt", "learn", "legal",
-  "markets", "news", "pro", "storage", "teacher", "trade",
+  "markets", "news", "pro", "storage", "teacher", "tools", "trade",
   "data", "fonts", "img", "vendor", ".well-known",
   ...LOCALES,
 ];
@@ -40,6 +40,8 @@ for (const d of SITE_DIRS) {
   if (!fs.existsSync(src)) throw new Error(`site folder missing: ${d}`);
   copyDir(src, path.join(OUT, d));
 }
+// optional test copy (scripts/build-staging.mjs) – served under /staging/ until the owner says "OK live"
+if (fs.existsSync(path.join(ROOT, "staging"))) copyDir(path.join(ROOT, "staging"), path.join(OUT, "staging"));
 for (const name of fs.readdirSync(ROOT)) {
   const src = path.join(ROOT, name);
   if (fs.statSync(src).isFile() && ROOT_FILE.test(name)) fs.copyFileSync(src, path.join(OUT, name));

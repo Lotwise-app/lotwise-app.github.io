@@ -262,11 +262,12 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Calculation only. No signals, no auto-trading, no investment advice. Margin and costs are estimates; on price gaps the loss can be larger. Liquidation is only an estimate (see lesson 6) – each exchange calculates it differently.</div>
-    <div>Lotwise v3.7.0 · <a href="./" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v3.8.0 · <a href="./" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script src="../engine.js"></script>
 <script src="../paper.js"></script>
+<script src="../trade-card.js"></script>
 <script src="../lotwise-currency.js"></script>
 <script>
 
@@ -2766,13 +2767,18 @@ function compute() {
         ${fxResultBox(r, profitAtTp)}
         ${rrPreview}
         <details class="details"${detailsOpen ? " open" : ""}><summary><span>${esc(t("details"))}</span><span class="chev" aria-hidden="true"></span></summary><div class="rows">${detail}</div></details>`;
-      out.innerHTML = html + warnList(warnings);
+      const cardBtn = window.LotwiseCard && tp ? `<div class="lwg-row"><button type="button" class="btn lw-card-btn" id="calcCard">${esc(LotwiseCard.t("share"))}</button></div>` : "";
+      out.innerHTML = html + cardBtn + warnList(warnings);
+      const cb = out.querySelector("#calcCard");
+      if (cb) cb.addEventListener("click", () => LotwiseCard.open({ kind: "calc", market: values.ps.pair || pair, exchange: "", side,
+        entry: String(val("entry", 1)), stop: String(val("stop", 1)), tp: String(tp) }));
       const det = out.querySelector("details.details");
       if (det) det.addEventListener("toggle", () => { detailsOpen = det.open; });
       window.lwgCalc = { ok: true, edited: userEditedPs, pair: values.ps.pair || pair, exchange: calcEx, side,
         entry: String(val("entry", 1)), stop: String(val("stop", 1)), tp: tp ? String(tp) : "", lev: String(val("lev") || ""),
         qty: r.quantity.toPlain ? r.quantity.toPlain() : String(r.quantity), equity: String(equity),
         risk: String(riskPercent), feeIn: String(val("feeIn") || ""), feeOut: String(val("feeOut") || "") };
+      try { if (userEditedPs) window.LotwiseStats && LotwiseStats.event("calc", true); } catch (e) {}
       showNetNote();
     } else if (tab === "pnl") {
       const r = tradePnl({ side, quantity: val("qty", 1), entry: val("entry", 1), exit: val("exit", 1), multiplier: val("mult") || "1",

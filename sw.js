@@ -1,5 +1,5 @@
 /* Generated from src/ – do not edit, run npm run build */
-var CACHE = "lotwise-v3.7.0";
+var CACHE = "lotwise-v3.8.0";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -74,7 +74,7 @@ var PRECACHE = [
   "/trade/chart-read-ui.js",
   "/lotwise-guide-i18n.js?v=8766816d",
   "/lotwise-guide-core.js?v=f5626823",
-  "/lotwise-guide.js?v=b6956ace",
+  "/lotwise-guide.js?v=82c4e191",
   "/search-data.js?v=c7a73ee8",
   "/datenschutz/",
   "/datenschutz/index.html",
@@ -96,6 +96,8 @@ var PRECACHE = [
   "/journal-dash.js?v=2ebed4f2",
   "/learn-math.js?v=9f8d3fe2",
   "/chart-read.js?v=c15f8ee9",
+  "/trade-card.js?v=6d5979ad",
+  "/lotwise-stats.js?v=098f29af",
   "/smc.js?v=86024c67",
   "/learn-figs.js?v=f9f1db41",
   "/learn-quiz-figs.js?v=4c455be0",
@@ -104,7 +106,7 @@ var PRECACHE = [
   "/markets.js?v=d091ce66",
   "/lotwise-config.js?v=f416a5ed",
   "/lotwise-chat.js?v=a4fbc3a9",
-  "/lotwise-pwa.js?v=8275d8f0",
+  "/lotwise-pwa.js?v=04b5ac53",
   "/help-data.js?v=486477a7",
   "/lotwise-help.js?v=b76e9cbc",
   "/lotwise-lang.js?v=8ebaeadd",
@@ -118,7 +120,7 @@ var PRECACHE = [
   "/lotwise-nav.js?v=36efdbb6",
   "/lotwise-state.js?v=f3e599c1",
   "/lotwise-terms.js?v=d0491609",
-  "/knowledge-terms.js?v=06942f23",
+  "/knowledge-terms.js?v=422a6c00",
   "/knowledge-calc.js?v=26f43333",
   "/knowledge-app.js?v=22642669",
   "/knowledge/",
