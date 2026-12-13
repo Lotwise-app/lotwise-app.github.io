@@ -287,12 +287,12 @@ export const PAGE_SPECS = [
       tr: {
         title: "Lotwise – Trading öğren – başlangıç kursu",
         description:
-          "Sekiz aşamalı başlangıç kursu: temeller, grafikler, göstergeler, piyasa yapısı, arz ve talep, seanslar, risk ve güvenlik. Grafik okuma kavramları – alım-satım sinyali yok.",
+          "Dokuz aşamalı başlangıç kursu: temeller, grafikler, göstergeler, piyasa yapısı, arz ve talep, seanslar, risk, güvenlik ve emir akışı (order flow). Grafik okuma kavramları – alım-satım sinyali yok.",
       },
       ar: {
         title: "Lotwise – تعلّم التداول – دورة للمبتدئين",
         description:
-          "دورة من تسع مراحل للمبتدئين: الأساسيات والرسوم والمؤشرات وهيكل السوق والعرض والطلب والجلسات والمخاطر والأمان. مفاهيم لقراءة الرسوم – بلا إشارات تداول.",
+          "دورة من تسع مراحل للمبتدئين: الأساسيات والرسوم والمؤشرات وهيكل السوق والعرض والطلب والجلسات والمخاطر والأمان وتدفق الأوامر. مفاهيم لقراءة الرسوم – بلا إشارات تداول.",
       },
       es: {
         title: "Lotwise – Aprender trading – curso para principiantes",
@@ -302,7 +302,7 @@ export const PAGE_SPECS = [
       ru: {
         title: "Lotwise – Обучение трейдингу – курс для начинающих",
         description:
-          "Девятиступенчатый курс: основы, графики, индикаторы, структура рынка, спрос и предложение, сессии, риск и безопасность. Понятия для чтения графиков – без торговых сигналов.",
+          "Девятиступенчатый курс: основы, графики, индикаторы, структура рынка, спрос и предложение, сессии, риск, безопасность и поток ордеров. Понятия для чтения графиков – без торговых сигналов.",
       },
       pt: {
         title: "Lotwise – Aprender trading – curso para iniciantes",
