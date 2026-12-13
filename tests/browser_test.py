@@ -1923,7 +1923,7 @@ def run_v180_learn():
             pg = ctx.new_page()
             pg.on("pageerror", lambda e: errors.append(str(e)))
             pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-            for stage in [""] + [f"{n}/" for n in range(1, 9)]:
+            for stage in [""] + [f"{n}/" for n in range(1, 10)]:
                 url = BASE + f"/{lang}learn/{stage}".replace("//", "/")
                 # BASE already has no trailing issues; normalize
                 url = BASE.rstrip("/") + f"/{lang}learn/{stage}"
@@ -1944,7 +1944,7 @@ def run_v180_learn():
         pg = ctx.new_page()
         pg.goto(BASE + "/learn/")
         pg.wait_for_selector(".stage-card", timeout=8000)
-        check(len(pg.query_selector_all(".stage-card")) == 8, "8 stage cards")
+        check(len(pg.query_selector_all(".stage-card")) == 9, "9 stage cards (v3.9.0: stage 9 order flow & volume)")
         check(pg.query_selector(".disclaimer") is not None, "learn disclaimer present")
         check(pg.query_selector("#lexList") is not None, "lexicon present")
 
@@ -2003,7 +2003,7 @@ def run_v181_learn():
             pg = ctx.new_page()
             pg.on("pageerror", lambda e: errors.append(str(e)))
             pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-            for n in range(1, 9):
+            for n in range(1, 10):
                 pg.goto(BASE + f"/{lang}learn/{n}/", wait_until="domcontentloaded", timeout=45000)
                 pg.wait_for_selector("#learnRoot .chapter, #learnRoot article", timeout=12000)
                 pg.wait_for_timeout(100)
@@ -2647,7 +2647,7 @@ def run_v200_pro():
 
 if _want("v2.0.0 pro"): print("=== v2.0.0 pro"); _safe(lambda: run_v200_pro())
 # ───────────── v2.1.0: onboarding, tours, connections, insights, weekly review, sample data, search, My data ─────────────
-V210_PAGES = ["", "calculator/", "trade/", "journal/", "learn/", "learn/1/", "learn/2/", "learn/3/", "learn/4/", "learn/5/", "learn/6/", "learn/7/", "learn/8/",
+V210_PAGES = ["", "calculator/", "trade/", "journal/", "learn/", "learn/1/", "learn/2/", "learn/3/", "learn/4/", "learn/5/", "learn/6/", "learn/7/", "learn/8/", "learn/9/",
               "markets/", "news/", "pro/", "teacher/", "kontakt/", "datenschutz/", "brokers/"]
 V210_LANGS = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
 V210_TOURS = {"calc": "calculator/", "practice": "trade/", "journal": "journal/", "markets": "markets/", "news": "news/", "pro": "pro/", "teacher": "teacher/", "learn": "learn/4/"}

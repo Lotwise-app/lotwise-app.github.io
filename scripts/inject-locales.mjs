@@ -182,7 +182,7 @@ function mergeHelp(extra) {
 function mergeLearn(common) {
   // v1.8+ Learn shells keep chrome T only; chapter copy lives in course-data.js.
   const files = [path.join("learn", "index.html")];
-  for (let n = 1; n <= 8; n++) files.push(path.join("learn", String(n), "index.html"));
+  for (let n = 1; n <= 9; n++) files.push(path.join("learn", String(n), "index.html"));
   const allLangs = ["en", "de", "tr", "ar", "es", "ru", "pt"];
   for (const rel of files) {
     const file = path.join(SRC, rel);

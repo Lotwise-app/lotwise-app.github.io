@@ -751,7 +751,11 @@ var LotwiseGuideCore = (function() {
     "8.1": "privacy",
     "8.2": "privacy",
     "8.3": "privacy",
-    "8.4": "calc"
+    "8.4": "calc",
+    "9.1": "practice",
+    "9.2": "practice",
+    "9.3": "practice",
+    "9.4": "proOptions"
   };
   var FEATURE_PATH = {
     calc: "calculator/",
@@ -764,6 +768,7 @@ var LotwiseGuideCore = (function() {
     markets: "markets/",
     proFunding: "pro/#funding",
     proCorr: "pro/#corr",
+    proOptions: "pro/#options",
     review: "journal/#review",
     journal: "journal/",
     journalGuide: "journal/#guide",

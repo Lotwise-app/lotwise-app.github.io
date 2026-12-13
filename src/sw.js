@@ -27,6 +27,8 @@ var PRECACHE = [
   "/learn/7/index.html",
   "/learn/8/",
   "/learn/8/index.html",
+  "/learn/9/",
+  "/learn/9/index.html",
   "/learn/course-data.js",
   "/learn/learn-app.js",
   "/learn/academy-ex.js",
