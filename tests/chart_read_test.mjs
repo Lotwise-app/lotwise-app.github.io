@@ -145,9 +145,14 @@ for (const side of ["long", "short"]) {
   const exO18 = CR.explain(cs, { kind: "ob", src: ob18 }, 18);
   is(exO18.values.status, "invalid", side + ": OB panel status invalid");
   // hidden by default, visible with history
-  ok(!CR.zones(cs, 18, { ob: true, density: "all" }).some((z) => z.start === 10), side + ": invalid OB hidden");
-  const hz = CR.zones(cs, 18, { ob: true, density: "all", history: true }).find((z) => z.start === 10);
-  ok(hz && !hz.active, side + ": invalid OB shown with history");
+  // v3.7 rule: an OB needs a displacement candle (body ≥ 1.5 × ATR) in the push – candle 11 is not one
+  ok(!CR.zones(cs, 17, { ob: true, density: "all", history: true }).some((z) => z.start === 10), side + ": no OB without displacement (default rule)");
+  const noDisp = { obNeedsDisp: false };
+  ok(CR.zones(cs, 17, { ob: true, density: "all", smc: noDisp }).some((z) => z.start === 10 && z.active === false && z.status === "mitigated") ||
+     CR.zones(cs, 17, { ob: true, density: "all", history: true, smc: noDisp }).some((z) => z.start === 10), side + ": with the displacement rule off the OB at 10 is found");
+  ok(!CR.zones(cs, 18, { ob: true, density: "all", smc: noDisp }).some((z) => z.start === 10), side + ": invalid OB hidden");
+  const hz = CR.zones(cs, 18, { ob: true, density: "all", history: true, smc: noDisp }).find((z) => z.start === 10);
+  ok(hz && !hz.active && hz.status === "invalid", side + ": invalid OB shown with history");
 }
 
 // ---------------------------------------------------------------- merge + density limits
@@ -203,7 +208,75 @@ for (const side of ["long", "short"]) {
   const full = CR.zones(cs, 200, { fvg: true, ob: true, sd: true, density: "all", history: true });
   is(JSON.stringify(cut.map((z) => z.id)), JSON.stringify(full.map((z) => z.id)), "zones as of bar 200 ignore later candles");
   const st = CR.steps(cs, asOf);
-  is(st.map((s) => s.id).join(","), "swings,struct,fvg,ob,sd", "explain mode order: swings → structure → FVG → OB → zones");
+  is(st.map((s) => s.id).join(","), "swings,struct,liq,fvg,ob,pd,sd", "explain mode order: swings → structure → liquidity → FVG → OB/breaker → premium/discount → zones");
+}
+
+// ---------------------------------------------------------------- v3.7: breaker, liquidity, inducement, premium/discount – "Why?" numbers = candle values
+{
+  const fromCloses = (cl, w = 0.3, start = 100) => { let p = start; return cl.map((c, i) => { const o = p; p = c; return c >= o ? { t: T0 + i * 3600e3, o, h: c + w, l: o - w / 3, c } : { t: T0 + i * 3600e3, o, h: o + w / 3, l: c - w, c }; }); };
+  const B = fromCloses([100, 100.8, 101.5, 102.5, 101.8, 101, 100.2, 99.5, 98.8, 99.5, 100.2, 100.9, 100.0, 104.0, 104.6, 105.0, 104.3, 103.4, 102.4, 101.0, 99.0, 98.0, 98.6, 99.4, 100.3, 99.2]);
+  for (const side of ["long", "short"]) {
+    const cs = side === "long" ? B : mirror(B);
+    const up = side === "long" ? "up" : "down", down = side === "long" ? "down" : "up";
+    // OB: fresh at 18, invalid at 20 → breaker after the CHoCH at 21
+    const ob = CR.zones(cs, 18, { ob: true, density: "all" }).find((z) => z.start === 12);
+    ok(ob && ob.active && ob.dir === up, side + ": OB at 12 active at 18");
+    const exO = CR.explain(cs, { kind: "ob", src: ob.src }, 18);
+    const dRow = exO.rows.find((r) => r.k === "dispCandle");
+    ok(dRow && dRow.i === 13 && Math.abs(dRow.v - Math.round(Math.abs(cs[13].c - cs[13].o) / CR.engine(cs, 18).atr[12] * 10) / 10) < 1e-9, side + ": OB panel shows the displacement candle 13 as body / ATR");
+    is(exO.confirmedAt, 13, side + ": OB confirmed at the break candle 13");
+    is(exO.rows[exO.rows.length - 1].k, "confirmed", side + ": every panel ends with 'confirmed at candle …'");
+    ok(!CR.zones(cs, 20, { brk: true, density: "all", history: true }).some((z) => z.type === "brk"), side + ": no breaker before the structure break");
+    const brk = CR.zones(cs, 21, { brk: true, density: "all" }).find((z) => z.type === "brk");
+    ok(brk && brk.start === 12 && brk.dir === down && brk.active, side + ": breaker from the invalid OB at 21, opposite role");
+    const exB = CR.explain(cs, { kind: "brk", src: brk.src }, 21);
+    is(exB.rows.find((r) => r.k === "obInvalidClose").v, cs[20].c, side + ": breaker panel – close that broke the OB = candle 20");
+    is(exB.rows.find((r) => r.k === "zoneHigh").v, cs[12].h, side + ": breaker zone high = OB candle high");
+    is(exB.hl.join(","), "12,20,21", side + ": breaker highlights OB, invalidation and break candle");
+    is(exB.lesson, "4/#ch-4-7b", side + ": breaker links its lesson");
+    is(CR.shortLabel(brk), "BRK " + (down === "up" ? "↑" : "↓"), side + ": label BRK");
+    // premium / discount
+    const pd = CR.premiumDiscount(cs, 25);
+    const exP = CR.explain(cs, { kind: "pd", src: pd }, 25);
+    is(exP.rows.find((r) => r.k === "pdClose").v, cs[25].c, side + ": P/D panel close = last candle");
+    near(exP.rows.find((r) => r.k === "pdEq").v, (pd.hi + pd.lo) / 2, side + ": P/D 50 % line = (high + low) / 2");
+    is(exP.lesson, "4/#ch-4-8", side + ": P/D links lesson 4.8");
+    const r = CR.read(cs, 25);
+    ok(r.pd && r.pd.zone === pd.zone && r.long && r.short, side + ": read box shows P/D and both readings");
+  }
+  // equal highs + sweep
+  const D = fromCloses([100, 100.6, 101.2, 102.0, 101.3, 100.5, 99.8, 100.5, 101.2, 102.05, 101.4, 100.6, 100.0, 100.9, 101.8, 102.0]);
+  D.push({ t: T0 + 16 * 3600e3, o: 102.0, h: 102.6, l: 101.7, c: 101.9 });
+  for (const side of ["long", "short"]) {
+    const cs = side === "long" ? D : mirror(D);
+    const q = CR.liquidity(cs, 15, { density: "all" }).find((z) => z.sub === (side === "long" ? "EQH" : "EQL"));
+    ok(q && q.active, side + ": open equal level as of 15");
+    const ex = CR.explain(cs, { kind: "liq", src: q.src }, 15);
+    is(ex.rows.find((r) => r.k.startsWith("eqA_")).v, side === "long" ? cs[3].h : cs[3].l, side + ": EQ panel first swing = candle 3");
+    is(ex.rows.find((r) => r.k.startsWith("eqB_")).v, side === "long" ? cs[9].h : cs[9].l, side + ": EQ panel second swing = candle 9");
+    const o15 = CR.openLiquidity(cs, 15)[side === "long" ? "above" : "below"];
+    ok(o15 && o15.kind === (side === "long" ? "EQH" : "EQL"), side + ": read box – nearest open liquidity = the equal level");
+    const sw = CR.liquidity(cs, 16, { density: "all" }).find((z) => z.sub === "SWP" && z.end === 16);
+    ok(sw, side + ": sweep at 16");
+    const exS = CR.explain(cs, { kind: "liq", src: sw.src }, 16);
+    is(exS.rows.find((r) => r.k === "sweepClose").v, cs[16].c, side + ": sweep panel close = candle 16");
+    is(exS.rows.find((r) => r.k.startsWith("wick")).v, side === "long" ? cs[16].h : cs[16].l, side + ": sweep panel wick = candle 16");
+    ok(!CR.liquidity(cs, 16, { density: "all" }).some((z) => z.sub !== "SWP" && z.active && z.src.b === 9), side + ": swept equal level no longer open");
+  }
+  // inducement
+  const I = fromCloses([100, 100.8, 101.5, 102.5, 101.8, 101, 100.2, 99.5, 98.8, 99.5, 100.2, 100.9, 100.0, 104.0, 105.5, 106.0, 105.2, 105.9, 104.5, 103.5]);
+  for (const side of ["long", "short"]) {
+    const cs = side === "long" ? I : mirror(I);
+    const d = CR.inducements(cs, 19).find((x) => x.src.zoneKind === "OB");
+    ok(d && d.end === 18, side + ": inducement before the OB at 18");
+    const ex = CR.explain(cs, { kind: "idm", src: d.src }, 19);
+    is(ex.rows.find((r) => r.k.startsWith("idm") && r.f === "px").v, side === "long" ? cs[16].l : cs[16].h, side + ": IDM level = internal swing candle 16");
+    is(ex.rows.find((r) => r.k.startsWith("wick")).v, side === "long" ? cs[18].l : cs[18].h, side + ": IDM wick = candle 18");
+  }
+  // same engine for course detectors: structure() = LearnMath on the same candles
+  const st = CR.structure(B, 25);
+  is(JSON.stringify(st.breaks.map((b) => [b.type, b.i, b.level])), JSON.stringify(LM.findStructureBreaks(B, 25).map((b) => [b.type, b.i, b.level])), "structure() breaks = course detector");
+  is(JSON.stringify(st.swings.map((x) => [x.i, x.type])), JSON.stringify(LM.findSwings(B, 25).map((x) => [x.i, x.type])), "structure() swings = course detector");
 }
 
 // ---------------------------------------------------------------- S&D panel

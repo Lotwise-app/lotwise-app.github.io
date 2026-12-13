@@ -3,7 +3,7 @@
 <html lang="de" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-ToI0DaLK8Tf9sj+begbtd+KnMGtyBMs8KJnnJ7pRJlg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-wTO271q9Zl9g7Rm8q/yhpFtWCqA4CSpT2GL3zH/X+WU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -92,6 +92,11 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .learn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:13px}
 .learn-toggles{display:inline-flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .learn-toggle{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);cursor:pointer}
+.learn-more-ov{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.learn-more-ov>summary{cursor:pointer;font-weight:600;color:var(--accent,#7FE0B0);list-style:none;padding:2px 8px;border:1px solid var(--line);border-radius:999px;min-height:28px;display:inline-flex;align-items:center}
+.learn-more-ov>summary::-webkit-details-marker{display:none}
+.learn-more-ov[open]>summary{background:var(--panel)}
+.learn-more-list{display:inline-flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-inline-start:8px}
 .lr-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 2px;font-size:13px}
 .lr-bar[hidden],.lr-legend[hidden]{display:none}
 .lr-dens{display:inline-flex;align-items:center;gap:6px;font-weight:600}
@@ -185,6 +190,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 @media (pointer:coarse){
   .seg button,.side button,.rbar .btn,.rbar select,.place,#osize{min-height:44px}
   .learn-toggle{min-height:44px}
+  .learn-more-ov>summary{min-height:44px;padding:0 14px}
   .learn-toggle input{width:22px;height:22px}
   details summary{min-height:44px;display:flex;align-items:center}
 }
@@ -242,6 +248,12 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
           <label class="learn-toggle"><input type="checkbox" id="learnFvg"> <span data-i18n="learnAidFvg">FVG</span></label>
           <label class="learn-toggle"><input type="checkbox" id="learnOb"> <span data-i18n="learnAidOb">Order Blocks</span></label>
           <label class="learn-toggle"><input type="checkbox" id="learnSd"> <span data-i18n="learnAidSd">Angebot/Nachfrage</span></label>
+          <details class="learn-more-ov" id="learnMoreOv"><summary id="learnMoreOvL">＋</summary><span class="learn-more-list">
+            <label class="learn-toggle"><input type="checkbox" id="learnBrk"> <span id="learnBrkL">Breaker</span></label>
+            <label class="learn-toggle"><input type="checkbox" id="learnLiq"> <span id="learnLiqL">Liquidity</span></label>
+            <label class="learn-toggle"><input type="checkbox" id="learnPd"> <span id="learnPdL">Premium/Discount</span></label>
+            <label class="learn-toggle"><input type="checkbox" id="learnIdm"> <span id="learnIdmL">Inducement</span></label>
+          </span></details>
         </span>
         <span class="learn-note" data-i18n="learnAidNote">Automatisch erkannt – Lernhilfe, kein Signal.</span>
         <a class="learn-link" href="../learn/" data-i18n="learnMore">Lernen →</a>
@@ -273,12 +285,15 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
         <div class="seg" role="group">
           <button type="button" data-otype="market" aria-pressed="true" data-i18n="market">Market</button>
           <button type="button" data-otype="limit" aria-pressed="false" data-i18n="limit">Limit</button>
+          <button type="button" data-otype="stop" aria-pressed="false" data-i18n="oStop">Stop</button>
         </div>
         <div class="grid2">
-          <label class="f" id="limitBox" hidden><span data-i18n="price">Limit-Preis</span><input id="oprice" inputmode="decimal"></label>
+          <label class="f" id="limitBox" hidden><span id="opriceLabel" data-i18n="price">Limit-Preis</span><input id="oprice" inputmode="decimal"></label>
           <label class="f"><span data-i18n="lev">Hebel</span><input id="olev" inputmode="decimal" value="5"></label>
           <label class="f"><span data-i18n="sl">Stop-Loss</span><input id="osl" inputmode="decimal"></label>
           <label class="f"><span data-i18n="tp">Take-Profit</span><input id="otp" inputmode="decimal"></label>
+          <label class="f"><span data-i18n="trail">Trailing stop</span><select id="otrailMode"><option value="" data-i18n="trailOff">off</option><option value="pct" data-i18n="trailPct">distance in %</option><option value="price" data-i18n="trailPrice">distance in price</option></select></label>
+          <label class="f" id="otrailBox" hidden><span data-i18n="trailDist">Distance</span><input id="otrail" inputmode="decimal"></label>
         </div>
         <div class="sizerow">
           <label class="f"><span id="qtyLabel">Quantity</span><input id="oqty" inputmode="decimal"></label>
@@ -334,7 +349,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 
 <script src="../../lotwise-state.js?v=f3e599c1"></script>
 <script src="../../engine.js?v=c8d100cb"></script>
-<script src="../../paper.js?v=4fec24a9"></script>
+<script src="../../paper.js?v=808fa32f"></script>
 <script src="../../trade-card.js?v=6d5979ad"></script>
 <script src="../../brokers-data.js?v=db393e20"></script>
 <script src="../../cfd-math.js?v=1268b85a"></script>
@@ -342,9 +357,11 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <script src="../../cfd-i18n.js?v=1acdd5b1"></script>
 <script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
-<script src="../../learn-math.js?v=a88f5948"></script>
-<script src="../../chart-read.js?v=e38eb246"></script>
+<script src="../../learn-math.js?v=9f8d3fe2"></script>
+<script src="../../smc.js?v=86024c67"></script>
+<script src="../../chart-read.js?v=c15f8ee9"></script>
 <script src="../../chart-touch.js?v=347ea782"></script>
+<script src="/trade/orders-i18n.js?v=4b339a4c"></script>
 <script>
 const T = {
   en: {
@@ -1690,6 +1707,7 @@ const T = {
   }
 };
 let lang = "en";
+if (window.LotwiseOrdersI18n) LotwiseOrdersI18n.merge(T);
 (function initLang() {
   let pageLang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
   if (pageLang.indexOf("pt") === 0) pageLang = "pt";
@@ -1988,7 +2006,7 @@ Chart.prototype.draw = function() {
     const yo = y(c.o), yc = y(c.c);
     g.fillRect(xx - bwid / 2, Math.min(yo, yc), bwid, Math.max(1, Math.abs(yc - yo)));
   }
-  const learnAny = !!(this.learnStruct || this.learnFvg || this.learnOb || this.learnSd || this.lrStep);
+  const learnAny = !!(this.learnStruct || this.learnFvg || this.learnOb || this.learnSd || this.learnBrk || this.learnLiq || this.learnPd || this.learnIdm || this.lrStep);
   if (!learnAny) {
     this._sdRects = [];
     this._lrHits = [];
@@ -1997,15 +2015,36 @@ Chart.prototype.draw = function() {
   if (learnAny && typeof LearnMath !== "undefined" && n > 4) {
     const asOf = typeof mode !== "undefined" && mode === "live" ? n - 2 : n - 1;
     if (asOf >= 4) {
-      if (!this._learnCache || this._learnAsOf !== asOf) {
-        this._learnCache = LearnMath.analyze(this.data, asOf);
+      if (!this._learnCache || this._learnAsOf !== asOf || this._learnT !== this.data[asOf].t) {
+        this._learnCache = typeof LotwiseChartRead !== "undefined" && LotwiseChartRead.structure ? LotwiseChartRead.structure(this.data, asOf) : LearnMath.analyze(this.data, asOf);
         this._learnAsOf = asOf;
+        this._learnT = this.data[asOf].t;
       }
       const an = this._learnCache;
       const lastI = Math.min(asOf, n - 1);
       const CR = typeof LotwiseChartRead !== "undefined" ? LotwiseChartRead : null;
       const step2 = this.lrStep || null;
-      const on = step2 ? { swings: step2 === "swings" || step2 === "struct", breaks: step2 === "struct", fvg: step2 === "fvg", ob: step2 === "ob", sd: step2 === "sd" } : { swings: !!this.learnStruct, breaks: !!this.learnStruct, fvg: !!this.learnFvg, ob: !!this.learnOb, sd: !!this.learnSd };
+      const on = step2 ? {
+        swings: step2 === "swings" || step2 === "struct" || step2 === "liq" || step2 === "pd",
+        breaks: step2 === "struct",
+        fvg: step2 === "fvg",
+        ob: step2 === "ob",
+        brk: step2 === "ob",
+        liq: step2 === "liq",
+        pd: step2 === "pd",
+        idm: false,
+        sd: step2 === "sd"
+      } : {
+        swings: !!this.learnStruct,
+        breaks: !!this.learnStruct,
+        fvg: !!this.learnFvg,
+        ob: !!this.learnOb,
+        brk: !!this.learnBrk,
+        liq: !!this.learnLiq,
+        pd: !!this.learnPd,
+        idm: !!this.learnIdm,
+        sd: !!this.learnSd
+      };
       const small = pw < 560;
       const fs = small ? 12 : 11, lh = fs + 5;
       g.font = "600 " + fs + "px ui-monospace,Menlo,monospace";
@@ -2028,10 +2067,40 @@ Chart.prototype.draw = function() {
         });
         g.lineWidth = 1;
       }
-      if (CR && (on.fvg || on.ob || on.sd)) {
-        const zk = [asOf, n, this.data[asOf].t, on.fvg, on.ob, on.sd, this.lrDensity || "normal", !!this.lrHistory].join(":");
+      const dens = this.lrDensity || "normal";
+      if (CR && on.pd && CR.premiumDiscount) {
+        const p = CR.premiumDiscount(this.data, asOf);
+        this._lrPd = p;
+        if (p) {
+          const x0 = Math.max(0, xOf(Math.min(p.hiI, p.loI)) - bwid / 2), x1 = xOf(lastI) + bwid / 2;
+          const yH = y(p.hi), yE = y(p.eq), yL = y(p.lo);
+          g.fillStyle = "rgba(239,68,68,.07)";
+          g.fillRect(x0, yH, x1 - x0, yE - yH);
+          g.fillStyle = "rgba(53,201,130,.07)";
+          g.fillRect(x0, yE, x1 - x0, yL - yE);
+          g.strokeStyle = "rgba(201,207,203,.75)";
+          g.setLineDash([6, 4]);
+          g.beginPath();
+          g.moveTo(x0, Math.round(yE) + 0.5);
+          g.lineTo(x1, Math.round(yE) + 0.5);
+          g.stroke();
+          const o0 = y(p.ote[0]), o1 = y(p.ote[1]);
+          g.strokeStyle = "rgba(253,230,138,.7)";
+          g.setLineDash([2, 3]);
+          g.strokeRect(x0, Math.min(o0, o1), x1 - x0, Math.abs(o1 - o0));
+          g.setLineDash([]);
+          const hit = { kind: "pd", id: p.id, z: { type: "pd", dir: p.dir, src: p }, x: x0, y: Math.min(yH, yL), w: x1 - x0, h: Math.abs(yL - yH), pd: true };
+          hits.push(hit);
+          const tw = g.measureText("50 %").width + 8;
+          label("50 %", Math.max(4, x1 - tw - 4), yE - lh - 2, CR.COLORS.eq, 3, -1, hit);
+          label("P", Math.max(4, x1 - 20), yH + 2, CR.COLORS.premium, 2, 1, hit);
+          label("D", Math.max(4, x1 - 20), yL - lh - 2, CR.COLORS.discount, 2, -1, hit);
+        }
+      } else this._lrPd = null;
+      if (CR && (on.fvg || on.ob || on.brk || on.sd)) {
+        const zk = [asOf, n, this.data[asOf].t, on.fvg, on.ob, on.brk, on.sd, dens, !!this.lrHistory].join(":");
         if (this._lrKey !== zk) {
-          this._lrZones = CR.zones(this.data, asOf, { fvg: on.fvg, ob: on.ob, sd: on.sd, density: this.lrDensity || "normal", history: !!this.lrHistory });
+          this._lrZones = CR.zones(this.data, asOf, { fvg: on.fvg, ob: on.ob, brk: on.brk, sd: on.sd, density: dens, history: !!this.lrHistory });
           this._lrKey = zk;
         }
         (this._lrZones || []).forEach((z) => {
@@ -2040,9 +2109,10 @@ Chart.prototype.draw = function() {
           if (x1 < 0 || x0 > pw) return;
           const topY = y(z.top), botY = y(z.bottom), yy0 = Math.min(topY, botY), hh = Math.max(2, Math.abs(botY - topY));
           const w = Math.max(this.bw, x1 - x0), col = CR.colorOf(z);
-          const rgb = col === "#60A5FA" ? "96,165,250" : col === "#C084FC" ? "192,132,252" : col === "#35C982" ? "53,201,130" : "239,68,68";
+          const rgb = CR.rgbOf ? CR.rgbOf(col) : "201,207,203";
           const sel = this.lrSel && this.lrSel === z.id;
-          g.fillStyle = "rgba(" + rgb + "," + (z.active ? sel ? ".30" : ".17" : ".06") + ")";
+          const fa = !z.active ? ".06" : sel ? ".30" : z.status === "partial" ? ".09" : ".17";
+          g.fillStyle = "rgba(" + rgb + "," + fa + ")";
           g.fillRect(x0, yy0, w, hh);
           g.strokeStyle = "rgba(" + rgb + "," + (z.active ? ".8" : ".4") + ")";
           g.lineWidth = sel ? 2 : 1;
@@ -2054,9 +2124,77 @@ Chart.prototype.draw = function() {
           hits.push(hit);
           if (z.type === "sd") this._sdRects.push({ z: z.src, x: x0, y: yy0, w, h: hh });
           const lx = Math.max(4, x0 + 2), txt = CR.shortLabel(z) + (z.members && z.members.length > 1 ? " \xD7" + z.members.length : "");
-          const pr = z.active ? z.type === "sd" ? 6 : z.type === "ob" ? 5 : 4 : 1;
+          const pr = z.active ? z.type === "sd" ? 6 : z.type === "ob" || z.type === "brk" ? 5 : 4 : 1;
           if (z.dir === "up") label(txt, lx, Math.max(topY, botY) + 2, col, pr, 1, hit);
           else label(txt, lx, yy0 - lh - 2, col, pr, -1, hit);
+        });
+      }
+      if (CR && on.liq && CR.liquidity) {
+        CR.liquidity(this.data, asOf, { density: dens, history: !!this.lrHistory }).forEach((z) => {
+          const col = CR.COLORS.liq, yy = Math.round(y(z.level)) + 0.5;
+          if (z.sub === "SWP") {
+            const xx = xOf(z.end), wy = y(z.src.wick);
+            if (xx < -10 || xx > pw + 10) return;
+            g.strokeStyle = col;
+            g.lineWidth = 1.5;
+            g.beginPath();
+            g.moveTo(xx - 4, wy - 4);
+            g.lineTo(xx + 4, wy + 4);
+            g.moveTo(xx + 4, wy - 4);
+            g.lineTo(xx - 4, wy + 4);
+            g.stroke();
+            g.setLineDash([2, 3]);
+            g.lineWidth = 1;
+            g.beginPath();
+            g.moveTo(xOf(z.start), yy);
+            g.lineTo(xx, yy);
+            g.stroke();
+            g.setLineDash([]);
+            const hit2 = { kind: "liq", id: z.id, z, x: xx - 8, y: Math.min(wy, yy) - 8, w: 16, h: Math.abs(wy - yy) + 16 };
+            hits.push(hit2);
+            const tw2 = g.measureText("SWP").width + 8;
+            label("SWP", xx - tw2 / 2, z.dir === "down" ? wy - lh - 6 : wy + 6, col, 6, z.dir === "down" ? -1 : 1, hit2);
+            return;
+          }
+          const x0 = xOf(z.start), x1 = z.end >= asOf ? xOf(lastI) + bwid / 2 : xOf(z.end);
+          if (x1 < 0 || x0 > pw) return;
+          g.strokeStyle = "rgba(34,211,238," + (z.active ? ".9" : ".4") + ")";
+          g.setLineDash([4, 3]);
+          g.lineWidth = 1.5;
+          g.beginPath();
+          g.moveTo(x0, yy);
+          g.lineTo(x1, yy);
+          g.stroke();
+          g.setLineDash([]);
+          g.lineWidth = 1;
+          const hit = { kind: "liq", id: z.id, z, x: Math.min(x0, x1), y: yy - 7, w: Math.abs(x1 - x0) + 4, h: 14 };
+          hits.push(hit);
+          const tw = g.measureText(z.sub).width + 8;
+          label(z.sub, Math.min(pw - tw - 4, Math.max(4, x1 - tw - 2)), z.sub === "EQH" ? yy - lh - 2 : yy + 2, col, z.active ? 7 : 1, z.sub === "EQH" ? -1 : 1, hit);
+        });
+      }
+      if (CR && on.idm && CR.inducements) {
+        CR.inducements(this.data, asOf, { density: dens }).forEach((d) => {
+          const xx = xOf(d.end), yy = Math.round(y(d.level)) + 0.5, x0 = xOf(d.start);
+          if (xx < -10 || x0 > pw + 10) return;
+          const col = CR.COLORS.idm;
+          g.strokeStyle = col;
+          g.setLineDash([1, 3]);
+          g.lineWidth = 1.5;
+          g.beginPath();
+          g.moveTo(x0, yy);
+          g.lineTo(xx, yy);
+          g.stroke();
+          g.setLineDash([]);
+          g.lineWidth = 1;
+          g.fillStyle = col;
+          g.beginPath();
+          g.arc(xx, yy, 3, 0, 6.3);
+          g.fill();
+          const hit = { kind: "idm", id: d.id, z: d, x: Math.min(x0, xx), y: yy - 7, w: Math.abs(xx - x0) + 4, h: 14 };
+          hits.push(hit);
+          const tw = g.measureText("IDM").width + 8;
+          label("IDM", Math.max(4, xx - tw / 2), d.dir === "up" ? yy + 3 : yy - lh - 3, col, 5, d.dir === "up" ? 1 : -1, hit);
         });
       }
       if (on.breaks) {
@@ -3317,6 +3455,11 @@ function togglePlay() {
 }
 function handleEvents(ev) {
   ev.forEach((e) => {
+    if (e.type === "REJECT") message(t("rejected", { price: fmt(e.price, pd()) }), false);
+    if (e.type === "TRAIL") {
+      const ps = $("#psl");
+      if (ps && document.activeElement !== ps) ps.value = e.sl;
+    }
     if (e.type === "CLOSE") {
       message(t("closed", { ccy: quoteCcy(), net: fmt(e.trade.net, 2) }), !D(e.trade.net).lt("0"));
       renderJournal();
@@ -3344,13 +3487,15 @@ function readOrder() {
     mode,
     spec
   };
-  if (otype === "limit") o.price = v("#oprice");
-  [o.qty, o.lev, o.sl, o.tp, o.price].forEach((x) => {
+  if (otype === "limit" || otype === "stop") o.price = v("#oprice");
+  const tm = $("#otrailMode").value, td = v("#otrail");
+  if (tm && td) o.trail = { mode: tm, dist: td };
+  [o.qty, o.lev, o.sl, o.tp, o.price, o.trail && o.trail.dist].forEach((x) => {
     if (x !== null && x !== void 0 && x !== "" && !validNum(x)) throw new Error("INVALID");
   });
   if (!o.qty) throw new Error("QTY");
   if (cfdOn()) {
-    const ext = cfdOrderExt(otype === "limit" && o.price ? o.price : lastPrice);
+    const ext = cfdOrderExt((otype === "limit" || otype === "stop") && o.price ? o.price : lastPrice);
     o.lots = o.qty;
     o.qty = D(o.qty).mul(ext.contract).toPlain();
     o.cfd = ext;
@@ -3373,6 +3518,9 @@ function placeOrder() {
     if (otype === "market") {
       const p = Paper.marketOrder(a, o, lastPrice, lastTime || Date.now());
       message(t("opened", { side, price: fmt(p.entry, pd()) }), true);
+    } else if (otype === "stop") {
+      Paper.stopOrder(a, o, lastPrice, lastTime || Date.now());
+      message(t("stopPlaced", { price: fmt(o.price, pd()) }), true);
     } else {
       Paper.limitOrder(a, o, lastTime || Date.now());
       message(t("limitPlaced", { price: fmt(o.price, pd()) }), true);
@@ -3383,7 +3531,7 @@ function placeOrder() {
       window.LotwiseStats && LotwiseStats.event("paper-open");
     } catch (e) {
     }
-    ["#oqty", "#osl", "#otp"].forEach((id) => {
+    ["#oqty", "#osl", "#otp", "#otrail"].forEach((id) => {
       $(id).value = "";
     });
   } catch (e) {
@@ -3403,7 +3551,7 @@ function sizeByRisk() {
   }
   if (cfdOn()) {
     try {
-      const entry = otype === "limit" && $("#oprice").value ? $("#oprice").value.trim().replace(",", ".") : String(lastPrice);
+      const entry = otype !== "market" && $("#oprice").value ? $("#oprice").value.trim().replace(",", ".") : String(lastPrice);
       const r = LotwiseCfd.size({
         broker: $("#ex").value,
         account: cfdAcctId(),
@@ -3427,7 +3575,7 @@ function sizeByRisk() {
     return;
   }
   try {
-    const entry = otype === "limit" && $("#oprice").value ? $("#oprice").value.trim().replace(",", ".") : lastPrice;
+    const entry = otype !== "market" && $("#oprice").value ? $("#oprice").value.trim().replace(",", ".") : lastPrice;
     $("#oqty").value = Paper.sizeByRisk(A(), side, entry, sl, $("#orisk").value.trim().replace(",", ".") || "1", spec);
     message("");
   } catch (e) {
@@ -3439,11 +3587,11 @@ function renderSummary() {
   const box = $("#osum"), a = A();
   let html = "", lines = [];
   try {
-    const o = readOrder(), ref = otype === "limit" && o.price ? o.price : lastPrice;
+    const o = readOrder(), ref = otype !== "market" && o.price ? o.price : lastPrice, priced = otype === "limit" ? "Limit" : "Stop";
     if (!ref) throw new Error("x");
     if (o.cfd) {
       const c = o.cfd, q = D(o.qty), lev = D(o.lev), U = "USD";
-      const entry = otype === "market" ? Paper.cfdEntry(side, ref, c, true) : D(ref);
+      const entry = otype === "limit" ? D(ref) : Paper.cfdEntry(side, ref, c, true);
       const value = q.mul(entry).mul(c.qc), margin = value.div(lev), fee = Paper.cfdComm(c, q, entry);
       const spreadCost = q.mul(c.half).mul("2").mul(c.qc);
       const liq = Paper.cfdLiq(side, entry, q, c, D(a.cash).sub(margin).sub(fee), margin);
@@ -3461,11 +3609,11 @@ function renderSummary() {
         lines.push({ price: Number(o.sl), color: "rgba(239,68,68,.7)", label: "SL", dash: [6, 4] });
       }
       if (o.tp) lines.push({ price: Number(o.tp), color: "rgba(53,201,130,.7)", label: "TP", dash: [6, 4] });
-      if (otype === "limit" && o.price) lines.push({ price: Number(o.price), color: "rgba(161,170,163,.8)", label: "Limit", dash: [6, 4] });
+      if (otype !== "market" && o.price) lines.push({ price: Number(o.price), color: "rgba(161,170,163,.8)", label: priced, dash: [6, 4] });
     } else {
-      const q = D(o.qty), lev = D(o.lev), st = a.settings, entry = otype === "market" ? D(ref).mul(D("1").add(D(st.slipBps).div("10000").mul(side === "LONG" ? "1" : "-1"))) : D(ref);
+      const q = D(o.qty), lev = D(o.lev), st = a.settings, entry = otype !== "limit" ? D(ref).mul(D("1").add(D(st.slipBps).div("10000").mul(side === "LONG" ? "1" : "-1"))) : D(ref);
       const value = q.mul(entry), margin = value.div(lev), liq = Paper.liqPrice(side, entry, lev, st.mmr);
-      const feeIn = value.mul(D(otype === "market" ? st.takerFee : st.makerFee).div("100"));
+      const feeIn = value.mul(D(otype !== "limit" ? st.takerFee : st.makerFee).div("100"));
       html += row(t("pv"), fmt(value, 2) + " " + quoteCcy()) + row(t("margin"), fmt(margin, 2) + " " + quoteCcy()) + row(t("fee"), fmt(feeIn, 4) + " " + quoteCcy()) + row(t("liq"), fmt(liq, pd()));
       lines.push({ price: liq.toNumber(), color: "rgba(245,158,11,.7)", label: "Liq", dash: [6, 4] });
       if (o.sl) {
@@ -3475,7 +3623,7 @@ function renderSummary() {
         lines.push({ price: Number(o.sl), color: "rgba(239,68,68,.7)", label: "SL", dash: [6, 4] });
       }
       if (o.tp) lines.push({ price: Number(o.tp), color: "rgba(53,201,130,.7)", label: "TP", dash: [6, 4] });
-      if (otype === "limit" && o.price) lines.push({ price: Number(o.price), color: "rgba(161,170,163,.8)", label: "Limit", dash: [6, 4] });
+      if (otype !== "market" && o.price) lines.push({ price: Number(o.price), color: "rgba(161,170,163,.8)", label: priced, dash: [6, 4] });
     }
   } catch (e) {
     html = "";
@@ -3489,19 +3637,20 @@ function renderSummary() {
     if (pos.tp) live.push({ price: Number(pos.tp), color: "#35C982", label: "TP" });
     lines = [];
   }
+  if (pos && pos.trail) live.push({ price: Number(pos.trail.best), color: "rgba(161,170,163,.6)", label: "Trail", dash: [1, 3] });
   a.orders.forEach((o) => {
-    live.push({ price: Number(o.price), color: "#A1AAA3", label: "Limit", dash: [4, 4] });
+    live.push({ price: Number(o.price), color: "#A1AAA3", label: o.type === "stop" ? "Stop" : "Limit", dash: [4, 4] });
     if (o.sl) live.push({ price: Number(o.sl), color: "#EF4444", label: "SL", dash: [2, 3] });
     if (o.tp) live.push({ price: Number(o.tp), color: "#35C982", label: "TP", dash: [2, 3] });
   });
   chart.setLines(mode === "live" && (pos || a.orders.length) && !sameMarket(a) ? lines : live.concat(lines));
-  $("#oplace").textContent = t(otype === "market" ? "place" : "placeLimit", { side });
+  $("#oplace").textContent = t(otype === "market" ? "place" : otype === "stop" ? "placeStop" : "placeLimit", { side });
   $("#oplace").className = "btn place " + side;
 }
 function ENGrr(o, entry, q) {
   const st = A().settings, s = D(st.slipBps).div("10000"), L = side === "LONG";
   const exitSl = L ? D(o.sl).mul(D("1").sub(s)) : D(o.sl).mul(D("1").add(s));
-  const feeIn = q.mul(entry).mul(D(otype === "market" ? st.takerFee : st.makerFee).div("100"));
+  const feeIn = q.mul(entry).mul(D(otype !== "limit" ? st.takerFee : st.makerFee).div("100"));
   const loss = (L ? entry.sub(exitSl) : exitSl.sub(entry)).mul(q).add(feeIn).add(q.mul(exitSl).mul(D(st.takerFee).div("100")));
   let rr = null;
   if (o.tp) {
@@ -3523,7 +3672,7 @@ function positionUiKey(a) {
   const p = a.position;
   const orderIds = (a.orders || []).map((o) => o.id).join(",");
   if (!p) return "none|" + orderIds;
-  return [p.side, p.symbol, p.exchange || "", String(p.qty), String(p.entry), String(p.lev), orderIds].join("|");
+  return [p.side, p.symbol, p.exchange || "", String(p.qty), String(p.entry), String(p.lev), orderIds, p.trail ? p.trail.mode + p.trail.dist : "", (p.exits || []).length].join("|");
 }
 function updatePositionLive(a, p) {
   const mark = $("#posMark"), upnlEl = $("#posUpnl"), fund = $("#posFund");
@@ -3564,6 +3713,46 @@ function wirePositionControls() {
     }
     renderAll();
   };
+  const doPart = (pctStr) => {
+    if (!lastPrice) return;
+    try {
+      const a = A(), p = a.position;
+      const stp = p.cfd ? spec && spec.step ? D(spec.step).mul(p.cfd.contract).toPlain() : null : spec && spec.step ? spec.step : null;
+      const q = Paper.partQty(a, pctStr, stp);
+      const x = Paper.closePart(a, q, lastPrice, lastTime || Date.now());
+      save();
+      message(t("partDone", { q: p.cfd ? fmt(D(q).div(p.cfd.contract), qd()) + " " + ct("lots") : fmt(q, qd()), price: fmt(x.price, pd()) }), true);
+    } catch (e) {
+      message(errText(e));
+    }
+    renderAll();
+  };
+  box.querySelectorAll("[data-part]").forEach((b) => {
+    b.onclick = () => doPart(b.dataset.part);
+  });
+  const pg = $("#ppartGo");
+  if (pg) pg.onclick = () => {
+    const v = $("#ppart").value.trim().replace(",", ".");
+    if (!validNum(v)) {
+      message(t("err").PART);
+      return;
+    }
+    doPart(v);
+  };
+  const ts = $("#ptrailSet");
+  if (ts) ts.onclick = () => {
+    if (!lastPrice) return;
+    try {
+      const m = $("#ptrailMode").value, d = $("#ptrail").value.trim().replace(",", ".");
+      if (m && !validNum(d)) throw new Error("TRAIL");
+      const p = Paper.setTrail(A(), m ? { mode: m, dist: d } : null, lastPrice);
+      save();
+      message(m ? t("trailOn", { d: m === "pct" ? fmt(d, 2) + " %" : fmt(d, pd()), sl: fmt(p.sl, pd()) }) : t("saved"), true);
+    } catch (e) {
+      message(errText(e));
+    }
+    renderAll();
+  };
   box.querySelectorAll("[data-cancel]").forEach((b) => {
     b.onclick = () => {
       Paper.cancelOrder(A(), Number(b.dataset.cancel));
@@ -3586,10 +3775,10 @@ function renderPosition(force) {
     const upnlHtml = u === null ? '<b id="posUpnl">\u2013</b>' : '<b id="posUpnl" class="'.concat(u.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(u, 2), " ").concat(quoteCcy(), "</b>");
     const upnlFx = '<span id="posUpnlFx">'.concat(u === null ? "" : fxSub(u), "</span>");
     const qtyTxt = p.cfd ? fmt(D(p.qty).div(p.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(p.qty, qd());
-    html += '<div class="big '.concat(p.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(esc(p.side), " ").concat(esc(p.symbol), " \xB7 ").concat(qtyTxt, " \xB7 ").concat(fmt(p.lev, 0), '\xD7</div><div class="num">') + row(t("entry"), fmt(p.entry, pd())) + row(t("mark"), '<span id="posMark">'.concat(lastPrice ? fmt(lastPrice, pd()) : "\u2013", "</span>")) + row(t("upnl"), upnlHtml + upnlFx) + row(t("margin"), fmt(p.margin, 2)) + row(p.cfd ? ct("stopOut") : t("liq"), fmt(p.liq, pd())) + (p.cfd ? row("Swap", esc(ct("notModelled"))) : row(t("fundingPaid"), '<span id="posFund">'.concat(fmt(p.funding, 4), "</span>"))) + '</div>\n      <div class="grid2" style="margin-top:8px"><label class="f"><span>'.concat(esc(t("sl")), '</span><input id="psl" inputmode="decimal" value="').concat(esc(p.sl || ""), '"></label>\n      <label class="f"><span>').concat(esc(t("tp")), '</span><input id="ptp" inputmode="decimal" value="').concat(esc(p.tp || ""), '"></label></div>\n      <div class="tools"><button class="btn" id="pstops" type="button">').concat(esc(t("saveStops")), '</button><button class="btn" id="pclose" type="button">').concat(esc(t("close")), "</button></div>");
+    html += '<div class="big '.concat(p.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(esc(p.side), " ").concat(esc(p.symbol), " \xB7 ").concat(qtyTxt, " \xB7 ").concat(fmt(p.lev, 0), '\xD7</div><div class="num">') + row(t("entry"), fmt(p.entry, pd())) + row(t("mark"), '<span id="posMark">'.concat(lastPrice ? fmt(lastPrice, pd()) : "\u2013", "</span>")) + row(t("upnl"), upnlHtml + upnlFx) + row(t("margin"), fmt(p.margin, 2)) + row(p.cfd ? ct("stopOut") : t("liq"), fmt(p.liq, pd())) + (p.cfd ? row("Swap", esc(ct("notModelled"))) : row(t("fundingPaid"), '<span id="posFund">'.concat(fmt(p.funding, 4), "</span>"))) + '</div>\n      <div class="grid2" style="margin-top:8px"><label class="f"><span>'.concat(esc(t("sl")), '</span><input id="psl" inputmode="decimal" value="').concat(esc(p.sl || ""), '"></label>\n      <label class="f"><span>').concat(esc(t("tp")), '</span><input id="ptp" inputmode="decimal" value="').concat(esc(p.tp || ""), '"></label></div>\n      <p class="hint" id="posOco" style="margin:6px 0 0">').concat(esc(t("ocoNote")), '</p>\n      <div class="tools"><button class="btn" id="pstops" type="button">').concat(esc(t("saveStops")), '</button><button class="btn" id="pclose" type="button">').concat(esc(t("close")), '</button></div>\n      <details id="posTrail" style="margin-top:8px"').concat(p.trail ? " open" : "", "><summary>").concat(esc(t("trail"))).concat(p.trail ? " \xB7 " + esc(p.trail.mode === "pct" ? fmt(p.trail.dist, 2) + " %" : fmt(p.trail.dist, pd())) : "", '</summary>\n        <div class="grid2" style="margin-top:6px"><label class="f"><span>').concat(esc(t("trail")), '</span><select id="ptrailMode"><option value="pct"').concat(!p.trail || p.trail.mode === "pct" ? " selected" : "", ">").concat(esc(t("trailPct")), '</option><option value="price"').concat(p.trail && p.trail.mode === "price" ? " selected" : "", ">").concat(esc(t("trailPrice")), '</option><option value=""').concat("", ">").concat(esc(t("trailOff")), '</option></select></label>\n        <label class="f"><span>').concat(esc(t("trailDist")), '</span><input id="ptrail" inputmode="decimal" value="').concat(esc(p.trail ? p.trail.dist : ""), '"></label></div>\n        <p class="hint" style="margin:4px 0">').concat(esc(t("trailHint")), '</p>\n        <button class="btn" id="ptrailSet" type="button">').concat(esc(t("trailSet")), '</button></details>\n      <details id="posPart" style="margin-top:8px"><summary>').concat(esc(t("partClose"))).concat(p.exits && p.exits.length ? " \xB7 " + esc(t("exitsN", { n: p.exits.length })) : "", '</summary>\n        <div class="tools" style="margin-top:6px">').concat([25, 50, 75].map((x) => '<button class="btn" type="button" data-part="'.concat(x, '">').concat(esc(t("partBtn", { p: x })), "</button>")).join(""), '</div>\n        <div class="sizerow"><label class="f"><span>').concat(esc(t("partFree")), '</span><input id="ppart" inputmode="decimal" placeholder="10"></label><button class="btn" type="button" id="ppartGo">').concat(esc(t("partBtn", { p: "\u2026" })), "</button></div>\n        ").concat(p.exits && p.exits.length ? '<div class="num" id="posExits">'.concat(p.exits.map((x) => row(fmtTime(x.time, true), (p.cfd ? fmt(D(x.qty).div(p.cfd.contract), qd()) : fmt(x.qty, qd())) + " @ " + fmt(x.price, pd()))).join(""), "</div>") : "", "</details>");
   } else html += '<p id="posEmpty" style="color:var(--muted);margin:0">'.concat(esc(t("none")), "</p>");
   a.orders.forEach((o) => {
-    html += '<div class="row num" style="margin-top:8px"><span>'.concat(esc(t("order")), ": ").concat(esc(o.side), " ").concat(o.cfd ? fmt(D(o.qty).div(o.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(o.qty, qd()), " @ ").concat(fmt(o.price, pd()), '</span><span><button class="btn" data-cancel="').concat(esc(String(o.id)), '" type="button">').concat(esc(t("cancel")), "</button></span></div>");
+    html += '<div class="row num" style="margin-top:8px"><span>'.concat(esc(t("order"))).concat(o.type === "stop" ? " (" + esc(t("oStop")) + ")" : "", ": ").concat(esc(o.side), " ").concat(o.cfd ? fmt(D(o.qty).div(o.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(o.qty, qd()), " @ ").concat(fmt(o.price, pd()), '</span><span><button class="btn" data-cancel="').concat(esc(String(o.id)), '" type="button">').concat(esc(t("cancel")), "</button></span></div>");
   });
   box.innerHTML = html;
   wirePositionControls();
@@ -3638,7 +3827,7 @@ function renderJournal() {
   let html = "<thead><tr>" + ["cTime", "cMarket", "cSide", "cQty", "cEntry", "cExit", "cNet", "cR", "cReason"].map((k) => "<th>".concat(esc(t(k)), "</th>")).join("") + '<th class="l">'.concat(esc(t("cNote")), "</th></tr></thead><tbody>");
   a.trades.slice().reverse().forEach((tr) => {
     const net = D(tr.net);
-    html += "<tr><td>".concat(esc(fmtTime(tr.closeTime, true)), "</td><td>").concat(esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange), " ").concat(esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : tr.symbol + "/USDT"), '</td><td class="').concat(tr.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(esc(tr.side), '</td>\n      <td class="num">').concat(tr.lots ? fmt(tr.lots, 2) + " " + esc(ct("lots")) : fmt(tr.qty, 4), '</td><td class="num">').concat(fmt(tr.entry, pd()), '</td><td class="num">').concat(fmt(tr.exit, pd()), '</td>\n      <td class="num ').concat(net.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(net, 2), '</td><td class="num">').concat(tr.r ? fmt(tr.r, 2) : "\u2013", "</td>\n      <td>").concat(esc(t("r" + tr.reason))).concat(tr.uncertain ? '<span class="tag" title="'.concat(esc(t("uncertainTip")), '">').concat(esc(t("uncertain")), "</span>") : "", '</td>\n      <td class="l"><input data-note="').concat(esc(String(tr.id)), '" value="').concat(esc(tr.note || ""), '" placeholder="').concat(esc(t("notePh")), '"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="').concat(esc(String(tr.id)), '" data-lwg="toJournalPractice"></button>').concat(window.LotwiseCard ? '<button type="button" class="btn lw-card-btn" data-card="'.concat(esc(String(tr.id)), '">').concat(esc(LotwiseCard.t("share")), "</button>") : "", "</td></tr>");
+    html += "<tr><td>".concat(esc(fmtTime(tr.closeTime, true)), "</td><td>").concat(esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange), " ").concat(esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : tr.symbol + "/USDT"), '</td><td class="').concat(tr.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(esc(tr.side), '</td>\n      <td class="num">').concat(tr.lots ? fmt(tr.lots, 2) + " " + esc(ct("lots")) : fmt(tr.qty, 4), '</td><td class="num">').concat(fmt(tr.entry, pd()), '</td><td class="num"').concat(tr.exits ? ' title="'.concat(esc(tr.exits.map((x) => fmt(x.qty, 4) + " @ " + fmt(x.price, pd())).join(" \xB7 ")), '"') : "", ">").concat(tr.exits ? "\xD8 " : "").concat(fmt(tr.exit, pd())).concat(tr.exits ? "<br><small>".concat(esc(t("exitsN", { n: tr.exits.length })), "</small>") : "", '</td>\n      <td class="num ').concat(net.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(net, 2), '</td><td class="num">').concat(tr.r ? fmt(tr.r, 2) : "\u2013", "</td>\n      <td>").concat(esc(t("r" + tr.reason))).concat(tr.uncertain ? '<span class="tag" title="'.concat(esc(t("uncertainTip")), '">').concat(esc(t("uncertain")), "</span>") : "", '</td>\n      <td class="l"><input data-note="').concat(esc(String(tr.id)), '" value="').concat(esc(tr.note || ""), '" placeholder="').concat(esc(t("notePh")), '"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="').concat(esc(String(tr.id)), '" data-lwg="toJournalPractice"></button>').concat(window.LotwiseCard ? '<button type="button" class="btn lw-card-btn" data-card="'.concat(esc(String(tr.id)), '">').concat(esc(LotwiseCard.t("share")), "</button>") : "", "</td></tr>");
   });
   $("#jt").innerHTML = html + "</tbody>";
   $("#jt").querySelectorAll("[data-note]").forEach((inp) => inp.addEventListener("change", () => {
@@ -3792,10 +3981,16 @@ document.querySelectorAll(".side button").forEach((b) => b.addEventListener("cli
 document.querySelectorAll("[data-otype]").forEach((b) => b.addEventListener("click", () => {
   otype = b.dataset.otype;
   document.querySelectorAll("[data-otype]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-  $("#limitBox").hidden = otype !== "limit";
-  if (otype === "limit" && !$("#oprice").value && lastPrice) $("#oprice").value = lastPrice;
+  $("#limitBox").hidden = otype === "market";
+  $("#opriceLabel").textContent = t(otype === "stop" ? "stopPrice" : "price");
+  if (otype !== "market" && !$("#oprice").value && lastPrice) $("#oprice").value = lastPrice;
   renderSummary();
 }));
+$("#otrailMode").addEventListener("change", () => {
+  $("#otrailBox").hidden = !$("#otrailMode").value;
+  renderSummary();
+});
+$("#otrail").addEventListener("input", renderSummary);
 ["#oqty", "#olev", "#osl", "#otp", "#oprice"].forEach((id) => $(id).addEventListener("input", renderSummary));
 $("#oplace").addEventListener("click", placeOrder);
 $("#osize").addEventListener("click", sizeByRisk);
@@ -4158,8 +4353,10 @@ else setMode("live");
   const boxO = $("#learnOb");
   const boxD = $("#learnSd");
   if (!boxS || !boxF || !boxO || !boxD) return;
+  const more = { b: $("#learnBrk"), l: $("#learnLiq"), p: $("#learnPd"), i: $("#learnIdm") };
+  const MORE_KEYS = { b: "brk", l: "liq", p: "pd", i: "idm" };
   function loadFlags() {
-    let s = false, f = false, o = false, d = false;
+    let s = true, f = true, o = true, d = false, b = false, l = false, p = false, i = false;
     try {
       const raw = localStorage.getItem("lw_learn_overlay");
       if (raw === "1") {
@@ -4170,13 +4367,20 @@ else setMode("live");
         f = !!j.fvg;
         o = !!j.ob;
         d = !!j.sd;
+        b = !!j.brk;
+        l = !!j.liq;
+        p = !!j.pd;
+        i = !!j.idm;
       }
     } catch (e) {
     }
-    return { s, f, o, d };
+    return { s, f, o, d, b, l, p, i };
   }
   function saveFlags() {
     const j = { struct: !!boxS.checked, fvg: !!boxF.checked, ob: !!boxO.checked, sd: !!boxD.checked };
+    Object.keys(more).forEach((k) => {
+      if (more[k]) j[MORE_KEYS[k]] = !!more[k].checked;
+    });
     try {
       localStorage.setItem("lw_learn_overlay", JSON.stringify(j));
     } catch (e) {
@@ -4187,8 +4391,13 @@ else setMode("live");
     chart.learnFvg = !!boxF.checked;
     chart.learnOb = !!boxO.checked;
     chart.learnSd = !!boxD.checked;
-    chart.learnOn = !!(chart.learnStruct || chart.learnFvg || chart.learnOb || chart.learnSd);
+    chart.learnBrk = !!(more.b && more.b.checked);
+    chart.learnLiq = !!(more.l && more.l.checked);
+    chart.learnPd = !!(more.p && more.p.checked);
+    chart.learnIdm = !!(more.i && more.i.checked);
+    chart.learnOn = !!(chart.learnStruct || chart.learnFvg || chart.learnOb || chart.learnSd || chart.learnBrk || chart.learnLiq || chart.learnPd || chart.learnIdm);
     chart._sdKey = null;
+    chart._lrKey = null;
     chart._learnCache = null;
     chart._learnAsOf = -1;
     chart.draw();
@@ -4199,8 +4408,9 @@ else setMode("live");
     qs = Object.fromEntries(new URLSearchParams(location.search));
   } catch (e) {
   }
-  if (qs.from === "learn" && typeof qs.ov === "string" && /^(none|[sfod]{1,4})$/.test(qs.ov)) {
-    flags = { s: qs.ov.indexOf("s") >= 0, f: qs.ov.indexOf("f") >= 0, o: qs.ov.indexOf("o") >= 0, d: qs.ov.indexOf("d") >= 0 };
+  if (qs.from === "learn" && typeof qs.ov === "string" && /^(none|[sfodblpi]{1,8})$/.test(qs.ov)) {
+    const has = (c) => qs.ov.indexOf(c) >= 0;
+    flags = { s: has("s"), f: has("f"), o: has("o"), d: has("d"), b: has("b"), l: has("l"), p: has("p"), i: has("i") };
   } else if (qs.learn === "1" || qs.learn === "true") {
     flags = { s: true, f: true, o: true };
     try {
@@ -4215,8 +4425,13 @@ else setMode("live");
   boxF.checked = !!flags.f;
   boxO.checked = !!flags.o;
   boxD.checked = !!flags.d;
+  Object.keys(more).forEach((k) => {
+    if (more[k]) more[k].checked = !!flags[k];
+  });
+  const mo = $("#learnMoreOv");
+  if (mo && (flags.b || flags.l || flags.p || flags.i)) mo.open = true;
   applyToChart();
-  [boxS, boxF, boxO, boxD].forEach((b) => b.addEventListener("change", () => {
+  [boxS, boxF, boxO, boxD].concat(Object.values(more).filter(Boolean)).forEach((b) => b.addEventListener("change", () => {
     saveFlags();
     applyToChart();
   }));
@@ -4249,8 +4464,8 @@ else setMode("live");
 <script src="/trade/chart-mobile.js?v=b817b50d"></script>
 <script src="/trade/sd-exercise.js?v=ca518c7f"></script>
 <script src="/trade/sd-overlay.js?v=d36deabb"></script>
-<script src="/trade/chart-read-i18n.js?v=f63c0234"></script>
-<script src="/trade/chart-read-ui.js?v=38f4fb3a"></script>
+<script src="/trade/chart-read-i18n.js?v=6a26ef48"></script>
+<script src="/trade/chart-read-ui.js?v=e88a11f5"></script>
 <script src="../../teacher-core.js?v=8a7bb90a"></script>
 <script src="/trade/task-mode.js?v=160ac5af"></script>
 
@@ -4264,10 +4479,10 @@ else setMode("live");
 <script src="../../help-data.js?v=486477a7"></script>
 <script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
 <script src="../../lotwise-help.js?v=b76e9cbc"></script>
-<script src="/lotwise-guide-i18n.js?v=b5c23528"></script>
-<script src="/lotwise-guide-core.js?v=d5e81e94"></script>
-<script src="/search-data.js?v=4edd37d0"></script>
-<script src="/lotwise-guide.js?v=daac0679"></script>
+<script src="/lotwise-guide-i18n.js?v=8766816d"></script>
+<script src="/lotwise-guide-core.js?v=f5626823"></script>
+<script src="/search-data.js?v=c7a73ee8"></script>
+<script src="/lotwise-guide.js?v=82c4e191"></script>
 <script src="/lotwise-stats.js?v=098f29af" data-gc=""></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>

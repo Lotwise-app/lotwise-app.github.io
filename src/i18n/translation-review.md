@@ -11,6 +11,16 @@ Honest flags for human review before shipping ar / es / ru / pt locales.
 | ar, es, ru, pt | `src/i18n/teacher.json` `tplLabel`, `tplSd*` | Were English on the built pages (the v3.5 fix edited the page, which `inject-locales` overwrites). Now in the JSON files. |
 | all | `scripts/landing-content.mjs` | Search phrases (`kw`) are the common local phrasing; ru uses «бумажная торговля», pt “paper trading” (common loanword in Brazil). Worth a native check for SEO wording. |
 | ar | landing pages | Numbers use Western digits (Intl `ar` default in the build) – same as the rest of the site. |
+## v3.7.0 SMC upgrade
+
+| Language | Key / place | Note |
+|---|---|---|
+| all | `scripts/smc-method-content.mjs` → `/learn/smc/` and `docs/smc_methodik.md` | “How Lotwise detects”: 13 concepts with rule, defaults and convention differences. Technical terms (BOS, CHoCH, FVG, OB, Breaker, EQH/EQL, ATR, OTE, Premium/Discount, Inducement) stay in English as in the course. |
+| all | `scripts/learn-content/stage4.mjs` 4.7b | New Breaker lesson. en / es / ru / pt say “OB ↑ / OB ↓” instead of bullish / bearish; never a recommendation. |
+| all | `scripts/learn-content/lexicon.mjs` | New: Breaker Block, Mitigation; Equal Highs/Lows now names the tolerance (0.1 % or 0.1 × ATR). |
+| all | `src/trade/chart-read-i18n.js` `EXT` | ~75 new keys: layer menu, legend, “Confirmed at candle …”, Why? rows for breaker, sweep, EQH/EQL, inducement, premium/discount. |
+| de | `noSignal` | Owner wording, verbatim: „Lernhilfe – Lesart eines Modells, kein Signal.“ |
+| all | P/D values | “Premium” / “Discount” stay in English in every language (as in the course); the 50 % line and OTE 0.62–0.79 keep Latin digits, also in Arabic. |
 
 ## v3.7.0 Chart reading
 

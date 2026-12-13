@@ -14,21 +14,23 @@
     if (end < 0) return [];
     return candles.slice(0, end + 1);
   }
-  function isSwingHigh(candles, i) {
-    if (!candles || i < 2 || i > candles.length - 3) return false;
+  function isSwingHigh(candles, i, n) {
+    var w = n == null ? 2 : Math.max(1, Math.min(5, Math.floor(n)));
+    if (!candles || i < w || i > candles.length - 1 - w) return false;
     var h = Number(candles[i].h);
     if (!isFinite(h)) return false;
-    for (var k = 1; k <= 2; k++) {
+    for (var k = 1; k <= w; k++) {
       if (!(h > Number(candles[i - k].h))) return false;
       if (!(h > Number(candles[i + k].h))) return false;
     }
     return true;
   }
-  function isSwingLow(candles, i) {
-    if (!candles || i < 2 || i > candles.length - 3) return false;
+  function isSwingLow(candles, i, n) {
+    var w = n == null ? 2 : Math.max(1, Math.min(5, Math.floor(n)));
+    if (!candles || i < w || i > candles.length - 1 - w) return false;
     var l = Number(candles[i].l);
     if (!isFinite(l)) return false;
-    for (var k = 1; k <= 2; k++) {
+    for (var k = 1; k <= w; k++) {
       if (!(l < Number(candles[i - k].l))) return false;
       if (!(l < Number(candles[i + k].l))) return false;
     }
@@ -214,16 +216,7 @@
     return null;
   }
   function isFvgFilled(candles, fvg, asOf) {
-    if (!fvg || !candles) return false;
-    var end = clampAsOf(candles, asOf);
-    var start = fvg.c3 + 1;
-    if (start > end) return false;
-    var top = Number(fvg.top), bottom = Number(fvg.bottom);
-    for (var i = start; i <= end; i++) {
-      var h = Number(candles[i].h), l = Number(candles[i].l);
-      if (isFinite(h) && isFinite(l) && l <= bottom && h >= top) return true;
-    }
-    return false;
+    return fvgFillIndex(candles, fvg, asOf) != null;
   }
   function findOpenFvgs(candles, asOf, maxOpen) {
     var end = clampAsOf(candles, asOf);
@@ -531,9 +524,9 @@
   function fvgFillIndex(candles, fvg, asOf) {
     if (!fvg || !candles) return null;
     var end = clampAsOf(candles, asOf);
+    var bull = fvg.kind ? fvg.kind === "bull" : fvg.dir === "up";
     for (var i = fvg.c3 + 1; i <= end; i++) {
-      var h = Number(candles[i].h), l = Number(candles[i].l);
-      if (l <= Number(fvg.bottom) && h >= Number(fvg.top)) return i;
+      if (bull ? Number(candles[i].l) <= Number(fvg.bottom) : Number(candles[i].h) >= Number(fvg.top)) return i;
     }
     return null;
   }

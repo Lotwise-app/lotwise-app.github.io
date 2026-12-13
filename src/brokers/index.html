@@ -85,6 +85,7 @@ footer a{color:var(--ink)}
   <h1 data-i18n="title">Brokers &amp; exchanges</h1>
   <p class="lead" data-i18n="lead">Which providers work in Lotwise, and how well – straight from our automated tests. Crypto exchanges are connected live. CFD and forex brokers are profiles with neutral reference prices.</p>
   <p class="notice" id="notAffiliated" data-i18n="noteText">Lotwise is not affiliated with any broker or exchange. No real orders, no account access, no API keys – everything stays in your browser.</p>
+  <p class="notice" id="noAffLinks" data-i18n="noAffText">No advertising or affiliate links: every link on this page goes to an official source (fee pages, help articles, regulators) without partner or tracking codes. Lotwise earns nothing from any broker or exchange.</p>
   <div data-lw-terms="spread,commission,lot,margin,swap"></div>
   <p class="cta"><a href="../calculator/#cfd" data-i18n="ctaCalc">Open the CFD calculator →</a><a href="../trade/?from=calc&amp;ex=icmarkets&amp;sym=EURUSD" data-i18n="ctaTrade">Practise CFDs with virtual money →</a></p>
 
@@ -144,6 +145,7 @@ const T = {
     title: "Brokers & exchanges",
     lead: "Which providers work in Lotwise, and how well – straight from our automated tests. Crypto exchanges are connected live. CFD and forex brokers are profiles with neutral reference prices.",
     noteText: "Lotwise is not affiliated with any broker or exchange. No real orders, no account access, no API keys – everything stays in your browser.",
+    noAffText: "No advertising or affiliate links: every link on this page goes to an official source (fee pages, help articles, regulators) without partner or tracking codes. Lotwise earns nothing from any broker or exchange.",
     tableTitle: "Compatibility",
     tableLead: "Every cell comes from an automated test, not from a promise. ✅ works · ⚠️ works with limits (reason below) · ❌ not available · — not needed.",
     tested: "Browser tests with recorded data: {d}. Live check of the data sources: {l}.",
@@ -189,6 +191,7 @@ const T = {
     title: "Broker & Börsen",
     lead: "Welche Anbieter in Lotwise funktionieren und wie gut – direkt aus unseren automatischen Tests. Krypto-Börsen sind live angebunden. CFD- und Forex-Broker sind Profile mit neutralen Referenzkursen.",
     noteText: "Lotwise ist mit keinem Broker und keiner Börse verbunden. Keine echten Orders, kein Kontozugriff, keine API-Schlüssel – alles bleibt in deinem Browser.",
+    noAffText: "Keine Werbe- oder Affiliate-Links: Jeder Link auf dieser Seite führt zu einer offiziellen Quelle (Gebührenseiten, Hilfe-Artikel, Aufsicht) ohne Partner- oder Tracking-Code. Lotwise verdient an keinem Broker und keiner Börse.",
     tableTitle: "Kompatibilität",
     tableLead: "Jede Zelle stammt aus einem automatischen Test, nicht aus einem Versprechen. ✅ funktioniert · ⚠️ mit Einschränkungen (Grund unten) · ❌ nicht verfügbar · — nicht nötig.",
     tested: "Browser-Tests mit aufgezeichneten Daten: {d}. Live-Check der Datenquellen: {l}.",
@@ -234,6 +237,7 @@ const T = {
     title: "Aracı kurumlar ve borsalar",
     lead: "Lotwise'da hangi sağlayıcıların ne kadar iyi çalıştığı – doğrudan otomatik testlerimizden. Kripto borsaları canlı bağlı. CFD ve forex aracı kurumları, tarafsız referans fiyatlı profillerdir.",
     noteText: "Lotwise hiçbir aracı kurum veya borsa ile bağlantılı değildir. Gerçek emir yok, hesap erişimi yok, API anahtarı yok – her şey tarayıcında kalır.",
+    noAffText: "Reklam veya ortaklık (affiliate) bağlantısı yok: Bu sayfadaki her bağlantı ortaklık ya da izleme kodu olmadan resmî bir kaynağa (ücret sayfaları, yardım makaleleri, düzenleyiciler) gider. Lotwise hiçbir aracı kurumdan veya borsadan para kazanmaz.",
     tableTitle: "Uyumluluk",
     tableLead: "Her hücre bir vaatten değil, otomatik bir testten gelir. ✅ çalışıyor · ⚠️ sınırlı (sebep aşağıda) · ❌ mevcut değil · — gerekli değil.",
     tested: "Kayıtlı verilerle tarayıcı testleri: {d}. Veri kaynaklarının canlı kontrolü: {l}.",
@@ -279,6 +283,7 @@ const T = {
     title: "الوسطاء والمنصات",
     lead: "أي المزوّدين يعملون في Lotwise ومدى جودتهم – مباشرة من اختباراتنا الآلية. منصات العملات الرقمية متصلة مباشرة. وسطاء العقود مقابل الفروقات والفوركس هم ملفات تعريف بأسعار مرجعية محايدة.",
     noteText: "Lotwise غير تابع لأي وسيط أو منصة. لا أوامر حقيقية، ولا وصول إلى الحسابات، ولا مفاتيح API – كل شيء يبقى في متصفحك.",
+    noAffText: "لا روابط إعلانية أو روابط تسويق بالعمولة: كل رابط في هذه الصفحة يقود إلى مصدر رسمي (صفحات الرسوم، مقالات المساعدة، الجهات الرقابية) دون رموز شراكة أو تتبّع. لا يكسب Lotwise شيئًا من أي وسيط أو منصة.",
     tableTitle: "التوافق",
     tableLead: "كل خانة تأتي من اختبار آلي، لا من وعد. ✅ يعمل · ⚠️ يعمل مع قيود (السبب أدناه) · ❌ غير متاح · — غير مطلوب.",
     tested: "اختبارات المتصفح ببيانات مسجّلة: {d}. الفحص المباشر لمصادر البيانات: {l}.",
@@ -324,6 +329,7 @@ const T = {
     title: "Brókers y exchanges",
     lead: "Qué proveedores funcionan en Lotwise y cómo de bien – directamente de nuestras pruebas automáticas. Los exchanges cripto están conectados en vivo. Los brókers de CFD y forex son perfiles con precios de referencia neutrales.",
     noteText: "Lotwise no está afiliado a ningún bróker ni exchange. Sin órdenes reales, sin acceso a cuentas, sin claves API – todo se queda en tu navegador.",
+    noAffText: "Sin enlaces publicitarios ni de afiliados: cada enlace de esta página lleva a una fuente oficial (páginas de comisiones, artículos de ayuda, reguladores) sin códigos de socio ni de seguimiento. Lotwise no gana nada de ningún bróker ni exchange.",
     tableTitle: "Compatibilidad",
     tableLead: "Cada celda viene de una prueba automática, no de una promesa. ✅ funciona · ⚠️ con límites (motivo abajo) · ❌ no disponible · — no hace falta.",
     tested: "Pruebas de navegador con datos grabados: {d}. Prueba en vivo de las fuentes de datos: {l}.",
@@ -369,6 +375,7 @@ const T = {
     title: "Брокеры и биржи",
     lead: "Какие провайдеры работают в Lotwise и насколько хорошо – прямо из наших автоматических тестов. Криптобиржи подключены вживую. CFD- и форекс-брокеры – это профили с нейтральными референсными ценами.",
     noteText: "Lotwise не связан ни с одним брокером или биржей. Никаких реальных ордеров, никакого доступа к счетам, никаких API-ключей – всё остаётся в твоём браузере.",
+    noAffText: "Никаких рекламных или партнёрских ссылок: каждая ссылка на этой странице ведёт на официальный источник (страницы комиссий, справка, регуляторы) без партнёрских и отслеживающих кодов. Lotwise ничего не получает от брокеров и бирж.",
     tableTitle: "Совместимость",
     tableLead: "Каждая ячейка – результат автоматического теста, а не обещание. ✅ работает · ⚠️ с ограничениями (причина ниже) · ❌ недоступно · — не нужно.",
     tested: "Браузерные тесты на записанных данных: {d}. Живая проверка источников данных: {l}.",
@@ -414,6 +421,7 @@ const T = {
     title: "Brokers e exchanges",
     lead: "Quais provedores funcionam no Lotwise e quão bem – direto dos nossos testes automáticos. As exchanges de cripto estão conectadas ao vivo. Brokers de CFD e forex são perfis com preços de referência neutros.",
     noteText: "O Lotwise não é afiliado a nenhum broker ou exchange. Sem ordens reais, sem acesso a contas, sem chaves de API – tudo fica no seu navegador.",
+    noAffText: "Sem links de publicidade ou afiliados: cada link desta página leva a uma fonte oficial (páginas de taxas, artigos de ajuda, reguladores) sem códigos de parceiro ou rastreamento. O Lotwise não ganha nada de nenhum broker ou exchange.",
     tableTitle: "Compatibilidade",
     tableLead: "Cada célula vem de um teste automático, não de uma promessa. ✅ funciona · ⚠️ com limites (motivo abaixo) · ❌ não disponível · — não necessário.",
     tested: "Testes de navegador com dados gravados: {d}. Teste ao vivo das fontes de dados: {l}.",

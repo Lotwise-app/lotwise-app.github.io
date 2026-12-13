@@ -2,6 +2,14 @@
 (function(root) {
   "use strict";
   var LM = root.LearnMath || (typeof require === "function" ? require("./learn-math.js") : null);
+  var SMC = root.LotwiseSMC || (typeof require === "function" ? (function() {
+    try {
+      return require("./smc.js");
+    } catch (e) {
+      return null;
+    }
+  })() : null);
+  var PINK = "#F472B6";
   var GREEN = "#22C55E", RED = "#EF4444", GRAY = "#94A3B8", DOJI = "#CBD5E1";
   var AMBER = "#F59E0B", VIOLET = "#A78BFA", BLUE = "#3B82F6", ORANGE = "#F97316";
   var W = 280, H = 140;
@@ -114,6 +122,35 @@
       K(106.9, 107.3, 105.6, 105.9),
       K(105.9, 106.2, 103.8, 105),
       K(105, 107.5, 104.8, 107.2)
+    ],
+    // 4.7b Breaker (stored as the short case, the long figure is its mirror – see below): swing high #3, OB #12 (last red candle before the displacement #13 that breaks #3), OB touched #19,
+    // close below the OB #20 (invalid), CHoCH down #21 → breaker; retest of the breaker #23–#24
+    brkShort: [
+      K(100, 100.3, 99.9, 100),
+      K(100, 101.1, 99.9, 100.8),
+      K(100.8, 101.8, 100.7, 101.5),
+      K(101.5, 102.8, 101.4, 102.5),
+      K(102.5, 102.6, 101.5, 101.8),
+      K(101.8, 101.9, 100.7, 101),
+      K(101, 101.1, 99.9, 100.2),
+      K(100.2, 100.3, 99.2, 99.5),
+      K(99.5, 99.6, 98.5, 98.8),
+      K(98.8, 99.8, 98.7, 99.5),
+      K(99.5, 100.5, 99.4, 100.2),
+      K(100.2, 101.2, 100.1, 100.9),
+      K(100.9, 101, 99.7, 100),
+      K(100, 104.3, 99.9, 104),
+      K(104, 104.9, 103.9, 104.6),
+      K(104.6, 105.3, 104.5, 105),
+      K(105, 105.1, 104, 104.3),
+      K(104.3, 104.4, 103.1, 103.4),
+      K(103.4, 103.5, 102.1, 102.4),
+      K(102.4, 102.5, 100.7, 101),
+      K(101, 101.1, 98.7, 99),
+      K(99, 99.1, 97.7, 98),
+      K(98, 98.9, 97.9, 98.6),
+      K(98.6, 99.7, 98.5, 99.4),
+      K(99.4, 100.6, 99.3, 100.3)
     ],
     // 2.1 single candle
     candle: [K(101, 106, 99, 104.5)],
@@ -322,6 +359,7 @@
       return K(r(P - c.o), r(P - c.l), r(P - c.h), r(P - c.c));
     });
   }
+  DATA.brk = mirror(DATA.brkShort);
   function candles(name, side) {
     var base = DATA[name];
     if (!base) return null;
@@ -342,6 +380,19 @@
     out.patterns = LM.candlePatternsAt(cs, last);
     if (isSd5(name)) sd5Analyze(out, name);
     else if (/^sd/.test(name) || name === "levels") sdAnalyze(out, name, side);
+    if (name === "brk" && SMC) {
+      var eng = SMC.run(cs), snap = eng.snapshot(last);
+      out.smcOb = snap.filter(function(e) {
+        return e.kind === "OB";
+      })[0] || null;
+      out.smcBrk = snap.filter(function(e) {
+        return e.kind === "BRK";
+      })[0] || null;
+      out.smcBreak = out.smcBrk ? snap.filter(function(e) {
+        return e.id === out.smcBrk.breakId;
+      })[0] || null : null;
+      out.smcRetest = out.smcBrk && out.smcBrk.mitigatedAt != null ? out.smcBrk.mitigatedAt : null;
+    }
     if (name === "noBos") {
       var sw = out.swings.filter(function(s) {
         return s.type === (side === "short" ? "low" : "high");
@@ -823,6 +874,30 @@
           var c = cs[s.i];
           over += '<circle cx="' + sc.x(s.i) + '" cy="' + sc.y(s.dir === "up" ? c.l : c.h) + '" r="5" fill="none" stroke="#FCA5A5"/>';
           over += text(sc.x(s.i) + 10, s.dir === "up" ? y + 13 : y - 5, "Sweep", "#FCA5A5", 10);
+        });
+      }
+      if (name === "brk" && an.smcOb) {
+        var O = an.smcOb, Bk = an.smcBrk, upO = O.dir === "up";
+        var xo1 = sc.x(O.invalidAt != null ? O.invalidAt : last) + sc.w / 2;
+        under += box(sc.x(O.i) - sc.w / 2 - 2, xo1, sc.y(O.top), sc.y(O.bottom), "rgba(59,130,246,.16)", BLUE);
+        over += text(sc.x(O.i) - sc.w / 2 - 2, upO ? sc.y(O.bottom) + 11 : sc.y(O.top) - 4, "OB " + (upO ? "\u2191" : "\u2193"), "#93C5FD", 10);
+        if (O.invalidAt != null) over += '<circle cx="' + sc.x(O.invalidAt) + '" cy="' + sc.y(cs[O.invalidAt].c) + '" r="4" fill="none" stroke="#93C5FD"/>';
+        if (Bk) {
+          under += box(sc.x(Bk.confirmedAt) - sc.w / 2, sc.right - 4, sc.y(Bk.top), sc.y(Bk.bottom), "rgba(244,114,182,.22)", PINK);
+          over += text(sc.right - 6, Bk.dir === "down" ? sc.y(Bk.bottom) + 11 : sc.y(Bk.top) - 4, "BRK " + (Bk.dir === "up" ? "\u2191" : "\u2193"), "#F9A8D4", 10, "end");
+          if (an.smcRetest != null) over += '<circle cx="' + sc.x(an.smcRetest) + '" cy="' + sc.y(Bk.dir === "down" ? cs[an.smcRetest].h : cs[an.smcRetest].l) + '" r="5" fill="none" stroke="' + PINK + '"/>';
+        }
+        if (an.smcBreak) {
+          var E = an.smcBreak, yb = sc.y(E.level), colB = E.kind === "BOS" ? AMBER : VIOLET;
+          over += hline(sc.x(E.swingI), sc.x(E.i) + sc.w, yb, colB, true);
+          over += text((sc.x(E.swingI) + sc.x(E.i)) / 2, E.dir === "up" ? yb - 4 : yb + 11, E.kind, colB, 10, "middle");
+        }
+        an.breaks.filter(function(e) {
+          return !an.smcBreak || e.i !== an.smcBreak.i;
+        }).forEach(function(e) {
+          var yy = sc.y(e.level);
+          over += hline(sc.x(e.swingI), sc.x(e.i) + sc.w, yy, AMBER, true);
+          over += text((sc.x(e.swingI) + sc.x(e.i)) / 2, e.dir === "up" ? yy - 4 : yy + 11, e.type, AMBER, 10, "middle");
         });
       }
       if (name === "noBos" && an.wickOnly) {

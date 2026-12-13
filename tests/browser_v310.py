@@ -86,6 +86,8 @@ def make_hl(fallback):
             CALLS["hlxyz"] += 1
             r = body["req"]; ms = IV_MS[r["interval"]]
             end = min(int(r["endTime"]), NOW_MS); s = int(r["startTime"]); s = s - s % ms
+            if s > end:  # page clock days after the fixed mock market end: serve the last candles that exist (test data must not age)
+                s = end - (int(r["endTime"]) - int(r["startTime"])); s = s - s % ms
             ts = [t for t in range(s, end + 1, ms)][-5000:]
             data = [{"t": t, "T": t + ms - 1, "o": fmt(coin, o), "h": fmt(coin, h), "l": fmt(coin, l), "c": fmt(coin, c), "v": "3", "i": r["interval"], "s": coin}
                     for t, o, h, l, c in (ref_candle(coin, t, ms) for t in ts)]

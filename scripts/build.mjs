@@ -20,6 +20,7 @@ import { applyCsp } from "./csp.mjs";
 import { withOrigin, GOATCOUNTER, HOST as SITE_HOST } from "./site-config.mjs";
 import { generateKnowledge, knowledgePages } from "./gen-knowledge.mjs";
 import { generateLanding, landingPages } from "./gen-landing.mjs";
+import { generateSmcMethod, smcMethodPages } from "./gen-smc-method.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -163,6 +164,7 @@ if (!fs.existsSync(SRC)) {
 generateTrustPages();
 const knowledgeModel = await generateKnowledge();
 generateLanding();
+generateSmcMethod();
 writeSearchData(knowledgeModel);
 
 const files = walk(SRC);
@@ -217,7 +219,7 @@ for (const spec of PAGE_SPECS) {
 }
 
 // Knowledge pages render every language directly from the content modules (no T dictionary to localize).
-for (const pg of knowledgePages(knowledgeModel).concat(landingPages())) {
+for (const pg of knowledgePages(knowledgeModel).concat(landingPages()).concat(smcMethodPages())) {
   for (const lang of LOCALES) {
     let html = pg.render(lang).replace(/<script>([\s\S]*?)<\/script>/g, (_m, code) => "<script>\n" + lower(code) + "</script>");
     html = applyCsp(bustLocalScripts(html));

@@ -3,7 +3,7 @@
 <html lang="tr" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-h5ZP1w5DMxoPvujyjaMen7I+nkVG6+SjrL3yRxTsrgE=' 'sha256-+Blt9anHsQk4yf1s3wWDug7DlNRYS0x0Y+icw39JAAs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-LnV5QK+F0rxxoW5ZRDhC7zUpiNLhzODikMk4TVU5Dmw=' 'sha256-+Blt9anHsQk4yf1s3wWDug7DlNRYS0x0Y+icw39JAAs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -203,6 +203,7 @@ footer a{color:var(--ink)}
           <label class="f"><span data-i18n="stop">Zarar durdur</span><input id="stop" inputmode="decimal"></label>
           <label class="f"><span data-i18n="tp">Kâr al</span><input id="tp" inputmode="decimal"></label>
           <label class="f"><span data-i18n="exit">Çıkış</span><input id="exit" inputmode="decimal"></label>
+          <label class="f span2"><span data-i18n="exitsLbl">Kısmi çıkışlar</span><input id="exits" inputmode="text" autocomplete="off" data-i18n-ph="exitsPh"></label>
           <label class="f"><span data-i18n="qty">Miktar</span><input id="qty" inputmode="decimal"></label>
           <label class="f"><span data-i18n="lev">Kaldıraç</span><input id="lev" inputmode="decimal" value="10"></label>
           <label class="f"><span data-i18n="feeIn">Giriş komisyonu (%)</span><input id="feeIn" inputmode="decimal" value="0.05"></label>
@@ -240,9 +241,9 @@ footer a{color:var(--ink)}
     <div class="tools" style="margin-bottom:12px">
       <button class="btn" type="button" id="exportJson" data-i18n="exportJson">JSON dışa aktar</button>
       <button class="btn" type="button" id="exportCsv" data-i18n="exportCsv">CSV dışa aktar</button>
-      <button class="btn" type="button" id="importBtn" data-i18n="importJson">JSON içe aktar</button>
+      <button class="btn" type="button" id="importBtn" data-i18n="importAny">JSON / CSV içe aktar</button>
       <button class="btn danger" type="button" id="wipeBtn" data-i18n="wipe">Tümünü sil</button>
-      <input id="importFile" type="file" accept="application/json,.json" hidden>
+      <input id="importFile" type="file" accept="application/json,.json,text/csv,.csv" hidden>
     </div>
     <div class="lwg-filter" id="lwgFilterList"></div>
     <div class="list" id="tradeList"></div>
@@ -314,14 +315,14 @@ footer a{color:var(--ink)}
 </footer>
 
 <script src="../../engine.js?v=c8d100cb"></script>
-<script src="../../paper.js?v=4fec24a9"></script>
+<script src="../../paper.js?v=808fa32f"></script>
 <script src="../../trade-card.js?v=6d5979ad"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
-<script src="../../journal.js?v=74df2552"></script>
+<script src="../../journal.js?v=1c1e8947"></script>
 <script src="../../journal-dash.js?v=2ebed4f2"></script>
-<script src="/lotwise-guide-i18n.js?v=b5c23528"></script>
-<script src="/lotwise-guide-core.js?v=d5e81e94"></script>
-<script src="/search-data.js?v=4edd37d0"></script>
+<script src="/lotwise-guide-i18n.js?v=8766816d"></script>
+<script src="/lotwise-guide-core.js?v=f5626823"></script>
+<script src="/search-data.js?v=c7a73ee8"></script>
 <script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script>
 {
@@ -452,6 +453,9 @@ footer a{color:var(--ink)}
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       el.textContent = t(el.dataset.i18n);
     });
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+      el.setAttribute("placeholder", t(el.dataset.i18nPh));
+    });
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
       const k = el.getAttribute("data-i18n-aria");
       if (k && t(k)) el.setAttribute("aria-label", t(k));
@@ -466,6 +470,15 @@ footer a{color:var(--ink)}
     renderStats2();
     renderReview2();
     updateBackupBanner2();
+  }, parseExits2 = function(txt) {
+    if (!txt) return null;
+    return txt.split(/[;\n]+/).map((x) => x.trim()).filter(Boolean).map((x) => {
+      const m = x.replace(/,/g, ".").split("@");
+      if (m.length !== 2) throw new Error("EXITS");
+      return { qty: m[0].trim(), price: m[1].trim() };
+    });
+  }, exitsText2 = function(list) {
+    return (list || []).map((x) => x.qty + "@" + x.price).join("; ");
   }, collectForm2 = function() {
     const checklist = {};
     document.querySelectorAll("[data-chk]").forEach((c) => {
@@ -505,7 +518,8 @@ footer a{color:var(--ink)}
       tags,
       note: $("#note").value.trim().slice(0, 2e3),
       screenshot: v2("#screenshot"),
-      closedAt: v2("#exit") ? (/* @__PURE__ */ new Date()).toISOString() : null
+      closedAt: v2("#exit") || v2("#exits") ? (/* @__PURE__ */ new Date()).toISOString() : null,
+      exits: parseExits2(v2("#exits"))
     };
   }, renderMetrics2 = function() {
     const box = $("#metricsBody");
@@ -725,6 +739,7 @@ footer a{color:var(--ink)}
     put("#stop", d.stop);
     put("#tp", d.tp);
     put("#exit", d.exit);
+    if (Array.isArray(d.exits) && d.exits.length) put("#exits", exitsText2(d.exits.slice(0, 20)));
     put("#qty", d.qty);
     put("#lev", d.lev);
     put("#feeIn", d.feeIn);
@@ -754,6 +769,13 @@ footer a{color:var(--ink)}
     }
     try {
       const f = collectForm2();
+      if (f.exits) {
+        try {
+          f.exit = Journal.avgExit(f.exits, f.qty);
+        } catch (e2) {
+          throw Object.assign(new Error("EXITS"), { exits: true });
+        }
+      } else delete f.exits;
       const m = Journal.computeMetrics(f);
       const trade = Object.assign({}, f, {
         id: editingId || ++store.seq,
@@ -784,7 +806,7 @@ footer a{color:var(--ink)}
       clearTimeout(saveMsgTimer);
       msg.hidden = false;
       msg.className = "err";
-      msg.textContent = t("invalid");
+      msg.textContent = e && (e.exits || e.message === "EXITS") ? t("exitsBad") : t("invalid");
     }
   }, restoreEquityField2 = function() {
     try {
@@ -799,7 +821,7 @@ footer a{color:var(--ink)}
     } catch (e) {
     }
   }, resetForm2 = function(clearMsg) {
-    ["#exchange", "#exchangeOther", "#market", "#entry", "#stop", "#tp", "#exit", "#qty", "#screenshot", "#note"].forEach((id) => {
+    ["#exchange", "#exchangeOther", "#market", "#entry", "#stop", "#tp", "#exit", "#exits", "#qty", "#screenshot", "#note"].forEach((id) => {
       $(id).value = "";
     });
     $("#exchangeOther").hidden = true;
@@ -854,6 +876,7 @@ footer a{color:var(--ink)}
     $("#stop").value = tr.stop || "";
     $("#tp").value = tr.tp || "";
     $("#exit").value = tr.exit || "";
+    $("#exits").value = exitsText2(tr.exits);
     $("#qty").value = tr.qty || "";
     $("#lev").value = tr.lev || "";
     $("#feeIn").value = tr.feeIn || "";
@@ -893,7 +916,7 @@ footer a{color:var(--ink)}
       const replayA = rp ? '<a class="btn" data-lwg-replay="'.concat(esc(String(tr.id)), '" href="../trade/?').concat(esc(G.qs(Object.assign({ from: "journal" }, rp))), '">').concat(esc(lwgT("viewReplay")), "</a>") : "";
       const learn = [G.SETUP_CHAPTER[tr.setup]].concat((tr.ruleBreaks || []).map((id) => G.BREAK_CHAPTER[id])).filter((id, i, arr) => id && arr.indexOf(id) === i).map(learnLink2).join(" ");
       const srcTag = G.sourceOf(tr) === "practice" ? ' <span class="lwg-tag">'.concat(esc(lwgT("srcPractice")), "</span>") : "";
-      return '<article class="item" data-id="'.concat(esc(String(tr.id)), '">\n      <h3>').concat(esc(tr.side), " ").concat(esc(tr.market || "?"), " \xB7 ").concat(esc(tr.exchange || "")).concat(srcTag, '</h3>\n      <div class="meta">').concat(esc((tr.openedAt || "").slice(0, 16).replace("T", " ")), " \xB7 ").concat(esc(setupLabel2(tr.setup)), '\n      \xB7 <span class="num" style="').concat(cls, '">').concat(esc(res)).concat(tr.resultR != null ? " \xB7 " + esc(fmt2(tr.resultR, 2)) + " R" : "", "</span></div>\n      ").concat(learn ? '<div class="lwg-learns">'.concat(learn, "</div>") : "", '\n      <div class="actions"><button class="btn" data-edit="').concat(esc(String(tr.id)), '" type="button">').concat(esc(t("edit")), "</button>\n      ").concat(replayA, "\n      ").concat(window.LotwiseCard && tr.entry ? '<button class="btn lw-card-btn" data-card="'.concat(esc(String(tr.id)), '" type="button">').concat(esc(LotwiseCard.t("share")), "</button>") : "", '\n      <button class="btn danger" data-del="').concat(esc(String(tr.id)), '" type="button">').concat(esc(t("del")), "</button></div></article>");
+      return '<article class="item" data-id="'.concat(esc(String(tr.id)), '">\n      <h3>').concat(esc(tr.side), " ").concat(esc(tr.market || "?"), " \xB7 ").concat(esc(tr.exchange || "")).concat(srcTag, '</h3>\n      <div class="meta">').concat(esc((tr.openedAt || "").slice(0, 16).replace("T", " ")), " \xB7 ").concat(esc(setupLabel2(tr.setup)), '\n      \xB7 <span class="num" style="').concat(cls, '">').concat(esc(res)).concat(tr.resultR != null ? " \xB7 " + esc(fmt2(tr.resultR, 2)) + " R" : "", "</span>").concat(tr.exits && tr.exits.length ? ' \xB7 <span class="num" title="'.concat(esc(exitsText2(tr.exits)), '">\xD8 ').concat(esc(fmt2(tr.exit, 2)), " (").concat(esc(String(tr.exits.length)), "\xD7)</span>") : "", "</div>\n      ").concat(learn ? '<div class="lwg-learns">'.concat(learn, "</div>") : "", '\n      <div class="actions"><button class="btn" data-edit="').concat(esc(String(tr.id)), '" type="button">').concat(esc(t("edit")), "</button>\n      ").concat(replayA, "\n      ").concat(window.LotwiseCard && tr.entry ? '<button class="btn lw-card-btn" data-card="'.concat(esc(String(tr.id)), '" type="button">').concat(esc(LotwiseCard.t("share")), "</button>") : "", '\n      <button class="btn danger" data-del="').concat(esc(String(tr.id)), '" type="button">').concat(esc(t("del")), "</button></div></article>");
     }).join("");
     box.querySelectorAll("[data-edit]").forEach((b) => b.onclick = () => loadTrade2(store.trades.filter((x) => String(x.id) === b.dataset.edit)[0]));
     box.querySelectorAll("[data-card]").forEach((b) => b.onclick = () => {
@@ -1052,7 +1075,7 @@ footer a{color:var(--ink)}
       msg.textContent = t("backupOk");
     }
   };
-  var fmt = fmt2, v = v2, fxSub = fxSub2, setupLabel = setupLabel2, fillSetupSelect = fillSetupSelect2, fillStatic = fillStatic2, renderCustomSetupSettings = renderCustomSetupSettings2, setupLearnHref = setupLearnHref2, syncSetupLearn = syncSetupLearn2, onSetupChange = onSetupChange2, applyLang = applyLang2, collectForm = collectForm2, renderMetrics = renderMetrics2, persist = persist2, chapterTitle = chapterTitle2, learnLink = learnLink2, signR = signR2, leaveSample = leaveSample2, removeSampleData = removeSampleData2, loadSampleData = loadSampleData2, renderSampleBanner = renderSampleBanner2, emptyBox = emptyBox2, wireEmpty = wireEmpty2, shown = shown2, renderFilters = renderFilters2, renderInsights = renderInsights2, renderReview = renderReview2, applyDraft = applyDraft2, showSaveOk = showSaveOk2, saveTrade = saveTrade2, restoreEquityField = restoreEquityField2, persistEquityField = persistEquityField2, resetForm = resetForm2, loadTrade = loadTrade2, renderList = renderList2, jdT = jdT2, drawEquity = drawEquity2, tableHTML = tableHTML2, rbLabel = rbLabel2, signedR = signedR2, clsOf = clsOf2, renderDashboard = renderDashboard2, renderStats = renderStats2, updateBackupBanner = updateBackupBanner2, download = download2;
+  var fmt = fmt2, v = v2, fxSub = fxSub2, setupLabel = setupLabel2, fillSetupSelect = fillSetupSelect2, fillStatic = fillStatic2, renderCustomSetupSettings = renderCustomSetupSettings2, setupLearnHref = setupLearnHref2, syncSetupLearn = syncSetupLearn2, onSetupChange = onSetupChange2, applyLang = applyLang2, parseExits = parseExits2, exitsText = exitsText2, collectForm = collectForm2, renderMetrics = renderMetrics2, persist = persist2, chapterTitle = chapterTitle2, learnLink = learnLink2, signR = signR2, leaveSample = leaveSample2, removeSampleData = removeSampleData2, loadSampleData = loadSampleData2, renderSampleBanner = renderSampleBanner2, emptyBox = emptyBox2, wireEmpty = wireEmpty2, shown = shown2, renderFilters = renderFilters2, renderInsights = renderInsights2, renderReview = renderReview2, applyDraft = applyDraft2, showSaveOk = showSaveOk2, saveTrade = saveTrade2, restoreEquityField = restoreEquityField2, persistEquityField = persistEquityField2, resetForm = resetForm2, loadTrade = loadTrade2, renderList = renderList2, jdT = jdT2, drawEquity = drawEquity2, tableHTML = tableHTML2, rbLabel = rbLabel2, signedR = signedR2, clsOf = clsOf2, renderDashboard = renderDashboard2, renderStats = renderStats2, updateBackupBanner = updateBackupBanner2, download = download2;
   const T = {
     en: {
       navNews: "News",
@@ -1082,6 +1105,11 @@ footer a{color:var(--ink)}
       stop: "Stop-loss",
       tp: "Take-profit",
       exit: "Exit",
+      exitsLbl: "Partial exits",
+      exitsPh: "quantity@price; \u2026  e.g. 0.5@110; 1.5@105 \u2013 the exit is then the average",
+      importAny: "Import JSON / CSV",
+      csvAdded: "{n} trades added from the CSV file ({s} rows skipped). Nothing was replaced.",
+      exitsBad: "The partial exits must add up to the quantity (format: quantity@price; \u2026).",
       qty: "Quantity",
       lev: "Leverage",
       feeIn: "Entry fee (%)",
@@ -1222,6 +1250,11 @@ footer a{color:var(--ink)}
       stop: "Stop-Loss",
       tp: "Take-Profit",
       exit: "Ausstieg",
+      exitsLbl: "Teilausstiege",
+      exitsPh: "Menge@Preis; \u2026  z. B. 0.5@110; 1.5@105 \u2013 der Ausstieg ist dann der Durchschnitt",
+      importAny: "JSON / CSV importieren",
+      csvAdded: "{n} Trades aus der CSV-Datei hinzugef\xFCgt ({s} Zeilen \xFCbersprungen). Nichts wurde ersetzt.",
+      exitsBad: "Die Teilausstiege m\xFCssen zusammen die Menge ergeben (Format: Menge@Preis; \u2026).",
       qty: "Menge",
       lev: "Hebel",
       feeIn: "Geb\xFChr Entry (%)",
@@ -1362,6 +1395,11 @@ footer a{color:var(--ink)}
       stop: "Zarar durdur",
       tp: "K\xE2r al",
       exit: "\xC7\u0131k\u0131\u015F",
+      exitsLbl: "K\u0131smi \xE7\u0131k\u0131\u015Flar",
+      exitsPh: "miktar@fiyat; \u2026  \xF6rn. 0.5@110; 1.5@105 \u2013 \xE7\u0131k\u0131\u015F bu durumda ortalamad\u0131r",
+      importAny: "JSON / CSV i\xE7e aktar",
+      csvAdded: "CSV dosyas\u0131ndan {n} i\u015Flem eklendi ({s} sat\u0131r atland\u0131). Hi\xE7bir \u015Fey de\u011Fi\u015Ftirilmedi.",
+      exitsBad: "K\u0131smi \xE7\u0131k\u0131\u015Flar\u0131n toplam\u0131 miktara e\u015Fit olmal\u0131 (bi\xE7im: miktar@fiyat; \u2026).",
       qty: "Miktar",
       lev: "Kald\u0131ra\xE7",
       feeIn: "Giri\u015F komisyonu (%)",
@@ -1502,6 +1540,11 @@ footer a{color:var(--ink)}
       stop: "\u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629",
       tp: "\u062C\u0646\u064A \u0627\u0644\u0623\u0631\u0628\u0627\u062D",
       exit: "\u0627\u0644\u062E\u0631\u0648\u062C",
+      exitsLbl: "Partial exits",
+      exitsPh: "quantity@price; \u2026  e.g. 0.5@110; 1.5@105 \u2013 the exit is then the average",
+      importAny: "Import JSON / CSV",
+      csvAdded: "{n} trades added from the CSV file ({s} rows skipped). Nothing was replaced.",
+      exitsBad: "The partial exits must add up to the quantity (format: quantity@price; \u2026).",
       qty: "\u0627\u0644\u0643\u0645\u064A\u0629",
       lev: "\u0627\u0644\u0631\u0627\u0641\u0639\u0629 \u0627\u0644\u0645\u0627\u0644\u064A\u0629",
       feeIn: "\u0631\u0633\u0648\u0645 \u0627\u0644\u062F\u062E\u0648\u0644 (%)",
@@ -1664,6 +1707,11 @@ footer a{color:var(--ink)}
       stop: "Stop-Loss",
       tp: "Take-Profit",
       exit: "Salida",
+      exitsLbl: "Partial exits",
+      exitsPh: "quantity@price; \u2026  e.g. 0.5@110; 1.5@105 \u2013 the exit is then the average",
+      importAny: "Import JSON / CSV",
+      csvAdded: "{n} trades added from the CSV file ({s} rows skipped). Nothing was replaced.",
+      exitsBad: "The partial exits must add up to the quantity (format: quantity@price; \u2026).",
       qty: "Cantidad",
       lev: "Apalancamiento",
       feeIn: "Comisi\xF3n de entrada (%)",
@@ -1826,6 +1874,11 @@ footer a{color:var(--ink)}
       stop: "\u0421\u0442\u043E\u043F-\u043B\u043E\u0441\u0441",
       tp: "Take-Profit",
       exit: "\u0412\u044B\u0445\u043E\u0434",
+      exitsLbl: "Partial exits",
+      exitsPh: "quantity@price; \u2026  e.g. 0.5@110; 1.5@105 \u2013 the exit is then the average",
+      importAny: "Import JSON / CSV",
+      csvAdded: "{n} trades added from the CSV file ({s} rows skipped). Nothing was replaced.",
+      exitsBad: "The partial exits must add up to the quantity (format: quantity@price; \u2026).",
       qty: "\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E",
       lev: "\u041A\u0440\u0435\u0434\u0438\u0442\u043D\u043E\u0435 \u043F\u043B\u0435\u0447\u043E",
       feeIn: "\u041A\u043E\u043C\u0438\u0441\u0441\u0438\u044F \u0432\u0445\u043E\u0434\u0430 (%)",
@@ -1988,6 +2041,11 @@ footer a{color:var(--ink)}
       stop: "Stop-Loss",
       tp: "Take-Profit",
       exit: "Sa\xEDda",
+      exitsLbl: "Partial exits",
+      exitsPh: "quantity@price; \u2026  e.g. 0.5@110; 1.5@105 \u2013 the exit is then the average",
+      importAny: "Import JSON / CSV",
+      csvAdded: "{n} trades added from the CSV file ({s} rows skipped). Nothing was replaced.",
+      exitsBad: "The partial exits must add up to the quantity (format: quantity@price; \u2026).",
       qty: "Quantidade",
       lev: "Alavancagem",
       feeIn: "Taxa de entrada (%)",
@@ -2229,7 +2287,30 @@ footer a{color:var(--ink)}
       return;
     }
     const r = new FileReader();
+    const isCsv = /\.csv$/i.test(f.name) || f.type === "text/csv";
     r.onload = () => {
+      if (isCsv) {
+        try {
+          const res = Journal.fromCSV(r.result);
+          if (!res.trades.length) throw new Error("empty");
+          if (sampleMode) leaveSample2();
+          res.trades.forEach((tr) => {
+            try {
+              const m = Journal.computeMetrics(tr);
+              Object.assign(tr, { riskUsdt: m.riskUsdt, resultUsdt: m.resultUsdt, resultR: m.resultR });
+            } catch (e3) {
+            }
+          });
+          Journal.appendTrades(store, res.trades);
+          persist2();
+          applyLang2();
+          alert(t("csvAdded").replace("{n}", String(res.trades.length)).replace("{s}", String(res.skipped)));
+        } catch (e) {
+          alert(t("importBad"));
+        }
+        $("#importFile").value = "";
+        return;
+      }
       try {
         const j = JSON.parse(r.result);
         if (sampleMode) leaveSample2();
@@ -2309,7 +2390,7 @@ if (/^#(pro|stats|review|list|guide)$/.test(location.hash)) {
 <script src="../../help-data.js?v=486477a7"></script>
 <script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
 <script src="../../lotwise-help.js?v=b76e9cbc"></script>
-<script src="/lotwise-guide.js?v=daac0679"></script>
+<script src="/lotwise-guide.js?v=82c4e191"></script>
 <script src="/lotwise-stats.js?v=098f29af" data-gc=""></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>

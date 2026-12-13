@@ -136,6 +136,11 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
 
     def click_kind(pg, kind, touch=False):
         """Click (or tap) the label of a chart item of this kind; returns the panel kind or None."""
+        # the item must be on screen (a checkbox click or the "Why?" panel can scroll the page); smooth scrolling: wait until it stands still
+        h0 = pg.evaluate("(k) => { const H = LotwiseChartReadUI.hits().filter(h => h.kind === k && h.label); return H.length ? H[H.length - 1] : null; }", kind)
+        if h0:
+            pg.evaluate("(y) => { const r = chart.cv.getBoundingClientRect(), py = r.top + y; if (py < 40 || py > innerHeight - 40) window.scrollBy(0, py - innerHeight / 2); }", h0["y"] + h0["h"] / 2)
+        pg.wait_for_function("""(() => { const y = window.scrollY; if (window.__lwY === y) { window.__lwN = (window.__lwN || 0) + 1; } else { window.__lwY = y; window.__lwN = 0; } return window.__lwN >= 3; })()""", polling=50, timeout=3000)
         h = pg.evaluate("(k) => { const H = LotwiseChartReadUI.hits().filter(h => h.kind === k && h.label); return H.length ? H[H.length - 1] : null; }", kind)
         if not h:
             return None, "no label"
@@ -259,7 +264,7 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
     pg.click("#lrReadBtn")
     check(pg.is_visible("#lrRead") and pg.is_visible("#lrLong") and pg.is_visible("#lrShort"), "v3.7 read: box shows a long AND a short reading")
     rt = pg.inner_text("#lrRead")
-    check("Lesart eines Modells – kein Signal." in rt, "v3.7 read: note 'Lesart eines Modells – kein Signal.'")
+    check("Lernhilfe – Lesart eines Modells, kein Signal." in rt, "v3.7 read: note 'Lernhilfe – Lesart eines Modells, kein Signal.'")
     check(all(w in rt for w in ["Struktur", "Letzte Hochs", "Letzte Tiefs", "Letzter Bruch", "Nächste Zone darüber", "Nächste Zone darunter", "Ungültig bei Schluss"]),
           "v3.7 read: structure, highs, lows, last break, nearest zones, invalidation")
     check(not any(w.lower() in rt.lower() for w in FORBIDDEN), "v3.7 read: no signal / rating words")
@@ -283,12 +288,12 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
     pg.evaluate("chart.cv.scrollIntoView({ block: 'center' })")
     pg.click("#lrStepBtn")
     seen = []
-    for i in range(5):
+    for i in range(7):
         seen.append(pg.evaluate("LotwiseChartReadUI.step()"))
         if i == 1:
             shot(pg, "v370_steps_struct", ".chartbox")
         pg.click("#lrNext"); pg.wait_for_timeout(120)
-    check(seen == ["swings", "struct", "fvg", "ob", "sd"], f"v3.7 steps: swings → structure/BOS → FVG → OB → zones ({seen})")
+    check(seen == ["swings", "struct", "liq", "fvg", "ob", "pd", "sd"], f"v3.7 steps: swings → structure → liquidity → FVG → OB/breaker → P/D → zones ({seen})")
     check(not pg.is_visible("#lrSteps") and pg.evaluate("LotwiseChartReadUI.step()") is None, "v3.7 steps: 'Fertig' ends the explain mode")
     pg.click("#lrStepBtn"); pg.click("#lrNext"); pg.click("#lrPrev")
     check(pg.evaluate("LotwiseChartReadUI.step()") == "swings", "v3.7 steps: 'Zurück' goes back")
@@ -328,17 +333,30 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
     check(pg.evaluate("document.documentElement.scrollWidth <= 391"), "v3.7 phone: no sideways scroll")
     shot(pg, "v370_phone_btc_1h")
     kinds = ensure_kinds(pg)
-    tapped = 0
-    for kind in ["fvg", "ob", "sd", "bos", "choch"]:
-        if kind not in kinds:
-            continue
-        got, h = click_kind(pg, kind, touch=True)
-        if h == "no label":
-            continue
-        check(got == kind, f"v3.7 phone: tap on {kind.upper()} opens the right reason (got {got})")
-        tapped += 1
-        if tapped == 1:
-            shot(pg, "v370_phone_why")
+    tapped, done = 0, set()
+
+    def tap_all():
+        nonlocal tapped
+        for kind in ["fvg", "ob", "sd", "bos", "choch"]:
+            if kind not in kinds or kind in done:
+                continue
+            got, h = click_kind(pg, kind, touch=True)
+            if h == "no label":
+                continue
+            check(got == kind, f"v3.7 phone: tap on {kind.upper()} opens the right reason (got {got})")
+            done.add(kind)
+            tapped += 1
+            if tapped == 1:
+                shot(pg, "v370_phone_why")
+    tap_all()
+    if tapped < 3 and not pg.is_checked("#lrHist"):
+        # zones far outside the visible price range get no label on a narrow chart (correct): show history to reach more types
+        if pg.is_visible("#lrWhy"):
+            pg.click("#lrWhyClose")
+        pg.check("#lrHist")
+        pg.wait_for_timeout(200)
+        kinds = set(pg.evaluate("LotwiseChartReadUI.hits().map(h => h.kind)"))
+        tap_all()
     check(tapped >= 3, f"v3.7 phone: tapped {tapped} kinds")
     if pg.is_visible("#lrWhy"):
         pg.click("#lrWhyClose")

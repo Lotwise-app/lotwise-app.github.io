@@ -1,6 +1,6 @@
 /* Lotwise v3.8.0 – one practical exercise per lesson (7 languages: en de tr ar es ru pt) + its Replay preset.
    Lessons that share a template kind (academy-data.js T / ex_<kind>) are given their own text here, so that no two
-   lessons show the same exercise. Preset: sym, tf, ov (overlays s = structure, f = FVG, o = order blocks, d = supply/demand).
+   lessons show the same exercise. Preset: sym, tf, ov (overlays s = structure, f = FVG, o = order blocks, d = supply/demand, v3.7: b = breaker, l = liquidity, p = premium/discount, i = inducement).
    Loaded before academy-data.js; read by LotwiseAcademy.exercise(). No signals – exercises ask to observe and note. */
 var LotwiseAcademyEx = {
   LANGS: ["en", "de", "tr", "ar", "es", "ru", "pt"],
@@ -12,7 +12,8 @@ var LotwiseAcademyEx = {
     "3.1": { sym: "BTC", tf: "1h", ov: "" }, "3.2": { sym: "BTC", tf: "1h", ov: "" }, "3.3": { sym: "BTC", tf: "1h", ov: "" },
     "3.4": { sym: "BTC", tf: "15m", ov: "" }, "3.5": { sym: "BTC", tf: "1h", ov: "" }, "3.6": { sym: "BTC", tf: "1h", ov: "" },
     "4.2": { sym: "BTC", tf: "15m", ov: "s" }, "4.3": { sym: "BTC", tf: "15m", ov: "s" }, "4.5": { sym: "BTC", tf: "15m", ov: "f" },
-    "4.6": { sym: "BTC", tf: "15m", ov: "f" }, "4.8": { sym: "BTC", tf: "1h", ov: "s" }, "4.9": { sym: "BTC", tf: "15m", ov: "sfo" },
+    "4.4": { sym: "BTC", tf: "15m", ov: "sl" }, "4.6": { sym: "BTC", tf: "15m", ov: "f" }, "4.7b": { sym: "BTC", tf: "1h", ov: "sob" },
+    "4.8": { sym: "BTC", tf: "1h", ov: "sp" }, "4.9": { sym: "BTC", tf: "15m", ov: "sfo" },
     "5.1": { sym: "BTC", tf: "1h", ov: "d" }, "5.2": { sym: "ETH", tf: "1h", ov: "d" }, "5.3": { sym: "BTC", tf: "4h", ov: "d" }, "5.4": { sym: "BTC", tf: "1h", ov: "d" }, "5.5": { sym: "ETH", tf: "15m", ov: "d" }, "5.6": { sym: "BTC", tf: "15m", ov: "fod" }, "5.7": { sym: "BTC", tf: "15m", ov: "d" },
     "7.1": { sym: "BTC", tf: "15m", ov: "" }, "7.5": { sym: "BTC", tf: "15m", ov: "" }, "7.7": { sym: "BTC", tf: "15m", ov: "" }
   },
@@ -206,14 +207,23 @@ var LotwiseAcademyEx = {
       "Включите слой FVG. Для двух отмеченных разрывов сами проверьте правило трёх свечей: тень свечи 1 и тень свечи 3 не должны перекрываться. Выпишите верхнюю и нижнюю границу каждого разрыва.",
       "Ative a camada FVG. Em dois gaps marcados, confira você mesmo a regra das três velas: o pavio do candle 1 e o do candle 3 não podem se sobrepor. Escreva a borda superior e a inferior de cada gap."
     ],
+    "4.7b": [
+      "Turn on Structure, OB and Breaker. Step through the replay until a BRK appears. Write down: the OB candle, the candle whose close broke it, and the CHoCH/BOS after it. Then tap the BRK and compare your notes with “Why?”.",
+      "Schalte Struktur, OB und Breaker ein. Geh im Replay weiter, bis ein BRK erscheint. Schreibe auf: die OB-Kerze, die Kerze, deren Schlusskurs ihn brach, und den CHoCH/BOS danach. Tippe dann auf den BRK und vergleiche deine Notizen mit „Warum?“.",
+      "Yapı, OB ve Breaker katmanlarını aç. Replay’de bir BRK görünene kadar ilerle. Yaz: OB mumu, kapanışı onu kıran mum ve sonrasındaki CHoCH/BOS. Sonra BRK’ye dokun ve notlarını „Neden?“ ile karşılaştır.",
+      "فعّل الهيكل وOB وBreaker. تقدّم في Replay حتى يظهر BRK. اكتب: شمعة الـ OB، والشمعة التي كسره إغلاقها، والـ CHoCH/BOS بعدها. ثم اضغط على BRK وقارن ملاحظاتك مع «لماذا؟».",
+      "Activa Estructura, OB y Breaker. Avanza en el replay hasta que aparezca un BRK. Anota: la vela del OB, la vela cuyo cierre lo rompió y el CHoCH/BOS posterior. Luego toca el BRK y compara tus notas con «¿Por qué?».",
+      "Включите «Структура», OB и Breaker. Листайте replay, пока не появится BRK. Запишите: свечу OB, свечу, закрытие которой его пробило, и CHoCH/BOS после неё. Затем нажмите на BRK и сравните записи с «Почему?».",
+      "Ative Estrutura, OB e Breaker. Avance no replay até aparecer um BRK. Anote: o candle do OB, o candle cujo fechamento o rompeu e o CHoCH/BOS depois. Depois toque no BRK e compare suas notas com «Por quê?»."
+    ],
     "4.8": [
-      "Turn on the Structure overlay. Take the last swing low and swing high, draw a Fibonacci from one to the other and mark the 50 % line. Note whether price is now in the premium or in the discount half.",
-      "Schalte das Struktur-Overlay ein. Nimm das letzte Swing-Tief und Swing-Hoch, ziehe einen Fibonacci von einem zum anderen und markiere die 50-%-Linie. Notiere, ob der Preis gerade in der Premium- oder in der Discount-Hälfte liegt.",
-      "Yapı katmanını aç. Son swing dibi ve swing tepeyi al, birinden diğerine Fibonacci çiz ve %50 çizgisini işaretle. Fiyatın şu an premium mu yoksa discount yarısında mı olduğunu not et.",
-      "فعّل طبقة الهيكل (Structure). خذ آخر قاع وقمة سوينغ، وارسم Fibonacci من أحدهما إلى الآخر وعلّم خط 50 %. دوّن هل السعر الآن في نصف الـ Premium أم الـ Discount.",
-      "Activa la capa Estructura. Toma el último swing low y swing high, traza un Fibonacci de uno a otro y marca la línea del 50 %. Anota si el precio está ahora en la mitad premium o en la de discount.",
-      "Включите слой «Структура». Возьмите последний swing low и swing high, проведите Фибоначчи от одного к другому и отметьте линию 50 %. Запишите, находится ли цена сейчас в половине premium или discount.",
-      "Ative a camada Estrutura. Pegue o último swing low e swing high, trace um Fibonacci de um ao outro e marque a linha de 50 %. Anote se o preço está agora na metade premium ou na de discount."
+      "Turn on Structure and Premium/Discount. Check the 50 % line yourself: take the last swing low and swing high, compute the middle and compare it with the line. Note whether price is now in the premium or in the discount half.",
+      "Schalte Struktur und Premium/Discount ein. Prüfe die 50-%-Linie selbst: Nimm das letzte Swing-Tief und Swing-Hoch, rechne die Mitte aus und vergleiche sie mit der Linie. Notiere, ob der Preis gerade in der Premium- oder in der Discount-Hälfte liegt.",
+      "Yapı ve Premium/Discount katmanlarını aç. %50 çizgisini kendin kontrol et: son swing dibi ve swing tepeyi al, ortasını hesapla ve çizgiyle karşılaştır. Fiyatın şu an premium mu yoksa discount yarısında mı olduğunu not et.",
+      "فعّل الهيكل وPremium/Discount. تحقق من خط 50 % بنفسك: خذ آخر قاع وقمة سوينغ، احسب المنتصف وقارنه بالخط. دوّن هل السعر الآن في نصف الـ Premium أم الـ Discount.",
+      "Activa Estructura y Premium/Discount. Comprueba tú mismo la línea del 50 %: toma el último swing low y swing high, calcula el punto medio y compáralo con la línea. Anota si el precio está ahora en la mitad premium o en la de discount.",
+      "Включите «Структура» и Premium/Discount. Проверьте линию 50 % сами: возьмите последний swing low и swing high, посчитайте середину и сравните с линией. Запишите, находится ли цена сейчас в половине premium или discount.",
+      "Ative Estrutura e Premium/Discount. Confira você mesmo a linha de 50 %: pegue o último swing low e swing high, calcule o meio e compare com a linha. Anote se o preço está agora na metade premium ou na de discount."
     ],
     "4.9": [
       "Turn on all three overlays. Go through the practice flow once for a long and once for a short: structure, zone, entry, stop, target, size. Write each step down before you place the practice order.",

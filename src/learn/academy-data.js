@@ -208,7 +208,7 @@ var LotwiseAcademy = (function () {
     "1.1": "order", "1.2": "order", "1.3": "order", "1.4": "order", "1.5": "levels", "1.6": "order",
     "2.1": "candles", "2.2": "mtf", "2.3": "candles", "2.4": "levels", "2.5": "levels", "2.6": "levels",
     "3.1": "indicator", "3.2": "indicator", "3.3": "indicator", "3.4": "indicator", "3.5": "indicator", "3.6": "indicator", "3.7": "indicator",
-    "4.1": "structure", "4.2": "structure", "4.3": "structure", "4.4": "liquidity", "4.5": "fvg", "4.6": "fvg", "4.7": "ob",
+    "4.1": "structure", "4.2": "structure", "4.3": "structure", "4.4": "liquidity", "4.5": "fvg", "4.6": "fvg", "4.7": "ob", "4.7b": "ob",
     "4.8": "structure", "4.9": "order",
     "5.1": "sd", "5.2": "sd", "5.3": "sd", "5.4": "sd", "5.5": "sd", "5.6": "sd", "5.7": "sd", "6.1": "sessions", "6.3": "corr", "6.4": "metals",
     "7.1": "order", "7.4": "journal", "7.5": "order", "7.7": "order"

@@ -274,7 +274,7 @@
   }
 
   /** Candle-data figures (LearnFigs) – null when this fig is schematic only. */
-  var DATA_FIGS = { bos: "bos", choch: "choch", swings: "swings", liq: "liq", fvg: "fvg", disp: "disp", ob: "ob", flow: "flow", candles: "candle",
+  var DATA_FIGS = { bos: "bos", choch: "choch", swings: "swings", liq: "liq", fvg: "fvg", disp: "disp", ob: "ob", brk: "brk", flow: "flow", candles: "candle",
     sd5Dbr: "sd5Dbr", sd5Draw: "sd5Draw", sd5Quality: "sd5Quality", sd5Plan: "sd5Plan", sd5All: "sd5All", sd5Bad: "sd5Bad", sd5Patterns: "sd5Dbr" };
   function dataFigHtml(fig, longL, shortL) {
     var LF = window.LearnFigs;

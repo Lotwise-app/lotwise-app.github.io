@@ -4,7 +4,8 @@
  *  - "Why?" panel on click / tap of a zone, BOS or CHoCH line (highlights the candles involved, links the lesson)
  *  - "Read the chart" box: structure, last break, nearest zones, ALWAYS a long AND a short reading,
  *    "Plan scenario in the calculator" fills entry / stop only – the learner confirms
- *  - explain mode "Step by step": swings → structure/BOS → FVG → OB → zones
+ *  - explain mode "Step by step": swings → structure → liquidity → FVG → OB/breaker → premium/discount → zones
+ *  v3.7.0 SMC: breaker, liquidity (EQH/EQL/SWP), inducement, premium/discount switches; "confirmed at candle" in every "Why?"
  * Uses chart-read.js (same detectors as the course). Learning aid – no signal, no rating.
  */
 (function () {
@@ -27,7 +28,8 @@
     var n = chart.data ? chart.data.length : 0;
     return (typeof mode !== "undefined" && mode === "live") ? n - 2 : n - 1;
   }
-  function anyOn() { return !!(chart.learnStruct || chart.learnFvg || chart.learnOb || chart.learnSd || chart.lrStep); }
+  function baseOn() { return !!(chart.learnStruct || chart.learnFvg || chart.learnOb || chart.learnSd || chart.learnBrk || chart.learnLiq || chart.learnPd || chart.learnIdm); }
+  function anyOn() { return baseOn() || !!chart.lrStep; }
 
   /* ---------- settings (density + history), stored locally ---------- */
   var cfg = { d: "normal", h: false };
@@ -65,6 +67,10 @@
     document.getElementById("lrHistL").textContent = t("hist");
     document.getElementById("lrReadBtn").textContent = t("readBtn");
     document.getElementById("lrStepBtn").textContent = t("stepBtn");
+    [["learnBrkL", "ovBrk"], ["learnLiqL", "ovLiq"], ["learnPdL", "ovPd"], ["learnIdmL", "ovIdm"], ["learnMoreOvL", "ovMenu"]].forEach(function (x) {
+      var el = document.getElementById(x[0]);
+      if (el) el.textContent = x[0] === "learnMoreOvL" ? "＋ " + t(x[1]) : t(x[1]);
+    });
   }
 
   /* ---------- legend ---------- */
@@ -74,17 +80,25 @@
   function renderLegend() {
     var C = CR.COLORS, st = chart.lrStep, h = [];
     var f = st ? st === "fvg" : chart.learnFvg, o = st ? st === "ob" : chart.learnOb, d = st ? st === "sd" : chart.learnSd;
-    var s = st ? (st === "swings" || st === "struct") : chart.learnStruct, b = st ? st === "struct" : chart.learnStruct;
-    if (f) h.push(sw(C.fvg, t("lgFvg")));
+    var br = st ? st === "ob" : chart.learnBrk, lq = st ? st === "liq" : chart.learnLiq, pdOn = st ? st === "pd" : chart.learnPd, im = st ? false : chart.learnIdm;
+    var s = st ? (st === "swings" || st === "struct" || st === "liq" || st === "pd") : chart.learnStruct, b = st ? st === "struct" : chart.learnStruct;
+    if (f) { h.push(sw(C.fvg, t("lgFvg"))); }
     if (o) h.push(sw(C.ob, t("lgOb")));
+    if (br) h.push(sw(C.brk, t("lgBrk")));
     if (d) { h.push(sw(C.demand, t("lgDemand"))); h.push(sw(C.supply, t("lgSupply"))); }
     if (b) { h.push(sw(C.bos, t("lgBos"), true)); h.push(sw(C.choch, t("lgChoch"), true)); }
+    if (lq) h.push(sw(C.liq, t("lgLiq"), true));
+    if (im) h.push(sw(C.idm, t("lgIdm"), true));
+    if (pdOn) { h.push(sw(C.premium, t("lgPremium"))); h.push(sw(C.discount, t("lgDiscount"))); h.push(sw(C.eq, t("lgEq"), true)); h.push(sw(C.ote, t("lgOte"), true)); }
     if (s) h.push('<span class="lr-lg"><i class="lr-tri" aria-hidden="true">▲▼</i>' + esc(t("lgSwing")) + "</span>");
     legend.hidden = !h.length;
-    row2.hidden = !(chart.learnStruct || chart.learnFvg || chart.learnOb || chart.learnSd) && !st;
+    row2.hidden = !baseOn() && !st;
     if (!h.length) { legend.innerHTML = ""; return; }
-    var extra = (f || o || d) ? '<span class="lr-lg lr-mute">' + esc(t("lgArrow")) + "</span>" + (cfg.h ? '<span class="lr-lg lr-mute">' + esc(t("lgHist")) + "</span>" : "") : "";
-    legend.innerHTML = '<b class="lr-lgt">' + esc(t("lgTitle")) + "</b>" + h.join("") + extra + '<span class="lr-lg lr-mute">' + esc(t("lgTap")) + "</span>";
+    var extra = (f || o || d || br) ? '<span class="lr-lg lr-mute">' + esc(t("lgArrow")) + "</span>" + (f ? '<span class="lr-lg lr-mute">' + esc(t("lgPartial")) + "</span>" : "") +
+      (cfg.h ? '<span class="lr-lg lr-mute">' + esc(t("lgHist")) + "</span>" : "") : "";
+    legend.innerHTML = '<b class="lr-lgt">' + esc(t("lgTitle")) + "</b>" + h.join("") + extra + '<span class="lr-lg lr-mute">' + esc(t("lgTap")) + "</span>" +
+      '<span class="lr-lg lr-mute">' + esc(t("noSignal")) + "</span>" +
+      '<a class="learn-link lr-method" id="lrMethod" href="../learn/smc/">' + esc(t("method")) + "</a>";
   }
 
   function redraw() {
@@ -105,6 +119,10 @@
     else if (r.f === "time") v = when(r.v);
     else if (r.f === "trend") v = t(r.v === "up" ? "tUp" : r.v === "down" ? "tDown" : "tSide");
     else if (r.f === "none") v = t(r.k === "stOpen" ? "vOpen" : "vFresh");
+    else if (r.f === "zone") v = t(r.v === "premium" ? "vPremium" : r.v === "discount" ? "vDiscount" : "vEq");
+    else if (r.f === "yesno") v = t(r.v ? "vYes" : "vNo");
+    else if (r.f === "dir") v = r.v === "up" ? "↑ " + t("up") : r.v === "down" ? "↓ " + t("down") : "—";
+    else if (r.f === "range") v = px(r.v) + " – " + px(r.v2);
     else v = String(r.v == null ? "—" : r.v);
     var k = t(r.k) + (r.vars && r.vars.label ? " (" + r.vars.label + ")" : "");
     return '<div class="lr-row" data-k="' + esc(r.k) + '"><span class="lr-k">' + esc(k) + '</span><span class="num lr-v">' + esc(v) + "</span></div>";
@@ -112,23 +130,27 @@
   function openWhy(hit) {
     var asOf = Math.min(asOfNow(), chart.data.length - 1);
     var item = hit.ev ? { kind: hit.kind, src: hit.ev } : { kind: hit.kind, src: hit.z.src };
+    if (hit.kind === "pd") item = { kind: "pd", src: hit.z.src };
     var ex = CR.explain(chart.data, item, asOf);
     if (!ex) return;
     cur = { hit: hit, ex: ex };
     chart.lrHighlight = { idx: ex.hl };
     chart.lrSel = hit.id;
     var col = hit.z ? CR.colorOf(hit.z) : CR.COLORS[hit.kind] || "#E4E8E5";
+    if (hit.kind === "pd") col = CR.COLORS.eq;
     var rows = ex.rows.map(fmtRow).join("");
     if (hit.z && hit.z.members && hit.z.members.length > 1) rows += fmtRow({ k: "merged", v: t("mergedV", { n: hit.z.members.length }), f: "txt" });
     why.innerHTML =
-      '<div class="lr-head"><b style="color:' + col + '">' + esc(t("whyTitle")) + " · " + esc(t("k_" + ex.kind)) + " " + (ex.dir === "up" ? "↑" : "↓") + "</b>" +
+      '<div class="lr-head"><b style="color:' + col + '">' + esc(t("whyTitle")) + " · " + esc(t("k_" + ex.kind)) + " " + (ex.kind === "pd" ? "" : ex.dir === "up" ? "↑" : "↓") + "</b>" +
       '<button type="button" class="btn lr-x" id="lrWhyClose" aria-label="' + esc(t("close")) + '">✕</button></div>' +
       '<div class="lr-rows">' + rows + "</div>" +
       ex.notes.map(function (k) { return '<p class="lr-note" data-note="' + esc(k) + '">' + esc(t(k)) + "</p>"; }).join("") +
       '<p class="lr-note lr-mute">' + esc(t("hlNote")) + " " + esc(t("noSignal")) + "</p>" +
-      '<a class="learn-link lr-more" id="lrMore" href="../learn/' + esc(ex.lesson) + '">' + esc(t("more")) + "</a>";
+      '<a class="learn-link lr-more" id="lrMore" href="../learn/' + esc(ex.lesson) + '">' + esc(t("more")) + "</a> " +
+      '<a class="learn-link lr-more" href="../learn/smc/#' + esc(ex.kind) + '">' + esc(t("method")) + "</a>";
     why.hidden = false;
     why.setAttribute("data-kind", ex.kind);
+    why.setAttribute("data-confirmed", ex.confirmedAt != null ? String(ex.confirmedAt) : "");
     document.getElementById("lrWhyClose").onclick = closeWhy;
     chart.draw();
     if (why.scrollIntoView && window.innerWidth < 700) try { why.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
@@ -142,15 +164,18 @@
     var inR = function (h, pad) { return p.x >= h.x - pad && p.x <= h.x + h.w + pad && p.y >= h.y - pad && p.y <= h.y + h.h + pad; };
     var i;
     for (i = hs.length - 1; i >= 0; i--) if (hs[i].label && inR(hs[i], 2)) return hs[i];
-    for (i = hs.length - 1; i >= 0; i--) if ((hs[i].kind === "bos" || hs[i].kind === "choch") && inR(hs[i], 4)) return hs[i];
+    var lineK = { bos: 1, choch: 1, liq: 1, idm: 1 };
+    for (i = hs.length - 1; i >= 0; i--) if (lineK[hs[i].kind] && inR(hs[i], 4)) return hs[i];
     var best = null;
     for (i = 0; i < hs.length; i++) {
       var h = hs[i];
-      if (h.label || h.kind === "bos" || h.kind === "choch" || !inR(h, 2)) continue;
+      if (h.label || lineK[h.kind] || h.pd || !inR(h, 2)) continue;
       // smaller / newer zone wins when zones overlap
       if (!best || h.w * h.h < best.w * best.h) best = h;
     }
-    return best;
+    if (best) return best;
+    for (i = 0; i < hs.length; i++) if (hs[i].pd && !hs[i].label && inR(hs[i], 0)) return hs[i];
+    return null;
   }
   function toolBusy(p) {
     var T = window.LotwiseChartTools;
@@ -180,6 +205,12 @@
     var name = z.type === "fvg" ? "FVG" : z.type === "ob" ? "OB" : (z.dir === "up" ? t("lgDemand") : t("lgSupply"));
     return name + " " + (z.dir === "up" ? "↑" : "↓") + " " + px(z.bottom) + "–" + px(z.top);
   }
+  function dec1(x) { return String(x).replace(".", I.lang() === "en" ? "." : ","); }
+  function liqTxt(q, hl) {
+    if (!q) return t("rNone");
+    var name = q.kind === "swing" ? t(hl === "H" ? "liqSwingH" : "liqSwingL") : q.kind;
+    return name + " " + px(q.level) + " · " + t("rDist", { d: dec1(q.distPct) });
+  }
   function distTxt(z) { if (z && !z.distPct) return " · " + t("rIn"); return z ? " · " + t("rDist", { d: String(z.distPct).replace(".", I.lang() === "en" ? "." : ",") }) : ""; }
   function renderRead() {
     var asOf = Math.min(asOfNow(), chart.data.length - 1);
@@ -204,6 +235,9 @@
       '<div class="lr-row" data-k="last"><span class="lr-k">' + esc(t("rLast")) + '</span><span class="num lr-v">' + esc(lb) + "</span></div>" +
       '<div class="lr-row" data-k="above"><span class="lr-k">' + esc(t("rAbove")) + '</span><span class="num lr-v">' + esc(zoneTxt(r.above) + distTxt(r.above)) + "</span></div>" +
       '<div class="lr-row" data-k="below"><span class="lr-k">' + esc(t("rBelow")) + '</span><span class="num lr-v">' + esc(zoneTxt(r.below) + distTxt(r.below)) + "</span></div>" +
+      '<div class="lr-row" data-k="pd"><span class="lr-k">' + esc(t("rPd")) + '</span><span class="num lr-v">' + esc(r.pd ? t("rPdV", { z: t(r.pd.zone === "premium" ? "vPremium" : r.pd.zone === "discount" ? "vDiscount" : "vEq"), p: dec1(r.pd.pos) }) + " · 50 % " + px(r.pd.eq) : t("rNone")) + "</span></div>" +
+      '<div class="lr-row" data-k="liqAbove"><span class="lr-k">' + esc(t("rLiqAbove")) + '</span><span class="num lr-v">' + esc(liqTxt(r.liq && r.liq.above, "H")) + "</span></div>" +
+      '<div class="lr-row" data-k="liqBelow"><span class="lr-k">' + esc(t("rLiqBelow")) + '</span><span class="num lr-v">' + esc(liqTxt(r.liq && r.liq.below, "L")) + "</span></div>" +
       "</div>" +
       '<div class="lr-two">' +
       '<div class="lr-side lr-long" id="lrLong"><b>' + esc(t("rLong")) + "</b><p>" + esc(longTxt) + '</p><p class="lr-inv">' + esc(t("longInv", { v: px(L.invalid) })) + "</p>" +
@@ -271,7 +305,7 @@
   document.getElementById("lrStepBtn").addEventListener("click", function () { if (stepI >= 0) stopSteps(); else startSteps(); });
 
   /* ---------- keep in sync ---------- */
-  ["learnStruct", "learnFvg", "learnOb", "learnSd"].forEach(function (id) {
+  ["learnStruct", "learnFvg", "learnOb", "learnSd", "learnBrk", "learnLiq", "learnPd", "learnIdm"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) el.addEventListener("change", function () { if (!anyOn() && !why.hidden) closeWhy(); setTimeout(redraw, 0); });
   });
@@ -297,7 +331,8 @@
     labels: function () { return (chart._lrLabels || []).slice(); },
     zones: function () { return (chart._lrZones || []).map(function (z) { return { id: z.id, type: z.type, dir: z.dir, top: z.top, bottom: z.bottom, start: z.start, end: z.end, active: z.active, status: z.status, side: z.side, distPct: z.distPct, members: z.members.length }; }); },
     open: function (id) { var h = (chart._lrHits || []).filter(function (x) { return x.id === id && !x.label; })[0]; if (h) openWhy(h); return !!h; },
-    current: function () { return cur ? { kind: cur.ex.kind, hl: cur.ex.hl.slice(), values: JSON.parse(JSON.stringify(cur.ex.values)) } : null; },
+    current: function () { return cur ? { kind: cur.ex.kind, hl: cur.ex.hl.slice(), confirmedAt: cur.ex.confirmedAt, rows: JSON.parse(JSON.stringify(cur.ex.rows)), values: JSON.parse(JSON.stringify(cur.ex.values)) } : null; },
+    pd: function () { return chart._lrPd ? JSON.parse(JSON.stringify(chart._lrPd)) : null; },
     read: function () { return read._last ? JSON.parse(JSON.stringify(read._last)) : null; },
     toggleRead: toggleRead, startSteps: startSteps, stopSteps: stopSteps, step: function () { return chart.lrStep || null; }
   };

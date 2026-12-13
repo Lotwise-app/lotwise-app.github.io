@@ -48,6 +48,8 @@ function needOv(c) {
   let need = "";
   // v3.5.0 stage 5: every Supply & Demand lesson opens Replay with the S&D overlay (d)
   if (/supply|demand|zone|rbr|dbr|rbd|dbd/.test(t)) need += "d";
+  // v3.7.0: the Breaker lesson opens Replay with OB + Breaker (b)
+  if (/breaker/.test(t)) return need + "ob";
   if (/order block/.test(t)) return need + "o" + (/fvg/.test(t) ? "f" : "");
   if (/fvg|fair value gap|displacement|imbalance/.test(t)) return need + "f";
   if (/swing|bos|choch|structure|liquidity|sweep|premium|discount/.test(t)) return need + "s";

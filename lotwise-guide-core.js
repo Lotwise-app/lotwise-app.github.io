@@ -361,14 +361,19 @@ var LotwiseGuideCore = (function() {
     var p = parseJSON(storage.getItem("lw_pro_journal"));
     return !!(p && Array.isArray(p.trades) && p.trades.length);
   }
+  var REMIND_DAYS = 7;
+  function backupReminderOff(storage) {
+    return !!storage && storage.getItem("lw_backup_remind") === "off";
+  }
   function backupReminderDue(storage, nowMs) {
     if (!hasUserData(storage)) return false;
+    if (backupReminderOff(storage)) return false;
     var snooze = num(storage.getItem("lw_backup_snooze"));
     if (snooze !== null && snooze > nowMs) return false;
     var base = lastBackupAt(storage);
     if (base === null) base = num(storage.getItem("lw_first_seen"));
     if (base === null) return false;
-    return nowMs - base >= 14 * DAY;
+    return nowMs - base > REMIND_DAYS * DAY;
   }
   function daysSince(ms, nowMs) {
     return ms === null ? null : Math.floor((nowMs - ms) / DAY);
@@ -722,6 +727,7 @@ var LotwiseGuideCore = (function() {
     "4.5": "overlay",
     "4.6": "overlay",
     "4.7": "overlay",
+    "4.7b": "overlay",
     "4.8": "chartTools",
     "4.9": "overlay",
     "5.1": "sdOverlay",
@@ -795,6 +801,8 @@ var LotwiseGuideCore = (function() {
     lastBackupAt,
     hasUserData,
     backupReminderDue,
+    backupReminderOff,
+    REMIND_DAYS,
     daysSince,
     fold,
     buildIndex,

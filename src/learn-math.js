@@ -21,24 +21,26 @@
     return candles.slice(0, end + 1);
   }
 
-  /** Swing high: High strictly higher than Highs of 2 left AND 2 right. */
-  function isSwingHigh(candles, i) {
-    if (!candles || i < 2 || i > candles.length - 3) return false;
+  /** Swing high: High strictly higher than Highs of n (default 2, 2–5) left AND n right. */
+  function isSwingHigh(candles, i, n) {
+    var w = n == null ? 2 : Math.max(1, Math.min(5, Math.floor(n)));
+    if (!candles || i < w || i > candles.length - 1 - w) return false;
     var h = Number(candles[i].h);
     if (!isFinite(h)) return false;
-    for (var k = 1; k <= 2; k++) {
+    for (var k = 1; k <= w; k++) {
       if (!(h > Number(candles[i - k].h))) return false;
       if (!(h > Number(candles[i + k].h))) return false;
     }
     return true;
   }
 
-  /** Swing low: Low strictly lower than Lows of 2 left AND 2 right. */
-  function isSwingLow(candles, i) {
-    if (!candles || i < 2 || i > candles.length - 3) return false;
+  /** Swing low: Low strictly lower than Lows of n (default 2, 2–5) left AND n right. */
+  function isSwingLow(candles, i, n) {
+    var w = n == null ? 2 : Math.max(1, Math.min(5, Math.floor(n)));
+    if (!candles || i < w || i > candles.length - 1 - w) return false;
     var l = Number(candles[i].l);
     if (!isFinite(l)) return false;
-    for (var k = 1; k <= 2; k++) {
+    for (var k = 1; k <= w; k++) {
       if (!(l < Number(candles[i - k].l))) return false;
       if (!(l < Number(candles[i + k].l))) return false;
     }
@@ -260,18 +262,12 @@
     return null;
   }
 
-  /** Filled = entire zone traversed by a later candle's range (through asOf). */
+  /**
+   * Filled = price has traded through the whole gap after candle 3 (through asOf), possibly over several candles:
+   * bull gap → a later Low ≤ bottom, bear gap → a later High ≥ top (v3.7.0 rule, same as smc.js; partial fills in %).
+   */
   function isFvgFilled(candles, fvg, asOf) {
-    if (!fvg || !candles) return false;
-    var end = clampAsOf(candles, asOf);
-    var start = fvg.c3 + 1;
-    if (start > end) return false;
-    var top = Number(fvg.top), bottom = Number(fvg.bottom);
-    for (var i = start; i <= end; i++) {
-      var h = Number(candles[i].h), l = Number(candles[i].l);
-      if (isFinite(h) && isFinite(l) && l <= bottom && h >= top) return true;
-    }
-    return false;
+    return fvgFillIndex(candles, fvg, asOf) != null;
   }
 
   /**
@@ -553,13 +549,13 @@
     return out;
   }
 
-  /** Index of the bar that fully filled the FVG, or null (asOf-safe). */
+  /** Index of the bar at which the FVG became fully filled (cumulative), or null (asOf-safe). */
   function fvgFillIndex(candles, fvg, asOf) {
     if (!fvg || !candles) return null;
     var end = clampAsOf(candles, asOf);
+    var bull = fvg.kind ? fvg.kind === "bull" : fvg.dir === "up";
     for (var i = fvg.c3 + 1; i <= end; i++) {
-      var h = Number(candles[i].h), l = Number(candles[i].l);
-      if (l <= Number(fvg.bottom) && h >= Number(fvg.top)) return i;
+      if (bull ? Number(candles[i].l) <= Number(fvg.bottom) : Number(candles[i].h) >= Number(fvg.top)) return i;
     }
     return null;
   }

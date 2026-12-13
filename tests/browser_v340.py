@@ -119,10 +119,10 @@ def run_v340(pw, BASE, check, route_apis, candle, NOW, FAKE_WS, art_dir=None, hy
     pg.wait_for_function("chart.tf === 180000 && chart.data.length > 5", timeout=15000)
     pg.wait_for_timeout(200)
     last_t = pg.evaluate("chart.data[chart.data.length-1].t")
-    pg.evaluate("""(() => { const w = window.__ws[window.__ws.length-1]; const b = Math.floor(Date.now() / 180000) * 180000;
-        w.onmessage({ data: JSON.stringify({ channel: 'futures.candlesticks', event: 'update', result: [{ t: (b + 60000) / 1000, o: '1', h: '99999', l: '1', c: '123.45', a: '1' }] }) }); })()""")
-    pg.wait_for_timeout(100)
-    lc = pg.evaluate("(() => { const c = chart.data[chart.data.length-1]; return { t: c.t, h: +c.h, c: +c.c }; })()")
+    # send the update and read the candle in the same task, so a mock stream tick cannot overwrite the close in between
+    lc = pg.evaluate("""(() => { const w = window.__ws[window.__ws.length-1]; const b = Math.floor(Date.now() / 180000) * 180000;
+        w.onmessage({ data: JSON.stringify({ channel: 'futures.candlesticks', event: 'update', result: [{ t: (b + 60000) / 1000, o: '1', h: '99999', l: '1', c: '123.45', a: '1' }] }) });
+        const c = chart.data[chart.data.length-1]; return { t: c.t, h: +c.h, c: +c.c }; })()""")
     check(lc["t"] % 180000 == 0 and lc["t"] >= last_t and lc["h"] == 99999 and lc["c"] == 123.45,
           f"timeframes: live 1m update builds the current 3m candle ({lc})")
     # second chart offers every higher timeframe

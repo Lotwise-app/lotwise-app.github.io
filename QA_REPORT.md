@@ -386,3 +386,54 @@ With “Few” at most 6 zones are drawn. Before, labels could overlap each othe
 | 125 | Domain move = one setting (origin → canonical, hreflang, sitemap, cards, CNAME) | – | hard-coded in 4 generators | PASS | manual build with `origin = https://lotwise.app` (docs/domain.md) |
 | 126 | /staging/ test copy: noindex, bar, paths inside /staging/, stats off, robots | D | NOT PRESENT | PASS | `v3.8 staging: …` |
 | 127 | Test data must not age (reference mock), CI-robust long press | – | 4 FAIL from 2026-12-13 on, CI flake | PASS | `v3.2.0 markets …` 0 FAIL; `v3.6.0 phone: long press …` |
+## Addendum v3.7.0 – SMC upgrade
+
+One library (`src/smc.js` on top of `src/learn-math.js`) for course pictures, chart overlay, “Why?”, “Read the chart”, Replay, lessons, lexicon and `/learn/smc/`. Views: D = desktop 1440 px, P = phone 390 × 844 with touch.
+
+| Concept | Lesson | Lexicon | Chart (D P) | Why? (D P) | Tests |
+|---|---|---|---|---|---|
+| Swing high / low (2/2, settable 2–5) | PASS (1.x, 4.1) | PASS | PASS | PASS (“confirmed at candle i + n”) | PASS `unit: smc_test A, E, H`; `v3.7.0 SMC: steps` |
+| BOS (on the close) | PASS 4.2 | PASS | PASS | PASS | PASS `unit: smc_test A, G`; `v3.7.0 SMC: tap bos` |
+| CHoCH | PASS 4.3 | PASS | PASS | PASS | PASS `unit: smc_test B, G`; `v3.7.0 SMC: tap choch` |
+| Displacement (body ≥ 1.5 × ATR 14, wick ≤ 35 %) | PASS 4.5 | PASS | PASS (OB only with displacement) | PASS (n × ATR row) | PASS `unit: smc_test B` |
+| FVG (open / partial % / filled at) | PASS 4.5–4.6 | PASS | PASS (partial drawn paler, box ends at fill) | PASS | PASS `unit: smc_test F`, `chart_read_test`; `v3.7.0 SMC: tap fvg` |
+| Order block (fresh / mitigated / invalid) | PASS 4.7 | PASS (+ Mitigation) | PASS | PASS | PASS `unit: smc_test B, B2`; `v3.7.0 SMC: tap ob` |
+| Breaker | PASS 4.7b (new) | PASS (new) | PASS (“BRK ↑/↓”) | PASS | PASS `unit: smc_test B, L`; `v3.7.0 SMC: tap brk` |
+| Liquidity sweep | PASS 4.4 (opens the liquidity layer) | PASS | PASS (“SWP”) | PASS | PASS `unit: smc_test A, D`; `v3.7.0 SMC: tap swp` |
+| EQH / EQL (0.1 % or 0.1 × ATR) | PASS 4.4 | PASS (tolerance named) | PASS (“EQH/EQL”) | PASS | PASS `unit: smc_test D` (tolerance edge cases) |
+| Inducement | PASS 4.5 | PASS | PASS (“IDM”) | PASS | PASS `unit: smc_test C`; `v3.7.0 SMC: tap idm` |
+| Premium / discount, 50 %, OTE 0.62–0.79 | PASS 4.8 (opens the P/D layer) | PASS | PASS | PASS | PASS `unit: smc_test B, K`; `v3.7.0 SMC: pd` |
+| Retest | PASS 4.7b | PASS | PASS (in the Why? rows) | PASS | PASS `unit: smc_test B` |
+| No look-ahead, Live = Replay | PASS (method page) | – | PASS | PASS (“confirmed at candle …”) | PASS `unit: smc_test I, I2` (BTC/ETH/XAU-like data, 5m/15m/1h/4h); `v3.7.0 SMC: Live = Replay` |
+
+Other items of the order:
+
+| Item | Result | Test |
+|---|---|---|
+| Methodology page `/learn/smc/` + `docs/smc_methodik.md`, 7 languages | PASS | `unit: smc_method_test.mjs` (page = markdown = engine defaults) |
+| One library everywhere | PASS | `unit: smc_test L` (course figure = engine = overlay, script order on every page) |
+| Overlay default: only structure + FVG + OB; switches saved | PASS | `bt: v1.8.1 learn`, `v3.7.0 SMC: first visit` |
+| Density, merge, history, legend, no label overlap, max 2 BOS/CHoCH on small charts | PASS | `v3.7.0 chart reading`, `v3.7.0 SMC: labels do not overlap` |
+| Panel numbers = candle values | PASS | `unit: chart_read_test`; `v3.7.0 SMC: times = candle times` |
+| “Read the chart”: Long AND Short reading, P/D, open liquidity, no signal | PASS | `v3.7.0 SMC: read box`, forbidden-words check |
+| Explain mode in Live, Replay and on the phone | PASS | `v3.7.0 SMC: steps (phone)` |
+| Performance: 1,000 candles < 100 ms | PASS (about 7 ms in Node, about 8 ms in the browser) | `unit: smc_test J`; `v3.7.0 SMC: perf` |
+| Existing user data: progress, overlay choice, drawings | PASS (chapter IDs unchanged, new lesson as 4.7b, saved choices kept) | `unit: learn_course_test`, `guide_core_test`; `bt: v3.6.0` |
+| Golden tests with **real** historical candles | **NOT TESTED** | The sandbox cannot reach any exchange, and fetching fixtures with a GitHub Actions job needs the owner's approval. All chart tests use generated BTC/ETH/XAU-like candles. |
+
+Before / after screenshots (`/de/trade/`, structure + FVG + OB on; the same generated candles; “before” = main at v3.6.0): BTC 1h, ETH 15m, XAU 4h, desktop and phone.
+
+## Addendum v3.7.0 – Practice: order types, journal exits, backup, brokers
+
+| Check | Result | Evidence |
+|---|---|---|
+| Stop entry Long and Short (pending → fill, gap, cash refused) | PASS | `tests/paper_orders_test.js` (hand-computed), Playwright `v3.7.0 orders` desktop + phone |
+| Trailing stop % and price, only toward the price, no look-ahead, not on the fill candle | PASS | `paper_orders_test.js`, Playwright desktop + phone |
+| OCO (SL + TP, one exit cancels the other) | PASS | `paper_engine_test.js`, `paper_orders_test.js`; note in the position card |
+| Partial close 25/50/75 % and free %, several exits, weighted average exit | PASS | `paper_orders_test.js` Long + Short, Playwright (3 exits → Ø in the journal) |
+| Exact decimals, fees, slippage, funding | PASS | `paper_engine_test.js` 112, `cfd_paper_test.js` 57, `paper_orders_test.js` 72 |
+| Journal: several exits, CSV export column `exits`, CSV import, JSON backup unchanged | PASS | `journal_test.js` 111, Playwright CSV round trip |
+| Backup reminder after more than 7 days, can be switched off | PASS | `guide_core_test.js`, browser test (8 days) |
+| /brokers/: no advertising or affiliate links (33 outbound links checked) | PASS | `tests/no_affiliate_test.mjs` 46 |
+| New labels in 7 languages, Arabic RTL | PASS | `tests/orders_i18n_test.mjs` 197, Playwright i18n |
+| Golden tests with real candles | NOT TESTED | Exchange hosts are blocked in the sandbox; the GitHub Actions job to fetch public Binance files was not approved in this session. Generated BTC/ETH/XAU-like data is used instead. |
