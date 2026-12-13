@@ -266,4 +266,27 @@ def run_v390_pro(pw, BASE, check, route_pro, art_dir=None):
     check(len(set(h[0] for h in heads.values())) >= 6, f"v3.9 pro: options heading translated ({[h[0] for h in heads.values()]})")
     check(len(set(h[3] for h in heads.values())) == 7, "v3.9 pro: macro row label differs in all 7 languages")
     check(heads["ar/"][2] == "rtl" and "الخيارات" in heads["ar/"][0], f"v3.9 pro ar: RTL + Arabic heading ({heads['ar/']})")
+    # Course stage 9 "Order flow & volume": 4 lessons with own figures (Long + Short), stage test, no overflow.
+    for label, width, touch in [("desktop", 1366, False), ("phone", 390, True)]:
+        ctx = b.new_context(viewport={"width": width, "height": 900 if width > 500 else 844}, service_workers="block",
+                            has_touch=touch, is_mobile=touch, device_scale_factor=2 if art_dir else 1)
+        pg = ctx.new_page(); errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto(f"{BASE}/de/learn/9/", wait_until="domcontentloaded")
+        pg.wait_for_selector("#learnRoot article", timeout=20000)
+        r = pg.evaluate("""() => ({
+            ids: [...document.querySelectorAll('#learnRoot article[id^="ch-9-"]')].map(a => a.id),
+            figs: [...document.querySelectorAll('#learnRoot article[id^="ch-9-"] .duo .fig svg')].length,
+            h1: (document.querySelector('#learnRoot h1') || {}).textContent || '',
+            ow: document.documentElement.scrollWidth - document.documentElement.clientWidth })""")
+        check(r["ids"] == ["ch-9-1", "ch-9-2", "ch-9-3", "ch-9-4"], f"v3.9 learn/9 {label}: lessons 9.1–9.4 ({r['ids']})")
+        check(r["figs"] == 8, f"v3.9 learn/9 {label}: Long + Short figure per lesson ({r['figs']})")
+        check("Order Flow" in r["h1"], f"v3.9 learn/9 {label}: stage title ({r['h1']!r})")
+        check(r["ow"] <= 1, f"v3.9 learn/9 {label}: no horizontal overflow ({r['ow']})")
+        check(not errs, f"v3.9 learn/9 {label}: no page errors ({errs[:2]})")
+        if art_dir:
+            try: pg.locator("#ch-9-1").screenshot(path=f"{art_dir}/v390_learn9_{label}.png")
+            except Exception as ex: print("  (screenshot skipped:", str(ex)[:80], ")")
+        ctx.close()
     b.close()
+
