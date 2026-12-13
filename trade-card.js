@@ -170,7 +170,7 @@
     else if (v.crv) sub.push(t("crv", null, lg));
     if (v.money) sub.push(v.money);
     g.fillText(sub.join("  \xB7  "), W / 2, y);
-    var chH = fmt === "story" ? 560 : 300, chY = y + (fmt === "story" ? 70 : 40);
+    var chH = fmt === "story" ? 700 : 300, chY = y + (fmt === "story" ? 70 : 40);
     drawMini(g, pad, chY, W - 2 * pad, chH, o.candles || [], v);
     var ly = chY + chH + (fmt === "story" ? 90 : 70);
     var cells = [["entry", v.entry, ink], ["stop", v.stop, red], ["target", v.tp, green]];

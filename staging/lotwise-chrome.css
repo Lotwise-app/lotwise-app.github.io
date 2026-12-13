@@ -1,0 +1,35 @@
+/* Shared chrome: no page-wide horizontal scroll (header + navigation live in lotwise-theme.css) */
+@media (max-width: 760px) {
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  .wrap {
+    padding-inline: max(4vw, 16px);
+    max-width: 100%;
+  }
+}
+
+/* Dark scrollbars for dense tables / panels (journal, practice, help) */
+.tablewrap,
+#lwHelpPanel,
+#lwHelpLog {
+  scrollbar-color: #2A3630 #101412;
+}
+.tablewrap::-webkit-scrollbar,
+#lwHelpPanel::-webkit-scrollbar,
+#lwHelpLog::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.tablewrap::-webkit-scrollbar-track,
+#lwHelpPanel::-webkit-scrollbar-track,
+#lwHelpLog::-webkit-scrollbar-track {
+  background: #101412;
+}
+.tablewrap::-webkit-scrollbar-thumb,
+#lwHelpPanel::-webkit-scrollbar-thumb,
+#lwHelpLog::-webkit-scrollbar-thumb {
+  background: #2A3630;
+  border-radius: 8px;
+}

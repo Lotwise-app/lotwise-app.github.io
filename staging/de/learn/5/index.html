@@ -1,0 +1,419 @@
+<!-- Generated from src/ – do not edit, run npm run build -->
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-qTbX3rbwJUinMioiiiK94R4WIn9jvywBTC3/XGPlx/A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow">
+<script>
+if (location.pathname.indexOf("/src/") === 0) {
+  try {
+    window.stop();
+  } catch (e) {
+  }
+  location.replace("/");
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotwise – Lernen Stufe 5</title>
+<meta name="description" content="Lotwise Lernen Anfängerkurs – Stufe 5. Konzepte zum Chartlesen – keine Trading-Signale.">
+<link rel="canonical" href="https://lotwise-app.github.io/de/learn/5/">
+<link rel="alternate" hreflang="en" href="https://lotwise-app.github.io/learn/5/">
+<link rel="alternate" hreflang="de" href="https://lotwise-app.github.io/de/learn/5/">
+<link rel="alternate" hreflang="tr" href="https://lotwise-app.github.io/tr/learn/5/">
+<link rel="alternate" hreflang="ar" href="https://lotwise-app.github.io/ar/learn/5/">
+<link rel="alternate" hreflang="es" href="https://lotwise-app.github.io/es/learn/5/">
+<link rel="alternate" hreflang="ru" href="https://lotwise-app.github.io/ru/learn/5/">
+<link rel="alternate" hreflang="pt-BR" href="https://lotwise-app.github.io/pt/learn/5/">
+<link rel="alternate" hreflang="x-default" href="https://lotwise-app.github.io/learn/5/">
+<meta property="og:title" content="Lotwise – Lernen Stufe 5">
+<meta property="og:description" content="Lotwise Lernen Anfängerkurs – Stufe 5. Konzepte zum Chartlesen – keine Trading-Signale.">
+<meta property="og:url" content="https://lotwise-app.github.io/de/learn/5/">
+<style>
+
+:root{--bg:#101412;--panel:#151B18;--panel2:#1B2420;--line:#2A3630;--ink:#E4E8E5;--muted:#A1AAA3;--accent:#35C982;--warn:#F59E0B;--good:#35C982;--bad:#EF4444}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:960px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#101412,var(--bg))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px}
+.nav a[aria-current=page]{color:var(--ink);background:var(--panel2)}
+main{padding:28px 0 56px}
+h1{font-size:clamp(26px,4vw,38px);margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:clamp(20px,3vw,26px);margin:22px 0 10px}
+.lead{color:var(--muted);margin:0 0 16px;max-width:720px}
+.disclaimer{background:rgba(245,158,11,.1);border:1px solid var(--warn);color:#FDE68A;border-radius:12px;padding:12px 14px;margin:0 0 22px;font-size:14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.toc a{font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.toc a:hover{color:var(--ink);border-color:var(--accent)}
+.chapter{margin:0 0 40px;padding-top:8px;border-top:1px solid var(--line)}
+.chapter .ch-lead{color:var(--muted);margin:0 0 12px}
+.chapter .ch-body{margin:0 0 14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+@media(max-width:720px){.duo{grid-template-columns:1fr}}
+.fig{background:#101412;border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{display:block;width:100%;height:auto;direction:ltr}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 14px}
+@media(max-width:720px){.trio{grid-template-columns:1fr}}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}
+@media(max-width:720px){.quad{grid-template-columns:1fr 1fr}}
+.qfig{max-width:360px;margin:6px 0 8px}
+.fig-cap{font-size:12px;color:var(--muted);margin:8px 0 0;font-weight:600}
+.call{margin:10px 0;padding:10px 12px;border-radius:10px;font-size:14px;background:var(--panel2);border:1px solid var(--line)}
+.call strong{display:block;margin-bottom:4px;color:#7FE0B0;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.call.mistake strong{color:#FCA5A5}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 14px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#101412}
+.quiz{margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:12px;background:rgba(27,36,32,.5)}
+.quiz h3{margin:0 0 10px;font-size:15px}
+.qblock{margin:0 0 14px}
+.qblock p{margin:0 0 8px;font-weight:600}
+.qopts{display:grid;gap:6px}
+.qopts label{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted);cursor:pointer}
+.qmsg{margin:8px 0 0;font-size:13px;min-height:1.2em}
+.qmsg.ok,.score-line.ok{color:var(--good)}.qmsg.bad,.score-line.bad{color:#FCA5A5}
+.glossary{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.glossary li{padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:14px;color:var(--muted)}
+.glossary li b{color:var(--ink)}
+.stage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:0 0 28px}
+.stage-card{display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}
+.stage-card:hover{border-color:var(--accent)}
+.stage-n{font-size:12px;font-weight:700;color:#7FE0B0;text-transform:uppercase;letter-spacing:.04em}
+.stage-lead{color:var(--muted);font-size:14px}
+.stage-meta{font-size:13px;color:var(--muted);margin-top:auto}
+.progress-wrap{margin:0 0 22px}
+.progress-label{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.progress-track{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.progress-bar{height:100%;background:var(--accent);width:0}
+.lex-search{width:100%;max-width:420px;margin:0 0 12px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:16px Inter,system-ui,sans-serif}
+.plan-box{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.plan-box textarea{width:100%;min-height:140px;margin:8px 0;padding:10px;border-radius:10px;border:1px solid var(--line);background:#101412;color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}
+.done-mark{color:var(--good);font-weight:700}
+.stage-test{margin:36px 0;padding-top:16px;border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--ink)}
+.lang-select{appearance:none;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}
+.lang{background:transparent;border:0;padding:0}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+</style>
+<link rel="manifest" href="/staging/manifest.webmanifest">
+<meta name="theme-color" content="#101412">
+<link rel="icon" type="image/svg+xml" href="/staging/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/staging/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/staging/img/icon-192.png">
+<link rel="apple-touch-icon" href="/staging/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../lotwise-fonts.css?v=1181694d">
+<link rel="stylesheet" href="../../../lotwise-rtl.css?v=b9464d18">
+<link rel="stylesheet" href="../../../lotwise-chrome.css?v=2f11cffe">
+<link rel="stylesheet" href="../../../lotwise-theme.css?v=fca6a0e9">
+<link rel="stylesheet" href="/staging/learn/academy.css?v=c2bc6a91">
+</head>
+<body data-learn-page="stage" data-stage="5">
+<div id="lwStagingBar" role="note" style="position:sticky;top:0;z-index:9999;background:#FCD34D;color:#111;font:600 13px/1.4 system-ui,sans-serif;padding:6px 12px;text-align:center">TESTSEITE v3.8.0 – nicht die Live-Seite · TEST PAGE – not the live site. <span style="font-weight:400">Daten auf diesem Gerät werden mit der Live-Seite geteilt · data on this device is shared with the live site.</span></div>
+<header>
+  <div class="wrap lw-hwrap"><div class="lw-top"><a class="brand" href="../../" aria-label="Lotwise – Start"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Menü</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Menü schließen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Hauptnavigation"><a href="../../" data-nav="home">Start</a><a href="../../trade/" data-nav="trade">Trading</a><a href="../../learn/" data-nav="learn" aria-current="page">Lernen</a><a href="../../journal/" data-nav="journal">Journal</a><a href="../../markets/" data-nav="markets">Märkte</a><a href="../../news/" data-nav="news">News</a><a href="../../teacher/" data-nav="teacher">Für Lehrer</a><a href="../../kontakt/" data-nav="contact">Kontakt</a><div class="lw-more"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">Mehr<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../../knowledge/" data-nav="knowledge">Wissen</a><a href="../../calculator/" data-nav="calc">Rechner</a><a href="../../brokers/" data-nav="brokers">Broker &amp; Börsen</a><a href="../../pro/" data-nav="pro">Pro-Daten</a><a href="../../about/" data-nav="about">Über Lotwise</a><a href="../../faq/" data-nav="faq">Häufige Fragen</a><a href="../../storage/" data-nav="storage">Deine Daten</a><a href="../../legal/" data-nav="legal">Rechtliches</a><a href="../../datenschutz/" data-nav="privacy">Datenschutz</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Sprache &amp; Währung</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Sprache</span><select id="langSelect" class="lang-select" aria-label="Sprache" data-i18n-aria="langAria" data-en-path="/staging/learn/5/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de" selected>Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Menü"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+</header>
+<main class="wrap">
+  <h1 data-learn-ui="title">Stage 5</h1>
+  <p class="lead" data-learn-ui="lead">Beginner course stage.</p>
+  <p class="disclaimer" data-learn-ui="disclaimer">These concepts help you read charts. They do not always work. They are not trading signals or buy/sell recommendations. Always practice with a stop and fixed risk.</p>
+  <div id="learnRoot"></div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Lotwise v3.8.0 · <a href="../../calculator/" data-i18n="navCalc">Rechner</a> · <a href="../../trade/" data-i18n="navTrade">Üben</a> · <a href="../../journal/" data-i18n="navJournal">Journal</a> · <a href="../" data-i18n="navLearn">Lernen</a> · <a href="../../markets/" data-i18n="navMarkets">Markt heute</a> · <a href="../../news/" data-i18n="navNews">News</a> · <a href="../../pro/" data-i18n="navPro">Pro-Daten</a> · <a href="../../knowledge/" data-foot="knowledge">Wissen</a> · <a href="../../brokers/" data-foot="brokers">Broker &amp; Börsen</a> · <a href="../../about/" data-foot="about">Über Lotwise</a> · <a href="../../faq/" data-foot="faq">Häufige Fragen</a> · <a href="../../storage/" data-foot="storage">Deine Daten</a> · <a href="../../legal/" data-foot="legal">Rechtliches</a> · <a href="../../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../../teacher/" data-i18n="navTeacher">Für Lehrer</a> · <a href="../../kontakt/" data-i18n="navContact">Kontakt</a> · <a href="../../datenschutz/" data-i18n="navPrivacy">Datenschutz</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Fehler melden</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Übersetzungsfehler melden</a></div>
+  </div>
+</footer>
+<script>
+const T = {
+  en: {
+    langAria: "Language",
+    navCalc: "Calculator",
+    navTrade: "Practice",
+    navJournal: "Journal",
+    navLearn: "Learn",
+    navMarkets: "Markets today",
+    navNews: "News",
+    navPro: "Pro data",
+    navContact: "Contact",
+    navTeacher: "For teachers",
+    navPrivacy: "Privacy",
+    bug: "Report a bug",
+    reportTranslation: "Report a translation issue",
+    free: "free & open source",
+    changes: "Changelog",
+    langSuggest: "Prefer %s?",
+    langKeep: "Stay on this language",
+    langSwitch: "Switch",
+    safetyNoSignals: "No signals or investment advice",
+    safetyVirtual: "virtual money",
+    safetyNoOrders: "no real orders",
+    install: "Install app",
+    later: "Later",
+    banner: "Install Lotwise as an app for quick access.",
+    update: "Update available \u2013 reload",
+    iosTitle: "Install on iPhone",
+    iosBody: "Tap Share, then Add to Home Screen.",
+    close: "Close",
+    ask: "Questions?",
+    askShort: "?",
+    helpTitle: "Help",
+    placeholder: "Ask about risk, Replay, journal\u2026",
+    send: "Ask",
+    empty: "I don't have an answer for that. Write on the Contact page.",
+    refuse: "Lotwise does not give trading recommendations or signals. I can explain how to calculate your risk."
+  },
+  de: {
+    langAria: "Sprache",
+    navCalc: "Rechner",
+    navTrade: "\xDCben",
+    navJournal: "Journal",
+    navLearn: "Lernen",
+    navMarkets: "Markt heute",
+    navNews: "News",
+    navPro: "Pro-Daten",
+    navContact: "Kontakt",
+    navTeacher: "F\xFCr Lehrer",
+    navPrivacy: "Datenschutz",
+    bug: "Fehler melden",
+    reportTranslation: "\xDCbersetzungsfehler melden",
+    free: "gratis & Open Source",
+    changes: "\xC4nderungen",
+    langSuggest: "%s bevorzugen?",
+    langKeep: "Bei dieser Sprache bleiben",
+    langSwitch: "Wechseln",
+    safetyNoSignals: "Keine Signale, keine Anlageberatung",
+    safetyVirtual: "virtuelles Geld",
+    safetyNoOrders: "keine echten Orders",
+    install: "App installieren",
+    later: "Sp\xE4ter",
+    banner: "Lotwise als App installieren f\xFCr schnellen Zugriff.",
+    update: "Update verf\xFCgbar \u2013 neu laden",
+    iosTitle: "Auf dem iPhone installieren",
+    iosBody: "Tippe auf Teilen, dann \u201EZum Home-Bildschirm\u201C.",
+    close: "Schlie\xDFen",
+    ask: "Fragen?",
+    askShort: "?",
+    helpTitle: "Hilfe",
+    placeholder: "Frage zu Risiko, Replay, Journal\u2026",
+    send: "Fragen",
+    empty: "Dazu habe ich keine Antwort. Schreib auf der Kontaktseite.",
+    refuse: "Lotwise gibt keine Trading-Empfehlungen oder Signale. Ich kann erkl\xE4ren, wie du dein Risiko berechnest."
+  },
+  tr: {
+    langAria: "Dil",
+    navCalc: "Hesaplay\u0131c\u0131",
+    navTrade: "Pratik",
+    navJournal: "G\xFCnl\xFCk",
+    navLearn: "\xD6\u011Fren",
+    navMarkets: "Piyasa bug\xFCn",
+    navNews: "Haberler",
+    navPro: "Pro veriler",
+    navContact: "\u0130leti\u015Fim",
+    navTeacher: "E\u011Fitmenler i\xE7in",
+    navPrivacy: "Gizlilik",
+    bug: "Hata bildir",
+    reportTranslation: "\xC7eviri hatas\u0131 bildir",
+    free: "\xFCcretsiz ve a\xE7\u0131k kaynak",
+    changes: "De\u011Fi\u015Fiklikler",
+    langSuggest: "%s tercih edilir mi?",
+    langKeep: "Bu dilde kal",
+    langSwitch: "De\u011Fi\u015Ftir",
+    safetyNoSignals: "Sinyal yok, yat\u0131r\u0131m tavsiyesi yok",
+    safetyVirtual: "sanal para",
+    safetyNoOrders: "ger\xE7ek emir yok",
+    install: "Uygulamay\u0131 y\xFCkle",
+    later: "Sonra",
+    banner: "H\u0131zl\u0131 eri\u015Fim i\xE7in Lotwise\u2019i uygulama olarak y\xFCkleyin.",
+    update: "G\xFCncelleme var \u2013 yenile",
+    iosTitle: "iPhone\u2019a y\xFCkle",
+    iosBody: "Payla\u015F\u2019a dokunun, ard\u0131ndan Ana Ekrana Ekle.",
+    close: "Kapat",
+    ask: "Sorular?",
+    askShort: "?",
+    helpTitle: "Yard\u0131m",
+    placeholder: "Risk, Replay, g\xFCnl\xFCk hakk\u0131nda sorun\u2026",
+    send: "Sor",
+    empty: "Bunun i\xE7in cevab\u0131m yok. \u0130leti\u015Fim sayfas\u0131na yaz\u0131n.",
+    refuse: "Lotwise al\u0131m-sat\u0131m tavsiyesi veya sinyal vermez. Riskinizi nas\u0131l hesaplayaca\u011F\u0131n\u0131z\u0131 a\xE7\u0131klayabilirim."
+  },
+  ar: {
+    langAria: "\u0627\u0644\u0644\u063A\u0629",
+    navCalc: "\u0627\u0644\u062D\u0627\u0633\u0628\u0629",
+    navTrade: "\u0627\u0644\u062A\u062F\u0631\u064A\u0628",
+    navJournal: "\u0627\u0644\u064A\u0648\u0645\u064A\u0629",
+    navLearn: "\u062A\u0639\u0644\u0651\u0645",
+    navMarkets: "\u0627\u0644\u0623\u0633\u0648\u0627\u0642 \u0627\u0644\u064A\u0648\u0645",
+    navNews: "\u0627\u0644\u0623\u062E\u0628\u0627\u0631",
+    navPro: "\u0628\u064A\u0627\u0646\u0627\u062A Pro",
+    navContact: "\u0627\u062A\u0635\u0644 \u0628\u0646\u0627",
+    navTeacher: "\u0644\u0644\u0645\u0639\u0644\u0651\u0645\u064A\u0646",
+    navPrivacy: "\u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629",
+    bug: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u062E\u0644\u0644",
+    reportTranslation: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u0645\u0634\u0643\u0644\u0629 \u0641\u064A \u0627\u0644\u062A\u0631\u062C\u0645\u0629",
+    free: "\u0645\u062C\u0627\u0646\u064A \u0648\u0645\u0641\u062A\u0648\u062D \u0627\u0644\u0645\u0635\u062F\u0631",
+    changes: "\u0633\u062C\u0644 \u0627\u0644\u062A\u063A\u064A\u064A\u0631\u0627\u062A",
+    langSuggest: "\u062A\u0641\u0636\u0651\u0644 %s\u061F",
+    langKeep: "\u0627\u0644\u0628\u0642\u0627\u0621 \u0639\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u0644\u063A\u0629",
+    langSwitch: "\u062A\u0628\u062F\u064A\u0644",
+    safetyNoSignals: "\u0644\u0627 \u0625\u0634\u0627\u0631\u0627\u062A \u0648\u0644\u0627 \u0646\u0635\u0627\u0626\u062D \u0627\u0633\u062A\u062B\u0645\u0627\u0631\u064A\u0629",
+    safetyVirtual: "\u0623\u0645\u0648\u0627\u0644 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629",
+    safetyNoOrders: "\u0644\u0627 \u0623\u0648\u0627\u0645\u0631 \u062D\u0642\u064A\u0642\u064A\u0629",
+    install: "\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642",
+    later: "\u0644\u0627\u062D\u0642\u064B\u0627",
+    banner: "\u062B\u0628\u0651\u062A Lotwise \u0643\u062A\u0637\u0628\u064A\u0642 \u0644\u0644\u0648\u0635\u0648\u0644 \u0627\u0644\u0633\u0631\u064A\u0639.",
+    update: "\u064A\u062A\u0648\u0641\u0631 \u062A\u062D\u062F\u064A\u062B \u2013 \u0623\u0639\u062F \u0627\u0644\u062A\u062D\u0645\u064A\u0644",
+    iosTitle: "\u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0639\u0644\u0649 iPhone",
+    iosBody: "\u0627\u0636\u063A\u0637 \u0645\u0634\u0627\u0631\u0643\u0629\u060C \u062B\u0645 \xAB\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\xBB.",
+    close: "\u0625\u063A\u0644\u0627\u0642",
+    ask: "\u0623\u0633\u0626\u0644\u0629\u061F",
+    askShort: "\u061F",
+    helpTitle: "\u0627\u0644\u0645\u0633\u0627\u0639\u062F\u0629",
+    placeholder: "\u0627\u0633\u0623\u0644 \u0639\u0646 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0623\u0648 Replay \u0623\u0648 \u0627\u0644\u064A\u0648\u0645\u064A\u0629\u2026",
+    send: "\u0627\u0633\u0623\u0644",
+    empty: "\u0644\u064A\u0633 \u0644\u062F\u064A \u0625\u062C\u0627\u0628\u0629 \u0639\u0644\u0649 \u0630\u0644\u0643. \u0631\u0627\u0633\u0644\u0646\u0627 \u0645\u0646 \u0635\u0641\u062D\u0629 \u0627\u062A\u0635\u0644 \u0628\u0646\u0627.",
+    refuse: "\u0644\u0627 \u064A\u0642\u062F\u0651\u0645 Lotwise \u062A\u0648\u0635\u064A\u0627\u062A \u062A\u062F\u0627\u0648\u0644 \u0623\u0648 \u0625\u0634\u0627\u0631\u0627\u062A. \u064A\u0645\u0643\u0646\u0646\u064A \u0623\u0646 \u0623\u0634\u0631\u062D \u0643\u064A\u0641 \u062A\u062D\u0633\u0628 \u0645\u062E\u0627\u0637\u0631\u062A\u0643 \u0628\u062F\u0644\u064B\u0627 \u0645\u0646 \u0630\u0644\u0643."
+  },
+  es: {
+    langAria: "Idioma",
+    navCalc: "Calculadora",
+    navTrade: "Pr\xE1ctica",
+    navJournal: "Diario",
+    navLearn: "Aprender",
+    navMarkets: "Mercados hoy",
+    navNews: "Noticias",
+    navPro: "Datos Pro",
+    navContact: "Contacto",
+    navTeacher: "Para profesores",
+    navPrivacy: "Privacidad",
+    bug: "Reportar un error",
+    reportTranslation: "Reportar un problema de traducci\xF3n",
+    free: "gratis y de c\xF3digo abierto",
+    changes: "Cambios",
+    langSuggest: "\xBFPrefieres %s?",
+    langKeep: "Quedarse en este idioma",
+    langSwitch: "Cambiar",
+    safetyNoSignals: "Sin se\xF1ales ni asesoramiento de inversi\xF3n",
+    safetyVirtual: "dinero virtual",
+    safetyNoOrders: "sin \xF3rdenes reales",
+    install: "Instalar app",
+    later: "M\xE1s tarde",
+    banner: "Instala Lotwise como app para acceso r\xE1pido.",
+    update: "Actualizaci\xF3n disponible \u2013 recargar",
+    iosTitle: "Instalar en iPhone",
+    iosBody: "Toca Compartir y luego \xABA\xF1adir a pantalla de inicio\xBB.",
+    close: "Cerrar",
+    ask: "\xBFPreguntas?",
+    askShort: "?",
+    helpTitle: "Ayuda",
+    placeholder: "Pregunta sobre riesgo, Replay, diario\u2026",
+    send: "Preguntar",
+    empty: "No tengo respuesta para eso. Escr\xEDbenos en la p\xE1gina de Contacto.",
+    refuse: "Lotwise no da recomendaciones ni se\xF1ales de trading. Puedo explicarte c\xF3mo calcular tu riesgo."
+  },
+  ru: {
+    langAria: "\u042F\u0437\u044B\u043A",
+    navCalc: "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
+    navTrade: "\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430",
+    navJournal: "\u0416\u0443\u0440\u043D\u0430\u043B",
+    navLearn: "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435",
+    navMarkets: "\u0420\u044B\u043D\u043A\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F",
+    navNews: "\u041D\u043E\u0432\u043E\u0441\u0442\u0438",
+    navPro: "Pro-\u0434\u0430\u043D\u043D\u044B\u0435",
+    navContact: "\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B",
+    navTeacher: "\u0414\u043B\u044F \u043F\u0440\u0435\u043F\u043E\u0434\u0430\u0432\u0430\u0442\u0435\u043B\u0435\u0439",
+    navPrivacy: "\u041A\u043E\u043D\u0444\u0438\u0434\u0435\u043D\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C",
+    bug: "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E\u0431 \u043E\u0448\u0438\u0431\u043A\u0435",
+    reportTranslation: "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E \u043F\u0440\u043E\u0431\u043B\u0435\u043C\u0435 \u0441 \u043F\u0435\u0440\u0435\u0432\u043E\u0434\u043E\u043C",
+    free: "\u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E \u0438 \u0441 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u043C \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u043C \u043A\u043E\u0434\u043E\u043C",
+    changes: "\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F",
+    langSuggest: "\u041F\u0440\u0435\u0434\u043F\u043E\u0447\u0438\u0442\u0430\u0435\u0442\u0435 %s?",
+    langKeep: "\u041E\u0441\u0442\u0430\u0442\u044C\u0441\u044F \u043D\u0430 \u044D\u0442\u043E\u043C \u044F\u0437\u044B\u043A\u0435",
+    langSwitch: "\u041F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u044C",
+    safetyNoSignals: "\u0411\u0435\u0437 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432 \u0438 \u0438\u043D\u0432\u0435\u0441\u0442\u0438\u0446\u0438\u043E\u043D\u043D\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439",
+    safetyVirtual: "\u0432\u0438\u0440\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u0434\u0435\u043D\u044C\u0433\u0438",
+    safetyNoOrders: "\u0431\u0435\u0437 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0445 \u043E\u0440\u0434\u0435\u0440\u043E\u0432",
+    install: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435",
+    later: "\u041F\u043E\u0437\u0436\u0435",
+    banner: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0435 Lotwise \u043A\u0430\u043A \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0434\u043B\u044F \u0431\u044B\u0441\u0442\u0440\u043E\u0433\u043E \u0434\u043E\u0441\u0442\u0443\u043F\u0430.",
+    update: "\u0414\u043E\u0441\u0442\u0443\u043F\u043D\u043E \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u2013 \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C",
+    iosTitle: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0430 \u043D\u0430 iPhone",
+    iosBody: "\u041D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u041F\u043E\u0434\u0435\u043B\u0438\u0442\u044C\u0441\u044F\xBB, \u0437\u0430\u0442\u0435\u043C \xAB\u041D\u0430 \u044D\u043A\u0440\u0430\u043D \u201E\u0414\u043E\u043C\u043E\u0439\u201C\xBB.",
+    close: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C",
+    ask: "\u0412\u043E\u043F\u0440\u043E\u0441\u044B?",
+    askShort: "?",
+    helpTitle: "\u0421\u043F\u0440\u0430\u0432\u043A\u0430",
+    placeholder: "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u0435 \u043E \u0440\u0438\u0441\u043A\u0435, Replay, \u0436\u0443\u0440\u043D\u0430\u043B\u0435\u2026",
+    send: "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u044C",
+    empty: "\u0423 \u043C\u0435\u043D\u044F \u043D\u0435\u0442 \u043E\u0442\u0432\u0435\u0442\u0430 \u043D\u0430 \u044D\u0442\u043E. \u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043D\u0430\u043C \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \xAB\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B\xBB.",
+    refuse: "Lotwise \u043D\u0435 \u0434\u0430\u0451\u0442 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439 \u0438 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432. \u041C\u043E\u0433\u0443 \u043E\u0431\u044A\u044F\u0441\u043D\u0438\u0442\u044C, \u043A\u0430\u043A \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0440\u0438\u0441\u043A."
+  },
+  pt: {
+    langAria: "Idioma",
+    navCalc: "Calculadora",
+    navTrade: "Pr\xE1tica",
+    navJournal: "Di\xE1rio",
+    navLearn: "Aprender",
+    navMarkets: "Mercados hoje",
+    navNews: "Not\xEDcias",
+    navPro: "Dados Pro",
+    navContact: "Contato",
+    navTeacher: "Para professores",
+    navPrivacy: "Privacidade",
+    bug: "Reportar um bug",
+    reportTranslation: "Reportar problema de tradu\xE7\xE3o",
+    free: "gr\xE1tis e c\xF3digo aberto",
+    changes: "Altera\xE7\xF5es",
+    langSuggest: "Prefere %s?",
+    langKeep: "Permanecer neste idioma",
+    langSwitch: "Trocar",
+    safetyNoSignals: "Sem sinais nem recomenda\xE7\xE3o de investimento",
+    safetyVirtual: "dinheiro virtual",
+    safetyNoOrders: "sem ordens reais",
+    install: "Instalar app",
+    later: "Depois",
+    banner: "Instale o Lotwise como app para acesso r\xE1pido.",
+    update: "Atualiza\xE7\xE3o dispon\xEDvel \u2013 recarregar",
+    iosTitle: "Instalar no iPhone",
+    iosBody: "Toque em Compartilhar e depois em \xABAdicionar \xE0 Tela de In\xEDcio\xBB.",
+    close: "Fechar",
+    ask: "D\xFAvidas?",
+    askShort: "?",
+    helpTitle: "Ajuda",
+    placeholder: "Pergunte sobre risco, Replay, di\xE1rio\u2026",
+    send: "Perguntar",
+    empty: "N\xE3o tenho resposta para isso. Escreva na p\xE1gina de Contato.",
+    refuse: "O Lotwise n\xE3o d\xE1 recomenda\xE7\xF5es nem sinais de trading. Posso explicar como calcular seu risco."
+  }
+};
+</script>
+<script src="../../../lotwise-lang.js?v=8ebaeadd"></script>
+<script src="../../../lotwise-currency.js?v=35dbffb2"></script>
+<script src="../../../lotwise-config.js?v=f416a5ed"></script>
+<script src="../../../lotwise-pwa.js?v=04b5ac53"></script>
+<script src="../../../lotwise-chat.js?v=a4fbc3a9"></script>
+<script src="../../../help-data.js?v=486477a7"></script>
+<script src="../../../lotwise-help.js?v=b76e9cbc"></script>
+<script src="../../../lotwise-native.js?v=2638d06c"></script>
+<script src="/staging/learn-math.js?v=a88f5948"></script>
+<script src="/staging/learn-figs.js?v=d47b0d7a"></script>
+<script src="/staging/learn-quiz-figs.js?v=4c455be0"></script>
+<script src="/staging/learn/course-data.js?v=9e75e2cc"></script>
+<script src="/staging/learn/academy-ex.js?v=37e15647"></script>
+<script src="/staging/learn/academy-data.js?v=328d8130"></script>
+<script src="/staging/learn/learn-app.js?v=9ea4dc8e"></script>
+<script src="/staging/lotwise-guide-i18n.js?v=b5c23528"></script>
+<script src="/staging/lotwise-guide-core.js?v=d5e81e94"></script>
+<script src="/staging/search-data.js?v=4edd37d0"></script>
+<script src="/staging/lotwise-guide.js?v=daac0679"></script>
+<script src="/staging/lotwise-stats.js?v=098f29af" data-gc=""></script>
+<script src="/staging/lotwise-nav.js?v=36efdbb6"></script>
+</body>
+</html>

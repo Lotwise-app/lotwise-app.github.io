@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.denizyaman752.lotwise",
+    "sha256_cert_fingerprints": [
+      "C3:5B:3C:D2:0B:21:5E:C9:EF:94:3C:0C:51:83:38:4F:68:35:1B:A5:79:FE:3C:8F:30:12:0C:29:44:0C:A1:5D"
+    ]
+  }
+}]

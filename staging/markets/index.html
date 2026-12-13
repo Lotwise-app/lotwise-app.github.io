@@ -1,0 +1,929 @@
+<!-- Generated from src/ – do not edit, run npm run build -->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-v8TD5nSYaaC/Bdx44+4xxT88Gz6sw0z3qBd51AwRf3A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow">
+<script>
+if (location.pathname.indexOf("/src/") === 0) {
+  try {
+    window.stop();
+  } catch (e) {
+  }
+  location.replace("/");
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotwise – Markets today (Gold &amp; Crypto)</title>
+<meta name="description" content="Daily facts for BTC, ETH, gold and silver: price, prior-day and session highs/lows, US calendar. Information only – no signals.">
+<link rel="canonical" href="https://lotwise-app.github.io/markets/">
+<link rel="alternate" hreflang="en" href="https://lotwise-app.github.io/markets/">
+<link rel="alternate" hreflang="de" href="https://lotwise-app.github.io/de/markets/">
+<link rel="alternate" hreflang="tr" href="https://lotwise-app.github.io/tr/markets/">
+<link rel="alternate" hreflang="ar" href="https://lotwise-app.github.io/ar/markets/">
+<link rel="alternate" hreflang="es" href="https://lotwise-app.github.io/es/markets/">
+<link rel="alternate" hreflang="ru" href="https://lotwise-app.github.io/ru/markets/">
+<link rel="alternate" hreflang="pt-BR" href="https://lotwise-app.github.io/pt/markets/">
+<link rel="alternate" hreflang="x-default" href="https://lotwise-app.github.io/markets/">
+<meta property="og:title" content="Lotwise – Markets today">
+<meta property="og:description" content="Daily facts for BTC, ETH, gold and silver. Information only – no signals.">
+<meta property="og:url" content="https://lotwise-app.github.io/markets/">
+<style>
+:root{--bg:#101412;--panel:#151B18;--panel2:#1B2420;--line:#2A3630;--ink:#E4E8E5;--muted:#A1AAA3;--accent:#35C982;--long:#35C982;--short:#EF4444;--warn:#F59E0B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.num{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#101412,var(--bg))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px}
+.nav a[aria-current=page]{color:var(--ink);background:var(--panel2)}
+.lang{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
+.lang a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:7px;font-weight:600;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+.lang a[aria-current=page]{background:var(--panel2);color:var(--ink)}
+main{padding:28px 0 48px}
+h1{font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 16px;max-width:720px}
+.brokers-cta{margin:0 0 20px;font-size:14px}.brokers-cta a{color:var(--accent,#35C982);font-weight:600}
+.disclaimer{background:rgba(245,158,11,.1);border:1px solid var(--warn);color:#FDE68A;border-radius:12px;padding:12px 14px;margin:0 0 22px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.mcard,.rcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 18px}
+.mcard h2,.rcard h2{margin:0 0 6px;font-size:18px}
+.mcard.is-stale,.rcard.is-stale{border-color:rgba(245,158,11,.5)}
+.m-stale-note{margin:0 0 10px}
+.ref-sec{margin-top:28px}
+.ref-sec>h2{margin:0 0 6px;font-size:20px}
+.ref-note{font-size:12.5px}
+.price-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin-bottom:6px}
+.big{font-size:clamp(26px,4vw,34px);font-weight:600}
+.fx-markets{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.fx-markets label{display:inline-flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+.fx-markets input{accent-color:var(--accent);width:18px;height:18px}
+.fx-price{margin:-2px 0 6px;font-size:14px;color:var(--muted)}
+.fx-gram{margin:4px 0 8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:14px}
+.fx-gram .fx-gram-val{display:block;font-size:17px;font-weight:600;color:var(--ink)}
+.fx-gram small{display:block;color:var(--muted);font-size:12px}
+.chg{font-weight:700}.chg.up{color:var(--long)}.chg.down{color:var(--short)}.chg small{font-weight:500;color:var(--muted)}
+.src,.muted{color:var(--muted);font-size:13px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+.row span:first-child{color:var(--muted)}
+.row span.num{text-align:right;overflow-wrap:anywhere;max-width:100%}
+.sess-wrap{margin:12px 0 8px}
+.sess-title{font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.sess{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--bg)}
+.sess.active{border-color:var(--accent);background:rgba(53,201,130,.1)}
+.sess em{font-style:normal;font-size:12px;color:var(--accent);font-weight:700}
+.mini{width:100%;height:140px;margin:12px 0;border-radius:10px;border:1px solid var(--line);display:block}
+.mini{touch-action:pan-y}
+.m-body>.lw-fs-btn{display:flex;margin:10px 0 -4px;margin-inline-start:auto}
+.mcard.lw-fs,.rcard.lw-fs{padding:12px}
+.lw-fs .m-body>*:not(.mini):not(.lw-fs-btn){display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--accent);color:#101412;font-weight:600;text-decoration:none;margin-top:4px}
+.m-news{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.m-news h3{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:700}
+.m-news ul{list-style:none;margin:0;padding:0}
+.m-news li{margin:0 0 8px;font-size:13px;line-height:1.35}
+.m-news a{color:#7FE0B0;text-decoration:none;font-weight:600}
+.m-news .nmeta{color:var(--muted);font-size:12px;font-weight:500}
+.m-news .more{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+.news-stale{background:rgba(239,68,68,.12);border:1px solid #EF4444;color:#FCA5A5;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-size:14px}
+.local-time{cursor:help;border-bottom:1px dotted rgba(161,170,163,.55)}
+.corr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:860px){.corr-grid{grid-template-columns:1fr}}
+.ccard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ccard h3{margin:0 0 8px;font-size:16px}
+.ccard .row{border-bottom:0;padding:4px 0}
+.corr-charts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:520px){.corr-charts{grid-template-columns:1fr}}
+.corr-charts canvas{width:100%;height:160px;border:1px solid var(--line);border-radius:8px;background:#101412;display:block}
+.err{color:#FCA5A5}
+.cal{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cal h2{margin:0 0 8px;font-size:20px}
+.cal h3{margin:16px 0 8px;font-size:16px}
+.cal-note{font-size:13px;color:var(--muted);margin:0 0 12px}
+.cal-next{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.cal-list{list-style:none;margin:0;padding:0}
+.cal-list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.imp{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;padding:2px 6px;border-radius:6px;margin-right:6px}
+.imp.high{background:rgba(239,68,68,.15);color:#FCA5A5}
+.imp.medium{background:rgba(245,158,11,.15);color:#FDE68A}
+.explain{margin-top:6px;font-size:13px;color:var(--muted)}
+.cal a{color:#7FE0B0}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--ink)}
+</style>
+<link rel="manifest" href="/staging/manifest.webmanifest">
+<meta name="theme-color" content="#101412">
+<link rel="icon" type="image/svg+xml" href="/staging/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/staging/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/staging/img/icon-192.png">
+<link rel="apple-touch-icon" href="/staging/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../lotwise-fonts.css?v=1181694d">
+<link rel="stylesheet" href="../lotwise-rtl.css?v=b9464d18">
+<link rel="stylesheet" href="../lotwise-chrome.css?v=2f11cffe">
+<link rel="stylesheet" href="../lotwise-theme.css?v=fca6a0e9">
+<style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
+</head>
+<body>
+<div id="lwStagingBar" role="note" style="position:sticky;top:0;z-index:9999;background:#FCD34D;color:#111;font:600 13px/1.4 system-ui,sans-serif;padding:6px 12px;text-align:center">TESTSEITE v3.8.0 – nicht die Live-Seite · TEST PAGE – not the live site. <span style="font-weight:400">Daten auf diesem Gerät werden mit der Live-Seite geteilt · data on this device is shared with the live site.</span></div>
+<header>
+  <div class="wrap lw-hwrap"><div class="lw-top"><a class="brand" href="../" aria-label="Lotwise – Home"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Menu</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Main navigation"><a href="../" data-nav="home">Home</a><a href="../trade/" data-nav="trade">Trade</a><a href="../learn/" data-nav="learn">Learn</a><a href="../journal/" data-nav="journal">Journal</a><a href="../markets/" data-nav="markets" aria-current="page">Markets</a><a href="../news/" data-nav="news">News</a><a href="../teacher/" data-nav="teacher">For teachers</a><a href="../kontakt/" data-nav="contact">Contact</a><div class="lw-more"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">More<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../knowledge/" data-nav="knowledge">Knowledge</a><a href="../calculator/" data-nav="calc">Calculator</a><a href="../brokers/" data-nav="brokers">Brokers &amp; exchanges</a><a href="../pro/" data-nav="pro">Pro data</a><a href="../about/" data-nav="about">About Lotwise</a><a href="../faq/" data-nav="faq">FAQ</a><a href="../storage/" data-nav="storage">Your data</a><a href="../legal/" data-nav="legal">Legal &amp; disclaimer</a><a href="../datenschutz/" data-nav="privacy">Privacy</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Language &amp; currency</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Language</span><select id="langSelect" class="lang-select" aria-label="Language" data-i18n-aria="langAria" data-en-path="/staging/markets/"><option value="en" lang="en" hreflang="en" selected>English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+</header>
+<main class="wrap" id="marketsRoot">
+  <h1 data-i18n="title">Markets today</h1>
+  <p class="lead" data-i18n="lead">Daily facts for Bitcoin, Ethereum, gold and silver. Highs and lows are past values – not a forecast.</p>
+  <p class="disclaimer" data-i18n="disclaimer">Information only. No signals, no investment advice. Highs/lows are past values, not a prediction. Headlines link to external sources that Lotwise does not verify.</p>
+  <p id="newsStale" class="news-stale" hidden data-i18n="newsStale">News may be out of date</p>
+  <div id="fxMarkets" class="fx-markets" hidden></div>
+  <p class="brokers-cta"><a href="../brokers/" data-i18n="brokersCta">Forex, gold, indices and shares for CFD practice: see which brokers and exchanges work in Lotwise →</a></p>
+
+  <div class="grid">
+    <article class="mcard" data-market="BTC"><h2>BTC/USDT</h2><div class="m-body"><p class="lw-state lw-state-loading" role="status"><span class="lw-spin" aria-hidden="true"></span><span data-i18n="loading">Loading…</span></p></div></article>
+    <article class="mcard" data-market="ETH"><h2>ETH/USDT</h2><div class="m-body"><p class="lw-state lw-state-loading" role="status"><span class="lw-spin" aria-hidden="true"></span><span data-i18n="loading">Loading…</span></p></div></article>
+    <article class="mcard" data-market="XAU"><h2>XAU/USDT</h2><div class="m-body"><p class="lw-state lw-state-loading" role="status"><span class="lw-spin" aria-hidden="true"></span><span data-i18n="loading">Loading…</span></p></div></article>
+    <article class="mcard" data-market="XAG"><h2>XAG/USDT</h2><div class="m-body"><p class="lw-state lw-state-loading" role="status"><span class="lw-spin" aria-hidden="true"></span><span data-i18n="loading">Loading…</span></p></div></article>
+  </div>
+
+  <section class="ref-sec" aria-labelledby="refHeading">
+    <h2 id="refHeading" data-i18n="refTitle">Forex &amp; indices (reference prices)</h2>
+    <p class="cal-note" data-i18n="refLead">Neutral reference prices from public sources – not your broker's feed. Past values, not a forecast.</p>
+    <div class="grid" id="refGrid"></div>
+  </section>
+
+  <section class="cal" aria-labelledby="corrHeading">
+    <h2 id="corrHeading" data-i18n="corrTitle">How do coins follow BTC?</h2>
+    <p class="cal-note" data-i18n="corrExplain">Past values, not a forecast. In strong phases, memecoins often move much more than BTC – in both directions. That can change quickly.</p>
+    <div id="corrBox"><p class="lw-state lw-state-loading" role="status"><span class="lw-spin" aria-hidden="true"></span><span data-i18n="loading">Loading…</span></p></div>
+  </section>
+
+  <section class="cal" aria-labelledby="calHeading">
+    <h2 id="calHeading" data-i18n="calTitle">Important US dates</h2>
+    <div id="calBox"><p class="lw-state lw-state-loading" role="status"><span class="lw-spin" aria-hidden="true"></span><span data-i18n="loading">Loading…</span></p></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Lotwise v3.8.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../knowledge/" data-foot="knowledge">Knowledge</a> · <a href="../brokers/" data-foot="brokers">Brokers &amp; exchanges</a> · <a href="../about/" data-foot="about">About Lotwise</a> · <a href="../faq/" data-foot="faq">FAQ</a> · <a href="../storage/" data-foot="storage">Your data</a> · <a href="../legal/" data-foot="legal">Legal &amp; disclaimer</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Report a translation issue</a></div>
+  </div>
+</footer>
+<script>
+const T = {
+  en: {
+    refTitle: "Forex & indices (reference prices)",
+    refLead: "Neutral reference prices from public sources \u2013 not your broker's feed. Past values, not a forecast.",
+    brokersCta: "Forex, gold, indices and shares for CFD practice: see which brokers and exchanges work in Lotwise \u2192",
+    barsCaption: "Avg on BTC-up vs BTC-down days",
+    scatterCaption: "BTC daily change (x) vs coin (y)",
+    onBtcDown: "On days BTC fell: coin avg",
+    onBtcUp: "On days BTC rose: coin avg",
+    betaMoved: "moved on average %s\xD7 as much as BTC",
+    betaStronger: "moved more than BTC over the last 30 days \u2013 up AND down",
+    betaSimilar: "moved about as strongly as BTC over the last 30 days",
+    betaWeaker: "moved less than BTC over the last 30 days",
+    noGoldNews: "No recent gold news",
+    noCryptoNews: "No matching crypto headlines",
+    beta30: "Beta vs BTC (30d)",
+    corrWeak: "weak",
+    corrMedium: "medium",
+    corrStrong: "strong",
+    corr90: "Correlation vs BTC (90d)",
+    corr30: "Correlation vs BTC (30d)",
+    corrExplain: "Past values, not a forecast. In strong phases, memecoins often move much more than BTC \u2013 in both directions. That can change quickly.",
+    corrTitle: "How do coins follow BTC?",
+    navNews: "News",
+    navPro: "Pro data",
+    daysAgo: "%s d ago",
+    hoursAgo: "%s h ago",
+    minsAgo: "%s min ago",
+    justNow: "just now",
+    moreNews: "More news \u2192",
+    headlines: "Latest headlines",
+    newsStale: "News may be out of date",
+    newsDisclaimer: "Headlines and links to external sources. Lotwise does not verify the content. No signals, no investment advice.",
+    navCalc: "Calculator",
+    navTrade: "Practice",
+    navJournal: "Journal",
+    navLearn: "Learn",
+    navMarkets: "Markets today",
+    navContact: "Contact",
+    navTeacher: "For teachers",
+    navPrivacy: "Privacy",
+    title: "Markets today",
+    lead: "Daily facts for Bitcoin, Ethereum, gold and silver.",
+    disclaimer: "Information only. No signals, no investment advice. Highs/lows are past values, not a prediction. Headlines link to external sources that Lotwise does not verify.",
+    loading: "Loading\u2026",
+    loadFail: "Could not load market data. Prices need a network connection.",
+    sinceUtc: "since 00:00 UTC",
+    dataFrom: "Data from",
+    prevDay: "Prior day",
+    thisWeek: "This week",
+    thisMonth: "This month",
+    sessions: "Sessions today",
+    sess_asia: "Asia 00\u201308",
+    sess_london: "London 07\u201316",
+    sess_newyork: "New York 13\u201322",
+    sessAsia: "Asia",
+    sessLondon: "London",
+    sessNewYork: "New York",
+    liveSession: "Live",
+    funding: "Funding rate",
+    nextFunding: "Next funding",
+    yourTime: "(your time)",
+    openCalc: "Open in calculator",
+    linePrevH: "Prior H",
+    linePrevL: "Prior L",
+    lineWeekH: "Week H",
+    lineWeekL: "Week L",
+    calTitle: "Important US dates",
+    calDisclaimer: "Dates from official sources, as of %s. Short-notice changes are possible.",
+    nextEvent: "Next important event:",
+    today: "Today",
+    thisWeekCal: "This week",
+    noneToday: "No listed US releases today.",
+    noneWeek: "No listed US releases this week.",
+    now: "now",
+    bug: "Report a bug",
+    reportTranslation: "Report a translation issue",
+    lblHigh: "High",
+    lblLow: "Low",
+    lblClose: "Close",
+    lblCurrent: "Current",
+    metalGold: "Gold",
+    metalSilver: "Silver",
+    imp_high: "high",
+    imp_medium: "medium",
+    cd_d: "d",
+    cd_h: "h",
+    cd_m: "m",
+    langAria: "Language"
+  },
+  de: {
+    refTitle: "Forex & Indizes (Referenzpreise)",
+    refLead: "Neutrale Referenzpreise aus \xF6ffentlichen Quellen \u2013 nicht der Kurs deines Brokers. Vergangene Werte, keine Prognose.",
+    brokersCta: "Forex, Gold, Indizes und Aktien zum CFD-\xDCben: welche Broker und B\xF6rsen in Lotwise funktionieren \u2192",
+    barsCaption: "\xD8 an BTC-Plus- vs. BTC-Minus-Tagen",
+    scatterCaption: "BTC-Tages\xE4nderung (x) gegen Coin (y)",
+    onBtcDown: "An Tagen mit BTC-Minus: Coin \xD8",
+    onBtcUp: "An Tagen mit BTC-Plus: Coin \xD8",
+    betaMoved: "bewegte sich im Schnitt %s-mal so stark wie BTC",
+    betaStronger: "bewegte sich in den letzten 30 Tagen st\xE4rker als BTC \u2013 nach oben UND nach unten",
+    betaSimilar: "bewegte sich in den letzten 30 Tagen \xE4hnlich stark wie BTC",
+    betaWeaker: "bewegte sich in den letzten 30 Tagen schw\xE4cher als BTC",
+    noGoldNews: "Keine aktuellen Gold-News",
+    noCryptoNews: "Keine passenden Krypto-News",
+    beta30: "Beta zu BTC (30 T)",
+    corrWeak: "schwach",
+    corrMedium: "mittel",
+    corrStrong: "stark",
+    corr90: "Korrelation zu BTC (90 T)",
+    corr30: "Korrelation zu BTC (30 T)",
+    corrExplain: "Vergangene Werte, keine Vorhersage. In starken Phasen bewegen sich Memecoins oft deutlich st\xE4rker als BTC \u2013 in beide Richtungen. Das kann sich schnell \xE4ndern.",
+    corrTitle: "Wie folgen Coins BTC?",
+    navNews: "News",
+    navPro: "Pro-Daten",
+    daysAgo: "vor %s T.",
+    hoursAgo: "vor %s Std.",
+    minsAgo: "vor %s Min.",
+    justNow: "gerade eben",
+    moreNews: "Mehr News \u2192",
+    headlines: "Aktuelle \xDCberschriften",
+    newsStale: "News eventuell nicht aktuell",
+    newsDisclaimer: "\xDCberschriften und Links zu externen Quellen. Lotwise pr\xFCft die Inhalte nicht. Keine Signale, keine Anlageberatung.",
+    navCalc: "Rechner",
+    navTrade: "\xDCben",
+    navJournal: "Journal",
+    navLearn: "Lernen",
+    navMarkets: "Markt heute",
+    navContact: "Kontakt",
+    navTeacher: "F\xFCr Lehrer",
+    navPrivacy: "Datenschutz",
+    title: "Markt heute",
+    lead: "T\xE4gliche Fakten zu Bitcoin, Ethereum, Gold und Silber.",
+    disclaimer: "Nur Information. Keine Signale, keine Anlageberatung. Hoch/Tief sind vergangene Werte, keine Vorhersage. \xDCberschriften verlinken auf externe Quellen, die Lotwise nicht pr\xFCft.",
+    loading: "Laden\u2026",
+    loadFail: "Marktdaten nicht geladen. Preise brauchen eine Netzverbindung.",
+    sinceUtc: "seit 00:00 UTC",
+    dataFrom: "Daten von",
+    prevDay: "Vortag",
+    thisWeek: "Diese Woche",
+    thisMonth: "Dieser Monat",
+    sessions: "Sessions heute",
+    sess_asia: "Asien 00\u201308",
+    sess_london: "London 07\u201316",
+    sess_newyork: "New York 13\u201322",
+    sessAsia: "Asien",
+    sessLondon: "London",
+    sessNewYork: "New York",
+    liveSession: "Live",
+    funding: "Funding-Rate",
+    nextFunding: "N\xE4chste Zahlung",
+    yourTime: "(deine Zeit)",
+    openCalc: "Im Rechner \xF6ffnen",
+    linePrevH: "Vortag H",
+    linePrevL: "Vortag T",
+    lineWeekH: "Woche H",
+    lineWeekL: "Woche T",
+    calTitle: "Wichtige US-Termine",
+    calDisclaimer: "Termine aus offiziellen Quellen, Stand %s. Kurzfristige \xC4nderungen m\xF6glich.",
+    nextEvent: "N\xE4chster wichtiger Termin:",
+    today: "Heute",
+    thisWeekCal: "Diese Woche",
+    noneToday: "Heute keine gelisteten US-Termine.",
+    noneWeek: "Diese Woche keine gelisteten US-Termine.",
+    now: "jetzt",
+    bug: "Fehler melden",
+    reportTranslation: "\xDCbersetzungsfehler melden",
+    lblHigh: "Hoch",
+    lblLow: "Tief",
+    lblClose: "Schluss",
+    lblCurrent: "Aktuell",
+    metalGold: "Gold",
+    metalSilver: "Silber",
+    imp_high: "hoch",
+    imp_medium: "mittel",
+    cd_d: "T",
+    cd_h: "Std",
+    cd_m: "Min",
+    langAria: "Sprache"
+  },
+  tr: {
+    refTitle: "Forex ve endeksler (referans fiyatlar)",
+    refLead: "Herkese a\xE7\u0131k kaynaklardan tarafs\u0131z referans fiyatlar \u2013 broker'\u0131n\u0131n fiyat ak\u0131\u015F\u0131 de\u011Fil. Ge\xE7mi\u015F de\u011Ferler, tahmin de\u011Fil.",
+    brokersCta: "CFD prati\u011Fi i\xE7in forex, alt\u0131n, endeksler ve hisseler: Lotwise'da hangi arac\u0131 kurumlar ve borsalar \xE7al\u0131\u015F\u0131yor \u2192",
+    barsCaption: "BTC+ g\xFCnleri vs BTC\u2212 g\xFCnleri ort.",
+    scatterCaption: "BTC g\xFCnl\xFCk de\u011Fi\u015Fim (x) / coin (y)",
+    onBtcDown: "BTC d\xFC\u015Ft\xFC\u011F\xFC g\xFCnlerde: coin ort.",
+    onBtcUp: "BTC y\xFCkseldi\u011Fi g\xFCnlerde: coin ort.",
+    betaMoved: "ortalama BTC\u2019nin %s kat\u0131 kadar hareket etti",
+    betaStronger: "son 30 g\xFCnde BTC\u2019den daha g\xFC\xE7l\xFC hareket etti \u2013 yukar\u0131 VE a\u015Fa\u011F\u0131",
+    betaSimilar: "son 30 g\xFCnde BTC ile benzer g\xFC\xE7te hareket etti",
+    betaWeaker: "son 30 g\xFCnde BTC\u2019den daha zay\u0131f hareket etti",
+    noGoldNews: "G\xFCncel alt\u0131n haberi yok",
+    noCryptoNews: "Uygun kripto haberi yok",
+    beta30: "BTC\u2019ye beta (30g)",
+    corrWeak: "zay\u0131f",
+    corrMedium: "orta",
+    corrStrong: "g\xFC\xE7l\xFC",
+    corr90: "BTC ile korelasyon (90g)",
+    corr30: "BTC ile korelasyon (30g)",
+    corrExplain: "Ge\xE7mi\u015F de\u011Ferler, tahmin de\u011Fil. G\xFC\xE7l\xFC d\xF6nemlerde memecoinler BTC\u2019den s\u0131k\xE7a \xE7ok daha fazla hareket eder \u2013 her iki y\xF6nde. Bu h\u0131zla de\u011Fi\u015Febilir.",
+    corrTitle: "Coinler BTC\u2019yi nas\u0131l takip eder?",
+    navNews: "Haberler",
+    navPro: "Pro veriler",
+    daysAgo: "%s g \xF6nce",
+    hoursAgo: "%s sa \xF6nce",
+    minsAgo: "%s dk \xF6nce",
+    justNow: "az \xF6nce",
+    moreNews: "Daha fazla haber \u2192",
+    headlines: "Son ba\u015Fl\u0131klar",
+    newsStale: "Haberler g\xFCncel olmayabilir",
+    newsDisclaimer: "Harici kaynaklara ba\u015Fl\u0131klar ve ba\u011Flant\u0131lar. Lotwise i\xE7erikleri do\u011Frulamaz. Sinyal yok, yat\u0131r\u0131m tavsiyesi yok.",
+    navCalc: "Hesaplay\u0131c\u0131",
+    navTrade: "Pratik",
+    navJournal: "G\xFCnl\xFCk",
+    navLearn: "\xD6\u011Fren",
+    navMarkets: "Piyasa bug\xFCn",
+    navContact: "\u0130leti\u015Fim",
+    navTeacher: "E\u011Fitmenler i\xE7in",
+    navPrivacy: "Gizlilik",
+    title: "Piyasa bug\xFCn",
+    lead: "Bitcoin, Ethereum, alt\u0131n ve g\xFCm\xFC\u015F i\xE7in g\xFCnl\xFCk bilgiler.",
+    disclaimer: "Yaln\u0131zca bilgi. Sinyal yok, yat\u0131r\u0131m tavsiyesi yok. Y\xFCksek/d\xFC\u015F\xFCk ge\xE7mi\u015F de\u011Ferlerdir, tahmin de\u011Fildir. Ba\u015Fl\u0131klar Lotwise\u2019\u0131n do\u011Frulamad\u0131\u011F\u0131 harici kaynaklara gider.",
+    loading: "Y\xFCkleniyor\u2026",
+    loadFail: "Piyasa verisi al\u0131namad\u0131. Fiyatlar i\xE7in a\u011F gerekir.",
+    sinceUtc: "00:00 UTC\u2019den beri",
+    dataFrom: "Veri:",
+    prevDay: "\xD6nceki g\xFCn",
+    thisWeek: "Bu hafta",
+    thisMonth: "Bu ay",
+    sessions: "Bug\xFCnk\xFC seanslar",
+    sess_asia: "Asya 00\u201308",
+    sess_london: "Londra 07\u201316",
+    sess_newyork: "New York 13\u201322",
+    sessAsia: "Asya",
+    sessLondon: "Londra",
+    sessNewYork: "New York",
+    liveSession: "Canl\u0131",
+    funding: "Funding oran\u0131",
+    nextFunding: "Sonraki \xF6deme",
+    yourTime: "(senin saatin)",
+    openCalc: "Hesaplay\u0131c\u0131da a\xE7",
+    linePrevH: "\xD6nceki Y",
+    linePrevL: "\xD6nceki D",
+    lineWeekH: "Hafta Y",
+    lineWeekL: "Hafta D",
+    calTitle: "\xD6nemli ABD takvimi",
+    calDisclaimer: "Resmi kaynaklardan tarihler, g\xFCncel %s. K\u0131sa s\xFCrede de\u011Fi\u015Fiklik olabilir.",
+    nextEvent: "Sonraki \xF6nemli olay:",
+    today: "Bug\xFCn",
+    thisWeekCal: "Bu hafta",
+    noneToday: "Bug\xFCn listelenmi\u015F ABD a\xE7\u0131klamas\u0131 yok.",
+    noneWeek: "Bu hafta listelenmi\u015F ABD a\xE7\u0131klamas\u0131 yok.",
+    now: "\u015Fimdi",
+    bug: "Hata bildir",
+    reportTranslation: "\xC7eviri hatas\u0131 bildir",
+    lblHigh: "Y\xFCksek",
+    lblLow: "D\xFC\u015F\xFCk",
+    lblClose: "Kapan\u0131\u015F",
+    lblCurrent: "G\xFCncel",
+    metalGold: "Alt\u0131n",
+    metalSilver: "G\xFCm\xFC\u015F",
+    imp_high: "y\xFCksek",
+    imp_medium: "orta",
+    cd_d: "g",
+    cd_h: "sa",
+    cd_m: "dk",
+    langAria: "Dil"
+  },
+  ar: {
+    refTitle: "Forex & indices (reference prices)",
+    refLead: "Neutral reference prices from public sources \u2013 not your broker's feed. Past values, not a forecast.",
+    brokersCta: "\u0627\u0644\u0641\u0648\u0631\u0643\u0633 \u0648\u0627\u0644\u0630\u0647\u0628 \u0648\u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062A \u0648\u0627\u0644\u0623\u0633\u0647\u0645 \u0644\u0644\u062A\u062F\u0631\u0651\u0628 \u0639\u0644\u0649 CFD: \u0627\u0639\u0631\u0641 \u0623\u064A \u0627\u0644\u0648\u0633\u0637\u0627\u0621 \u0648\u0627\u0644\u0645\u0646\u0635\u0627\u062A \u062A\u0639\u0645\u0644 \u0641\u064A Lotwise \u2190",
+    barsCaption: "\u0627\u0644\u0645\u062A\u0648\u0633\u0637 \u0641\u064A \u0623\u064A\u0627\u0645 \u0635\u0639\u0648\u062F/\u0647\u0628\u0648\u0637 BTC",
+    scatterCaption: "\u062A\u063A\u064A\u0651\u0631 BTC \u0627\u0644\u064A\u0648\u0645\u064A (x) \u0645\u0642\u0627\u0628\u0644 \u0627\u0644\u0639\u0645\u0644\u0629 (y)",
+    onBtcDown: "\u0641\u064A \u0623\u064A\u0627\u0645 \u0647\u0628\u0648\u0637 BTC: \u0645\u062A\u0648\u0633\u0637 \u0627\u0644\u0639\u0645\u0644\u0629",
+    onBtcUp: "\u0641\u064A \u0623\u064A\u0627\u0645 \u0635\u0639\u0648\u062F BTC: \u0645\u062A\u0648\u0633\u0637 \u0627\u0644\u0639\u0645\u0644\u0629",
+    betaMoved: "\u062A\u062D\u0631\u0651\u0643 \u0641\u064A \u0627\u0644\u0645\u062A\u0648\u0633\u0637 %s\xD7 \u0628\u0642\u062F\u0631 BTC",
+    betaStronger: "\u062A\u062D\u0631\u0643 \u0623\u0643\u062B\u0631 \u0645\u0646 BTC \u062E\u0644\u0627\u0644 \u0622\u062E\u0631 30 \u064A\u0648\u0645\u064B\u0627 \u2013 \u0635\u0639\u0648\u062F\u064B\u0627 \u0648\u0647\u0628\u0648\u0637\u064B\u0627",
+    betaSimilar: "\u062A\u062D\u0631\u0643 \u0628\u0642\u0648\u0629 \u0645\u0634\u0627\u0628\u0647\u0629 \u0644\u0640 BTC \u062E\u0644\u0627\u0644 \u0622\u062E\u0631 30 \u064A\u0648\u0645\u064B\u0627",
+    betaWeaker: "\u062A\u062D\u0631\u0643 \u0623\u0642\u0644 \u0645\u0646 BTC \u062E\u0644\u0627\u0644 \u0622\u062E\u0631 30 \u064A\u0648\u0645\u064B\u0627",
+    noGoldNews: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0623\u062E\u0628\u0627\u0631 \u0630\u0647\u0628 \u062D\u062F\u064A\u062B\u0629",
+    noCryptoNews: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0639\u0646\u0627\u0648\u064A\u0646 \u0643\u0631\u064A\u0628\u062A\u0648 \u0645\u0637\u0627\u0628\u0642\u0629",
+    beta30: "\u0628\u064A\u062A\u0627 \u0645\u0642\u0627\u0628\u0644 BTC (30 \u064A\u0648\u0645\u064B\u0627)",
+    corrWeak: "\u0636\u0639\u064A\u0641",
+    corrMedium: "\u0645\u062A\u0648\u0633\u0637",
+    corrStrong: "\u0642\u0648\u064A",
+    corr90: "\u0627\u0644\u0627\u0631\u062A\u0628\u0627\u0637 \u0645\u0639 BTC (90 \u064A\u0648\u0645\u064B\u0627)",
+    corr30: "\u0627\u0644\u0627\u0631\u062A\u0628\u0627\u0637 \u0645\u0639 BTC (30 \u064A\u0648\u0645\u064B\u0627)",
+    corrExplain: "\u0642\u064A\u0645 \u0633\u0627\u0628\u0642\u0629 \u0648\u0644\u064A\u0633\u062A \u062A\u0646\u0628\u0624\u064B\u0627. \u063A\u0627\u0644\u0628\u064B\u0627 \u062A\u062A\u062D\u0631\u0643 \u0627\u0644\u0645\u064A\u0645\u0643\u0648\u064A\u0646 \u0623\u0643\u062B\u0631 \u0645\u0646 BTC \u2014 \u0635\u0639\u0648\u062F\u064B\u0627 \u0648\u0647\u0628\u0648\u0637\u064B\u0627. \u0642\u062F \u062A\u062A\u063A\u064A\u0651\u0631 \u0627\u0644\u0627\u0631\u062A\u0628\u0627\u0637\u0627\u062A \u0641\u064A \u0623\u064A \u0648\u0642\u062A.",
+    corrTitle: "\u0643\u064A\u0641 \u062A\u062A\u0628\u0639 \u0627\u0644\u0639\u0645\u0644\u0627\u062A BTC\u061F",
+    navNews: "\u0627\u0644\u0623\u062E\u0628\u0627\u0631",
+    navPro: "\u0628\u064A\u0627\u0646\u0627\u062A Pro",
+    daysAgo: "\u0645\u0646\u0630 %s \u064A",
+    hoursAgo: "\u0645\u0646\u0630 %s \u0633",
+    minsAgo: "\u0645\u0646\u0630 %s \u062F",
+    justNow: "\u0627\u0644\u0622\u0646",
+    moreNews: "\u0627\u0644\u0645\u0632\u064A\u062F \u0645\u0646 \u0627\u0644\u0623\u062E\u0628\u0627\u0631 \u2192",
+    headlines: "\u0623\u062D\u062F\u062B \u0627\u0644\u0639\u0646\u0627\u0648\u064A\u0646",
+    newsStale: "\u0642\u062F \u0644\u0627 \u062A\u0643\u0648\u0646 \u0627\u0644\u0623\u062E\u0628\u0627\u0631 \u0645\u062D\u062F\u0651\u062B\u0629",
+    newsDisclaimer: "\u0639\u0646\u0627\u0648\u064A\u0646 \u0648\u0631\u0648\u0627\u0628\u0637 \u0644\u0645\u0635\u0627\u062F\u0631 \u062E\u0627\u0631\u062C\u064A\u0629. Lotwise \u0644\u0627 \u064A\u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0645\u062D\u062A\u0648\u0649. \u0644\u0627 \u0625\u0634\u0627\u0631\u0627\u062A \u0648\u0644\u0627 \u0646\u0635\u0627\u0626\u062D \u0627\u0633\u062A\u062B\u0645\u0627\u0631\u064A\u0629.",
+    navCalc: "\u0627\u0644\u062D\u0627\u0633\u0628\u0629",
+    navTrade: "\u0627\u0644\u062A\u062F\u0631\u064A\u0628",
+    navJournal: "\u0627\u0644\u064A\u0648\u0645\u064A\u0629",
+    navLearn: "\u062A\u0639\u0644\u0651\u0645",
+    navMarkets: "\u0627\u0644\u0623\u0633\u0648\u0627\u0642 \u0627\u0644\u064A\u0648\u0645",
+    navContact: "\u0627\u062A\u0635\u0644 \u0628\u0646\u0627",
+    navTeacher: "\u0644\u0644\u0645\u0639\u0644\u0651\u0645\u064A\u0646",
+    navPrivacy: "\u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629",
+    title: "\u0627\u0644\u0623\u0633\u0648\u0627\u0642 \u0627\u0644\u064A\u0648\u0645",
+    lead: "\u062D\u0642\u0627\u0626\u0642 \u064A\u0648\u0645\u064A\u0629 \u0639\u0646 Bitcoin \u0648Ethereum \u0648\u0627\u0644\u0630\u0647\u0628 \u0648\u0627\u0644\u0641\u0636\u0629.",
+    disclaimer: "\u0644\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0641\u0642\u0637. \u0644\u0627 \u0625\u0634\u0627\u0631\u0627\u062A \u0648\u0644\u0627 \u0646\u0635\u0627\u0626\u062D \u0627\u0633\u062A\u062B\u0645\u0627\u0631\u064A\u0629. \u0623\u0639\u0644\u0649/\u0623\u062F\u0646\u0649 \u0627\u0644\u0633\u0639\u0631 \u0642\u064A\u0645 \u0633\u0627\u0628\u0642\u0629 \u0648\u0644\u064A\u0633\u062A \u062A\u0646\u0628\u0624\u064B\u0627. \u0627\u0644\u0639\u0646\u0627\u0648\u064A\u0646 \u062A\u0631\u0628\u0637 \u0628\u0645\u0635\u0627\u062F\u0631 \u062E\u0627\u0631\u062C\u064A\u0629 \u0644\u0627 \u064A\u062A\u062D\u0642\u0642 \u0645\u0646\u0647\u0627 Lotwise.",
+    loading: "\u062C\u0627\u0631\u064D \u0627\u0644\u062A\u062D\u0645\u064A\u0644\u2026",
+    loadFail: "\u062A\u0639\u0630\u0651\u0631 \u062A\u062D\u0645\u064A\u0644 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0633\u0648\u0642. \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u062A\u062D\u062A\u0627\u062C \u0627\u062A\u0635\u0627\u0644\u064B\u0627 \u0628\u0627\u0644\u0634\u0628\u0643\u0629.",
+    sinceUtc: "\u0645\u0646\u0630 00:00 UTC",
+    dataFrom: "\u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0645\u0646",
+    prevDay: "\u0627\u0644\u064A\u0648\u0645 \u0627\u0644\u0633\u0627\u0628\u0642",
+    thisWeek: "\u0647\u0630\u0627 \u0627\u0644\u0623\u0633\u0628\u0648\u0639",
+    thisMonth: "\u0647\u0630\u0627 \u0627\u0644\u0634\u0647\u0631",
+    sessions: "\u062C\u0644\u0633\u0627\u062A \u0627\u0644\u064A\u0648\u0645",
+    sess_asia: "\u0622\u0633\u064A\u0627 00\u201308",
+    sess_london: "\u0644\u0646\u062F\u0646 07\u201316",
+    sess_newyork: "\u0646\u064A\u0648\u064A\u0648\u0631\u0643 13\u201322",
+    sessAsia: "\u0622\u0633\u064A\u0627",
+    sessLondon: "\u0644\u0646\u062F\u0646",
+    sessNewYork: "\u0646\u064A\u0648\u064A\u0648\u0631\u0643",
+    liveSession: "\u0645\u0628\u0627\u0634\u0631",
+    funding: "Funding",
+    nextFunding: "\u0645\u0648\u0639\u062F Funding \u0627\u0644\u062A\u0627\u0644\u064A",
+    yourTime: "(\u062A\u0648\u0642\u064A\u062A\u0643)",
+    openCalc: "\u0641\u062A\u062D \u0641\u064A \u0627\u0644\u062D\u0627\u0633\u0628\u0629",
+    linePrevH: "\u0623\u0639\u0644\u0649 \u0627\u0644\u0633\u0627\u0628\u0642",
+    linePrevL: "\u0623\u062F\u0646\u0649 \u0627\u0644\u0633\u0627\u0628\u0642",
+    lineWeekH: "\u0623\u0639\u0644\u0649 \u0627\u0644\u0623\u0633\u0628\u0648\u0639",
+    lineWeekL: "\u0623\u062F\u0646\u0649 \u0627\u0644\u0623\u0633\u0628\u0648\u0639",
+    calTitle: "\u0645\u0648\u0627\u0639\u064A\u062F \u0623\u0645\u0631\u064A\u0643\u064A\u0629 \u0645\u0647\u0645\u0629",
+    calDisclaimer: "\u0627\u0644\u062A\u0648\u0627\u0631\u064A\u062E \u0645\u0646 \u0645\u0635\u0627\u062F\u0631 \u0631\u0633\u0645\u064A\u0629\u060C \u0628\u062A\u0627\u0631\u064A\u062E %s. \u0642\u062F \u062A\u062D\u062F\u062B \u062A\u063A\u064A\u064A\u0631\u0627\u062A \u0642\u0635\u064A\u0631\u0629 \u0627\u0644\u0645\u062F\u0649.",
+    nextEvent: "\u0627\u0644\u062D\u062F\u062B \u0627\u0644\u0645\u0647\u0645 \u0627\u0644\u062A\u0627\u0644\u064A:",
+    today: "\u0627\u0644\u064A\u0648\u0645",
+    thisWeekCal: "\u0647\u0630\u0627 \u0627\u0644\u0623\u0633\u0628\u0648\u0639",
+    noneToday: "\u0644\u0627 \u0625\u0635\u062F\u0627\u0631\u0627\u062A \u0623\u0645\u0631\u064A\u0643\u064A\u0629 \u0645\u062F\u0631\u062C\u0629 \u0627\u0644\u064A\u0648\u0645.",
+    noneWeek: "\u0644\u0627 \u0625\u0635\u062F\u0627\u0631\u0627\u062A \u0623\u0645\u0631\u064A\u0643\u064A\u0629 \u0645\u062F\u0631\u062C\u0629 \u0647\u0630\u0627 \u0627\u0644\u0623\u0633\u0628\u0648\u0639.",
+    now: "\u0627\u0644\u0622\u0646",
+    bug: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u062E\u0644\u0644",
+    reportTranslation: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u0645\u0634\u0643\u0644\u0629 \u0641\u064A \u0627\u0644\u062A\u0631\u062C\u0645\u0629",
+    lblHigh: "\u0623\u0639\u0644\u0649",
+    lblLow: "\u0623\u062F\u0646\u0649",
+    lblClose: "\u0625\u063A\u0644\u0627\u0642",
+    lblCurrent: "\u062D\u0627\u0644\u064A",
+    metalGold: "\u0630\u0647\u0628",
+    metalSilver: "\u0641\u0636\u0629",
+    imp_high: "\u0645\u0631\u062A\u0641\u0639",
+    imp_medium: "\u0645\u062A\u0648\u0633\u0637",
+    cd_d: "\u064A",
+    cd_h: "\u0633",
+    cd_m: "\u062F",
+    langAria: "\u0627\u0644\u0644\u063A\u0629",
+    free: "\u0645\u062C\u0627\u0646\u064A \u0648\u0645\u0641\u062A\u0648\u062D \u0627\u0644\u0645\u0635\u062F\u0631",
+    changes: "\u0633\u062C\u0644 \u0627\u0644\u062A\u063A\u064A\u064A\u0631\u0627\u062A",
+    langSuggest: "\u062A\u0641\u0636\u0651\u0644 %s\u061F",
+    langKeep: "\u0627\u0644\u0628\u0642\u0627\u0621 \u0639\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u0644\u063A\u0629",
+    langSwitch: "\u062A\u0628\u062F\u064A\u0644",
+    safetyNoSignals: "\u0644\u0627 \u0625\u0634\u0627\u0631\u0627\u062A \u0648\u0644\u0627 \u0646\u0635\u0627\u0626\u062D \u0627\u0633\u062A\u062B\u0645\u0627\u0631\u064A\u0629",
+    safetyVirtual: "\u0623\u0645\u0648\u0627\u0644 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629",
+    safetyNoOrders: "\u0644\u0627 \u0623\u0648\u0627\u0645\u0631 \u062D\u0642\u064A\u0642\u064A\u0629",
+    install: "\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642",
+    later: "\u0644\u0627\u062D\u0642\u064B\u0627",
+    banner: "\u062B\u0628\u0651\u062A Lotwise \u0643\u062A\u0637\u0628\u064A\u0642 \u0644\u0644\u0648\u0635\u0648\u0644 \u0627\u0644\u0633\u0631\u064A\u0639.",
+    update: "\u064A\u062A\u0648\u0641\u0631 \u062A\u062D\u062F\u064A\u062B \u2013 \u0623\u0639\u062F \u0627\u0644\u062A\u062D\u0645\u064A\u0644",
+    iosTitle: "\u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0639\u0644\u0649 iPhone",
+    iosBody: "\u0627\u0636\u063A\u0637 \u0645\u0634\u0627\u0631\u0643\u0629\u060C \u062B\u0645 \xAB\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\xBB.",
+    close: "\u0625\u063A\u0644\u0627\u0642",
+    ask: "\u0623\u0633\u0626\u0644\u0629\u061F",
+    askShort: "\u061F",
+    helpTitle: "\u0627\u0644\u0645\u0633\u0627\u0639\u062F\u0629",
+    placeholder: "\u0627\u0633\u0623\u0644 \u0639\u0646 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0623\u0648 Replay \u0623\u0648 \u0627\u0644\u064A\u0648\u0645\u064A\u0629\u2026",
+    send: "\u0627\u0633\u0623\u0644",
+    empty: "\u0644\u064A\u0633 \u0644\u062F\u064A \u0625\u062C\u0627\u0628\u0629 \u0639\u0644\u0649 \u0630\u0644\u0643. \u0631\u0627\u0633\u0644\u0646\u0627 \u0645\u0646 \u0635\u0641\u062D\u0629 \u0627\u062A\u0635\u0644 \u0628\u0646\u0627.",
+    refuse: "\u0644\u0627 \u064A\u0642\u062F\u0651\u0645 Lotwise \u062A\u0648\u0635\u064A\u0627\u062A \u062A\u062F\u0627\u0648\u0644 \u0623\u0648 \u0625\u0634\u0627\u0631\u0627\u062A. \u064A\u0645\u0643\u0646\u0646\u064A \u0623\u0646 \u0623\u0634\u0631\u062D \u0643\u064A\u0641 \u062A\u062D\u0633\u0628 \u0645\u062E\u0627\u0637\u0631\u062A\u0643 \u0628\u062F\u0644\u064B\u0627 \u0645\u0646 \u0630\u0644\u0643."
+  },
+  es: {
+    refTitle: "Forex & indices (reference prices)",
+    refLead: "Neutral reference prices from public sources \u2013 not your broker's feed. Past values, not a forecast.",
+    brokersCta: "Forex, oro, \xEDndices y acciones para practicar CFD: qu\xE9 br\xF3kers y exchanges funcionan en Lotwise \u2192",
+    barsCaption: "Media en d\xEDas BTC+ vs BTC\u2212",
+    scatterCaption: "Cambio diario BTC (x) vs coin (y)",
+    onBtcDown: "En d\xEDas con BTC a la baja: media del coin",
+    onBtcUp: "En d\xEDas con BTC al alza: media del coin",
+    betaMoved: "se movi\xF3 de media %s\xD7 tanto como BTC",
+    betaStronger: "se movi\xF3 m\xE1s que BTC en los \xFAltimos 30 d\xEDas \u2013 al alza Y a la baja",
+    betaSimilar: "se movi\xF3 con una fuerza similar a BTC en los \xFAltimos 30 d\xEDas",
+    betaWeaker: "se movi\xF3 menos que BTC en los \xFAltimos 30 d\xEDas",
+    noGoldNews: "No hay noticias recientes sobre oro",
+    noCryptoNews: "No hay titulares cripto coincidentes",
+    beta30: "Beta vs BTC (30 d)",
+    corrWeak: "d\xE9bil",
+    corrMedium: "media",
+    corrStrong: "fuerte",
+    corr90: "Correlaci\xF3n vs BTC (90 d)",
+    corr30: "Correlaci\xF3n vs BTC (30 d)",
+    corrExplain: "Valores pasados, no un pron\xF3stico. Los memecoins suelen moverse m\xE1s que BTC \u2013 al alza Y a la baja. Las correlaciones pueden cambiar en cualquier momento.",
+    corrTitle: "\xBFC\xF3mo siguen las monedas a BTC?",
+    navNews: "Noticias",
+    navPro: "Datos Pro",
+    daysAgo: "hace %s d",
+    hoursAgo: "hace %s h",
+    minsAgo: "hace %s min",
+    justNow: "ahora mismo",
+    moreNews: "M\xE1s noticias \u2192",
+    headlines: "\xDAltimos titulares",
+    newsStale: "Las noticias pueden no estar actualizadas",
+    newsDisclaimer: "Titulares y enlaces a fuentes externas. Lotwise no verifica el contenido. Sin se\xF1ales ni asesoramiento de inversi\xF3n.",
+    navCalc: "Calculadora",
+    navTrade: "Pr\xE1ctica",
+    navJournal: "Diario",
+    navLearn: "Aprender",
+    navMarkets: "Mercados hoy",
+    navContact: "Contacto",
+    navTeacher: "Para profesores",
+    navPrivacy: "Privacidad",
+    title: "Mercados hoy",
+    lead: "Datos diarios de Bitcoin, Ethereum, oro y plata.",
+    disclaimer: "Solo informaci\xF3n. Sin se\xF1ales ni asesoramiento de inversi\xF3n. M\xE1x./m\xEDn. son valores pasados, no una predicci\xF3n. Los titulares enlazan a fuentes externas que Lotwise no verifica.",
+    loading: "Cargando\u2026",
+    loadFail: "No se pudieron cargar los datos del mercado. Los precios requieren conexi\xF3n.",
+    sinceUtc: "desde 00:00 UTC",
+    dataFrom: "Datos de",
+    prevDay: "D\xEDa anterior",
+    thisWeek: "Esta semana",
+    thisMonth: "Este mes",
+    sessions: "Sesiones hoy",
+    sess_asia: "Asia 00\u201308",
+    sess_london: "Londres 07\u201316",
+    sess_newyork: "Nueva York 13\u201322",
+    sessAsia: "Asia",
+    sessLondon: "Londres",
+    sessNewYork: "Nueva York",
+    liveSession: "En vivo",
+    funding: "Funding",
+    nextFunding: "Pr\xF3ximo funding",
+    yourTime: "(tu hora)",
+    openCalc: "Abrir en la calculadora",
+    linePrevH: "M\xE1x. ant.",
+    linePrevL: "M\xEDn. ant.",
+    lineWeekH: "M\xE1x. sem.",
+    lineWeekL: "M\xEDn. sem.",
+    calTitle: "Fechas importantes de EE. UU.",
+    calDisclaimer: "Fechas de fuentes oficiales, al %s. Pueden haber cambios de \xFAltima hora.",
+    nextEvent: "Pr\xF3ximo evento importante:",
+    today: "Hoy",
+    thisWeekCal: "Esta semana",
+    noneToday: "Hoy no hay publicaciones de EE. UU. listadas.",
+    noneWeek: "Esta semana no hay publicaciones de EE. UU. listadas.",
+    now: "ahora",
+    bug: "Reportar un error",
+    reportTranslation: "Reportar un problema de traducci\xF3n",
+    lblHigh: "M\xE1x.",
+    lblLow: "M\xEDn.",
+    lblClose: "Cierre",
+    lblCurrent: "Actual",
+    metalGold: "Oro",
+    metalSilver: "Plata",
+    imp_high: "alta",
+    imp_medium: "media",
+    cd_d: "d",
+    cd_h: "h",
+    cd_m: "m",
+    langAria: "Idioma",
+    free: "gratis y de c\xF3digo abierto",
+    changes: "Cambios",
+    langSuggest: "\xBFPrefieres %s?",
+    langKeep: "Quedarse en este idioma",
+    langSwitch: "Cambiar",
+    safetyNoSignals: "Sin se\xF1ales ni asesoramiento de inversi\xF3n",
+    safetyVirtual: "dinero virtual",
+    safetyNoOrders: "sin \xF3rdenes reales",
+    install: "Instalar app",
+    later: "M\xE1s tarde",
+    banner: "Instala Lotwise como app para acceso r\xE1pido.",
+    update: "Actualizaci\xF3n disponible \u2013 recargar",
+    iosTitle: "Instalar en iPhone",
+    iosBody: "Toca Compartir y luego \xABA\xF1adir a pantalla de inicio\xBB.",
+    close: "Cerrar",
+    ask: "\xBFPreguntas?",
+    askShort: "?",
+    helpTitle: "Ayuda",
+    placeholder: "Pregunta sobre riesgo, Replay, diario\u2026",
+    send: "Preguntar",
+    empty: "No tengo respuesta para eso. Escr\xEDbenos en la p\xE1gina de Contacto.",
+    refuse: "Lotwise no da recomendaciones ni se\xF1ales de trading. Puedo explicarte c\xF3mo calcular tu riesgo."
+  },
+  ru: {
+    refTitle: "Forex & indices (reference prices)",
+    refLead: "Neutral reference prices from public sources \u2013 not your broker's feed. Past values, not a forecast.",
+    brokersCta: "\u0424\u043E\u0440\u0435\u043A\u0441, \u0437\u043E\u043B\u043E\u0442\u043E, \u0438\u043D\u0434\u0435\u043A\u0441\u044B \u0438 \u0430\u043A\u0446\u0438\u0438 \u0434\u043B\u044F \u043F\u0440\u0430\u043A\u0442\u0438\u043A\u0438 CFD: \u043A\u0430\u043A\u0438\u0435 \u0431\u0440\u043E\u043A\u0435\u0440\u044B \u0438 \u0431\u0438\u0440\u0436\u0438 \u0440\u0430\u0431\u043E\u0442\u0430\u044E\u0442 \u0432 Lotwise \u2192",
+    barsCaption: "\u0421\u0440\u0435\u0434\u043D\u0435\u0435 \u0432 \u0434\u043D\u0438 BTC+ vs BTC\u2212",
+    scatterCaption: "\u0414\u043D\u0435\u0432\u043D\u043E\u0435 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0435 BTC (x) \u043F\u0440\u043E\u0442\u0438\u0432 \u043C\u043E\u043D\u0435\u0442\u044B (y)",
+    onBtcDown: "\u0412 \u0434\u043D\u0438 \u043F\u0430\u0434\u0435\u043D\u0438\u044F BTC: \u0441\u0440\u0435\u0434\u043D\u0435\u0435 \u043F\u043E \u043C\u043E\u043D\u0435\u0442\u0435",
+    onBtcUp: "\u0412 \u0434\u043D\u0438 \u0440\u043E\u0441\u0442\u0430 BTC: \u0441\u0440\u0435\u0434\u043D\u0435\u0435 \u043F\u043E \u043C\u043E\u043D\u0435\u0442\u0435",
+    betaMoved: "\u0432 \u0441\u0440\u0435\u0434\u043D\u0435\u043C \u0434\u0432\u0438\u0433\u0430\u043B\u0430\u0441\u044C \u0432 %s\xD7 \u0441\u0438\u043B\u044C\u043D\u0435\u0435 BTC",
+    betaStronger: "\u0434\u0432\u0438\u0433\u0430\u043B\u0430\u0441\u044C \u0441\u0438\u043B\u044C\u043D\u0435\u0435 BTC \u0437\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0435 30 \u0434\u043D\u0435\u0439 \u2014 \u0432\u0432\u0435\u0440\u0445 \u0418 \u0432\u043D\u0438\u0437",
+    betaSimilar: "\u0434\u0432\u0438\u0433\u0430\u043B\u0430\u0441\u044C \u043F\u0440\u0438\u043C\u0435\u0440\u043D\u043E \u0442\u0430\u043A \u0436\u0435 \u0441\u0438\u043B\u044C\u043D\u043E, \u043A\u0430\u043A BTC, \u0437\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0435 30 \u0434\u043D\u0435\u0439",
+    betaWeaker: "\u0434\u0432\u0438\u0433\u0430\u043B\u0430\u0441\u044C \u0441\u043B\u0430\u0431\u0435\u0435 BTC \u0437\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0435 30 \u0434\u043D\u0435\u0439",
+    noGoldNews: "\u041D\u0435\u0442 \u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u0445 \u043D\u043E\u0432\u043E\u0441\u0442\u0435\u0439 \u043F\u043E \u0437\u043E\u043B\u043E\u0442\u0443",
+    noCryptoNews: "\u041D\u0435\u0442 \u043F\u043E\u0434\u0445\u043E\u0434\u044F\u0449\u0438\u0445 \u043A\u0440\u0438\u043F\u0442\u043E-\u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u043E\u0432",
+    beta30: "\u0411\u0435\u0442\u0430 \u043A BTC (30 \u0434)",
+    corrWeak: "\u0441\u043B\u0430\u0431\u0430\u044F",
+    corrMedium: "\u0441\u0440\u0435\u0434\u043D\u044F\u044F",
+    corrStrong: "\u0441\u0438\u043B\u044C\u043D\u0430\u044F",
+    corr90: "\u041A\u043E\u0440\u0440\u0435\u043B\u044F\u0446\u0438\u044F \u0441 BTC (90 \u0434)",
+    corr30: "\u041A\u043E\u0440\u0440\u0435\u043B\u044F\u0446\u0438\u044F \u0441 BTC (30 \u0434)",
+    corrExplain: "\u041F\u0440\u043E\u0448\u043B\u044B\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F, \u043D\u0435 \u043F\u0440\u043E\u0433\u043D\u043E\u0437. \u041C\u0435\u043C\u043A\u043E\u0438\u043D\u044B \u0447\u0430\u0441\u0442\u043E \u0434\u0432\u0438\u0433\u0430\u044E\u0442\u0441\u044F \u0441\u0438\u043B\u044C\u043D\u0435\u0435 BTC \u2014 \u0432\u0432\u0435\u0440\u0445 \u0418 \u0432\u043D\u0438\u0437. \u041A\u043E\u0440\u0440\u0435\u043B\u044F\u0446\u0438\u0438 \u043C\u043E\u0433\u0443\u0442 \u043C\u0435\u043D\u044F\u0442\u044C\u0441\u044F \u0432 \u043B\u044E\u0431\u043E\u0439 \u043C\u043E\u043C\u0435\u043D\u0442.",
+    corrTitle: "\u041A\u0430\u043A \u043C\u043E\u043D\u0435\u0442\u044B \u0441\u043B\u0435\u0434\u0443\u044E\u0442 \u0437\u0430 BTC?",
+    navNews: "\u041D\u043E\u0432\u043E\u0441\u0442\u0438",
+    navPro: "Pro-\u0434\u0430\u043D\u043D\u044B\u0435",
+    daysAgo: "%s \u0434 \u043D\u0430\u0437\u0430\u0434",
+    hoursAgo: "%s \u0447 \u043D\u0430\u0437\u0430\u0434",
+    minsAgo: "%s \u043C\u0438\u043D \u043D\u0430\u0437\u0430\u0434",
+    justNow: "\u0442\u043E\u043B\u044C\u043A\u043E \u0447\u0442\u043E",
+    moreNews: "\u0415\u0449\u0451 \u043D\u043E\u0432\u043E\u0441\u0442\u0438 \u2192",
+    headlines: "\u0421\u0432\u0435\u0436\u0438\u0435 \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0438",
+    newsStale: "\u041D\u043E\u0432\u043E\u0441\u0442\u0438 \u043C\u043E\u0433\u0443\u0442 \u0431\u044B\u0442\u044C \u043D\u0435\u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u044B",
+    newsDisclaimer: "\u0417\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0438 \u0438 \u0441\u0441\u044B\u043B\u043A\u0438 \u043D\u0430 \u0432\u043D\u0435\u0448\u043D\u0438\u0435 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0438. Lotwise \u043D\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u044F\u0435\u0442 \u0441\u043E\u0434\u0435\u0440\u0436\u0430\u043D\u0438\u0435. \u0411\u0435\u0437 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432 \u0438 \u0438\u043D\u0432\u0435\u0441\u0442\u0438\u0446\u0438\u043E\u043D\u043D\u044B\u0445 \u0441\u043E\u0432\u0435\u0442\u043E\u0432.",
+    navCalc: "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
+    navTrade: "\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430",
+    navJournal: "\u0416\u0443\u0440\u043D\u0430\u043B",
+    navLearn: "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435",
+    navMarkets: "\u0420\u044B\u043D\u043A\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F",
+    navContact: "\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B",
+    navTeacher: "\u0414\u043B\u044F \u043F\u0440\u0435\u043F\u043E\u0434\u0430\u0432\u0430\u0442\u0435\u043B\u0435\u0439",
+    navPrivacy: "\u041A\u043E\u043D\u0444\u0438\u0434\u0435\u043D\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C",
+    title: "\u0420\u044B\u043D\u043A\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F",
+    lead: "\u0415\u0436\u0435\u0434\u043D\u0435\u0432\u043D\u044B\u0435 \u0444\u0430\u043A\u0442\u044B \u043F\u043E Bitcoin, Ethereum, \u0437\u043E\u043B\u043E\u0442\u0443 \u0438 \u0441\u0435\u0440\u0435\u0431\u0440\u0443.",
+    disclaimer: "\u0422\u043E\u043B\u044C\u043A\u043E \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F. \u0411\u0435\u0437 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432 \u0438 \u0438\u043D\u0432\u0435\u0441\u0442\u0438\u0446\u0438\u043E\u043D\u043D\u044B\u0445 \u0441\u043E\u0432\u0435\u0442\u043E\u0432. \u041C\u0430\u043A\u0441./\u043C\u0438\u043D. \u2014 \u043F\u0440\u043E\u0448\u043B\u044B\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F, \u043D\u0435 \u043F\u0440\u043E\u0433\u043D\u043E\u0437. \u0417\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0438 \u0432\u0435\u0434\u0443\u0442 \u043D\u0430 \u0432\u043D\u0435\u0448\u043D\u0438\u0435 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0438, \u043A\u043E\u0442\u043E\u0440\u044B\u0435 Lotwise \u043D\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u044F\u0435\u0442.",
+    loading: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026",
+    loadFail: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u0440\u044B\u043D\u043E\u0447\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435. \u0414\u043B\u044F \u0446\u0435\u043D \u043D\u0443\u0436\u043D\u043E \u0441\u0435\u0442\u0435\u0432\u043E\u0435 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435.",
+    sinceUtc: "\u0441 00:00 UTC",
+    dataFrom: "\u0414\u0430\u043D\u043D\u044B\u0435 \u0441",
+    prevDay: "\u041F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0438\u0439 \u0434\u0435\u043D\u044C",
+    thisWeek: "\u042D\u0442\u0430 \u043D\u0435\u0434\u0435\u043B\u044F",
+    thisMonth: "\u042D\u0442\u043E\u0442 \u043C\u0435\u0441\u044F\u0446",
+    sessions: "\u0421\u0435\u0441\u0441\u0438\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F",
+    sess_asia: "\u0410\u0437\u0438\u044F 00\u201308",
+    sess_london: "\u041B\u043E\u043D\u0434\u043E\u043D 07\u201316",
+    sess_newyork: "\u041D\u044C\u044E-\u0419\u043E\u0440\u043A 13\u201322",
+    sessAsia: "\u0410\u0437\u0438\u044F",
+    sessLondon: "\u041B\u043E\u043D\u0434\u043E\u043D",
+    sessNewYork: "\u041D\u044C\u044E-\u0419\u043E\u0440\u043A",
+    liveSession: "\u0412 \u044D\u0444\u0438\u0440\u0435",
+    funding: "Funding",
+    nextFunding: "\u0421\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 funding",
+    yourTime: "(\u0432\u0430\u0448\u0435 \u0432\u0440\u0435\u043C\u044F)",
+    openCalc: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0432 \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440\u0435",
+    linePrevH: "\u041F\u0440\u0435\u0434. H",
+    linePrevL: "\u041F\u0440\u0435\u0434. L",
+    lineWeekH: "\u041D\u0435\u0434. H",
+    lineWeekL: "\u041D\u0435\u0434. L",
+    calTitle: "\u0412\u0430\u0436\u043D\u044B\u0435 \u0434\u0430\u0442\u044B \u0421\u0428\u0410",
+    calDisclaimer: "\u0414\u0430\u0442\u044B \u0438\u0437 \u043E\u0444\u0438\u0446\u0438\u0430\u043B\u044C\u043D\u044B\u0445 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u043E\u0432 \u043D\u0430 %s. \u0412\u043E\u0437\u043C\u043E\u0436\u043D\u044B \u043A\u0440\u0430\u0442\u043A\u043E\u0441\u0440\u043E\u0447\u043D\u044B\u0435 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F.",
+    nextEvent: "\u0421\u043B\u0435\u0434\u0443\u044E\u0449\u0435\u0435 \u0432\u0430\u0436\u043D\u043E\u0435 \u0441\u043E\u0431\u044B\u0442\u0438\u0435:",
+    today: "\u0421\u0435\u0433\u043E\u0434\u043D\u044F",
+    thisWeekCal: "\u041D\u0430 \u044D\u0442\u043E\u0439 \u043D\u0435\u0434\u0435\u043B\u0435",
+    noneToday: "\u0421\u0435\u0433\u043E\u0434\u043D\u044F \u043D\u0435\u0442 \u043F\u0435\u0440\u0435\u0447\u0438\u0441\u043B\u0435\u043D\u043D\u044B\u0445 \u0440\u0435\u043B\u0438\u0437\u043E\u0432 \u0421\u0428\u0410.",
+    noneWeek: "\u041D\u0430 \u044D\u0442\u043E\u0439 \u043D\u0435\u0434\u0435\u043B\u0435 \u043D\u0435\u0442 \u043F\u0435\u0440\u0435\u0447\u0438\u0441\u043B\u0435\u043D\u043D\u044B\u0445 \u0440\u0435\u043B\u0438\u0437\u043E\u0432 \u0421\u0428\u0410.",
+    now: "\u0441\u0435\u0439\u0447\u0430\u0441",
+    bug: "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E\u0431 \u043E\u0448\u0438\u0431\u043A\u0435",
+    reportTranslation: "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E \u043F\u0440\u043E\u0431\u043B\u0435\u043C\u0435 \u0441 \u043F\u0435\u0440\u0435\u0432\u043E\u0434\u043E\u043C",
+    lblHigh: "\u041C\u0430\u043A\u0441.",
+    lblLow: "\u041C\u0438\u043D.",
+    lblClose: "\u0417\u0430\u043A\u0440\u044B\u0442\u0438\u0435",
+    lblCurrent: "\u0421\u0435\u0439\u0447\u0430\u0441",
+    metalGold: "\u0417\u043E\u043B\u043E\u0442\u043E",
+    metalSilver: "\u0421\u0435\u0440\u0435\u0431\u0440\u043E",
+    imp_high: "\u0432\u044B\u0441\u043E\u043A\u0430\u044F",
+    imp_medium: "\u0441\u0440\u0435\u0434\u043D\u044F\u044F",
+    cd_d: "\u0434",
+    cd_h: "\u0447",
+    cd_m: "\u043C",
+    langAria: "\u042F\u0437\u044B\u043A",
+    free: "\u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E \u0438 \u0441 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u043C \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u043C \u043A\u043E\u0434\u043E\u043C",
+    changes: "\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F",
+    langSuggest: "\u041F\u0440\u0435\u0434\u043F\u043E\u0447\u0438\u0442\u0430\u0435\u0442\u0435 %s?",
+    langKeep: "\u041E\u0441\u0442\u0430\u0442\u044C\u0441\u044F \u043D\u0430 \u044D\u0442\u043E\u043C \u044F\u0437\u044B\u043A\u0435",
+    langSwitch: "\u041F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u044C",
+    safetyNoSignals: "\u0411\u0435\u0437 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432 \u0438 \u0438\u043D\u0432\u0435\u0441\u0442\u0438\u0446\u0438\u043E\u043D\u043D\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439",
+    safetyVirtual: "\u0432\u0438\u0440\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u0434\u0435\u043D\u044C\u0433\u0438",
+    safetyNoOrders: "\u0431\u0435\u0437 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0445 \u043E\u0440\u0434\u0435\u0440\u043E\u0432",
+    install: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435",
+    later: "\u041F\u043E\u0437\u0436\u0435",
+    banner: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0435 Lotwise \u043A\u0430\u043A \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0434\u043B\u044F \u0431\u044B\u0441\u0442\u0440\u043E\u0433\u043E \u0434\u043E\u0441\u0442\u0443\u043F\u0430.",
+    update: "\u0414\u043E\u0441\u0442\u0443\u043F\u043D\u043E \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u2013 \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C",
+    iosTitle: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0430 \u043D\u0430 iPhone",
+    iosBody: "\u041D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u041F\u043E\u0434\u0435\u043B\u0438\u0442\u044C\u0441\u044F\xBB, \u0437\u0430\u0442\u0435\u043C \xAB\u041D\u0430 \u044D\u043A\u0440\u0430\u043D \u201E\u0414\u043E\u043C\u043E\u0439\u201C\xBB.",
+    close: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C",
+    ask: "\u0412\u043E\u043F\u0440\u043E\u0441\u044B?",
+    askShort: "?",
+    helpTitle: "\u0421\u043F\u0440\u0430\u0432\u043A\u0430",
+    placeholder: "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u0435 \u043E \u0440\u0438\u0441\u043A\u0435, Replay, \u0436\u0443\u0440\u043D\u0430\u043B\u0435\u2026",
+    send: "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u044C",
+    empty: "\u0423 \u043C\u0435\u043D\u044F \u043D\u0435\u0442 \u043E\u0442\u0432\u0435\u0442\u0430 \u043D\u0430 \u044D\u0442\u043E. \u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043D\u0430\u043C \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \xAB\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B\xBB.",
+    refuse: "Lotwise \u043D\u0435 \u0434\u0430\u0451\u0442 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439 \u0438 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432. \u041C\u043E\u0433\u0443 \u043E\u0431\u044A\u044F\u0441\u043D\u0438\u0442\u044C, \u043A\u0430\u043A \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0440\u0438\u0441\u043A."
+  },
+  pt: {
+    refTitle: "Forex & indices (reference prices)",
+    refLead: "Neutral reference prices from public sources \u2013 not your broker's feed. Past values, not a forecast.",
+    brokersCta: "Forex, ouro, \xEDndices e a\xE7\xF5es para praticar CFD: quais brokers e exchanges funcionam na Lotwise \u2192",
+    barsCaption: "M\xE9dia em dias BTC+ vs BTC\u2212",
+    scatterCaption: "Varia\xE7\xE3o di\xE1ria BTC (x) vs moeda (y)",
+    onBtcDown: "Em dias de queda do BTC: m\xE9dia da moeda",
+    onBtcUp: "Em dias de alta do BTC: m\xE9dia da moeda",
+    betaMoved: "moveu-se em m\xE9dia %s\xD7 tanto quanto o BTC",
+    betaStronger: "moveu-se mais que o BTC nos \xFAltimos 30 dias \u2013 para cima E para baixo",
+    betaSimilar: "moveu-se com for\xE7a semelhante ao BTC nos \xFAltimos 30 dias",
+    betaWeaker: "moveu-se menos que o BTC nos \xFAltimos 30 dias",
+    noGoldNews: "Sem not\xEDcias atuais sobre ouro",
+    noCryptoNews: "Sem manchetes cripto correspondentes",
+    beta30: "Beta vs BTC (30 d)",
+    corrWeak: "fraca",
+    corrMedium: "m\xE9dia",
+    corrStrong: "forte",
+    corr90: "Correla\xE7\xE3o vs BTC (90 d)",
+    corr30: "Correla\xE7\xE3o vs BTC (30 d)",
+    corrExplain: "Valores passados, n\xE3o previs\xE3o. Memecoins costumam se mover mais que o BTC \u2013 para cima E para baixo. Correla\xE7\xF5es podem mudar a qualquer momento.",
+    corrTitle: "Como as moedas seguem o BTC?",
+    navNews: "Not\xEDcias",
+    navPro: "Dados Pro",
+    daysAgo: "h\xE1 %s d",
+    hoursAgo: "h\xE1 %s h",
+    minsAgo: "h\xE1 %s min",
+    justNow: "agora mesmo",
+    moreNews: "Mais not\xEDcias \u2192",
+    headlines: "\xDAltimas manchetes",
+    newsStale: "As not\xEDcias podem n\xE3o estar atualizadas",
+    newsDisclaimer: "Manchetes e links para fontes externas. A Lotwise n\xE3o verifica o conte\xFAdo. Sem sinais nem recomenda\xE7\xE3o de investimento.",
+    navCalc: "Calculadora",
+    navTrade: "Pr\xE1tica",
+    navJournal: "Di\xE1rio",
+    navLearn: "Aprender",
+    navMarkets: "Mercados hoje",
+    navContact: "Contato",
+    navTeacher: "Para professores",
+    navPrivacy: "Privacidade",
+    title: "Mercados hoje",
+    lead: "Fatos di\xE1rios sobre Bitcoin, Ethereum, ouro e prata.",
+    disclaimer: "Somente informa\xE7\xE3o. Sem sinais nem recomenda\xE7\xE3o de investimento. M\xE1x./m\xEDn. s\xE3o valores passados, n\xE3o previs\xE3o. Manchetes ligam a fontes externas que a Lotwise n\xE3o verifica.",
+    loading: "Carregando\u2026",
+    loadFail: "N\xE3o foi poss\xEDvel carregar os dados de mercado. Pre\xE7os precisam de rede.",
+    sinceUtc: "desde 00:00 UTC",
+    dataFrom: "Dados de",
+    prevDay: "Dia anterior",
+    thisWeek: "Esta semana",
+    thisMonth: "Este m\xEAs",
+    sessions: "Sess\xF5es hoje",
+    sess_asia: "\xC1sia 00\u201308",
+    sess_london: "Londres 07\u201316",
+    sess_newyork: "Nova York 13\u201322",
+    sessAsia: "\xC1sia",
+    sessLondon: "Londres",
+    sessNewYork: "Nova York",
+    liveSession: "Ao vivo",
+    funding: "Funding",
+    nextFunding: "Pr\xF3ximo funding",
+    yourTime: "(seu hor\xE1rio)",
+    openCalc: "Abrir na calculadora",
+    linePrevH: "M\xE1x. ant.",
+    linePrevL: "M\xEDn. ant.",
+    lineWeekH: "M\xE1x. sem.",
+    lineWeekL: "M\xEDn. sem.",
+    calTitle: "Datas importantes dos EUA",
+    calDisclaimer: "Datas de fontes oficiais, em %s. Mudan\xE7as de \xFAltima hora s\xE3o poss\xEDveis.",
+    nextEvent: "Pr\xF3ximo evento importante:",
+    today: "Hoje",
+    thisWeekCal: "Esta semana",
+    noneToday: "Nenhum release dos EUA listado hoje.",
+    noneWeek: "Nenhum release dos EUA listado nesta semana.",
+    now: "agora",
+    bug: "Reportar um bug",
+    reportTranslation: "Reportar problema de tradu\xE7\xE3o",
+    lblHigh: "M\xE1x.",
+    lblLow: "M\xEDn.",
+    lblClose: "Fechamento",
+    lblCurrent: "Atual",
+    metalGold: "Ouro",
+    metalSilver: "Prata",
+    imp_high: "alta",
+    imp_medium: "m\xE9dia",
+    cd_d: "d",
+    cd_h: "h",
+    cd_m: "m",
+    langAria: "Idioma",
+    free: "gr\xE1tis e c\xF3digo aberto",
+    changes: "Altera\xE7\xF5es",
+    langSuggest: "Prefere %s?",
+    langKeep: "Permanecer neste idioma",
+    langSwitch: "Trocar",
+    safetyNoSignals: "Sem sinais nem recomenda\xE7\xE3o de investimento",
+    safetyVirtual: "dinheiro virtual",
+    safetyNoOrders: "sem ordens reais",
+    install: "Instalar app",
+    later: "Depois",
+    banner: "Instale o Lotwise como app para acesso r\xE1pido.",
+    update: "Atualiza\xE7\xE3o dispon\xEDvel \u2013 recarregar",
+    iosTitle: "Instalar no iPhone",
+    iosBody: "Toque em Compartilhar e depois em \xABAdicionar \xE0 Tela de In\xEDcio\xBB.",
+    close: "Fechar",
+    ask: "D\xFAvidas?",
+    askShort: "?",
+    helpTitle: "Ajuda",
+    placeholder: "Pergunte sobre risco, Replay, di\xE1rio\u2026",
+    send: "Perguntar",
+    empty: "N\xE3o tenho resposta para isso. Escreva na p\xE1gina de Contato.",
+    refuse: "O Lotwise n\xE3o d\xE1 recomenda\xE7\xF5es nem sinais de trading. Posso explicar como calcular seu risco."
+  }
+};
+window.LOTWISE_MARKETS_I18N = T;
+(function applyI18n() {
+  let lang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+  if (lang.indexOf("pt") === 0) lang = "pt";
+  else lang = lang.slice(0, 2);
+  const dict = T[lang] || T.en;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k]) el.textContent = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const k = el.getAttribute("data-i18n-aria");
+    if (dict[k]) el.setAttribute("aria-label", dict[k]);
+  });
+})();
+</script>
+<script src="../engine.js?v=c8d100cb"></script>
+<script src="../lotwise-currency.js?v=35dbffb2"></script>
+<script src="../markets-math.js?v=a016d97c"></script>
+<script src="../calendar-data.js?v=5ced9074"></script>
+<script src="../lotwise-state.js?v=f3e599c1"></script>
+<script src="../news.js?v=8caceb57"></script>
+<script src="../brokers-data.js?v=db393e20"></script>
+<script src="../refdata.js?v=6cdbb5be"></script>
+<script src="../chart-touch.js?v=347ea782"></script>
+<script src="../markets.js?v=d091ce66"></script>
+<script src="../lotwise-lang.js?v=8ebaeadd"></script>
+<script src="../migrate.js?v=76c3bda3"></script>
+<script src="../lotwise-pwa.js?v=04b5ac53"></script>
+<script src="../lotwise-config.js?v=f416a5ed"></script>
+<script src="../help-data.js?v=486477a7"></script>
+<script src="../lotwise-chat.js?v=a4fbc3a9"></script>
+<script src="../lotwise-help.js?v=b76e9cbc"></script>
+<script src="/staging/lotwise-guide-i18n.js?v=b5c23528"></script>
+<script src="/staging/lotwise-guide-core.js?v=d5e81e94"></script>
+<script src="/staging/search-data.js?v=4edd37d0"></script>
+<script src="/staging/lotwise-guide.js?v=daac0679"></script>
+<script src="/staging/lotwise-stats.js?v=098f29af" data-gc=""></script>
+<script src="/staging/lotwise-nav.js?v=36efdbb6"></script>
+</body>
+</html>

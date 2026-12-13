@@ -2,6 +2,16 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v3.8.0 Growth + sharing
+
+| Language | Key / place | Note |
+|---|---|---|
+| all | `src/lotwise-stats.js` (UI), `src/i18n/datenschutz.json` (`hStats`, `pStats*`) | “GoatCounter”, “Do Not Track”, “Global Privacy Control” and the setting names `lw_stats_optout` / `lw_last_use` stay as they are (product / technical names). |
+| all | `src/trade-card.js` | Card footer “Paper trading – no real money” per owner spec; journal cards say “Journal – own notes” instead, because journal trades may be real. CRV kept as “CRV” (tr “R/K”). |
+| ar, es, ru, pt | `src/i18n/teacher.json` `tplLabel`, `tplSd*` | Were English on the built pages (the v3.5 fix edited the page, which `inject-locales` overwrites). Now in the JSON files. |
+| all | `scripts/landing-content.mjs` | Search phrases (`kw`) are the common local phrasing; ru uses «бумажная торговля», pt “paper trading” (common loanword in Brazil). Worth a native check for SEO wording. |
+| ar | landing pages | Numbers use Western digits (Intl `ar` default in the build) – same as the rest of the site. |
+
 ## v3.7.0 Chart reading
 
 | Language | Key / place | Note |

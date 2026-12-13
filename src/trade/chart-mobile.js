@@ -1,4 +1,4 @@
-/* Lotwise v3.7.0 – phone controls for the Practice / Replay / student-task chart:
+/* Lotwise v3.8.0 – phone controls for the Practice / Replay / student-task chart:
    double tap = reset zoom + position, full-screen button (landscape uses the full width),
    order form as a collapsible bar in full screen, ≥ 44 px tap targets. Pinch / swipe live in Chart(). */
 (function () {

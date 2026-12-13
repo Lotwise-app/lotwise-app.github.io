@@ -368,3 +368,21 @@ Before / after, same BTC-like test candles (the sandbox has no exchange access),
 
 With “Few” at most 6 zones are drawn. Before, labels could overlap each other and the price legend; after, the bounding-box test finds 0 overlaps.
 
+
+## Addendum v3.8.0 – Measurable growth + sharing
+
+| # | Function | View | Before | After | Reason / test |
+|---|---|---|---|---|---|
+| 115 | Cookieless statistics (GoatCounter): page view, source, screen class; no cookies, no ID, no query string | D P | NOT PRESENT | PASS | `unit: stats_test.mjs`; `v3.8 stats: no cookies on 9 pages`, `pageview = path + source + screen class`, `no query string … no personal data` |
+| 116 | 6 anonymous events (calc, paper-open, replay-start, lesson-done, teacher-task, card-shared) | D | NOT PRESENT | PASS | `unit: once per page view`; `v3.8 stats: 'calculation done' counted once`, `card: anonymous 'card shared' event` |
+| 117 | Returning visitors new / 7 / 30 days from a local date only | D | NOT PRESENT | PASS | `unit: return categories`; `v3.8 stats: visit-30d`, `only a date is kept` |
+| 118 | Opt-out on “My data”, DNT/GPC, staging, no code → nothing sent | D | NOT PRESENT | PASS | `v3.8 stats opt-out: …` (3 pages), `GPC → nothing sent`, `without a code nothing is sent` |
+| 119 | Privacy page + meta descriptions, 7 languages | D | no statistics (none existed) | PASS | `v3.8 privacy: statistics section in 7 languages` |
+| 120 | CSP: GoatCounter host only when a code is configured; 0 violations | D P | – | PASS | `v3.8 stats: CSP unchanged while no code is set`; suite: `CSP violations: 0` |
+| 121 | Trade card in journal, paper, replay, calculator; values = trade (LONG and SHORT) | D P | NOT PRESENT | PASS | `unit: trade_card_test.mjs`; `v3.8 card journal LONG/SHORT`, `paper LONG/SHORT`, `replay SHORT`, `calculator LONG/SHORT` |
+| 122 | PNG 9:16 + 1:1, hide prices, money only on request, no personal data, share/download | D P | NOT PRESENT | PASS | `v3.8 card: 1:1 …`, `'Preise ausblenden' …`, `money only when …`, `no note, no account size`, `PNG download`, `phone: dialog fits 390 px` |
+| 123 | /teacher/ “Free for your students” + example task, 7 languages; S&D template translated | D | template English in ar/es/ru/pt | PASS | `v3.8 teacher: … 7 languages`, `example task fills the form`, `teacher es: S&D template now translated` |
+| 124 | 4 SEO landing pages × 7 languages, JSON-LD, hreflang, sitemap, example = engine | D P | NOT PRESENT | PASS | `unit: landing_test.mjs` (1501 checks); `v3.8 landing: 28 pages with their own title`, `JSON-LD`, `example = calculator engine`, `phone: no overflow` |
+| 125 | Domain move = one setting (origin → canonical, hreflang, sitemap, cards, CNAME) | – | hard-coded in 4 generators | PASS | manual build with `origin = https://lotwise.app` (docs/domain.md) |
+| 126 | /staging/ test copy: noindex, bar, paths inside /staging/, stats off, robots | D | NOT PRESENT | PASS | `v3.8 staging: …` |
+| 127 | Test data must not age (reference mock), CI-robust long press | – | 4 FAIL from 2026-12-13 on, CI flake | PASS | `v3.2.0 markets …` 0 FAIL; `v3.6.0 phone: long press …` |

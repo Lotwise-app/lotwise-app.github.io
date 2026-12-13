@@ -1,0 +1,665 @@
+<!-- Generated from src/ – do not edit, run npm run build -->
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-kcnGEFP7Iu8XadHkYCV+zQBRHF3z1ORNML+YydEtB34=' 'sha256-E32oEyYQx+1nAZNaK/DPN9HvF/XETppCL/5COt3ICDw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow">
+<script>
+if (location.pathname.indexOf("/src/") === 0) {
+  try {
+    window.stop();
+  } catch (e) {
+  }
+  location.replace("/");
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function() {
+  var s = location.search, h = location.hash;
+  var homeHash = /^#(my-data|features|main|lwgHome|lwgCards|homeLearn|homePro)?$/;
+  var extra = s.replace(/^\?/, "").split("&").filter(function(p) {
+    return p && !/^(steps|level|utm_[a-z]+)=/.test(p);
+  });
+  if (extra.length || h && !homeHash.test(h)) location.replace("calculator/" + s + h);
+})();
+</script>
+<title>Lotwise – Learn. Practice. Improve. Учитесь трейдингу без риска для реальных денег</title>
+<meta name="description" content="Lotwise: учитесь трейдингу без риска для реальных денег. Калькулятор размера позиции и риск-менеджмент, бумажная торговля на виртуальные деньги, replay исторических графиков и торговый журнал. Бесплатно, без входа, без API-ключей, данные остаются в браузере.">
+<link rel="canonical" href="https://lotwise-app.github.io/ru/">
+<link rel="alternate" hreflang="en" href="https://lotwise-app.github.io/">
+<link rel="alternate" hreflang="de" href="https://lotwise-app.github.io/de/">
+<link rel="alternate" hreflang="tr" href="https://lotwise-app.github.io/tr/">
+<link rel="alternate" hreflang="ar" href="https://lotwise-app.github.io/ar/">
+<link rel="alternate" hreflang="es" href="https://lotwise-app.github.io/es/">
+<link rel="alternate" hreflang="ru" href="https://lotwise-app.github.io/ru/">
+<link rel="alternate" hreflang="pt-BR" href="https://lotwise-app.github.io/pt/">
+<link rel="alternate" hreflang="x-default" href="https://lotwise-app.github.io/">
+<meta property="og:title" content="Lotwise – Learn. Practice. Improve. Учитесь трейдингу без риска для реальных денег">
+<meta property="og:description" content="Lotwise: учитесь трейдингу без риска для реальных денег. Калькулятор размера позиции и риск-менеджмент, бумажная торговля на виртуальные деньги, replay исторических графиков и торговый журнал. Бесплатно, без входа, без API-ключей, данные остаются в браузере.">
+<meta property="og:image" content="https://lotwise-app.github.io/img/lotwise.png">
+<meta property="og:url" content="https://lotwise-app.github.io/ru/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/staging/manifest.webmanifest">
+<meta name="theme-color" content="#101412">
+<link rel="icon" type="image/svg+xml" href="/staging/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/staging/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/staging/img/icon-192.png">
+<link rel="apple-touch-icon" href="/staging/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../lotwise-fonts.css?v=1181694d">
+<link rel="stylesheet" href="../lotwise-rtl.css?v=b9464d18">
+<link rel="stylesheet" href="../lotwise-chrome.css?v=2f11cffe">
+<link rel="stylesheet" href="../lotwise-theme.css?v=fca6a0e9">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.6 var(--lw-font);overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.num{font-family:var(--lw-mono);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--lw-space-7);align-items:center;padding:var(--lw-space-8) 0 var(--lw-space-7)}
+.hero h1{margin:0;line-height:1.05;letter-spacing:-.02em}
+.hero .brandline{display:block;color:var(--lw-green);font:800 clamp(15px,1.6vw,18px)/1.2 var(--lw-font);letter-spacing:.24em;margin-bottom:var(--lw-space-4)}
+.hero .tagline{display:block;color:var(--lw-white);font-size:var(--lw-fs-3xl);font-weight:800}
+[dir=rtl] .hero .brandline,[dir=rtl] .hero .tagline{text-align:right}
+.hero .sub{margin:var(--lw-space-4) 0 0;color:var(--lw-white);font-size:clamp(19px,2.2vw,24px);font-weight:600;line-height:1.35}
+.hero .lead{margin:var(--lw-space-4) 0 0;color:var(--lw-grey);font-size:17px;max-width:600px}
+.ctas{display:flex;flex-wrap:wrap;gap:var(--lw-space-3);margin-top:var(--lw-space-6)}
+.ctas .lw-btn{min-height:48px;padding:12px 20px;font-size:16px}
+.trust{list-style:none;margin:var(--lw-space-6) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--lw-grey);font-size:14px}
+.trust li{display:inline-flex;align-items:center;min-height:28px}
+.trust a{display:inline-flex;align-items:center;gap:7px;min-height:40px;color:inherit;text-decoration:none;border-bottom:1px dashed transparent}
+.trust a:hover,.trust a:focus-visible{color:var(--lw-text);border-bottom-color:var(--lw-border-strong)}
+.trust svg{flex:0 0 16px;color:var(--lw-green)}
+.hero-visual{background:var(--lw-surface-1);border:1px solid var(--lw-border);border-radius:var(--lw-radius-lg);padding:var(--lw-space-4)}
+.hero-visual svg{display:block;width:100%;height:auto}
+.hv-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:var(--lw-space-3);color:var(--lw-grey);font-size:13px}
+.hv-head b{color:var(--lw-white);font-weight:700}
+.hv-dots{display:inline-flex;gap:6px}.hv-dots i{width:9px;height:9px;border-radius:50%;background:var(--lw-border-strong)}
+.section-head{max-width:720px;margin:0 0 var(--lw-space-6)}
+.section-head h2{margin:var(--lw-space-2) 0 var(--lw-space-2);font-size:var(--lw-fs-2xl);line-height:1.2;letter-spacing:-.01em}
+.section-head p{margin:0;color:var(--lw-grey)}
+.features{padding:var(--lw-space-7) 0;border-top:1px solid var(--lw-border)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--lw-space-5)}
+.feature{display:flex;flex-direction:column;background:var(--lw-surface-1);border:1px solid var(--lw-border);border-radius:var(--lw-radius-lg);overflow:hidden}
+.feature .viz{background:var(--lw-black);border-bottom:1px solid var(--lw-border);padding:var(--lw-space-5);min-height:190px;display:flex;align-items:center;justify-content:center}
+.feature .body{padding:var(--lw-space-5);display:flex;flex-direction:column;gap:var(--lw-space-2);flex:1}
+.feature .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--lw-emerald);color:var(--lw-green);font-weight:800;font-size:14px}
+.feature h3{margin:var(--lw-space-1) 0 0;font-size:var(--lw-fs-xl);line-height:1.25}
+.feature p{margin:0;color:var(--lw-grey)}
+.feature .more{margin-top:auto;padding-top:var(--lw-space-3)}
+.feature .more a{display:inline-flex;align-items:center;min-height:44px;color:var(--lw-green);font-weight:700;text-decoration:none}
+.feature .more a:hover{text-decoration:underline}
+.mini{width:100%;max-width:340px;background:var(--lw-surface-1);border:1px solid var(--lw-border);border-radius:var(--lw-radius);padding:14px 16px;font-size:13px}
+.mini .r{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--lw-border);color:var(--lw-grey)}
+.mini .r span:last-child{color:var(--lw-text)}
+.mini .big{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:10px}
+.mini .big span:first-child{color:var(--lw-grey)}
+.mini .big b{color:var(--lw-green);font-size:22px}
+.mini .tag{display:inline-block;margin-bottom:8px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sides span{display:grid;place-items:center;min-height:34px;border-radius:8px;font-weight:700;font-size:13px}
+.sides .l{background:rgba(53,201,130,.14);color:var(--lw-green);border:1px solid rgba(53,201,130,.5)}
+.sides .s{background:var(--lw-red-bg);color:var(--lw-red-soft);border:1px solid rgba(239,68,68,.5)}
+.mini svg{display:block;width:100%;height:auto}
+.ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;color:var(--lw-grey)}
+.ctrl .btns{display:inline-flex;gap:6px}
+.ctrl .btns i{display:inline-grid;place-items:center;width:30px;height:26px;border-radius:6px;background:var(--lw-surface-2);border:1px solid var(--lw-border);color:var(--lw-text);font-style:normal;font-size:11px}
+.ctrl .btns i.on{background:var(--lw-green);border-color:var(--lw-green);color:var(--lw-on-green)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.stats div{background:var(--lw-surface-2);border-radius:8px;padding:6px 8px}
+.stats span{display:block;color:var(--lw-grey);font-size:11px}
+.stats b{color:var(--lw-white);font-size:14px}
+.home-guide{padding:var(--lw-space-6) 0 0;border-top:1px solid var(--lw-border)}
+.home-guide .lwg-home{padding:0;max-width:none}
+.home-more{padding:var(--lw-space-5) 0 var(--lw-space-7)}
+.home-more .pro-card,.home-more .learn{margin:0 0 var(--lw-space-3)}
+.home-more a.wide{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:14px 20px;border-radius:var(--lw-radius-lg);border:1px solid var(--lw-border);background:var(--lw-surface-1);color:var(--lw-white);font-weight:700;text-decoration:none}
+.home-more a.wide:hover{border-color:var(--lw-green)}
+.home-more .learn a.wide{background:var(--lw-emerald);border-color:rgba(53,201,130,.4)}
+.lwg-cards-sec{padding-left:0!important;padding-right:0!important}
+footer{padding:var(--lw-space-6) 0 var(--lw-space-7);font-size:14px}
+footer .wrap{display:grid;gap:10px}
+@media (max-width:1023px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:var(--lw-space-6);padding-top:var(--lw-space-7)}
+  .hero-visual{max-width:620px}
+}
+@media (max-width:760px){
+  .fgrid{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:var(--lw-space-6)}
+  .ctas .lw-btn{flex:1 1 100%}
+  .feature .viz{min-height:0;padding:var(--lw-space-4)}
+}
+html[dir="rtl"] .hero,html[dir="rtl"] .feature,html[dir="rtl"] .section-head{text-align:right}
+</style>
+</head>
+<body>
+<div id="lwStagingBar" role="note" style="position:sticky;top:0;z-index:9999;background:#FCD34D;color:#111;font:600 13px/1.4 system-ui,sans-serif;padding:6px 12px;text-align:center">TESTSEITE v3.8.0 – nicht die Live-Seite · TEST PAGE – not the live site. <span style="font-weight:400">Daten auf diesem Gerät werden mit der Live-Seite geteilt · data on this device is shared with the live site.</span></div>
+<header>
+  <div class="wrap lw-hwrap"><div class="lw-top"><a class="brand" href="./" aria-label="Lotwise – Главная"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Меню</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Закрыть меню"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Основная навигация"><a href="./" data-nav="home" aria-current="page">Главная</a><a href="trade/" data-nav="trade">Торговля</a><a href="learn/" data-nav="learn">Обучение</a><a href="journal/" data-nav="journal">Журнал</a><a href="markets/" data-nav="markets">Рынки</a><a href="news/" data-nav="news">Новости</a><a href="teacher/" data-nav="teacher">Для преподавателей</a><a href="kontakt/" data-nav="contact">Контакты</a><div class="lw-more"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">Ещё<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="knowledge/" data-nav="knowledge">База знаний</a><a href="calculator/" data-nav="calc">Калькулятор</a><a href="brokers/" data-nav="brokers">Брокеры и биржи</a><a href="pro/" data-nav="pro">Pro-данные</a><a href="about/" data-nav="about">О Lotwise</a><a href="faq/" data-nav="faq">Вопросы и ответы</a><a href="storage/" data-nav="storage">Ваши данные</a><a href="legal/" data-nav="legal">Правовая информация</a><a href="datenschutz/" data-nav="privacy">Конфиденциальность</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Язык и валюта</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Язык</span><select id="langSelect" class="lang-select" aria-label="Язык" data-i18n-aria="langAria" data-en-path="/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru" selected>Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Меню"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+</header>
+<main class="wrap" id="main">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div>
+      <h1 id="heroTitle"><span class="brandline" dir="ltr">LOTWISE</span><span class="tagline" dir="ltr" lang="en">Learn. Practice. Improve.</span></h1>
+      <p class="sub" data-i18n="heroSub">Учитесь трейдингу. Без риска для реальных денег.</p>
+      <p class="lead" data-i18n="heroLead">Рассчитайте размер позиции, практикуйтесь на виртуальные деньги на живых и исторических графиках и разбирайте сделки в журнале. Всё работает в вашем браузере.</p>
+      <div class="ctas">
+        <a class="lw-btn lw-btn-primary" id="ctaPractice" href="trade/" data-i18n="ctaPractice">Практиковаться бесплатно</a>
+        <a class="lw-btn lw-btn-secondary" id="ctaLearn" href="learn/" data-i18n="ctaLearn">Учиться трейдингу</a>
+        <a class="lw-btn lw-btn-ghost" id="ctaCalc" href="calculator/" data-i18n="ctaCalc">Открыть калькулятор</a>
+      </div>
+      <ul class="trust" aria-label="Lotwise">
+        <li><a href="about/"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span data-i18n="trFree">Бесплатно</span></a></li>
+        <li><a href="faq/#basics"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span data-i18n="trLogin">Без входа</span></a></li>
+        <li><a href="storage/#keys"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span data-i18n="trKeys">Без API-ключей</span></a></li>
+        <li><a href="storage/"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span data-i18n="trLocal">Данные остаются в браузере</span></a></li>
+        <li><a href="legal/#advice"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span data-i18n="trSignals">Без сигналов</span></a></li>
+      </ul>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-head"><span class="hv-dots"><i></i><i></i><i></i></span><span data-ltr><b>BTCUSDT</b> · 15m</span></div>
+      <svg viewBox="0 0 480 270" role="presentation">
+        <g stroke="#2A3630" stroke-width="1"><line x1="0" y1="60" x2="480" y2="60"/><line x1="0" y1="120" x2="480" y2="120"/><line x1="0" y1="180" x2="480" y2="180"/><line x1="0" y1="240" x2="480" y2="240"/></g>
+        <line x1="30.5" y1="72.7" x2="30.5" y2="137.6" stroke="#35C982" stroke-width="1.5"/><rect x="24.0" y="111.6" width="13" height="17.0" rx="1" fill="#35C982"/><line x1="50.5" y1="68.8" x2="50.5" y2="130.4" stroke="#EF4444" stroke-width="1.5"/><rect x="44.0" y="111.6" width="13" height="2.4" rx="1" fill="#EF4444"/><line x1="70.5" y1="71.3" x2="70.5" y2="165.8" stroke="#EF4444" stroke-width="1.5"/><rect x="64.0" y="113.9" width="13" height="9.1" rx="1" fill="#EF4444"/><line x1="90.5" y1="67.8" x2="90.5" y2="134.1" stroke="#35C982" stroke-width="1.5"/><rect x="84.0" y="77.9" width="13" height="45.2" rx="1" fill="#35C982"/><line x1="110.5" y1="64.1" x2="110.5" y2="139.7" stroke="#EF4444" stroke-width="1.5"/><rect x="104.0" y="77.9" width="13" height="23.4" rx="1" fill="#EF4444"/><line x1="130.5" y1="76.0" x2="130.5" y2="199.9" stroke="#EF4444" stroke-width="1.5"/><rect x="124.0" y="101.3" width="13" height="50.4" rx="1" fill="#EF4444"/><line x1="150.5" y1="122.2" x2="150.5" y2="163.8" stroke="#35C982" stroke-width="1.5"/><rect x="144.0" y="138.9" width="13" height="12.8" rx="1" fill="#35C982"/><line x1="170.5" y1="131.0" x2="170.5" y2="204.0" stroke="#EF4444" stroke-width="1.5"/><rect x="164.0" y="138.9" width="13" height="17.9" rx="1" fill="#EF4444"/><line x1="190.5" y1="115.5" x2="190.5" y2="185.2" stroke="#35C982" stroke-width="1.5"/><rect x="184.0" y="134.6" width="13" height="22.1" rx="1" fill="#35C982"/><line x1="210.5" y1="112.4" x2="210.5" y2="210.0" stroke="#EF4444" stroke-width="1.5"/><rect x="204.0" y="134.6" width="13" height="51.0" rx="1" fill="#EF4444"/><line x1="230.5" y1="105.0" x2="230.5" y2="192.3" stroke="#35C982" stroke-width="1.5"/><rect x="224.0" y="142.3" width="13" height="43.3" rx="1" fill="#35C982"/><line x1="250.5" y1="101.1" x2="250.5" y2="186.3" stroke="#35C982" stroke-width="1.5"/><rect x="244.0" y="137.2" width="13" height="5.1" rx="1" fill="#35C982"/><line x1="270.5" y1="98.4" x2="270.5" y2="149.7" stroke="#EF4444" stroke-width="1.5"/><rect x="264.0" y="137.2" width="13" height="1.5" rx="1" fill="#EF4444"/><line x1="290.5" y1="121.1" x2="290.5" y2="207.0" stroke="#EF4444" stroke-width="1.5"/><rect x="284.0" y="138.4" width="13" height="43.1" rx="1" fill="#EF4444"/><line x1="310.5" y1="97.8" x2="310.5" y2="191.6" stroke="#35C982" stroke-width="1.5"/><rect x="304.0" y="137.8" width="13" height="43.7" rx="1" fill="#35C982"/><line x1="330.5" y1="107.4" x2="330.5" y2="212.0" stroke="#EF4444" stroke-width="1.5"/><rect x="324.0" y="137.8" width="13" height="40.8" rx="1" fill="#EF4444"/><line x1="350.5" y1="170.1" x2="350.5" y2="213.5" stroke="#EF4444" stroke-width="1.5"/><rect x="344.0" y="178.5" width="13" height="15.8" rx="1" fill="#EF4444"/><line x1="370.5" y1="100.5" x2="370.5" y2="230.0" stroke="#35C982" stroke-width="1.5"/><rect x="364.0" y="143.4" width="13" height="50.9" rx="1" fill="#35C982"/><line x1="390.5" y1="134.8" x2="390.5" y2="174.5" stroke="#EF4444" stroke-width="1.5"/><rect x="384.0" y="143.4" width="13" height="24.7" rx="1" fill="#EF4444"/><line x1="410.5" y1="107.3" x2="410.5" y2="216.3" stroke="#35C982" stroke-width="1.5"/><rect x="404.0" y="130.0" width="13" height="38.2" rx="1" fill="#35C982"/><line x1="430.5" y1="65.9" x2="430.5" y2="166.1" stroke="#35C982" stroke-width="1.5"/><rect x="424.0" y="74.4" width="13" height="55.6" rx="1" fill="#35C982"/><line x1="450.5" y1="40.0" x2="450.5" y2="153.2" stroke="#EF4444" stroke-width="1.5"/><rect x="444.0" y="74.4" width="13" height="40.1" rx="1" fill="#EF4444"/>
+        <line x1="20" y1="114.5" x2="470" y2="114.5" stroke="#E4E8E5" stroke-width="1.4"/>
+        <line x1="20" y1="58" x2="470" y2="58" stroke="#35C982" stroke-width="1.4" stroke-dasharray="6 5"/>
+        <line x1="20" y1="168" x2="470" y2="168" stroke="#EF4444" stroke-width="1.4" stroke-dasharray="6 5"/>
+        <g font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">
+          <rect x="430" y="48" width="40" height="20" rx="5" fill="#153D2B"/><text x="450" y="62" text-anchor="middle" fill="#35C982">TP</text>
+          <rect x="422" y="104.5" width="48" height="20" rx="5" fill="#212C27"/><text x="446" y="118.5" text-anchor="middle" fill="#F2F4F2">Entry</text>
+          <rect x="430" y="158" width="40" height="20" rx="5" fill="rgba(239,68,68,.18)"/><text x="450" y="172" text-anchor="middle" fill="#FCA5A5">SL</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="features" id="features" aria-labelledby="featTitle">
+    <div class="section-head">
+      <span class="lw-eyebrow" data-i18n="featEyebrow">Четыре основных инструмента</span>
+      <h2 id="featTitle" data-i18n="featTitle">Что можно делать в Lotwise</h2>
+      <p data-i18n="featLead">Каждый инструмент работает сам по себе и связан с остальными: рассчитайте сделку, отработайте её и разберите в журнале.</p>
+    </div>
+    <div class="fgrid">
+      <article class="feature" id="featCalc">
+        <div class="viz" aria-hidden="true">
+          <div class="mini">
+            <div class="r"><span data-i18n="pvAccount">Счёт</span><span class="num" data-ltr>1,000 USDT</span></div>
+            <div class="r"><span data-i18n="pvRisk">Риск</span><span class="num" data-ltr>1 % = 10 USDT</span></div>
+            <div class="r"><span data-i18n="pvStop">Расстояние до стопа</span><span class="num" data-ltr>2 %</span></div>
+            <div class="big"><span data-i18n="pvSize">Размер позиции</span><b class="num" data-ltr>500 USDT</b></div>
+          </div>
+        </div>
+        <div class="body">
+          <span class="n">1</span>
+          <h3 data-i18n="f1h">Калькулятор размера позиции и риск-менеджмент</h3>
+          <p data-i18n="f1p">Введите размер счёта, риск и стоп-лосс – Lotwise покажет размер позиции, риск/доходность, комиссии и убыток на стопе. Точные десятичные расчёты.</p>
+          <p class="more"><a href="calculator/" data-i18n="f1a">Открыть калькулятор →</a></p>
+        </div>
+      </article>
+      <article class="feature" id="featPaper">
+        <div class="viz" aria-hidden="true">
+          <div class="mini">
+            <div class="r"><span data-i18n="pvBalance">Виртуальный баланс</span><span class="num" data-ltr>10,000 USDT</span></div>
+            <svg viewBox="0 0 300 70" role="presentation"><polyline fill="none" stroke="#A1AAA3" stroke-width="2" points="0,40 20,44 40,36 60,42 80,30 100,34 120,26 140,38 160,32 180,44 200,36 220,40 240,28 260,34 280,30 300,36"/><line x1="0" y1="34" x2="300" y2="34" stroke="#E4E8E5" stroke-dasharray="4 4" stroke-width="1"/><line x1="0" y1="58" x2="300" y2="58" stroke="#EF4444" stroke-dasharray="4 4" stroke-width="1"/><line x1="0" y1="10" x2="300" y2="10" stroke="#35C982" stroke-dasharray="4 4" stroke-width="1"/></svg>
+            <div class="sides"><span class="l">LONG</span><span class="s">SHORT</span></div>
+          </div>
+        </div>
+        <div class="body">
+          <span class="n">2</span>
+          <h3 data-i18n="f2h">Бумажная торговля на виртуальные деньги</h3>
+          <p data-i18n="f2p">Открывайте long и short на живых графиках на виртуальные деньги – с комиссиями, проскальзыванием и funding. Без реальных ордеров и без входа.</p>
+          <p class="more"><a href="trade/" data-i18n="f2a">Начать практику →</a></p>
+        </div>
+      </article>
+      <article class="feature" id="featReplay">
+        <div class="viz" aria-hidden="true">
+          <div class="mini">
+            <svg viewBox="0 0 300 124" role="presentation">
+              <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#2A3630" stroke-width="3"/></pattern></defs>
+              <line x1="19.5" y1="48.6" x2="19.5" y2="107.8" stroke="#35C982" stroke-width="1.5"/><rect x="14.0" y="63.3" width="11" height="28.0" rx="1" fill="#35C982"/><line x1="36.5" y1="24.1" x2="36.5" y2="69.9" stroke="#35C982" stroke-width="1.5"/><rect x="31.0" y="43.9" width="11" height="19.4" rx="1" fill="#35C982"/><line x1="53.5" y1="38.3" x2="53.5" y2="53.9" stroke="#EF4444" stroke-width="1.5"/><rect x="48.0" y="43.9" width="11" height="4.3" rx="1" fill="#EF4444"/><line x1="70.5" y1="41.1" x2="70.5" y2="90.6" stroke="#EF4444" stroke-width="1.5"/><rect x="65.0" y="48.3" width="11" height="18.2" rx="1" fill="#EF4444"/><line x1="87.5" y1="53.9" x2="87.5" y2="88.8" stroke="#35C982" stroke-width="1.5"/><rect x="82.0" y="63.9" width="11" height="2.6" rx="1" fill="#35C982"/><line x1="104.5" y1="16.0" x2="104.5" y2="74.8" stroke="#35C982" stroke-width="1.5"/><rect x="99.0" y="40.6" width="11" height="23.3" rx="1" fill="#35C982"/><line x1="121.5" y1="20.2" x2="121.5" y2="40.7" stroke="#35C982" stroke-width="1.5"/><rect x="116.0" y="31.7" width="11" height="9.0" rx="1" fill="#35C982"/><line x1="138.5" y1="25.7" x2="138.5" y2="47.3" stroke="#EF4444" stroke-width="1.5"/><rect x="133.0" y="31.7" width="11" height="15.4" rx="1" fill="#EF4444"/><line x1="155.5" y1="28.8" x2="155.5" y2="93.9" stroke="#EF4444" stroke-width="1.5"/><rect x="150.0" y="47.1" width="11" height="25.1" rx="1" fill="#EF4444"/><line x1="172.5" y1="58.0" x2="172.5" y2="72.5" stroke="#35C982" stroke-width="1.5"/><rect x="167.0" y="67.1" width="11" height="5.0" rx="1" fill="#35C982"/><line x1="189.5" y1="53.4" x2="189.5" y2="108.0" stroke="#EF4444" stroke-width="1.5"/><rect x="184.0" y="67.1" width="11" height="19.8" rx="1" fill="#EF4444"/>
+              <rect x="206" y="6" width="90" height="112" rx="6" fill="url(#hatch)"/>
+              <line x1="202" y1="4" x2="202" y2="120" stroke="#35C982" stroke-width="2"/>
+              <text x="251" y="68" text-anchor="middle" fill="#A1AAA3" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="700">?</text>
+            </svg>
+            <div class="ctrl"><span class="btns"><i>&#9664;&#9664;</i><i class="on">&#9654;</i><i>&#9654;&#9654;</i></span><span><span data-i18n="pvCandle">Свеча</span> <span class="num" data-ltr>11 / 120</span></span></div>
+          </div>
+        </div>
+        <div class="body">
+          <span class="n">3</span>
+          <h3 data-i18n="f3h">Replay исторических графиков</h3>
+          <p data-i18n="f3p">Выберите прошедший день и проигрывайте график свеча за свечой. Решайте до следующей свечи – не заглядывая в будущее.</p>
+          <p class="more"><a href="trade/#replay" data-i18n="f3a">Открыть Replay →</a></p>
+        </div>
+      </article>
+      <article class="feature" id="featJournal">
+        <div class="viz" aria-hidden="true">
+          <div class="mini">
+            <span class="lw-badge lw-badge-neutral tag" data-i18n="pvExample">Пример</span>
+            <svg viewBox="0 0 300 80" role="presentation"><line x1="0" y1="44" x2="300" y2="44" stroke="#2A3630"/>
+              <rect x="6" y="24" width="20" height="20" rx="3" fill="#35C982"/><rect x="36" y="44" width="20" height="18" rx="3" fill="#EF4444"/><rect x="66" y="14" width="20" height="30" rx="3" fill="#35C982"/><rect x="96" y="44" width="20" height="18" rx="3" fill="#EF4444"/><rect x="126" y="44" width="20" height="18" rx="3" fill="#EF4444"/><rect x="156" y="30" width="20" height="14" rx="3" fill="#35C982"/><rect x="186" y="44" width="20" height="18" rx="3" fill="#EF4444"/><rect x="216" y="20" width="20" height="24" rx="3" fill="#35C982"/><rect x="246" y="44" width="20" height="9" rx="3" fill="#EF4444"/><rect x="276" y="34" width="20" height="10" rx="3" fill="#35C982"/>
+            </svg>
+            <div class="stats"><div><span data-i18n="pvTrades">Сделки</span><b class="num" data-ltr>10</b></div><div><span data-i18n="pvChecklist">Чек-лист</span><b class="num" data-ltr>8/10</b></div><div><span data-i18n="pvRuleBreaks">Нарушения правил</span><b class="num" data-ltr>2</b></div></div>
+          </div>
+        </div>
+        <div class="body">
+          <span class="n">4</span>
+          <h3 data-i18n="f4h">Торговый журнал и анализ результатов</h3>
+          <p data-i18n="f4p">Записывайте сделки с заметкой и чек-листом, смотрите результаты в R, нарушения правил и недельный обзор. Данные остаются на этом устройстве.</p>
+          <p class="more"><a href="journal/" data-i18n="f4a">Открыть журнал →</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="home-guide" aria-label="Lotwise">
+    <div id="lwgHomeMount"></div>
+  </section>
+  <div class="home-more">
+    <section class="pro-card" id="homePro"><a class="wide" href="pro/" data-i18n="proCard">Для опытных трейдеров: Pro-данные, инструменты графика, Pro-калькулятор →</a></section>
+    <section class="learn" id="homeLearn"><a class="wide" href="learn/" data-i18n="learnCourseCard">Изучай трейдинг – курс для начинающих →</a></section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div data-i18n="homeDisclaimer">Только инструмент для обучения и практики. Без сигналов, авто-торговли и инвестиционных советов. Результаты на виртуальные деньги ничего не говорят о результатах с реальными деньгами.</div>
+    <div>Lotwise v3.8.0 · <a href="calculator/" data-i18n="navCalc">Калькулятор</a> · <a href="trade/" data-i18n="navTrade">Практика</a> · <a href="journal/" data-i18n="navJournal">Журнал</a> · <a href="learn/" data-i18n="navLearn">Обучение</a> · <a href="markets/" data-i18n="navMarkets">Рынки сегодня</a> · <a href="news/" data-i18n="navNews">Новости</a> · <a href="pro/" data-i18n="navPro">Pro-данные</a> · <a href="knowledge/" data-foot="knowledge">База знаний</a> · <a href="brokers/" data-foot="brokers">Брокеры и биржи</a> · <a href="about/" data-foot="about">О Lotwise</a> · <a href="faq/" data-foot="faq">Вопросы и ответы</a> · <a href="storage/" data-foot="storage">Ваши данные</a> · <a href="legal/" data-foot="legal">Правовая информация</a> · <a href="legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="teacher/" data-i18n="navTeacher">Для преподавателей</a> · <a href="kontakt/" data-i18n="navContact">Контакты</a> · <a href="datenschutz/" data-i18n="navPrivacy">Конфиденциальность</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Сообщить об ошибке</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Сообщить о проблеме с переводом</a></div>
+  </div>
+</footer>
+<script>
+{
+  const T = {
+    en: {
+      heroSub: "Learn trading. Without risking real money.",
+      heroLead: "Calculate your position size, practise with virtual money on live and historical charts, and review your trades in a journal. Everything runs in your browser.",
+      ctaPractice: "Practice for free now",
+      ctaLearn: "Learn trading",
+      ctaCalc: "Open calculator",
+      trFree: "Free",
+      trLogin: "No login",
+      trKeys: "No API keys",
+      trLocal: "Data stays in your browser",
+      trSignals: "No signals",
+      featEyebrow: "Four core tools",
+      featTitle: "What you can do with Lotwise",
+      featLead: "Each tool works on its own and connects to the others: calculate a trade, practise it, then review it in the journal.",
+      pvAccount: "Account",
+      pvRisk: "Risk",
+      pvStop: "Stop distance",
+      pvSize: "Position size",
+      pvBalance: "Virtual balance",
+      pvCandle: "Candle",
+      pvExample: "Example",
+      pvTrades: "Trades",
+      pvChecklist: "Checklist",
+      pvRuleBreaks: "Rule breaks",
+      f1h: "Position size calculator & risk management",
+      f1p: "Enter account size, risk and stop-loss \u2013 Lotwise shows the position size, risk/reward, fees and the loss at the stop. Exact decimal math.",
+      f1a: "Open calculator \u2192",
+      f2h: "Paper trading with virtual money",
+      f2p: "Open long and short positions on live charts with virtual money \u2013 including fees, slippage and funding. No real orders, no login.",
+      f2a: "Start practising \u2192",
+      f3h: "Historical chart replay",
+      f3p: "Pick a past day and play the chart candle by candle. Decide before the next candle \u2013 no look into the future.",
+      f3a: "Open Replay \u2192",
+      f4h: "Trading journal & performance analysis",
+      f4p: "Log your trades with notes and a checklist, see results in R, rule breaks and weekly reviews. Data stays on this device.",
+      f4a: "Open journal \u2192",
+      homeDisclaimer: "Learning and practice tool only. No signals, no auto-trading, no investment advice. Results with virtual money are no indication of results with real money.",
+      navCalc: "Calculator",
+      navTrade: "Practice",
+      navJournal: "Journal",
+      navLearn: "Learn",
+      navMarkets: "Markets today",
+      navNews: "News",
+      navPro: "Pro data",
+      navTeacher: "For teachers",
+      navContact: "Contact",
+      navPrivacy: "Privacy",
+      bug: "Report a bug",
+      reportTranslation: "Report a translation issue",
+      langAria: "Language",
+      proCard: "For experienced traders: Pro data, chart tools, pro calculator \u2192",
+      learnCourseCard: "Learn trading \u2013 beginner course \u2192"
+    },
+    de: {
+      heroSub: "Trading lernen. Ohne echtes Geld zu riskieren.",
+      heroLead: "Positionsgr\xF6\xDFe berechnen, mit virtuellem Geld auf Live- und historischen Charts \xFCben und Trades im Journal auswerten. Alles l\xE4uft in deinem Browser.",
+      ctaPractice: "Jetzt kostenlos \xFCben",
+      ctaLearn: "Trading lernen",
+      ctaCalc: "Rechner \xF6ffnen",
+      trFree: "Kostenlos",
+      trLogin: "Kein Login",
+      trKeys: "Keine API-Keys",
+      trLocal: "Daten bleiben in deinem Browser",
+      trSignals: "Keine Signale",
+      featEyebrow: "Vier Kernfunktionen",
+      featTitle: "Was du mit Lotwise machen kannst",
+      featLead: "Jedes Werkzeug funktioniert f\xFCr sich und ist mit den anderen verbunden: Trade berechnen, \xFCben und danach im Journal auswerten.",
+      pvAccount: "Konto",
+      pvRisk: "Risiko",
+      pvStop: "Stop-Abstand",
+      pvSize: "Positionsgr\xF6\xDFe",
+      pvBalance: "Virtuelles Guthaben",
+      pvCandle: "Kerze",
+      pvExample: "Beispiel",
+      pvTrades: "Trades",
+      pvChecklist: "Checkliste",
+      pvRuleBreaks: "Regelbr\xFCche",
+      f1h: "Positionsgr\xF6\xDFen-Rechner & Risikomanagement",
+      f1p: "Kontogr\xF6\xDFe, Risiko und Stop-Loss eingeben \u2013 Lotwise zeigt Positionsgr\xF6\xDFe, Risk/Reward, Geb\xFChren und den Verlust am Stop. Exakte Dezimal-Rechnung.",
+      f1a: "Rechner \xF6ffnen \u2192",
+      f2h: "Paper Trading mit virtuellem Geld",
+      f2p: "Long- und Short-Positionen auf Live-Charts mit virtuellem Geld er\xF6ffnen \u2013 inklusive Geb\xFChren, Slippage und Funding. Keine echten Orders, kein Login.",
+      f2a: "Jetzt \xFCben \u2192",
+      f3h: "Historisches Chart-Replay",
+      f3p: "Einen vergangenen Tag w\xE4hlen und den Chart Kerze f\xFCr Kerze abspielen. Vor jeder neuen Kerze entscheiden \u2013 ohne Blick in die Zukunft.",
+      f3a: "Replay \xF6ffnen \u2192",
+      f4h: "Trading-Journal & Performance-Analyse",
+      f4p: "Trades mit Notiz und Checkliste erfassen, Ergebnisse in R, Regelbr\xFCche und Wochenr\xFCckblick sehen. Die Daten bleiben auf diesem Ger\xE4t.",
+      f4a: "Journal \xF6ffnen \u2192",
+      homeDisclaimer: "Nur ein Lern- und \xDCbungswerkzeug. Keine Signale, kein Auto-Trading, keine Anlageberatung. Ergebnisse mit virtuellem Geld sagen nichts \xFCber Ergebnisse mit echtem Geld aus.",
+      navCalc: "Rechner",
+      navTrade: "\xDCben",
+      navJournal: "Journal",
+      navLearn: "Lernen",
+      navMarkets: "Markt heute",
+      navNews: "News",
+      navPro: "Pro-Daten",
+      navTeacher: "F\xFCr Lehrer",
+      navContact: "Kontakt",
+      navPrivacy: "Datenschutz",
+      bug: "Fehler melden",
+      reportTranslation: "\xDCbersetzungsfehler melden",
+      langAria: "Sprache",
+      proCard: "F\xFCr erfahrene Trader: Pro-Daten, Chart-Werkzeuge, Pro-Rechner \u2192",
+      learnCourseCard: "Trading lernen \u2013 Kurs f\xFCr Anf\xE4nger \u2192"
+    },
+    tr: {
+      heroSub: "Trading \xF6\u011Frenin. Ger\xE7ek paray\u0131 riske atmadan.",
+      heroLead: "Pozisyon b\xFCy\xFCkl\xFC\u011F\xFCn\xFC hesaplay\u0131n, canl\u0131 ve ge\xE7mi\u015F grafiklerde sanal parayla pratik yap\u0131n ve i\u015Flemlerinizi g\xFCnl\xFCkte de\u011Ferlendirin. Her \u015Fey taray\u0131c\u0131n\u0131zda \xE7al\u0131\u015F\u0131r.",
+      ctaPractice: "\u015Eimdi \xFCcretsiz pratik yap",
+      ctaLearn: "Trading \xF6\u011Fren",
+      ctaCalc: "Hesaplay\u0131c\u0131y\u0131 a\xE7",
+      trFree: "\xDCcretsiz",
+      trLogin: "Giri\u015F yok",
+      trKeys: "API anahtar\u0131 yok",
+      trLocal: "Veriler taray\u0131c\u0131n\u0131zda kal\u0131r",
+      trSignals: "Sinyal yok",
+      featEyebrow: "D\xF6rt temel ara\xE7",
+      featTitle: "Lotwise ile neler yapabilirsiniz",
+      featLead: "Her ara\xE7 tek ba\u015F\u0131na \xE7al\u0131\u015F\u0131r ve di\u011Ferleriyle ba\u011Flant\u0131l\u0131d\u0131r: i\u015Flemi hesaplay\u0131n, pratik yap\u0131n, sonra g\xFCnl\xFCkte de\u011Ferlendirin.",
+      pvAccount: "Hesap",
+      pvRisk: "Risk",
+      pvStop: "Stop mesafesi",
+      pvSize: "Pozisyon b\xFCy\xFCkl\xFC\u011F\xFC",
+      pvBalance: "Sanal bakiye",
+      pvCandle: "Mum",
+      pvExample: "\xD6rnek",
+      pvTrades: "\u0130\u015Flemler",
+      pvChecklist: "Kontrol listesi",
+      pvRuleBreaks: "Kural ihlalleri",
+      f1h: "Pozisyon b\xFCy\xFCkl\xFC\u011F\xFC hesaplay\u0131c\u0131 ve risk y\xF6netimi",
+      f1p: "Hesap b\xFCy\xFCkl\xFC\u011F\xFCn\xFC, riski ve zarar durdur seviyesini girin \u2013 Lotwise pozisyon b\xFCy\xFCkl\xFC\u011F\xFCn\xFC, risk/\xF6d\xFCl\xFC, komisyonlar\u0131 ve stopta olu\u015Facak zarar\u0131 g\xF6sterir. Tam ondal\u0131k hesaplama.",
+      f1a: "Hesaplay\u0131c\u0131y\u0131 a\xE7 \u2192",
+      f2h: "Sanal parayla k\xE2\u011F\u0131t i\u015Flem",
+      f2p: "Canl\u0131 grafiklerde sanal parayla long ve short pozisyon a\xE7\u0131n \u2013 komisyon, kayma ve funding dahil. Ger\xE7ek emir yok, giri\u015F yok.",
+      f2a: "Prati\u011Fe ba\u015Fla \u2192",
+      f3h: "Ge\xE7mi\u015F grafik tekrar\u0131",
+      f3p: "Ge\xE7mi\u015F bir g\xFCn\xFC se\xE7in ve grafi\u011Fi mum mum oynat\u0131n. Bir sonraki mumdan \xF6nce karar verin \u2013 gelece\u011Fi g\xF6rmeden.",
+      f3a: "Replay'i a\xE7 \u2192",
+      f4h: "\u0130\u015Flem g\xFCnl\xFC\u011F\xFC ve performans analizi",
+      f4p: "\u0130\u015Flemlerinizi not ve kontrol listesiyle kaydedin; sonu\xE7lar\u0131 R cinsinden, kural ihlallerini ve haftal\u0131k de\u011Ferlendirmeyi g\xF6r\xFCn. Veriler bu cihazda kal\u0131r.",
+      f4a: "G\xFCnl\xFC\u011F\xFC a\xE7 \u2192",
+      homeDisclaimer: "Yaln\u0131zca \xF6\u011Frenme ve pratik arac\u0131d\u0131r. Sinyal yok, otomatik i\u015Flem yok, yat\u0131r\u0131m tavsiyesi de\u011Fildir. Sanal parayla elde edilen sonu\xE7lar ger\xE7ek parayla elde edilecek sonu\xE7lar\u0131n g\xF6stergesi de\u011Fildir.",
+      navCalc: "Hesaplay\u0131c\u0131",
+      navTrade: "Pratik",
+      navJournal: "G\xFCnl\xFCk",
+      navLearn: "\xD6\u011Fren",
+      navMarkets: "Piyasa bug\xFCn",
+      navNews: "Haberler",
+      navPro: "Pro veriler",
+      navTeacher: "E\u011Fitmenler i\xE7in",
+      navContact: "\u0130leti\u015Fim",
+      navPrivacy: "Gizlilik",
+      bug: "Hata bildir",
+      reportTranslation: "\xC7eviri hatas\u0131 bildir",
+      langAria: "Dil",
+      proCard: "Deneyimli trader'lar i\xE7in: Pro veriler, grafik ara\xE7lar\u0131, pro hesaplay\u0131c\u0131 \u2192",
+      learnCourseCard: "Trading \xF6\u011Fren \u2013 ba\u015Flang\u0131\xE7 kursu \u2192"
+    },
+    ar: {
+      heroSub: "\u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u062A\u062F\u0627\u0648\u0644. \u062F\u0648\u0646 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0628\u0623\u0645\u0648\u0627\u0644 \u062D\u0642\u064A\u0642\u064A\u0629.",
+      heroLead: "\u0627\u062D\u0633\u0628 \u062D\u062C\u0645 \u0645\u0631\u0643\u0632\u0643\u060C \u0648\u062A\u062F\u0631\u0651\u0628 \u0628\u0623\u0645\u0648\u0627\u0644 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629 \u0639\u0644\u0649 \u0631\u0633\u0648\u0645 \u0628\u064A\u0627\u0646\u064A\u0629 \u0645\u0628\u0627\u0634\u0631\u0629 \u0648\u062A\u0627\u0631\u064A\u062E\u064A\u0629\u060C \u0648\u0631\u0627\u062C\u0639 \u0635\u0641\u0642\u0627\u062A\u0643 \u0641\u064A \u0627\u0644\u064A\u0648\u0645\u064A\u0629. \u0643\u0644 \u0634\u064A\u0621 \u064A\u0639\u0645\u0644 \u0641\u064A \u0645\u062A\u0635\u0641\u062D\u0643.",
+      ctaPractice: "\u062A\u062F\u0631\u0651\u0628 \u0627\u0644\u0622\u0646 \u0645\u062C\u0627\u0646\u064B\u0627",
+      ctaLearn: "\u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u062A\u062F\u0627\u0648\u0644",
+      ctaCalc: "\u0627\u0641\u062A\u062D \u0627\u0644\u062D\u0627\u0633\u0628\u0629",
+      trFree: "\u0645\u062C\u0627\u0646\u064A",
+      trLogin: "\u0628\u0644\u0627 \u062A\u0633\u062C\u064A\u0644",
+      trKeys: "\u0628\u0644\u0627 \u0645\u0641\u0627\u062A\u064A\u062D API",
+      trLocal: "\u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u062A\u0628\u0642\u0649 \u0641\u064A \u0645\u062A\u0635\u0641\u062D\u0643",
+      trSignals: "\u0628\u0644\u0627 \u0625\u0634\u0627\u0631\u0627\u062A",
+      featEyebrow: "\u0623\u0631\u0628\u0639 \u0623\u062F\u0648\u0627\u062A \u0623\u0633\u0627\u0633\u064A\u0629",
+      featTitle: "\u0645\u0627 \u064A\u0645\u0643\u0646\u0643 \u0641\u0639\u0644\u0647 \u0645\u0639 Lotwise",
+      featLead: "\u0643\u0644 \u0623\u062F\u0627\u0629 \u062A\u0639\u0645\u0644 \u0648\u062D\u062F\u0647\u0627 \u0648\u062A\u0631\u062A\u0628\u0637 \u0628\u0627\u0644\u0623\u062E\u0631\u0649: \u0627\u062D\u0633\u0628 \u0627\u0644\u0635\u0641\u0642\u0629\u060C \u0648\u062A\u062F\u0631\u0651\u0628 \u0639\u0644\u064A\u0647\u0627\u060C \u062B\u0645 \u0631\u0627\u062C\u0639\u0647\u0627 \u0641\u064A \u0627\u0644\u064A\u0648\u0645\u064A\u0629.",
+      pvAccount: "\u0627\u0644\u062D\u0633\u0627\u0628",
+      pvRisk: "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629",
+      pvStop: "\u0645\u0633\u0627\u0641\u0629 \u0627\u0644\u0648\u0642\u0641",
+      pvSize: "\u062D\u062C\u0645 \u0627\u0644\u0645\u0631\u0643\u0632",
+      pvBalance: "\u0627\u0644\u0631\u0635\u064A\u062F \u0627\u0644\u0627\u0641\u062A\u0631\u0627\u0636\u064A",
+      pvCandle: "\u0627\u0644\u0634\u0645\u0639\u0629",
+      pvExample: "\u0645\u062B\u0627\u0644",
+      pvTrades: "\u0627\u0644\u0635\u0641\u0642\u0627\u062A",
+      pvChecklist: "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062A\u062D\u0642\u0642",
+      pvRuleBreaks: "\u0643\u0633\u0631 \u0627\u0644\u0642\u0648\u0627\u0639\u062F",
+      f1h: "\u062D\u0627\u0633\u0628\u0629 \u062D\u062C\u0645 \u0627\u0644\u0645\u0631\u0643\u0632 \u0648\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0645\u062E\u0627\u0637\u0631",
+      f1p: "\u0623\u062F\u062E\u0644 \u062D\u062C\u0645 \u0627\u0644\u062D\u0633\u0627\u0628 \u0648\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0648\u0648\u0642\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629 \u2013 \u064A\u0639\u0631\u0636 Lotwise \u062D\u062C\u0645 \u0627\u0644\u0645\u0631\u0643\u0632 \u0648\u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629/\u0627\u0644\u0639\u0627\u0626\u062F \u0648\u0627\u0644\u0631\u0633\u0648\u0645 \u0648\u0627\u0644\u062E\u0633\u0627\u0631\u0629 \u0639\u0646\u062F \u0627\u0644\u0648\u0642\u0641. \u062D\u0633\u0627\u0628 \u0639\u0634\u0631\u064A \u062F\u0642\u064A\u0642.",
+      f1a: "\u0627\u0641\u062A\u062D \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u2190",
+      f2h: "\u062A\u062F\u0627\u0648\u0644 \u0648\u0631\u0642\u064A \u0628\u0623\u0645\u0648\u0627\u0644 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629",
+      f2p: "\u0627\u0641\u062A\u062D \u0645\u0631\u0627\u0643\u0632 Long \u0648Short \u0639\u0644\u0649 \u0631\u0633\u0648\u0645 \u0628\u064A\u0627\u0646\u064A\u0629 \u0645\u0628\u0627\u0634\u0631\u0629 \u0628\u0623\u0645\u0648\u0627\u0644 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629 \u2013 \u0645\u0639 \u0627\u0644\u0631\u0633\u0648\u0645 \u0648\u0627\u0644\u0627\u0646\u0632\u0644\u0627\u0642 \u0648\u0627\u0644\u062A\u0645\u0648\u064A\u0644. \u0628\u0644\u0627 \u0623\u0648\u0627\u0645\u0631 \u062D\u0642\u064A\u0642\u064A\u0629 \u0648\u0628\u0644\u0627 \u062A\u0633\u062C\u064A\u0644.",
+      f2a: "\u0627\u0628\u062F\u0623 \u0627\u0644\u062A\u062F\u0631\u064A\u0628 \u2190",
+      f3h: "\u0625\u0639\u0627\u062F\u0629 \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0631\u0633\u0648\u0645 \u0627\u0644\u0628\u064A\u0627\u0646\u064A\u0629 \u0627\u0644\u062A\u0627\u0631\u064A\u062E\u064A\u0629",
+      f3p: "\u0627\u062E\u062A\u0631 \u064A\u0648\u0645\u064B\u0627 \u0633\u0627\u0628\u0642\u064B\u0627 \u0648\u0634\u063A\u0651\u0644 \u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0628\u064A\u0627\u0646\u064A \u0634\u0645\u0639\u0629 \u0628\u0634\u0645\u0639\u0629. \u0642\u0631\u0651\u0631 \u0642\u0628\u0644 \u0627\u0644\u0634\u0645\u0639\u0629 \u0627\u0644\u062A\u0627\u0644\u064A\u0629 \u2013 \u062F\u0648\u0646 \u0631\u0624\u064A\u0629 \u0627\u0644\u0645\u0633\u062A\u0642\u0628\u0644.",
+      f3a: "\u0627\u0641\u062A\u062D Replay \u2190",
+      f4h: "\u064A\u0648\u0645\u064A\u0629 \u0627\u0644\u062A\u062F\u0627\u0648\u0644 \u0648\u062A\u062D\u0644\u064A\u0644 \u0627\u0644\u0623\u062F\u0627\u0621",
+      f4p: "\u0633\u062C\u0651\u0644 \u0635\u0641\u0642\u0627\u062A\u0643 \u0645\u0639 \u0645\u0644\u0627\u062D\u0638\u0629 \u0648\u0642\u0627\u0626\u0645\u0629 \u062A\u062D\u0642\u0642\u060C \u0648\u0634\u0627\u0647\u062F \u0627\u0644\u0646\u062A\u0627\u0626\u062C \u0628\u0648\u062D\u062F\u0629 R \u0648\u0643\u0633\u0631 \u0627\u0644\u0642\u0648\u0627\u0639\u062F \u0648\u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u0627\u0644\u0623\u0633\u0628\u0648\u0639\u064A\u0629. \u062A\u0628\u0642\u0649 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632.",
+      f4a: "\u0627\u0641\u062A\u062D \u0627\u0644\u064A\u0648\u0645\u064A\u0629 \u2190",
+      homeDisclaimer: "\u0623\u062F\u0627\u0629 \u0644\u0644\u062A\u0639\u0644\u0651\u0645 \u0648\u0627\u0644\u062A\u062F\u0631\u064A\u0628 \u0641\u0642\u0637. \u0644\u0627 \u0625\u0634\u0627\u0631\u0627\u062A \u0648\u0644\u0627 \u062A\u062F\u0627\u0648\u0644 \u0622\u0644\u064A \u0648\u0644\u0627 \u0646\u0635\u0627\u0626\u062D \u0627\u0633\u062A\u062B\u0645\u0627\u0631\u064A\u0629. \u0627\u0644\u0646\u062A\u0627\u0626\u062C \u0628\u0623\u0645\u0648\u0627\u0644 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629 \u0644\u0627 \u062A\u062F\u0644 \u0639\u0644\u0649 \u0627\u0644\u0646\u062A\u0627\u0626\u062C \u0628\u0623\u0645\u0648\u0627\u0644 \u062D\u0642\u064A\u0642\u064A\u0629.",
+      navCalc: "\u0627\u0644\u062D\u0627\u0633\u0628\u0629",
+      navTrade: "\u0627\u0644\u062A\u062F\u0631\u064A\u0628",
+      navJournal: "\u0627\u0644\u064A\u0648\u0645\u064A\u0629",
+      navLearn: "\u062A\u0639\u0644\u0651\u0645",
+      navMarkets: "\u0627\u0644\u0623\u0633\u0648\u0627\u0642 \u0627\u0644\u064A\u0648\u0645",
+      navNews: "\u0627\u0644\u0623\u062E\u0628\u0627\u0631",
+      navPro: "\u0628\u064A\u0627\u0646\u0627\u062A Pro",
+      navTeacher: "\u0644\u0644\u0645\u0639\u0644\u0651\u0645\u064A\u0646",
+      navContact: "\u0627\u062A\u0635\u0644 \u0628\u0646\u0627",
+      navPrivacy: "\u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629",
+      bug: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u062E\u0644\u0644",
+      reportTranslation: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u0645\u0634\u0643\u0644\u0629 \u0641\u064A \u0627\u0644\u062A\u0631\u062C\u0645\u0629",
+      langAria: "\u0627\u0644\u0644\u063A\u0629",
+      proCard: "\u0644\u0644\u0645\u062A\u062F\u0627\u0648\u0644\u064A\u0646 \u0630\u0648\u064A \u0627\u0644\u062E\u0628\u0631\u0629: \u0628\u064A\u0627\u0646\u0627\u062A Pro \u0648\u0623\u062F\u0648\u0627\u062A \u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0628\u064A\u0627\u0646\u064A \u0648\u062D\u0627\u0633\u0628\u0629 Pro \u2190",
+      learnCourseCard: "\u062A\u0639\u0644\u0651\u0645 \u0627\u0644\u062A\u062F\u0627\u0648\u0644 \u2013 \u062F\u0648\u0631\u0629 \u0644\u0644\u0645\u0628\u062A\u062F\u0626\u064A\u0646 \u2190"
+    },
+    es: {
+      heroSub: "Aprende trading. Sin arriesgar dinero real.",
+      heroLead: "Calcula el tama\xF1o de tu posici\xF3n, practica con dinero virtual en gr\xE1ficos en vivo e hist\xF3ricos y revisa tus operaciones en un diario. Todo funciona en tu navegador.",
+      ctaPractice: "Practica gratis ahora",
+      ctaLearn: "Aprender trading",
+      ctaCalc: "Abrir calculadora",
+      trFree: "Gratis",
+      trLogin: "Sin login",
+      trKeys: "Sin claves API",
+      trLocal: "Los datos se quedan en tu navegador",
+      trSignals: "Sin se\xF1ales",
+      featEyebrow: "Cuatro herramientas clave",
+      featTitle: "Qu\xE9 puedes hacer con Lotwise",
+      featLead: "Cada herramienta funciona por s\xED sola y se conecta con las dem\xE1s: calcula una operaci\xF3n, pract\xEDcala y rev\xEDsala en el diario.",
+      pvAccount: "Cuenta",
+      pvRisk: "Riesgo",
+      pvStop: "Distancia al stop",
+      pvSize: "Tama\xF1o de posici\xF3n",
+      pvBalance: "Saldo virtual",
+      pvCandle: "Vela",
+      pvExample: "Ejemplo",
+      pvTrades: "Operaciones",
+      pvChecklist: "Lista de control",
+      pvRuleBreaks: "Reglas rotas",
+      f1h: "Calculadora de tama\xF1o de posici\xF3n y gesti\xF3n del riesgo",
+      f1p: "Introduce tama\xF1o de cuenta, riesgo y stop-loss: Lotwise muestra el tama\xF1o de posici\xF3n, riesgo/recompensa, comisiones y la p\xE9rdida en el stop. C\xE1lculo decimal exacto.",
+      f1a: "Abrir calculadora \u2192",
+      f2h: "Paper trading con dinero virtual",
+      f2p: "Abre posiciones long y short en gr\xE1ficos en vivo con dinero virtual, con comisiones, deslizamiento y funding. Sin \xF3rdenes reales, sin login.",
+      f2a: "Empezar a practicar \u2192",
+      f3h: "Replay de gr\xE1ficos hist\xF3ricos",
+      f3p: "Elige un d\xEDa pasado y reproduce el gr\xE1fico vela a vela. Decide antes de la siguiente vela, sin ver el futuro.",
+      f3a: "Abrir Replay \u2192",
+      f4h: "Diario de trading y an\xE1lisis de rendimiento",
+      f4p: "Registra tus operaciones con nota y lista de control, ve resultados en R, reglas rotas y revisi\xF3n semanal. Los datos se quedan en este dispositivo.",
+      f4a: "Abrir diario \u2192",
+      homeDisclaimer: "Solo una herramienta de aprendizaje y pr\xE1ctica. Sin se\xF1ales, sin auto-trading, sin asesoramiento de inversi\xF3n. Los resultados con dinero virtual no indican resultados con dinero real.",
+      navCalc: "Calculadora",
+      navTrade: "Pr\xE1ctica",
+      navJournal: "Diario",
+      navLearn: "Aprender",
+      navMarkets: "Mercados hoy",
+      navNews: "Noticias",
+      navPro: "Datos Pro",
+      navTeacher: "Para profesores",
+      navContact: "Contacto",
+      navPrivacy: "Privacidad",
+      bug: "Reportar un error",
+      reportTranslation: "Reportar un problema de traducci\xF3n",
+      langAria: "Idioma",
+      proCard: "Para traders con experiencia: datos Pro, herramientas de gr\xE1fico, calculadora Pro \u2192",
+      learnCourseCard: "Aprende trading \u2013 curso para principiantes \u2192"
+    },
+    ru: {
+      heroSub: "\u0423\u0447\u0438\u0442\u0435\u0441\u044C \u0442\u0440\u0435\u0439\u0434\u0438\u043D\u0433\u0443. \u0411\u0435\u0437 \u0440\u0438\u0441\u043A\u0430 \u0434\u043B\u044F \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0445 \u0434\u0435\u043D\u0435\u0433.",
+      heroLead: "\u0420\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0439\u0442\u0435 \u0440\u0430\u0437\u043C\u0435\u0440 \u043F\u043E\u0437\u0438\u0446\u0438\u0438, \u043F\u0440\u0430\u043A\u0442\u0438\u043A\u0443\u0439\u0442\u0435\u0441\u044C \u043D\u0430 \u0432\u0438\u0440\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u0434\u0435\u043D\u044C\u0433\u0438 \u043D\u0430 \u0436\u0438\u0432\u044B\u0445 \u0438 \u0438\u0441\u0442\u043E\u0440\u0438\u0447\u0435\u0441\u043A\u0438\u0445 \u0433\u0440\u0430\u0444\u0438\u043A\u0430\u0445 \u0438 \u0440\u0430\u0437\u0431\u0438\u0440\u0430\u0439\u0442\u0435 \u0441\u0434\u0435\u043B\u043A\u0438 \u0432 \u0436\u0443\u0440\u043D\u0430\u043B\u0435. \u0412\u0441\u0451 \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0432 \u0432\u0430\u0448\u0435\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435.",
+      ctaPractice: "\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u043E\u0432\u0430\u0442\u044C\u0441\u044F \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E",
+      ctaLearn: "\u0423\u0447\u0438\u0442\u044C\u0441\u044F \u0442\u0440\u0435\u0439\u0434\u0438\u043D\u0433\u0443",
+      ctaCalc: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
+      trFree: "\u0411\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E",
+      trLogin: "\u0411\u0435\u0437 \u0432\u0445\u043E\u0434\u0430",
+      trKeys: "\u0411\u0435\u0437 API-\u043A\u043B\u044E\u0447\u0435\u0439",
+      trLocal: "\u0414\u0430\u043D\u043D\u044B\u0435 \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u0432 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435",
+      trSignals: "\u0411\u0435\u0437 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432",
+      featEyebrow: "\u0427\u0435\u0442\u044B\u0440\u0435 \u043E\u0441\u043D\u043E\u0432\u043D\u044B\u0445 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u0430",
+      featTitle: "\u0427\u0442\u043E \u043C\u043E\u0436\u043D\u043E \u0434\u0435\u043B\u0430\u0442\u044C \u0432 Lotwise",
+      featLead: "\u041A\u0430\u0436\u0434\u044B\u0439 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442 \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0441\u0430\u043C \u043F\u043E \u0441\u0435\u0431\u0435 \u0438 \u0441\u0432\u044F\u0437\u0430\u043D \u0441 \u043E\u0441\u0442\u0430\u043B\u044C\u043D\u044B\u043C\u0438: \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0439\u0442\u0435 \u0441\u0434\u0435\u043B\u043A\u0443, \u043E\u0442\u0440\u0430\u0431\u043E\u0442\u0430\u0439\u0442\u0435 \u0435\u0451 \u0438 \u0440\u0430\u0437\u0431\u0435\u0440\u0438\u0442\u0435 \u0432 \u0436\u0443\u0440\u043D\u0430\u043B\u0435.",
+      pvAccount: "\u0421\u0447\u0451\u0442",
+      pvRisk: "\u0420\u0438\u0441\u043A",
+      pvStop: "\u0420\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u0434\u043E \u0441\u0442\u043E\u043F\u0430",
+      pvSize: "\u0420\u0430\u0437\u043C\u0435\u0440 \u043F\u043E\u0437\u0438\u0446\u0438\u0438",
+      pvBalance: "\u0412\u0438\u0440\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u0439 \u0431\u0430\u043B\u0430\u043D\u0441",
+      pvCandle: "\u0421\u0432\u0435\u0447\u0430",
+      pvExample: "\u041F\u0440\u0438\u043C\u0435\u0440",
+      pvTrades: "\u0421\u0434\u0435\u043B\u043A\u0438",
+      pvChecklist: "\u0427\u0435\u043A-\u043B\u0438\u0441\u0442",
+      pvRuleBreaks: "\u041D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u044F \u043F\u0440\u0430\u0432\u0438\u043B",
+      f1h: "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u0440\u0430\u0437\u043C\u0435\u0440\u0430 \u043F\u043E\u0437\u0438\u0446\u0438\u0438 \u0438 \u0440\u0438\u0441\u043A-\u043C\u0435\u043D\u0435\u0434\u0436\u043C\u0435\u043D\u0442",
+      f1p: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0440\u0430\u0437\u043C\u0435\u0440 \u0441\u0447\u0451\u0442\u0430, \u0440\u0438\u0441\u043A \u0438 \u0441\u0442\u043E\u043F-\u043B\u043E\u0441\u0441 \u2013 Lotwise \u043F\u043E\u043A\u0430\u0436\u0435\u0442 \u0440\u0430\u0437\u043C\u0435\u0440 \u043F\u043E\u0437\u0438\u0446\u0438\u0438, \u0440\u0438\u0441\u043A/\u0434\u043E\u0445\u043E\u0434\u043D\u043E\u0441\u0442\u044C, \u043A\u043E\u043C\u0438\u0441\u0441\u0438\u0438 \u0438 \u0443\u0431\u044B\u0442\u043E\u043A \u043D\u0430 \u0441\u0442\u043E\u043F\u0435. \u0422\u043E\u0447\u043D\u044B\u0435 \u0434\u0435\u0441\u044F\u0442\u0438\u0447\u043D\u044B\u0435 \u0440\u0430\u0441\u0447\u0451\u0442\u044B.",
+      f1a: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u2192",
+      f2h: "\u0411\u0443\u043C\u0430\u0436\u043D\u0430\u044F \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u044F \u043D\u0430 \u0432\u0438\u0440\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u0434\u0435\u043D\u044C\u0433\u0438",
+      f2p: "\u041E\u0442\u043A\u0440\u044B\u0432\u0430\u0439\u0442\u0435 long \u0438 short \u043D\u0430 \u0436\u0438\u0432\u044B\u0445 \u0433\u0440\u0430\u0444\u0438\u043A\u0430\u0445 \u043D\u0430 \u0432\u0438\u0440\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u0434\u0435\u043D\u044C\u0433\u0438 \u2013 \u0441 \u043A\u043E\u043C\u0438\u0441\u0441\u0438\u044F\u043C\u0438, \u043F\u0440\u043E\u0441\u043A\u0430\u043B\u044C\u0437\u044B\u0432\u0430\u043D\u0438\u0435\u043C \u0438 funding. \u0411\u0435\u0437 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0445 \u043E\u0440\u0434\u0435\u0440\u043E\u0432 \u0438 \u0431\u0435\u0437 \u0432\u0445\u043E\u0434\u0430.",
+      f2a: "\u041D\u0430\u0447\u0430\u0442\u044C \u043F\u0440\u0430\u043A\u0442\u0438\u043A\u0443 \u2192",
+      f3h: "Replay \u0438\u0441\u0442\u043E\u0440\u0438\u0447\u0435\u0441\u043A\u0438\u0445 \u0433\u0440\u0430\u0444\u0438\u043A\u043E\u0432",
+      f3p: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u0440\u043E\u0448\u0435\u0434\u0448\u0438\u0439 \u0434\u0435\u043D\u044C \u0438 \u043F\u0440\u043E\u0438\u0433\u0440\u044B\u0432\u0430\u0439\u0442\u0435 \u0433\u0440\u0430\u0444\u0438\u043A \u0441\u0432\u0435\u0447\u0430 \u0437\u0430 \u0441\u0432\u0435\u0447\u043E\u0439. \u0420\u0435\u0448\u0430\u0439\u0442\u0435 \u0434\u043E \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0435\u0439 \u0441\u0432\u0435\u0447\u0438 \u2013 \u043D\u0435 \u0437\u0430\u0433\u043B\u044F\u0434\u044B\u0432\u0430\u044F \u0432 \u0431\u0443\u0434\u0443\u0449\u0435\u0435.",
+      f3a: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C Replay \u2192",
+      f4h: "\u0422\u043E\u0440\u0433\u043E\u0432\u044B\u0439 \u0436\u0443\u0440\u043D\u0430\u043B \u0438 \u0430\u043D\u0430\u043B\u0438\u0437 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u043E\u0432",
+      f4p: "\u0417\u0430\u043F\u0438\u0441\u044B\u0432\u0430\u0439\u0442\u0435 \u0441\u0434\u0435\u043B\u043A\u0438 \u0441 \u0437\u0430\u043C\u0435\u0442\u043A\u043E\u0439 \u0438 \u0447\u0435\u043A-\u043B\u0438\u0441\u0442\u043E\u043C, \u0441\u043C\u043E\u0442\u0440\u0438\u0442\u0435 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u044B \u0432 R, \u043D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u044F \u043F\u0440\u0430\u0432\u0438\u043B \u0438 \u043D\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u043E\u0431\u0437\u043E\u0440. \u0414\u0430\u043D\u043D\u044B\u0435 \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u043D\u0430 \u044D\u0442\u043E\u043C \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435.",
+      f4a: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0436\u0443\u0440\u043D\u0430\u043B \u2192",
+      homeDisclaimer: "\u0422\u043E\u043B\u044C\u043A\u043E \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442 \u0434\u043B\u044F \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u044F \u0438 \u043F\u0440\u0430\u043A\u0442\u0438\u043A\u0438. \u0411\u0435\u0437 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432, \u0430\u0432\u0442\u043E-\u0442\u043E\u0440\u0433\u043E\u0432\u043B\u0438 \u0438 \u0438\u043D\u0432\u0435\u0441\u0442\u0438\u0446\u0438\u043E\u043D\u043D\u044B\u0445 \u0441\u043E\u0432\u0435\u0442\u043E\u0432. \u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u044B \u043D\u0430 \u0432\u0438\u0440\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u0434\u0435\u043D\u044C\u0433\u0438 \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0433\u043E\u0432\u043E\u0440\u044F\u0442 \u043E \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430\u0445 \u0441 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u043C\u0438 \u0434\u0435\u043D\u044C\u0433\u0430\u043C\u0438.",
+      navCalc: "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
+      navTrade: "\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430",
+      navJournal: "\u0416\u0443\u0440\u043D\u0430\u043B",
+      navLearn: "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435",
+      navMarkets: "\u0420\u044B\u043D\u043A\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F",
+      navNews: "\u041D\u043E\u0432\u043E\u0441\u0442\u0438",
+      navPro: "Pro-\u0434\u0430\u043D\u043D\u044B\u0435",
+      navTeacher: "\u0414\u043B\u044F \u043F\u0440\u0435\u043F\u043E\u0434\u0430\u0432\u0430\u0442\u0435\u043B\u0435\u0439",
+      navContact: "\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B",
+      navPrivacy: "\u041A\u043E\u043D\u0444\u0438\u0434\u0435\u043D\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C",
+      bug: "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E\u0431 \u043E\u0448\u0438\u0431\u043A\u0435",
+      reportTranslation: "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E \u043F\u0440\u043E\u0431\u043B\u0435\u043C\u0435 \u0441 \u043F\u0435\u0440\u0435\u0432\u043E\u0434\u043E\u043C",
+      langAria: "\u042F\u0437\u044B\u043A",
+      proCard: "\u0414\u043B\u044F \u043E\u043F\u044B\u0442\u043D\u044B\u0445 \u0442\u0440\u0435\u0439\u0434\u0435\u0440\u043E\u0432: Pro-\u0434\u0430\u043D\u043D\u044B\u0435, \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u044B \u0433\u0440\u0430\u0444\u0438\u043A\u0430, Pro-\u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u2192",
+      learnCourseCard: "\u0418\u0437\u0443\u0447\u0430\u0439 \u0442\u0440\u0435\u0439\u0434\u0438\u043D\u0433 \u2013 \u043A\u0443\u0440\u0441 \u0434\u043B\u044F \u043D\u0430\u0447\u0438\u043D\u0430\u044E\u0449\u0438\u0445 \u2192"
+    },
+    pt: {
+      heroSub: "Aprenda trading. Sem arriscar dinheiro real.",
+      heroLead: "Calcule o tamanho da posi\xE7\xE3o, pratique com dinheiro virtual em gr\xE1ficos ao vivo e hist\xF3ricos e analise seus trades em um di\xE1rio. Tudo roda no seu navegador.",
+      ctaPractice: "Praticar gr\xE1tis agora",
+      ctaLearn: "Aprender trading",
+      ctaCalc: "Abrir calculadora",
+      trFree: "Gr\xE1tis",
+      trLogin: "Sem login",
+      trKeys: "Sem chaves de API",
+      trLocal: "Os dados ficam no seu navegador",
+      trSignals: "Sem sinais",
+      featEyebrow: "Quatro ferramentas principais",
+      featTitle: "O que voc\xEA pode fazer com a Lotwise",
+      featLead: "Cada ferramenta funciona sozinha e se conecta \xE0s outras: calcule um trade, pratique e depois analise no di\xE1rio.",
+      pvAccount: "Conta",
+      pvRisk: "Risco",
+      pvStop: "Dist\xE2ncia do stop",
+      pvSize: "Tamanho da posi\xE7\xE3o",
+      pvBalance: "Saldo virtual",
+      pvCandle: "Vela",
+      pvExample: "Exemplo",
+      pvTrades: "Trades",
+      pvChecklist: "Checklist",
+      pvRuleBreaks: "Quebras de regra",
+      f1h: "Calculadora de tamanho de posi\xE7\xE3o e gest\xE3o de risco",
+      f1p: "Informe tamanho da conta, risco e stop-loss \u2013 a Lotwise mostra o tamanho da posi\xE7\xE3o, risco/retorno, taxas e a perda no stop. C\xE1lculo decimal exato.",
+      f1a: "Abrir calculadora \u2192",
+      f2h: "Paper trading com dinheiro virtual",
+      f2p: "Abra posi\xE7\xF5es long e short em gr\xE1ficos ao vivo com dinheiro virtual \u2013 com taxas, slippage e funding. Sem ordens reais, sem login.",
+      f2a: "Come\xE7ar a praticar \u2192",
+      f3h: "Replay de gr\xE1ficos hist\xF3ricos",
+      f3p: "Escolha um dia passado e reproduza o gr\xE1fico vela a vela. Decida antes da pr\xF3xima vela \u2013 sem ver o futuro.",
+      f3a: "Abrir Replay \u2192",
+      f4h: "Di\xE1rio de trading e an\xE1lise de desempenho",
+      f4p: "Registre seus trades com nota e checklist, veja resultados em R, quebras de regra e revis\xE3o semanal. Os dados ficam neste dispositivo.",
+      f4a: "Abrir di\xE1rio \u2192",
+      homeDisclaimer: "Apenas uma ferramenta de aprendizado e pr\xE1tica. Sem sinais, sem auto-trading, sem assessoria de investimento. Resultados com dinheiro virtual n\xE3o indicam resultados com dinheiro real.",
+      navCalc: "Calculadora",
+      navTrade: "Pr\xE1tica",
+      navJournal: "Di\xE1rio",
+      navLearn: "Aprender",
+      navMarkets: "Mercados hoje",
+      navNews: "Not\xEDcias",
+      navPro: "Dados Pro",
+      navTeacher: "Para professores",
+      navContact: "Contato",
+      navPrivacy: "Privacidade",
+      bug: "Reportar um bug",
+      reportTranslation: "Reportar problema de tradu\xE7\xE3o",
+      langAria: "Idioma",
+      proCard: "Para traders experientes: dados Pro, ferramentas de gr\xE1fico, calculadora Pro \u2192",
+      learnCourseCard: "Aprenda trading \u2013 curso para iniciantes \u2192"
+    }
+  };
+  window.LOTWISE_HOME_T = T;
+}
+</script>
+<script src="../engine.js?v=c8d100cb"></script>
+<script src="../lotwise-currency.js?v=35dbffb2"></script>
+<script src="../lotwise-lang.js?v=8ebaeadd"></script>
+<script src="../migrate.js?v=76c3bda3"></script>
+<script src="../lotwise-pwa.js?v=04b5ac53"></script>
+<script src="../lotwise-native.js?v=2638d06c"></script>
+<script src="../lotwise-config.js?v=f416a5ed"></script>
+<script src="../help-data.js?v=486477a7"></script>
+<script src="../lotwise-chat.js?v=a4fbc3a9"></script>
+<script src="../lotwise-help.js?v=b76e9cbc"></script>
+<script src="/staging/lotwise-guide-i18n.js?v=b5c23528"></script>
+<script src="/staging/lotwise-guide-core.js?v=d5e81e94"></script>
+<script src="/staging/search-data.js?v=4edd37d0"></script>
+<script src="/staging/lotwise-guide.js?v=daac0679"></script>
+<script src="/staging/lotwise-stats.js?v=098f29af" data-gc=""></script>
+<script src="/staging/lotwise-nav.js?v=36efdbb6"></script>
+</body>
+</html>

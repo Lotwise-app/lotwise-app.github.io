@@ -1,4 +1,4 @@
-/* Lotwise v3.7.0 – one practical exercise per lesson (7 languages: en de tr ar es ru pt) + its Replay preset.
+/* Lotwise v3.8.0 – one practical exercise per lesson (7 languages: en de tr ar es ru pt) + its Replay preset.
    Lessons that share a template kind (academy-data.js T / ex_<kind>) are given their own text here, so that no two
    lessons show the same exercise. Preset: sym, tf, ov (overlays s = structure, f = FVG, o = order blocks, d = supply/demand).
    Loaded before academy-data.js; read by LotwiseAcademy.exercise(). No signals – exercises ask to observe and note. */

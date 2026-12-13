@@ -1,0 +1,2318 @@
+<!-- Generated from src/ – do not edit, run npm run build -->
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-h5ZP1w5DMxoPvujyjaMen7I+nkVG6+SjrL3yRxTsrgE=' 'sha256-+Blt9anHsQk4yf1s3wWDug7DlNRYS0x0Y+icw39JAAs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow">
+<script>
+if (location.pathname.indexOf("/src/") === 0) {
+  try {
+    window.stop();
+  } catch (e) {
+  }
+  location.replace("/");
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotwise Günlük – Gerçek İşlem Kaydı ve Psikoloji</title>
+<meta name="description" content="Gerçek işlemleri yalnızca bu cihazda kaydedin. Kontrol listeleri, kural ihlali maliyeti ve istatistik. Giriş yok, sunucu yok.">
+<link rel="canonical" href="https://lotwise-app.github.io/tr/journal/">
+<link rel="alternate" hreflang="en" href="https://lotwise-app.github.io/journal/">
+<link rel="alternate" hreflang="de" href="https://lotwise-app.github.io/de/journal/">
+<link rel="alternate" hreflang="tr" href="https://lotwise-app.github.io/tr/journal/">
+<link rel="alternate" hreflang="ar" href="https://lotwise-app.github.io/ar/journal/">
+<link rel="alternate" hreflang="es" href="https://lotwise-app.github.io/es/journal/">
+<link rel="alternate" hreflang="ru" href="https://lotwise-app.github.io/ru/journal/">
+<link rel="alternate" hreflang="pt-BR" href="https://lotwise-app.github.io/pt/journal/">
+<link rel="alternate" hreflang="x-default" href="https://lotwise-app.github.io/journal/">
+<style>
+:root{--bg:#101412;--panel:#151B18;--panel2:#1B2420;--line:#2A3630;--ink:#E4E8E5;--muted:#A1AAA3;--accent:#35C982;--long:#35C982;--short:#EF4444;--warn:#F59E0B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#101412,var(--bg))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--ink)}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px}
+.nav a[aria-current=page]{color:var(--ink);background:var(--panel2)}
+.lang{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
+.lang a{border:0;background:none;padding:6px 10px;border-radius:7px;color:var(--muted);font-weight:600;min-height:36px;text-decoration:none;display:inline-flex;align-items:center}
+.lang a[aria-current=page]{background:var(--panel2);color:var(--ink)}
+.hero{padding:8px 0 18px}
+.hero h1{font-size:clamp(24px,4vw,34px);margin:0 0 6px;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--muted);max-width:640px}
+.banner{background:rgba(245,158,11,.12);border:1px solid var(--warn);color:#FCD34D;border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:12px 0 18px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:0;background:none;padding:12px 14px;cursor:pointer;color:var(--muted);font-weight:600;border-bottom:2px solid transparent;white-space:nowrap;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;align-items:start}
+@media(max-width:520px){.fields{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);align-self:start}
+.setup-learn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-inline-start:6px;border-radius:50%;border:1px solid var(--line);color:#7FE0B0;text-decoration:none;font-weight:700;font-size:12px;vertical-align:middle}
+.f > span{display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px}
+.f.span2{grid-column:1/-1}
+.f input,.f select,.f textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:16px;min-height:44px;box-sizing:border-box}
+.f input:not([type="datetime-local"]),.f select{height:44px;max-height:44px}
+#equity{height:44px;max-height:44px;align-self:stretch}
+.f textarea{min-height:88px;height:auto;max-height:none;resize:vertical}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.side button{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:10px;font-weight:700;cursor:pointer;min-height:44px;color:var(--muted)}
+.side button[aria-pressed=true][data-side=LONG]{background:rgba(53,201,130,.14);border-color:var(--long);color:var(--long)}
+.side button[aria-pressed=true][data-side=SHORT]{background:rgba(239,68,68,.14);border-color:var(--short);color:var(--short)}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;min-height:44px;color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#101412}
+.btn.danger{border-color:var(--short);color:#FCA5A5}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.metrics .row,.statgrid .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.metrics .row span:first-child,.statgrid .row span:first-child{color:var(--muted)}
+.warn{color:#FCD34D;font-size:13px;margin-top:8px}
+.err{background:rgba(239,68,68,.12);border:1px solid var(--short);color:#FCA5A5;border-radius:10px;padding:10px 12px}
+.ok{background:rgba(53,201,130,.12);border:1px solid var(--long);color:#C9F0DC;border-radius:10px;padding:10px 12px}
+.equity-empty{margin:0;padding:28px 16px;text-align:center;color:var(--muted);font-size:14px;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.setup-settings{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.setup-settings ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.setup-settings li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.checks{display:grid;gap:8px;margin:8px 0}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--muted)}
+.chips input{accent-color:var(--accent)}
+.list{display:grid;gap:10px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.item h3{margin:0 0 4px;font-size:15px}
+.item .meta{color:var(--muted);font-size:13px}
+.item .actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.statcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.statcards .card{padding:12px}
+.statcards .v{font-size:20px;font-weight:700;margin-top:4px}
+.statcards .fxstat{grid-column:1/-1}
+#equityCurve{width:100%;height:220px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.jd-top{color:var(--muted);font-size:13px;margin:0 0 10px}
+.jd-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.jd-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.jd-card.jd-wide{grid-column:span 2}
+@media(max-width:340px){.jd-card.jd-wide{grid-column:auto}}
+.jd-head{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:40px}
+.jd-label{color:var(--muted);font-size:13px;line-height:1.3}
+.jd-v{font-size:22px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.jd-v.pos{color:var(--long)}.jd-v.neg{color:#FCA5A5}
+.jd-sub{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.jd-q{flex:0 0 auto;width:40px;height:40px;margin:-6px -8px -6px 0;display:inline-grid;place-items:center;border:0;background:none;cursor:pointer;color:var(--muted);padding:0}
+.jd-q span{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:12px;color:#7FE0B0}
+.jd-q[aria-expanded=true] span{background:var(--accent);color:#101412;border-color:var(--accent)}
+[dir=rtl] .jd-q{margin:-6px 0 -6px -8px}
+.jd-pop{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:13px;color:var(--ink)}
+.jd-pop p{margin:0 0 4px;color:var(--ink)}
+.jd-pop a{color:#7FE0B0;font-weight:600}
+.jd-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jd-sec-head h2{margin:0}
+.jd-legend{margin:6px 0 0;color:var(--muted);font-size:12px}
+.jd-table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}
+.jd-table td.num,.jd-table th.num{text-align:end;white-space:nowrap}
+@media(max-width:560px){.jd-table{min-width:0}.jd-table thead{display:none}.jd-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.jd-table td{border:0;padding:0;text-align:start!important}.jd-table td:first-child{grid-column:1/-1;font-weight:700}
+.jd-table td[data-l]::before{content:attr(data-l);display:block;color:var(--muted);font-size:11px;font-family:Inter,system-ui,sans-serif;font-weight:400}}
+.jd-tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:12px}
+.jd-muted{color:var(--muted);font-size:13px;margin:6px 0}
+.jd-impact{font-weight:700}
+.jd-rb-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.jd-rb-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.section{margin-top:18px}
+.section h2{font-size:17px;margin:0 0 8px}
+.guide h2{margin-top:22px}
+.guide p{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:14px;margin-top:28px}
+footer a{color:var(--ink)}
+#breakdowns,#chkStats,#breakStats,.tablewrap{scrollbar-color:#2A3630 #101412}
+#breakdowns::-webkit-scrollbar,.tablewrap::-webkit-scrollbar{height:8px;width:8px}
+#breakdowns::-webkit-scrollbar-track,.tablewrap::-webkit-scrollbar-track{background:#101412}
+#breakdowns::-webkit-scrollbar-thumb,.tablewrap::-webkit-scrollbar-thumb{background:#2A3630;border-radius:8px}
+[hidden]{display:none!important}
+</style>
+
+<link rel="manifest" href="/staging/manifest.webmanifest">
+<meta name="theme-color" content="#101412">
+<link rel="icon" type="image/svg+xml" href="/staging/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/staging/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/staging/img/icon-192.png">
+<link rel="apple-touch-icon" href="/staging/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../lotwise-fonts.css?v=1181694d">
+<link rel="stylesheet" href="../../lotwise-rtl.css?v=b9464d18">
+<link rel="stylesheet" href="../../lotwise-chrome.css?v=2f11cffe">
+<link rel="stylesheet" href="../../lotwise-theme.css?v=fca6a0e9">
+<style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
+</head>
+<body>
+<div id="lwStagingBar" role="note" style="position:sticky;top:0;z-index:9999;background:#FCD34D;color:#111;font:600 13px/1.4 system-ui,sans-serif;padding:6px 12px;text-align:center">TESTSEITE v3.8.0 – nicht die Live-Seite · TEST PAGE – not the live site. <span style="font-weight:400">Daten auf diesem Gerät werden mit der Live-Seite geteilt · data on this device is shared with the live site.</span></div>
+<header>
+  <div class="wrap">
+    <div class="lw-top"><a class="brand" href="../" aria-label="Lotwise – Ana sayfa"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Menü</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Menüyü kapat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Ana gezinme"><a href="../" data-nav="home">Ana sayfa</a><a href="../trade/" data-nav="trade">İşlem</a><a href="../learn/" data-nav="learn">Öğren</a><a href="../journal/" data-nav="journal" aria-current="page">Günlük</a><a href="../markets/" data-nav="markets">Piyasalar</a><a href="../news/" data-nav="news">Haberler</a><a href="../teacher/" data-nav="teacher">Eğitmenler için</a><a href="../kontakt/" data-nav="contact">İletişim</a><div class="lw-more"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">Daha fazla<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../knowledge/" data-nav="knowledge">Bilgi Merkezi</a><a href="../calculator/" data-nav="calc">Hesaplayıcı</a><a href="../brokers/" data-nav="brokers">Aracı kurumlar ve borsalar</a><a href="../pro/" data-nav="pro">Pro veriler</a><a href="../about/" data-nav="about">Lotwise hakkında</a><a href="../faq/" data-nav="faq">SSS</a><a href="../storage/" data-nav="storage">Verilerin</a><a href="../legal/" data-nav="legal">Yasal bilgiler</a><a href="../datenschutz/" data-nav="privacy">Gizlilik</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Dil ve para birimi</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Dil</span><select id="langSelect" class="lang-select" aria-label="Dil" data-i18n-aria="langAria" data-en-path="/staging/journal/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr" selected>Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Menü"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <div class="hero">
+      <h1 data-i18n="title">Gerçek işlem günlüğü & psikoloji</h1>
+      <p data-i18n="lead">Gerçek işlemleri yalnızca bu cihazda kaydet. Kontrol listeleri, kural ihlali maliyeti ve istatistik – giriş yok, sunucu yok.</p>
+    </div>
+    <div class="banner" id="backupBanner" hidden></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist">
+    <button type="button" data-tab="new" aria-selected="true" data-i18n="tabNew">Yeni işlem</button>
+    <button type="button" data-tab="list" aria-selected="false" data-i18n="tabList">İşlemler</button>
+    <button type="button" data-tab="stats" aria-selected="false" data-i18n="tabStats">İstatistik</button>
+    <button type="button" data-tab="review" aria-selected="false" data-lwg="tabReview"></button>
+    <button type="button" data-tab="guide" aria-selected="false" data-i18n="tabGuide">Psikoloji rehberi</button>
+    <button type="button" data-tab="pro" aria-selected="false" data-i18n="tabPro">Pro: içe aktarma ve analiz</button>
+  </div>
+  <div class="lwg-sample-banner" id="lwgJSample" hidden></div>
+
+  <section id="panel_new">
+    <p class="lwg-note" id="lwgJDraft" hidden></p>
+    <div class="grid">
+      <form class="card" id="form" autocomplete="off">
+        <div class="side" role="group">
+          <button type="button" data-side="LONG" aria-pressed="true">LONG</button>
+          <button type="button" data-side="SHORT" aria-pressed="false">SHORT</button>
+        </div>
+        <div class="fields" style="margin-top:12px">
+          <label class="f"><span data-i18n="openedAt">Tarih / saat</span><input id="openedAt" type="datetime-local"></label>
+          <label class="f"><span data-i18n="exchange">Borsa</span>
+            <select id="exchange">
+              <option value="">–</option>
+              <option>Binance</option><option>OKX</option><option>Bybit</option><option>Bitget</option>
+              <option>Gate</option><option>MEXC</option><option>BingX</option><option>Hyperliquid</option>
+              <option value="__other__" data-i18n="exOther">Diğer</option>
+            </select>
+            <input id="exchangeOther" hidden placeholder="…" autocomplete="off">
+          </label>
+          <label class="f"><span data-i18n="market">Piyasa</span><input id="market" list="mktList" placeholder="BTC / XAU"><datalist id="mktList"></datalist></label>
+          <label class="f"><span data-i18n="setup">Kurulum</span> <a id="setupLearn" class="setup-learn" href="../learn/4/#ch-4-9" title="Learn" aria-label="Learn">?</a><select id="setup"></select></label>
+          <label class="f"><span data-i18n="entry">Giriş</span><input id="entry" inputmode="decimal"></label>
+          <label class="f"><span data-i18n="stop">Zarar durdur</span><input id="stop" inputmode="decimal"></label>
+          <label class="f"><span data-i18n="tp">Kâr al</span><input id="tp" inputmode="decimal"></label>
+          <label class="f"><span data-i18n="exit">Çıkış</span><input id="exit" inputmode="decimal"></label>
+          <label class="f"><span data-i18n="qty">Miktar</span><input id="qty" inputmode="decimal"></label>
+          <label class="f"><span data-i18n="lev">Kaldıraç</span><input id="lev" inputmode="decimal" value="10"></label>
+          <label class="f"><span data-i18n="feeIn">Giriş komisyonu (%)</span><input id="feeIn" inputmode="decimal" value="0.05"></label>
+          <label class="f"><span data-i18n="feeOut">Çıkış komisyonu (%)</span><input id="feeOut" inputmode="decimal" value="0.05"></label>
+          <label class="f"><span data-i18n="equity">Hesap büyüklüğü (USDT)</span><input id="equity" inputmode="decimal"></label>
+          <label class="f span2"><span data-i18n="screenshot">Ekran görüntüsü URL</span><input id="screenshot" type="url" placeholder="https://"></label>
+        </div>
+
+        <div class="section">
+          <h2 data-i18n="psychTitle">Psikoloji</h2>
+          <p style="margin:0 0 6px;color:var(--muted);font-size:13px" data-i18n="chkLead">İşlemden önce</p>
+          <div class="checks" id="checklist"></div>
+          <label class="f" style="margin-top:10px"><span data-i18n="feeling">Önceki duygu</span><select id="feeling"></select></label>
+          <p style="margin:12px 0 6px;color:var(--muted);font-size:13px" data-i18n="rbLead">Kural ihlalleri</p>
+          <div class="chips" id="ruleBreaks"></div>
+          <p style="margin:12px 0 6px;color:var(--muted);font-size:13px" id="tagsLead"></p>
+          <div class="chips" id="psychTags"></div>
+          <label class="f span2" style="margin-top:10px"><span data-i18n="note">Ne öğrendim?</span><textarea id="note" maxlength="2000"></textarea></label>
+        </div>
+        <div class="tools">
+          <button class="btn primary" type="button" id="saveBtn" data-i18n="save">İşlemi kaydet</button>
+          <button class="btn" type="button" id="resetBtn" data-i18n="reset">Formu temizle</button>
+        </div>
+        <p id="formMsg" style="margin:10px 0 0;font-size:14px" hidden></p>
+      </form>
+
+      <aside class="card metrics" id="metrics">
+        <h2 style="margin:0 0 8px;font-size:16px" data-i18n="autoTitle">Hesaplanan</h2>
+        <div id="metricsBody"><p style="color:var(--muted);margin:0" data-i18n="fillHint">Risk ve R için giriş, stop ve miktar girin.</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="panel_list" hidden>
+    <div class="tools" style="margin-bottom:12px">
+      <button class="btn" type="button" id="exportJson" data-i18n="exportJson">JSON dışa aktar</button>
+      <button class="btn" type="button" id="exportCsv" data-i18n="exportCsv">CSV dışa aktar</button>
+      <button class="btn" type="button" id="importBtn" data-i18n="importJson">JSON içe aktar</button>
+      <button class="btn danger" type="button" id="wipeBtn" data-i18n="wipe">Tümünü sil</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+    </div>
+    <div class="lwg-filter" id="lwgFilterList"></div>
+    <div class="list" id="tradeList"></div>
+  </section>
+
+  <section id="panel_stats" hidden>
+    <div class="lwg-empty" id="lwgEmptyStats" hidden></div>
+    <div class="lwg-filter" id="lwgFilterStats"></div>
+    <div class="jd-top" id="jdTop"></div>
+    <div data-lw-terms="rMultiple,drawdown,riskPerTrade"></div>
+    <div class="statcards jd-cards" id="statCards"></div>
+    <div class="card section" id="jdEquityCard">
+      <div id="jdEquityHead"><h2 data-i18n="equityTitle">Özkaynak eğrisi</h2></div>
+      <canvas id="equityCurve" width="1000" height="260" aria-label="Equity curve"></canvas>
+      <p class="jd-legend" id="jdEquityLegend"></p>
+      <p class="equity-empty" id="equityEmpty" hidden data-i18n="equityNeed2">Eğri 2 işlemden itibaren görünür</p>
+    </div>
+    <div class="card section" id="jdStrategy"></div>
+    <div class="card section" id="jdPsych"></div>
+    <div class="card section" id="jdRules"></div>
+    <div class="card section lwg-insights" id="lwgInsights"></div>
+    <div class="card section setup-settings" id="setupSettingsCard">
+      <h2 data-i18n="customSetupsTitle">Kendi kurulumlar</h2>
+      <p style="color:var(--muted);font-size:14px;margin:0 0 8px" data-i18n="customSetupsLead">Hiçbir işlemde kullanılmayan özel kurulumları silin.</p>
+      <ul id="customSetupList"></ul>
+      <p id="customSetupMsg" class="err" hidden style="margin-top:8px"></p>
+    </div>
+    <div class="card section">
+      <h2 data-i18n="breakTitle">Kural ihlali maliyeti</h2>
+      <p style="color:var(--muted);font-size:14px;margin:0 0 10px" data-i18n="breakLead">İhlalli işlemler ile ihlalsiz olanlar.</p>
+      <div id="breakStats"></div>
+    </div>
+    <div class="card section">
+      <h2 data-i18n="chkStatsTitle">Kontrol listesi sadakati</h2>
+      <div id="chkStats"></div>
+    </div>
+    <div class="card section">
+      <h2 data-i18n="breakdownTitle">Kırılımlar</h2>
+      <div id="breakdowns"></div>
+    </div>
+  </section>
+
+  <section id="panel_review" hidden><div class="card lwg-review" id="lwgReview"></div></section>
+
+  <section id="panel_pro" hidden></section>
+
+  <section id="panel_guide" class="guide card" hidden>
+    <h2 data-i18n="g1h">Sonuç yanlılığı</h2>
+    <p data-i18n="g1p">Kazanan işlem kötü karar olabilir; kaybeden işlem plana uygun olabilir. Süreci (liste, risk, onay) yargıla, yalnızca P&L’yi değil.</p>
+    <h2 data-i18n="g2h">İntikam işlemi</h2>
+    <p data-i18n="g2p">Kayıptan sonra boyut ve kurallar şişer. Önceden karar ver: iki kayıptan sonra gün biter. Limiti grafik açılmadan yaz.</p>
+    <h2 data-i18n="g3h">FOMO</h2>
+    <p data-i18n="g3p">Koşulmuş hareketi kovalamak genelde geç kalmaktır. Planlı giriş gittiyse işlemi atla. Kaçırılan kazanç bedava; zorla giriş pahalıdır.</p>
+    <h2 data-i18n="g4h">İşlemden önce kurallar</h2>
+    <p data-i18n="g4p">Risk %, max kaldıraç, min R:R ve listeyi sakinken sabitle. İşlemde sadece uygula – kendinle pazarlık etme.</p>
+    <h2 data-i18n="g5h">Günlük stop</h2>
+    <p data-i18n="g5p">İki kayıptan (veya −2R / −%2) sonra sert durmak haftayı korur. Günlük, bunu ne zaman yok saydığını gösterir.</p>
+    <h2 data-i18n="g6h">Kaldıraç vs risk</h2>
+    <p data-i18n="g6p">Kaldıraç teminatı ve tasfiye mesafesini değiştirir; USDT riskini değil – tasfiye stoptan önce gelmedikçe. Tasfiyeyi SL’nin arkasında tut.</p>
+    <p style="margin-top:18px;font-size:13px" data-i18n="gDisclaimer">Yalnızca öğrenme. Sinyal yok, yatırım tavsiyesi yok, al/sat önerisi yok.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div data-i18n="disclaimer">Günlük verileri bu tarayıcıda kalır (localStorage). Düzenli dışa aktarın. Safari 7 gün sonra silebilir – Lotwise’ı Ana Ekrana ekleyin.</div>
+    <div>Lotwise v3.8.0 · <a href="../calculator/" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../pro/" data-i18n="navPro">Pro veriler</a> · <a href="../knowledge/" data-foot="knowledge">Bilgi Merkezi</a> · <a href="../brokers/" data-foot="brokers">Aracı kurumlar ve borsalar</a> · <a href="../about/" data-foot="about">Lotwise hakkında</a> · <a href="../faq/" data-foot="faq">SSS</a> · <a href="../storage/" data-foot="storage">Verilerin</a> · <a href="../legal/" data-foot="legal">Yasal bilgiler</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Eğitmenler için</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Çeviri hatası bildir</a></div>
+  </div>
+</footer>
+
+<script src="../../engine.js?v=c8d100cb"></script>
+<script src="../../paper.js?v=4fec24a9"></script>
+<script src="../../trade-card.js?v=6d5979ad"></script>
+<script src="../../migrate.js?v=76c3bda3"></script>
+<script src="../../journal.js?v=74df2552"></script>
+<script src="../../journal-dash.js?v=2ebed4f2"></script>
+<script src="/staging/lotwise-guide-i18n.js?v=b5c23528"></script>
+<script src="/staging/lotwise-guide-core.js?v=d5e81e94"></script>
+<script src="/staging/search-data.js?v=4edd37d0"></script>
+<script src="../../lotwise-currency.js?v=35dbffb2"></script>
+<script>
+{
+  let fmt2 = function(x, p) {
+    if (x === null || x === void 0 || x === "") return "\u2013";
+    let s = D(String(x)).toFixed(p);
+    const neg = s[0] === "-";
+    if (neg) s = s.slice(1);
+    let [i, f] = s.split(".");
+    const th = lang === "en" || lang === "ar" ? "," : lang === "ru" ? "\xA0" : ".";
+    const dp = lang === "en" || lang === "ar" ? "." : ",";
+    if (th) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, th);
+    return (neg ? "\u2212" : "") + i + (f ? dp + f : "");
+  }, v2 = function(id) {
+    return ($(id).value || "").trim().replace(",", ".");
+  }, fxSub2 = function(x) {
+    return FX && x !== null && x !== void 0 && x !== "" ? FX.subHtml(x) : "";
+  }, setupLabel2 = function(id) {
+    return Journal.setupName(store, id, t);
+  }, fillSetupSelect2 = function(prefer) {
+    const keep = prefer || $("#setup").value || "sweep_choch";
+    let html = Journal.SETUPS.map((s) => '<option value="'.concat(s.id, '">').concat(esc(t(s.key)), "</option>")).join("");
+    (store.customSetups || []).forEach((s) => {
+      html += '<option value="'.concat(esc(s.id), '">').concat(esc(s.name), "</option>");
+    });
+    html += '<option value="'.concat(SETUP_NEW, '">').concat(esc(t("setupCustom")), "</option>");
+    $("#setup").innerHTML = html;
+    const ids = Journal.SETUPS.map((s) => s.id).concat((store.customSetups || []).map((s) => s.id));
+    $("#setup").value = ids.indexOf(keep) >= 0 ? keep : "sweep_choch";
+    setupPrev = $("#setup").value;
+    syncSetupLearn2();
+  }, fillStatic2 = function() {
+    const dl = $("#mktList");
+    dl.innerHTML = Journal.MARKET_SUGGESTIONS.map((m) => '<option value="'.concat(m, '">')).join("");
+    fillSetupSelect2($("#setup").value);
+    $("#feeling").innerHTML = Journal.FEELINGS.map((f) => '<option value="'.concat(f, '">').concat(esc(t("feel_" + f)), "</option>")).join("");
+    $("#checklist").innerHTML = store.checklist.map((c) => '<label><input type="checkbox" data-chk="'.concat(esc(String(c.id)), '"> <span>').concat(esc(t(c.key)), "</span></label>")).join("");
+    $("#ruleBreaks").innerHTML = Journal.RULE_BREAKS.map((r) => '<label><input type="checkbox" data-rb="'.concat(r.id, '"> ').concat(esc(t(r.key)), "</label>")).join("");
+    const keepTags = Array.prototype.filter.call(document.querySelectorAll("[data-tag]"), (c) => c.checked).map((c) => c.dataset.tag);
+    $("#tagsLead").textContent = jdT2("tagsLead");
+    $("#psychTags").innerHTML = Journal.PSYCH_TAGS.map((id) => '<label><input type="checkbox" data-tag="'.concat(id, '"').concat(keepTags.indexOf(id) >= 0 ? " checked" : "", "> ").concat(esc(jdT2("tag_" + id)), "</label>")).join("");
+    if (!$("#openedAt").value) {
+      const d = /* @__PURE__ */ new Date();
+      d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      $("#openedAt").value = d.toISOString().slice(0, 16);
+    }
+    renderCustomSetupSettings2();
+  }, renderCustomSetupSettings2 = function() {
+    const ul = $("#customSetupList");
+    const msg = $("#customSetupMsg");
+    if (msg) {
+      msg.hidden = true;
+      msg.textContent = "";
+    }
+    const list = store.customSetups || [];
+    if (!list.length) {
+      ul.innerHTML = '<li style="color:var(--muted)">\u2013</li>';
+      return;
+    }
+    ul.innerHTML = list.map(
+      (s) => "<li><span>".concat(esc(s.name), '</span><button type="button" class="btn danger" data-del-setup="').concat(esc(s.id), '">').concat(esc(t("del")), "</button></li>")
+    ).join("");
+    ul.querySelectorAll("[data-del-setup]").forEach((btn) => {
+      btn.onclick = () => {
+        const res = Journal.removeCustomSetup(store, btn.dataset.delSetup);
+        if (!res.ok) {
+          msg.hidden = false;
+          msg.className = "err";
+          msg.textContent = t("setupInUse");
+          return;
+        }
+        persist2();
+        fillSetupSelect2(setupPrev === btn.dataset.delSetup ? "sweep_choch" : setupPrev);
+        renderCustomSetupSettings2();
+        renderStats2();
+        msg.hidden = false;
+        msg.className = "ok";
+        msg.textContent = t("setupDeleted");
+        setTimeout(() => {
+          msg.hidden = true;
+        }, 2500);
+      };
+    });
+  }, setupLearnHref2 = function(id) {
+    if (G.SETUP_CHAPTER[id]) return "../" + G.chapterHref(G.SETUP_CHAPTER[id]);
+    const s = String(id || "").toLowerCase();
+    let path = "../learn/4/";
+    let hash = "#ch-4-9";
+    if (/order\s*block|\bob\b/.test(s)) hash = "#ch-4-7";
+    else if (/fvg|fair\s*value|imbalance/.test(s)) hash = "#ch-4-6";
+    else if (/bos|breakout|continuation/.test(s)) hash = "#ch-4-2";
+    else if (/sweep|liquidity|inducement/.test(s)) hash = "#ch-4-4";
+    else if (/choch|retest|flow/.test(s)) hash = "#ch-4-9";
+    return path + hash;
+  }, syncSetupLearn2 = function() {
+    const a = $("#setupLearn");
+    if (!a) return;
+    a.href = setupLearnHref2($("#setup").value);
+  }, onSetupChange2 = function() {
+    const sel = $("#setup");
+    syncSetupLearn2();
+    if (sel.value !== SETUP_NEW) {
+      setupPrev = sel.value;
+      return;
+    }
+    const name = window.prompt(t("setupCustomPrompt"), "");
+    if (name == null || !String(name).trim()) {
+      sel.value = setupPrev;
+      if (name !== null && !String(name).trim()) {
+        const msg = $("#formMsg");
+        msg.hidden = false;
+        msg.className = "err";
+        msg.textContent = t("setupCustomEmpty");
+        setTimeout(() => {
+          if (msg.className === "err") msg.hidden = true;
+        }, 2500);
+      }
+      return;
+    }
+    const row = Journal.addCustomSetup(store, name);
+    persist2();
+    fillSetupSelect2(row.id);
+    renderCustomSetupSettings2();
+  }, applyLang2 = function() {
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+    if (lang === "ar") document.documentElement.dir = "rtl";
+    else document.documentElement.dir = "ltr";
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const k = el.getAttribute("data-i18n-aria");
+      if (k && t(k)) el.setAttribute("aria-label", t(k));
+    });
+    fillStatic2();
+    const rvTab = document.querySelector('.tabs [data-tab="review"]');
+    if (rvTab) rvTab.textContent = lwgT("tabReview");
+    renderSampleBanner2();
+    renderFilters2();
+    renderMetrics2();
+    renderList2();
+    renderStats2();
+    renderReview2();
+    updateBackupBanner2();
+  }, collectForm2 = function() {
+    const checklist = {};
+    document.querySelectorAll("[data-chk]").forEach((c) => {
+      checklist[c.dataset.chk] = c.checked;
+    });
+    const ruleBreaks = [];
+    document.querySelectorAll("[data-rb]").forEach((c) => {
+      if (c.checked) ruleBreaks.push(c.dataset.rb);
+    });
+    const tags = [];
+    document.querySelectorAll("[data-tag]").forEach((c) => {
+      if (c.checked) tags.push(c.dataset.tag);
+    });
+    const exSel = $("#exchange").value;
+    const exOther = v2("#exchangeOther");
+    const exRaw = exSel === "__other__" ? exOther : (exSel || "").trim();
+    const mktRaw = v2("#market");
+    return {
+      openedAt: $("#openedAt").value ? new Date($("#openedAt").value).toISOString() : (/* @__PURE__ */ new Date()).toISOString(),
+      exchange: exRaw || "\u2013",
+      market: mktRaw ? mktRaw.toUpperCase() : "\u2013",
+      side,
+      entry: v2("#entry"),
+      stop: v2("#stop"),
+      tp: v2("#tp") || null,
+      exit: v2("#exit") || null,
+      qty: v2("#qty"),
+      lev: v2("#lev") || null,
+      feeIn: v2("#feeIn") || null,
+      feeOut: v2("#feeOut") || null,
+      equity: v2("#equity") || null,
+      setup: $("#setup").value === SETUP_NEW ? setupPrev : $("#setup").value,
+      feeling: $("#feeling").value,
+      source: formSource,
+      checklist,
+      ruleBreaks,
+      tags,
+      note: $("#note").value.trim().slice(0, 2e3),
+      screenshot: v2("#screenshot"),
+      closedAt: v2("#exit") ? (/* @__PURE__ */ new Date()).toISOString() : null
+    };
+  }, renderMetrics2 = function() {
+    const box = $("#metricsBody");
+    try {
+      const f = collectForm2();
+      if (!f.entry || !f.stop || !f.qty) {
+        box.innerHTML = '<p style="color:var(--muted);margin:0">'.concat(esc(t("fillHint")), "</p>");
+        return;
+      }
+      const m = Journal.computeMetrics(f);
+      let html = "";
+      const row = (a, b, fx) => '<div class="row"><span>'.concat(esc(a), '</span><span class="num">').concat(esc(b)).concat(fx || "", "</span></div>");
+      html += row(t("riskUsdt"), fmt2(m.riskUsdt, 4) + " USDT", fxSub2(m.riskUsdt));
+      if (m.riskPercent != null) html += row(t("riskPct"), fmt2(m.riskPercent, 3) + " %");
+      if (m.plannedRR != null) html += row(t("plannedRR"), "1 : " + fmt2(m.plannedRR, 2));
+      if (m.plannedNetRR != null) html += row(t("plannedNetRR"), "1 : " + fmt2(m.plannedNetRR, 2));
+      if (m.resultUsdt != null) html += row(t("resultUsdt"), fmt2(m.resultUsdt, 4) + " USDT", fxSub2(m.resultUsdt));
+      if (m.resultR != null) html += row(t("resultR"), fmt2(m.resultR, 2) + " R");
+      if (m.liq != null) html += row(t("liq"), fmt2(m.liq, 4));
+      if (m.liqBeforeSl) html += '<p class="warn" role="alert">'.concat(esc(t("liqWarn")), "</p>");
+      if (FX && FX.active()) html += FX.rateHtml();
+      box.innerHTML = html;
+    } catch (e) {
+      box.innerHTML = '<div class="err">'.concat(esc(t(e && e.message) !== e.message ? t(e.message) : t("invalid")), "</div>");
+    }
+  }, persist2 = function() {
+    if (sampleMode) {
+      try {
+        LS.setItem(G.SAMPLE.journal, JSON.stringify(store));
+      } catch (e) {
+      }
+      return;
+    }
+    Journal.save(store);
+    updateBackupBanner2();
+  }, chapterTitle2 = function(id) {
+    const d = typeof LOTWISE_SEARCH_DATA !== "undefined" ? LOTWISE_SEARCH_DATA.chapters.filter((c) => c.id === id)[0] : null;
+    return id + (d ? " " + (d.t[lang] || d.t.en) : "");
+  }, learnLink2 = function(id) {
+    return id ? '<a class="lwg-learn" href="../'.concat(G.chapterHref(id), '">').concat(esc(lwgT("learnLink", { ch: chapterTitle2(id) })), "</a>") : "";
+  }, signR2 = function(x) {
+    const n = Number(x);
+    return (n > 0 ? "+" : "") + fmt2(n, 2);
+  }, leaveSample2 = function() {
+    sampleMode = false;
+    try {
+      LS.removeItem(G.SAMPLE.journal);
+    } catch (e) {
+    }
+    store = Journal.load();
+  }, removeSampleData2 = function() {
+    if (LS) G.removeSample(LS);
+    sampleMode = false;
+    store = Journal.load();
+    reviewWeek = null;
+    applyLang2();
+    if (typeof LotwiseProJournalUI !== "undefined" && LotwiseProJournalUI && !$("#panel_pro").hidden) LotwiseProJournalUI.show();
+  }, loadSampleData2 = function() {
+    if (!LS) return;
+    G.loadSample(LS, Date.now());
+    store = G.sampleJournalStore(LS);
+    sampleMode = !!store;
+    if (!store) store = Journal.load();
+    reviewWeek = null;
+    applyLang2();
+  }, renderSampleBanner2 = function() {
+    const el = $("#lwgJSample");
+    el.hidden = !sampleMode;
+    if (!sampleMode) {
+      el.innerHTML = "";
+      return;
+    }
+    el.innerHTML = "<span>".concat(esc(lwgT("sampleBanner")), '</span> <button type="button" class="btn" id="lwgJSampleRm">').concat(esc(lwgT("sampleRemove")), "</button>");
+    $("#lwgJSampleRm").onclick = removeSampleData2;
+  }, emptyBox2 = function(textKey) {
+    return '<div class="lwg-empty"><p>'.concat(esc(lwgT(textKey)), '</p><div class="lwg-row">') + '<button type="button" class="btn primary" data-lwg-first="1">'.concat(esc(lwgT("emJournalBtn")), "</button>") + '<button type="button" class="btn" data-lwg-sample="1">'.concat(esc(lwgT("sampleLoad")), "</button></div></div>");
+  }, wireEmpty2 = function(root) {
+    root.querySelectorAll("[data-lwg-first]").forEach((b) => b.onclick = () => {
+      document.querySelector('[data-tab="new"]').click();
+      $("#entry").focus();
+    });
+    root.querySelectorAll("[data-lwg-sample]").forEach((b) => b.onclick = loadSampleData2);
+  }, shown2 = function() {
+    return G.filterSource(store.trades, srcFilter);
+  }, renderFilters2 = function() {
+    ["#lwgFilterList", "#lwgFilterStats"].forEach((sel) => {
+      const box = $(sel);
+      if (!box) return;
+      box.hidden = !store.trades.length;
+      box.innerHTML = "<span>".concat(esc(lwgT("srcLabel")), ":</span>") + [["all", "srcAll"], ["real", "srcReal"], ["practice", "srcPractice"]].map(([id, k]) => '<button type="button" class="btn" data-src="'.concat(id, '" aria-pressed="').concat(srcFilter === id, '">').concat(esc(lwgT(k)), "</button>")).join("");
+      box.querySelectorAll("[data-src]").forEach((b) => b.onclick = () => {
+        srcFilter = b.dataset.src;
+        renderFilters2();
+        renderList2();
+        renderStats2();
+      });
+    });
+  }, renderInsights2 = function(list) {
+    const box = $("#lwgInsights");
+    if (!box) return;
+    if (!store.trades.length) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    const res = G.insights(list, { checklistIds: store.checklist.map((c) => c.id) });
+    let h = "<h2>".concat(esc(lwgT("insTitle")), '</h2><p class="lwg-muted">').concat(esc(lwgT("insNote")), "</p>");
+    if (!res.enough) h += "<p>".concat(esc(lwgT("insNeed", { min: res.min, n: res.count })), "</p>");
+    else if (!res.items.length) h += "<p>".concat(esc(lwgT("insNone", { n: res.count })), "</p>");
+    else {
+      const rbName = (id) => {
+        const r = Journal.RULE_BREAKS.filter((x) => x.id === id)[0];
+        return r ? t(r.key) : id;
+      };
+      h += '<ul class="lwg-ins">' + res.items.map((it) => {
+        let line = "";
+        if (it.type === "ruleBreak") line = lwgT("ins_ruleBreak", { name: rbName(it.id), a: signR2(it.withAvg), n: it.withN, b: signR2(it.withoutAvg), m: it.withoutN });
+        else if (it.type === "lossHours") line = lwgT("ins_lossHours", { from: it.from, to: it.to, n: it.n, total: it.losses, pct: it.pct });
+        else if (it.type === "checklist") line = lwgT("ins_checklist", { a: signR2(it.fullAvg), n: it.fullN, b: signR2(it.partAvg), m: it.partN });
+        else if (it.type === "feeling") line = lwgT("ins_feeling", { name: t("feel_" + it.id), a: signR2(it.avg), n: it.n, b: signR2(it.otherAvg), m: it.otherN });
+        else if (it.type === "setup") line = lwgT("ins_setup", { best: setupLabel2(it.best.id), a: signR2(it.best.avg), n: it.best.n, worst: setupLabel2(it.worst.id), b: signR2(it.worst.avg), m: it.worst.n });
+        else if (it.type === "afterLoss") line = lwgT("ins_afterLoss", { a: signR2(it.avg), n: it.n, b: signR2(it.otherAvg), m: it.otherN });
+        const extra = it.type === "ruleBreak" ? " " + learnLink2(G.BREAK_CHAPTER[it.id]) : "";
+        return '<li data-ins="'.concat(it.type, '">').concat(esc(line)).concat(extra, "</li>");
+      }).join("") + "</ul>";
+    }
+    box.innerHTML = h;
+  }, renderReview2 = function() {
+    const box = $("#lwgReview");
+    if (!box) return;
+    const now = Date.now(), cur = G.weekStart(now), prev = G.weekStart(G.addDays(cur, -7));
+    if (reviewWeek == null) {
+      const dow = new Date(now).getDay();
+      const prevN = G.weekly(store.trades, prev).trades, curN = G.weekly(store.trades, cur).trades;
+      reviewWeek = prevN && (!curN || dow === 1 || dow === 2 || dow === 3) ? prev : cur;
+    }
+    const w = G.weekly(store.trades, reviewWeek);
+    const locale = lang === "pt" ? "pt-BR" : lang;
+    let df;
+    try {
+      df = new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric" });
+    } catch (e) {
+      df = new Intl.DateTimeFormat("en");
+    }
+    const rbName = (id) => {
+      const r = Journal.RULE_BREAKS.filter((x) => x.id === id)[0];
+      return r ? t(r.key) : id;
+    };
+    const trLine = (tr) => tr ? "".concat(esc(tr.side)).concat(tr.market && tr.market !== "\u2013" ? " " + esc(tr.market) : "", '<small class="num">').concat(esc(signR2(tr.resultR)), " R</small>") : "\u2013";
+    let h = '<div class="lwg-wr-nav"><button type="button" class="btn" id="wrPrev">'.concat(esc(lwgT("wrPrev")), "</button>") + "<h2>".concat(esc(lwgT("wrWeek", { from: df.format(new Date(w.from)), to: df.format(new Date(w.to)) })), "</h2>") + '<button type="button" class="btn" id="wrNext"'.concat(reviewWeek >= cur ? " disabled" : "", ">").concat(esc(lwgT("wrNext")), "</button></div>");
+    if (!w.trades) {
+      h += '<div class="lwg-empty"><p>'.concat(esc(lwgT("emReview")), '</p><div class="lwg-row"><button type="button" class="btn primary" data-lwg-first="1">').concat(esc(lwgT("emJournalBtn")), "</button>") + (store.trades.length ? "" : '<button type="button" class="btn" data-lwg-sample="1">'.concat(esc(lwgT("sampleLoad")), "</button>")) + "</div></div>";
+    } else {
+      const wkEnd = G.addDays(reviewWeek, 7);
+      const wkList = store.trades.filter((tr) => {
+        const ms = Date.parse(tr.openedAt);
+        return isFinite(ms) && ms >= reviewWeek && ms < wkEnd && tr.resultUsdt != null && tr.resultUsdt !== "";
+      });
+      const wkUsdt = wkList.length ? wkList.reduce((acc, tr) => acc.add(D(tr.resultUsdt)), D("0")) : null;
+      const breaks = Object.keys(w.breakCounts).map((id) => esc(rbName(id)) + " \xD7" + w.breakCounts[id] + " " + learnLink2(G.BREAK_CHAPTER[id])).join("<br>");
+      h += '<div class="lwg-kv">' + "<div><span>".concat(esc(lwgT("wrTrades")), '</span><b class="num">').concat(w.trades, "</b></div>") + "<div><span>".concat(esc(lwgT("wrR")), '</span><b class="num ').concat(w.sumR < 0 ? "neg" : "pos", '">').concat(esc(signR2(w.sumR)), " R</b></div>") + (wkUsdt !== null ? '<div data-wr="usdt"><span>'.concat(esc(t("resultUsdt")), '</span><b class="num ').concat(wkUsdt.lt(D("0")) ? "neg" : "pos", '">').concat(esc(fmt2(wkUsdt.toPlain(), 2)), " USDT</b>").concat(fxSub2(wkUsdt.toPlain()), "</div>") : "") + "<div><span>".concat(esc(lwgT("wrBreaks")), '</span><b class="num">').concat(w.breaks, "</b>").concat(breaks ? "<small>".concat(breaks, "</small>") : "", "</div>") + "<div><span>".concat(esc(lwgT("wrBest")), "</span><b>").concat(trLine(w.best), "</b></div>") + "<div><span>".concat(esc(lwgT("wrWorst")), "</span><b>").concat(trLine(w.worst), "</b></div>") + "<div><span>".concat(esc(lwgT("wrLimits")), '</span><b class="num">').concat(esc(lwgT("wrLimitsVal", { k: w.daysKept, d: w.days })), "</b><small>").concat(esc(lwgT("wrLimitsNote")), "</small></div>") + "</div>" + (wkUsdt !== null && FX && FX.active() ? FX.rateHtml() : "");
+    }
+    const saved = store.reviews && store.reviews[w.key] && store.reviews[w.key].take || "";
+    h += '<label class="f lwg-take"><span>'.concat(esc(lwgT("wrTake")), '</span><textarea id="wrTake" maxlength="1000" placeholder="').concat(esc(lwgT("wrTakePh")), '">').concat(esc(saved), "</textarea></label>") + '<div class="lwg-row"><button type="button" class="btn primary" id="wrSave">'.concat(esc(lwgT("wrSave")), '</button><span id="wrMsg" class="lwg-muted" aria-live="polite"></span></div>');
+    box.innerHTML = h;
+    wireEmpty2(box);
+    $("#wrPrev").onclick = () => {
+      reviewWeek = G.addDays(reviewWeek, -7);
+      renderReview2();
+    };
+    $("#wrNext").onclick = () => {
+      if (reviewWeek < cur) {
+        reviewWeek = G.addDays(reviewWeek, 7);
+        renderReview2();
+      }
+    };
+    $("#wrSave").onclick = () => {
+      store.reviews = store.reviews || {};
+      store.reviews[w.key] = { take: $("#wrTake").value.trim().slice(0, 1e3), at: Date.now() };
+      persist2();
+      $("#wrMsg").textContent = lwgT("wrSaved");
+    };
+  }, applyDraft2 = function() {
+    if (!/[?&]draft=1/.test(location.search) || !LS) return;
+    let d = null;
+    try {
+      d = JSON.parse(LS.getItem("lw_journal_draft"));
+      LS.removeItem("lw_journal_draft");
+    } catch (e) {
+    }
+    if (!d || typeof d !== "object") return;
+    resetForm2(true);
+    formSource = d.source === "practice" ? "practice" : "real";
+    if (d.side === "LONG" || d.side === "SHORT") {
+      side = d.side;
+      document.querySelectorAll("[data-side]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.side === side)));
+    }
+    if (d.openedAt) {
+      const dt = new Date(d.openedAt);
+      if (isFinite(dt.getTime())) {
+        dt.setMinutes(dt.getMinutes() - dt.getTimezoneOffset());
+        $("#openedAt").value = dt.toISOString().slice(0, 16);
+      }
+    }
+    const names = ["Binance", "OKX", "Bybit", "Bitget", "Gate", "MEXC", "BingX", "Hyperliquid"];
+    if (d.exchange && names.indexOf(d.exchange) >= 0) $("#exchange").value = d.exchange;
+    else if (d.exchange) {
+      $("#exchange").value = "__other__";
+      $("#exchangeOther").hidden = false;
+      $("#exchangeOther").value = d.exchange;
+    }
+    const put = (id, val) => {
+      if (val != null && val !== "") $(id).value = String(val);
+    };
+    put("#market", d.market);
+    put("#entry", d.entry);
+    put("#stop", d.stop);
+    put("#tp", d.tp);
+    put("#exit", d.exit);
+    put("#qty", d.qty);
+    put("#lev", d.lev);
+    put("#feeIn", d.feeIn);
+    put("#feeOut", d.feeOut);
+    put("#equity", d.equity);
+    put("#note", d.note);
+    const note = $("#lwgJDraft");
+    note.hidden = false;
+    note.textContent = lwgT(formSource === "practice" ? "draftPractice" : "draftCalc");
+    document.querySelector('[data-tab="new"]').click();
+    renderMetrics2();
+  }, showSaveOk2 = function() {
+    const msg = $("#formMsg");
+    clearTimeout(saveMsgTimer);
+    msg.hidden = false;
+    msg.className = "ok";
+    msg.textContent = t("saved");
+    saveMsgTimer = setTimeout(() => {
+      if (msg.className === "ok" && msg.textContent === t("saved")) msg.hidden = true;
+    }, 3e3);
+  }, saveTrade2 = function() {
+    const msg = $("#formMsg");
+    if (sampleMode && !editingId) {
+      leaveSample2();
+      renderSampleBanner2();
+      renderFilters2();
+    }
+    try {
+      const f = collectForm2();
+      const m = Journal.computeMetrics(f);
+      const trade = Object.assign({}, f, {
+        id: editingId || ++store.seq,
+        riskUsdt: m.riskUsdt,
+        riskPercent: m.riskPercent,
+        plannedRR: m.plannedRR,
+        plannedNetRR: m.plannedNetRR,
+        resultUsdt: m.resultUsdt,
+        resultR: m.resultR,
+        liq: m.liq,
+        liqBeforeSl: m.liqBeforeSl
+      });
+      if (editingId) {
+        const i = store.trades.findIndex((x) => x.id === editingId);
+        if (i >= 0) store.trades[i] = trade;
+        else store.trades.push(trade);
+        editingId = null;
+      } else store.trades.push(trade);
+      persistEquityField2();
+      persist2();
+      resetForm2(false);
+      showSaveOk2();
+      renderFilters2();
+      renderList2();
+      renderStats2();
+      renderReview2();
+    } catch (e) {
+      clearTimeout(saveMsgTimer);
+      msg.hidden = false;
+      msg.className = "err";
+      msg.textContent = t("invalid");
+    }
+  }, restoreEquityField2 = function() {
+    try {
+      const v3 = localStorage.getItem("lw_journal_equity");
+      if (v3) $("#equity").value = v3;
+    } catch (e) {
+    }
+  }, persistEquityField2 = function() {
+    try {
+      const v3 = ($("#equity").value || "").trim();
+      if (v3) localStorage.setItem("lw_journal_equity", v3);
+    } catch (e) {
+    }
+  }, resetForm2 = function(clearMsg) {
+    ["#exchange", "#exchangeOther", "#market", "#entry", "#stop", "#tp", "#exit", "#qty", "#screenshot", "#note"].forEach((id) => {
+      $(id).value = "";
+    });
+    $("#exchangeOther").hidden = true;
+    $("#feeIn").value = "0.05";
+    $("#feeOut").value = "0.05";
+    $("#lev").value = "10";
+    document.querySelectorAll("[data-chk],[data-rb],[data-tag]").forEach((c) => {
+      c.checked = false;
+    });
+    editingId = null;
+    formSource = "real";
+    const dn = $("#lwgJDraft");
+    if (dn) dn.hidden = true;
+    if (clearMsg !== false) {
+      clearTimeout(saveMsgTimer);
+      $("#formMsg").hidden = true;
+      $("#formMsg").textContent = "";
+    }
+    const d = /* @__PURE__ */ new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    $("#openedAt").value = d.toISOString().slice(0, 16);
+    fillSetupSelect2("sweep_choch");
+    restoreEquityField2();
+    $("#metricsBody").innerHTML = '<p style="color:var(--muted);margin:0">'.concat(esc(t("fillHint")), "</p>");
+  }, loadTrade2 = function(tr) {
+    editingId = tr.id;
+    formSource = tr.source === "practice" ? "practice" : "real";
+    side = tr.side;
+    document.querySelectorAll("[data-side]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.side === side)));
+    if (tr.openedAt) {
+      const d = new Date(tr.openedAt);
+      d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      $("#openedAt").value = d.toISOString().slice(0, 16);
+    }
+    (function() {
+      const names = ["Binance", "OKX", "Bybit", "Bitget", "Gate", "MEXC", "BingX", "Hyperliquid"];
+      const exv = tr.exchange || "";
+      if (!exv || exv === "\u2013") {
+        $("#exchange").value = "";
+        $("#exchangeOther").hidden = true;
+      } else if (names.indexOf(exv) >= 0) {
+        $("#exchange").value = exv;
+        $("#exchangeOther").hidden = true;
+      } else {
+        $("#exchange").value = "__other__";
+        $("#exchangeOther").hidden = false;
+        $("#exchangeOther").value = exv;
+      }
+    })();
+    $("#market").value = tr.market || "";
+    $("#entry").value = tr.entry || "";
+    $("#stop").value = tr.stop || "";
+    $("#tp").value = tr.tp || "";
+    $("#exit").value = tr.exit || "";
+    $("#qty").value = tr.qty || "";
+    $("#lev").value = tr.lev || "";
+    $("#feeIn").value = tr.feeIn || "";
+    $("#feeOut").value = tr.feeOut || "";
+    $("#equity").value = tr.equity || "";
+    $("#setup").value = tr.setup || "other";
+    $("#feeling").value = tr.feeling || "calm";
+    $("#screenshot").value = tr.screenshot || "";
+    $("#note").value = tr.note || "";
+    document.querySelectorAll("[data-chk]").forEach((c) => {
+      c.checked = !!(tr.checklist && tr.checklist[c.dataset.chk]);
+    });
+    document.querySelectorAll("[data-rb]").forEach((c) => {
+      c.checked = (tr.ruleBreaks || []).indexOf(c.dataset.rb) >= 0;
+    });
+    document.querySelectorAll("[data-tag]").forEach((c) => {
+      c.checked = (tr.tags || []).indexOf(c.dataset.tag) >= 0;
+    });
+    document.querySelector('[data-tab="new"]').click();
+    renderMetrics2();
+  }, renderList2 = function() {
+    const box = $("#tradeList");
+    if (!store.trades.length) {
+      box.innerHTML = emptyBox2("emJournal");
+      wireEmpty2(box);
+      return;
+    }
+    if (!shown2().length) {
+      box.innerHTML = '<p style="color:var(--muted)">'.concat(esc(t("emptyList")), "</p>");
+      return;
+    }
+    const sorted = shown2().slice().sort((a, b) => String(b.openedAt || "").localeCompare(String(a.openedAt || "")));
+    box.innerHTML = sorted.map((tr) => {
+      const res = tr.resultUsdt != null ? "".concat(fmt2(tr.resultUsdt, 2), " USDT") : "\u2013";
+      const cls = tr.resultUsdt != null ? D(tr.resultUsdt).lt("0") ? "color:#FCA5A5" : "color:#C9F0DC" : "";
+      const rp = G.replayParams(tr);
+      const replayA = rp ? '<a class="btn" data-lwg-replay="'.concat(esc(String(tr.id)), '" href="../trade/?').concat(esc(G.qs(Object.assign({ from: "journal" }, rp))), '">').concat(esc(lwgT("viewReplay")), "</a>") : "";
+      const learn = [G.SETUP_CHAPTER[tr.setup]].concat((tr.ruleBreaks || []).map((id) => G.BREAK_CHAPTER[id])).filter((id, i, arr) => id && arr.indexOf(id) === i).map(learnLink2).join(" ");
+      const srcTag = G.sourceOf(tr) === "practice" ? ' <span class="lwg-tag">'.concat(esc(lwgT("srcPractice")), "</span>") : "";
+      return '<article class="item" data-id="'.concat(esc(String(tr.id)), '">\n      <h3>').concat(esc(tr.side), " ").concat(esc(tr.market || "?"), " \xB7 ").concat(esc(tr.exchange || "")).concat(srcTag, '</h3>\n      <div class="meta">').concat(esc((tr.openedAt || "").slice(0, 16).replace("T", " ")), " \xB7 ").concat(esc(setupLabel2(tr.setup)), '\n      \xB7 <span class="num" style="').concat(cls, '">').concat(esc(res)).concat(tr.resultR != null ? " \xB7 " + esc(fmt2(tr.resultR, 2)) + " R" : "", "</span></div>\n      ").concat(learn ? '<div class="lwg-learns">'.concat(learn, "</div>") : "", '\n      <div class="actions"><button class="btn" data-edit="').concat(esc(String(tr.id)), '" type="button">').concat(esc(t("edit")), "</button>\n      ").concat(replayA, "\n      ").concat(window.LotwiseCard && tr.entry ? '<button class="btn lw-card-btn" data-card="'.concat(esc(String(tr.id)), '" type="button">').concat(esc(LotwiseCard.t("share")), "</button>") : "", '\n      <button class="btn danger" data-del="').concat(esc(String(tr.id)), '" type="button">').concat(esc(t("del")), "</button></div></article>");
+    }).join("");
+    box.querySelectorAll("[data-edit]").forEach((b) => b.onclick = () => loadTrade2(store.trades.filter((x) => String(x.id) === b.dataset.edit)[0]));
+    box.querySelectorAll("[data-card]").forEach((b) => b.onclick = () => {
+      const tr = store.trades.filter((x) => String(x.id) === b.dataset.card)[0];
+      if (!tr) return;
+      LotwiseCard.open({
+        kind: "journal",
+        market: tr.market,
+        exchange: tr.exchange,
+        side: tr.side,
+        entry: tr.entry,
+        stop: tr.stop,
+        tp: tr.tp,
+        exit: tr.exit,
+        r: tr.resultR,
+        pnl: tr.resultUsdt,
+        ccy: "USDT"
+      });
+    });
+    box.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => {
+      if (!confirm(t("confirmDel"))) return;
+      store.trades = store.trades.filter((x) => String(x.id) !== b.dataset.del);
+      persist2();
+      renderFilters2();
+      renderList2();
+      renderStats2();
+      renderReview2();
+    });
+  }, jdT2 = function(k, vars) {
+    return JD ? JD.t(lang, k, vars) : k;
+  }, drawEquity2 = function(st) {
+    const cv = $("#equityCurve");
+    const empty = $("#equityEmpty");
+    const legend = $("#jdEquityLegend");
+    const curve = st.equityCurve;
+    if (!curve || curve.length < 2) {
+      cv.hidden = true;
+      if (legend) legend.hidden = true;
+      empty.hidden = false;
+      empty.textContent = t("equityNeed2");
+      return;
+    }
+    cv.hidden = false;
+    if (legend) legend.hidden = false;
+    empty.hidden = true;
+    if (legend) legend.textContent = jdT2(st.drawdownBasis === "equity" ? "equityLegend" : "equityLegendR");
+    if (JD) JD.drawEquity(cv, st);
+  }, tableHTML2 = function(title, rows) {
+    if (!rows.length) return "";
+    let h = '<h3 style="font-size:14px;margin:14px 0 6px">'.concat(esc(title), "</h3><table><thead><tr><th></th><th>").concat(esc(t("trades")), "</th><th>").concat(esc(t("winRate")), "</th><th>").concat(esc(t("total")), "</th><th>").concat(esc(t("avgR")), "</th></tr></thead><tbody>");
+    rows.forEach((r) => {
+      h += "<tr><td>".concat(esc(r.key), '</td><td class="num">').concat(r.count, '</td><td class="num">').concat(r.winRate == null ? "\u2013" : fmt2(r.winRate, 1) + " %", '</td><td class="num">').concat(fmt2(r.total, 2), '</td><td class="num">').concat(r.avgR == null ? "\u2013" : fmt2(r.avgR, 2), "</td></tr>");
+    });
+    return h + "</tbody></table>";
+  }, rbLabel2 = function(id) {
+    const r = Journal.RULE_BREAKS.filter((x) => x.id === id)[0];
+    return r ? t(r.key) : id;
+  }, signedR2 = function(x, d) {
+    if (x === null || x === void 0 || x === "") return "\u2013";
+    const n = Number(x);
+    return (n > 0 ? "+" : "") + fmt2(x, d == null ? 2 : d) + " R";
+  }, clsOf2 = function(x) {
+    const n = Number(x);
+    return !isFinite(n) || n === 0 ? "" : n > 0 ? "pos" : "neg";
+  }, renderDashboard2 = function(list, st) {
+    if (!JD) return;
+    const top = $("#jdTop");
+    top.hidden = !st.trades;
+    top.textContent = st.trades ? jdT2("dashNote") : "";
+    const rb = Journal.ruleBreakSummary(list);
+    let dd = "\u2013", ddSub = "";
+    if (st.drawdownBasis === "equity") {
+      dd = fmt2(st.maxDrawdown, 1) + " %";
+      ddSub = '<div class="jd-sub">'.concat(esc(jdT2("ddAbs", { v: fmt2(st.maxDrawdownUsdt, 2) })), "</div>");
+    } else if (st.drawdownBasis === "r") {
+      dd = fmt2(st.maxDrawdownR, 2) + " R";
+      ddSub = '<div class="jd-sub">'.concat(esc(jdT2("ddHint")), "</div>");
+    }
+    const fxT = st.trades ? fxSub2(st.total) : "";
+    $("#statCards").innerHTML = JD.card(lang, "total", jdT2("kTotal"), (Number(st.total) > 0 ? "+" : "") + fmt2(st.total, 2) + " USDT", "xTotal", { wide: true, stat: "total", cls: clsOf2(st.total), sub: fxT }) + JD.card(lang, "winRate", jdT2("kWinRate"), st.winRate == null ? "\u2013" : fmt2(st.winRate, 1) + " %", "xWinRate", { sub: st.trades ? '<div class="jd-sub">'.concat(st.wins, " / ").concat(st.trades, "</div>") : "" }) + JD.card(lang, "pf", jdT2("kPf"), st.profitFactor == null ? "\u2013" : fmt2(st.profitFactor, 2), "xPf") + JD.card(lang, "avgR", jdT2("kAvgR"), st.avgR == null ? "\u2013" : signedR2(st.avgR), "xAvgR", { cls: clsOf2(st.avgR) }) + JD.card(lang, "maxDd", jdT2("kMaxDd"), dd, "xMaxDd", { sub: ddSub }) + JD.card(lang, "trades", jdT2("kTrades"), String(st.trades), "xTrades") + JD.card(lang, "ruleBreaks", jdT2("kRuleBreaks"), String(rb.instances), "xRuleBreaks", { sub: rb.impactR != null ? '<div class="jd-sub">'.concat(esc(signedR2(rb.impactR)), "</div>") : "" }) + JD.card(lang, "expectancy", jdT2("kExpectancy"), st.expectancy == null ? "\u2013" : fmt2(st.expectancy, 2) + " USDT", "xExpectancy", { stat: "avg", sub: st.expectancy == null ? "" : fxSub2(st.expectancy) }) + (FX && FX.active() && st.trades ? '<div class="fxstat">'.concat(FX.rateHtml(), "</div>") : "");
+    JD.wire($("#statCards"));
+    $("#jdEquityHead").innerHTML = JD.sectionHead(lang, "equity", t("equityTitle"), "xEquity");
+    JD.wire($("#jdEquityHead"));
+    const strat = Journal.strategyStats(list, (tr) => setupLabel2(tr.setup));
+    const sBox = $("#jdStrategy");
+    sBox.hidden = !strat.length;
+    sBox.innerHTML = strat.length ? JD.sectionHead(lang, "strategy", jdT2("stratTitle"), "xStrategy") + '<div class="tablewrap" style="overflow-x:auto"><table class="jd-table" id="jdStratTable"><thead><tr><th>'.concat(esc(jdT2("thSetup")), '</th><th class="num">').concat(esc(jdT2("thTrades")), '</th><th class="num">').concat(esc(jdT2("thWinRate")), '</th><th class="num">').concat(esc(jdT2("thAvgR")), '</th><th class="num">').concat(esc(jdT2("thPf")), '</th><th class="num">').concat(esc(jdT2("thNet")), "</th></tr></thead><tbody>") + strat.map((r) => '<tr data-setup="'.concat(esc(r.key), '"><td>').concat(esc(r.key), '</td><td class="num" data-l="').concat(esc(jdT2("thTrades")), '">').concat(r.trades, '</td><td class="num" data-l="').concat(esc(jdT2("thWinRate")), '">').concat(r.winRate == null ? "\u2013" : fmt2(r.winRate, 1) + " %", "</td>") + '<td class="num '.concat(clsOf2(r.avgR), '" data-l="').concat(esc(jdT2("thAvgR")), '">').concat(esc(signedR2(r.avgR)), '</td><td class="num" data-l="').concat(esc(jdT2("kPf")), '">').concat(r.profitFactor == null ? "\u2013" : fmt2(r.profitFactor, 2), '</td><td class="num ').concat(clsOf2(r.net), '" data-l="').concat(esc(jdT2("thNet")), '">').concat(esc(fmt2(r.net, 2)), "</td></tr>")).join("") + "</tbody></table></div>" : "";
+    JD.wire(sBox);
+    const ps = Journal.psychologyStats(list);
+    const pBox = $("#jdPsych");
+    pBox.hidden = !st.trades;
+    pBox.innerHTML = !st.trades ? "" : JD.sectionHead(lang, "psych", jdT2("psTitle"), "xPsych") + (ps.rows.length ? '<div class="tablewrap" style="overflow-x:auto"><table class="jd-table" id="jdPsychTable"><thead><tr><th>'.concat(esc(jdT2("thTag")), '</th><th class="num">').concat(esc(jdT2("thTrades")), '</th><th class="num">').concat(esc(jdT2("thWinRate")), '</th><th class="num">').concat(esc(jdT2("thAvgR")), '</th><th class="num">').concat(esc(jdT2("thSumR")), "</th></tr></thead><tbody>") + ps.rows.map((r) => '<tr data-tag="'.concat(r.tag, '"><td><span class="jd-tag">').concat(esc(jdT2("tag_" + r.tag)), '</span></td><td class="num" data-l="').concat(esc(jdT2("thTrades")), '">').concat(r.count, '</td><td class="num" data-l="').concat(esc(jdT2("thWinRate")), '">').concat(fmt2(r.winRate, 1), ' %</td><td class="num ').concat(clsOf2(r.avgR), '" data-l="').concat(esc(jdT2("thAvgR")), '">').concat(esc(signedR2(r.avgR)), '</td><td class="num ').concat(clsOf2(r.sumR), '" data-l="').concat(esc(jdT2("thSumR")), '">').concat(esc(signedR2(r.sumR)), "</td></tr>")).join("") + '</tbody></table></div><p class="jd-muted">'.concat(esc(jdT2("psUntagged", { n: ps.untaggedCount, r: ps.untaggedAvgR == null ? "\u2013" : signedR2(ps.untaggedAvgR) })), "</p>") : '<p class="jd-muted">'.concat(esc(jdT2("psNone")), "</p>"));
+    JD.wire(pBox);
+    const rBox = $("#jdRules");
+    rBox.hidden = !st.trades;
+    rBox.innerHTML = !st.trades ? "" : JD.sectionHead(lang, "ruleBreaks", jdT2("rbTitle"), "xRuleBreaks") + (rb.rows.length ? '<p class="jd-muted" id="jdRbCount">'.concat(esc(jdT2("rbCount", { n: rb.tradesWithBreak, m: rb.closed, k: rb.instances })), "</p>") + '<p class="jd-muted">'.concat(esc(jdT2("rbClean", { n: rb.cleanTrades, r: rb.cleanAvgR == null ? "\u2013" : signedR2(rb.cleanAvgR) })), "</p>") + '<ul class="jd-rb-list" id="jdRbList">' + rb.rows.map((r) => '<li data-rb="'.concat(r.id, '"><span><strong>').concat(esc(rbLabel2(r.id)), "</strong> \xD7").concat(r.count, "</span>") + "<span>".concat(esc(jdT2("thSumR")), ' <b class="num">').concat(esc(signedR2(r.sumR)), "</b> \xB7 ").concat(esc(jdT2("rbImpact")), ': <b class="num jd-impact ').concat(clsOf2(r.impactR), '">').concat(esc(signedR2(r.impactR)), "</b></span>") + '<span style="flex-basis:100%">'.concat(learnLink2(G.BREAK_CHAPTER[r.id]), "</span></li>")).join("") + "</ul>" + (rb.impactR != null ? '<p class="jd-muted"><strong>'.concat(esc(jdT2("rbTotal", { v: signedR2(rb.impactR).replace(/ R$/, "") })), "</strong> \xB7 ").concat(esc(jdT2("rbImpactX")), "</p>") : "") : '<p class="jd-muted">'.concat(esc(jdT2("rbNone")), "</p>"));
+    JD.wire(rBox);
+  }, renderStats2 = function() {
+    const list = shown2();
+    const em = $("#lwgEmptyStats");
+    if (em) {
+      em.hidden = !!store.trades.length;
+      em.innerHTML = store.trades.length ? "" : emptyBox2("emStats");
+      wireEmpty2(em);
+    }
+    renderInsights2(list);
+    const st = Journal.overallStats(list);
+    renderDashboard2(list, st);
+    drawEquity2(st);
+    const breaks = Journal.allRuleBreakCosts(list);
+    $("#breakStats").innerHTML = breaks.length ? breaks.map((b) => {
+      const name = t(Journal.RULE_BREAKS.filter((r) => r.id === b.breakId)[0].key);
+      const line = t("breakLine").replace("{name}", name).replace("{without}", fmt2(b.counterfactualTotal, 2)).replace("{actual}", fmt2(b.actualTotal, 2));
+      return '<div style="margin-bottom:12px"><strong>'.concat(esc(name), '</strong>\n      <div class="row"><span>').concat(esc(t("withBreak")), " (").concat(b.withCount, ')</span><span class="num">').concat(esc(fmt2(b.withSum, 2)), " \xB7 \xD8R ").concat(esc(b.withAvgR == null ? "\u2013" : fmt2(b.withAvgR, 2)), '</span></div>\n      <div class="row"><span>').concat(esc(t("withoutBreak")), " (").concat(b.withoutCount, ')</span><span class="num">').concat(esc(fmt2(b.withoutSum, 2)), " \xB7 \xD8R ").concat(esc(b.withoutAvgR == null ? "\u2013" : fmt2(b.withoutAvgR, 2)), '</span></div>\n      <p style="margin:6px 0 0;font-size:14px">').concat(esc(line), "</p>").concat(learnLink2(G.BREAK_CHAPTER[b.breakId]), "</div>");
+    }).join("") : '<p style="color:var(--muted)">'.concat(esc(store.trades.length ? t("noRuleBreaks") : t("emptyList")), "</p>");
+    const fid = Journal.checklistFidelity(list, store.checklist);
+    $("#chkStats").innerHTML = '\n    <div class="row"><span>'.concat(esc(t("fullChk")), " (").concat(fid.full.count, ')</span><span class="num"> ').concat(esc(fmt2(fid.full.total, 2)), " \xB7 \xD8R ").concat(esc(fid.full.avgR == null ? "\u2013" : fmt2(fid.full.avgR, 2)), '</span></div>\n    <div class="row"><span>').concat(esc(t("partialChk")), " (").concat(fid.partial.count, ')</span><span class="num"> ').concat(esc(fmt2(fid.partial.total, 2)), " \xB7 \xD8R ").concat(esc(fid.partial.avgR == null ? "\u2013" : fmt2(fid.partial.avgR, 2)), "</span></div>");
+    const wdFmt = (() => {
+      const locale = lang === "pt" ? "pt-BR" : lang;
+      try {
+        return new Intl.DateTimeFormat(locale, { weekday: "short" });
+      } catch (e) {
+        return new Intl.DateTimeFormat("en", { weekday: "short" });
+      }
+    })();
+    $("#breakdowns").innerHTML = tableHTML2(t("bySetup"), Journal.groupStats(list, (tr) => setupLabel2(tr.setup))) + tableHTML2(t("byMarket"), Journal.groupStats(list, (tr) => tr.market || "\u2013")) + tableHTML2(t("bySide"), Journal.groupStats(list, (tr) => tr.side)) + tableHTML2(t("byWeekday"), Journal.groupStats(list, (tr) => {
+      const d = tr.openedAt ? new Date(tr.openedAt) : null;
+      return d ? wdFmt.format(d) : "\u2013";
+    })) + tableHTML2(t("byHour"), Journal.groupStats(list, (tr) => {
+      const d = tr.openedAt ? new Date(tr.openedAt) : null;
+      return d ? String(d.getHours()).padStart(2, "0") + ":00" : "\u2013";
+    })) + tableHTML2(t("byFeeling"), Journal.groupStats(list, (tr) => t("feel_" + (tr.feeling || "calm"))));
+    renderCustomSetupSettings2();
+  }, updateBackupBanner2 = function() {
+    const el = $("#backupBanner");
+    if (!sampleMode && Journal.needsBackupReminder(store)) {
+      el.hidden = false;
+      el.textContent = t("backupBanner");
+    } else el.hidden = true;
+  }, download2 = function(name, text, type) {
+    const blob = new Blob([text], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1e3);
+    Journal.markBackup(store);
+    persist2();
+    const msg = $("#formMsg");
+    if (msg) {
+      msg.hidden = false;
+      msg.className = "ok";
+      msg.textContent = t("backupOk");
+    }
+  };
+  var fmt = fmt2, v = v2, fxSub = fxSub2, setupLabel = setupLabel2, fillSetupSelect = fillSetupSelect2, fillStatic = fillStatic2, renderCustomSetupSettings = renderCustomSetupSettings2, setupLearnHref = setupLearnHref2, syncSetupLearn = syncSetupLearn2, onSetupChange = onSetupChange2, applyLang = applyLang2, collectForm = collectForm2, renderMetrics = renderMetrics2, persist = persist2, chapterTitle = chapterTitle2, learnLink = learnLink2, signR = signR2, leaveSample = leaveSample2, removeSampleData = removeSampleData2, loadSampleData = loadSampleData2, renderSampleBanner = renderSampleBanner2, emptyBox = emptyBox2, wireEmpty = wireEmpty2, shown = shown2, renderFilters = renderFilters2, renderInsights = renderInsights2, renderReview = renderReview2, applyDraft = applyDraft2, showSaveOk = showSaveOk2, saveTrade = saveTrade2, restoreEquityField = restoreEquityField2, persistEquityField = persistEquityField2, resetForm = resetForm2, loadTrade = loadTrade2, renderList = renderList2, jdT = jdT2, drawEquity = drawEquity2, tableHTML = tableHTML2, rbLabel = rbLabel2, signedR = signedR2, clsOf = clsOf2, renderDashboard = renderDashboard2, renderStats = renderStats2, updateBackupBanner = updateBackupBanner2, download = download2;
+  const T = {
+    en: {
+      navNews: "News",
+      navPro: "Pro data",
+      langAria: "Language",
+      navCalc: "Calculator",
+      navTrade: "Practice",
+      navJournal: "Journal",
+      navLearn: "Learn",
+      navMarkets: "Markets today",
+      navContact: "Contact",
+      navTeacher: "For teachers",
+      navPrivacy: "Privacy",
+      exOther: "Other",
+      title: "Real-trade journal & psychology",
+      lead: "Log your real trades on this device only. Checklists, rule-break costs and stats \u2013 no login, no server.",
+      tabNew: "New trade",
+      tabList: "Trades",
+      tabStats: "Statistics",
+      tabGuide: "Psychology guide",
+      tabPro: "Pro: import & analysis",
+      openedAt: "Date / time",
+      exchange: "Exchange",
+      market: "Market",
+      setup: "Setup",
+      entry: "Entry",
+      stop: "Stop-loss",
+      tp: "Take-profit",
+      exit: "Exit",
+      qty: "Quantity",
+      lev: "Leverage",
+      feeIn: "Entry fee (%)",
+      feeOut: "Exit fee (%)",
+      equity: "Account size (USDT)",
+      screenshot: "Screenshot URL",
+      psychTitle: "Psychology",
+      chkLead: "Before the trade",
+      feeling: "Feeling beforehand",
+      rbLead: "Rule breaks",
+      note: "What did I learn?",
+      save: "Save trade",
+      reset: "Reset form",
+      saved: "Trade saved \u2713",
+      setupCustom: "+ Custom setup\u2026",
+      setupCustomPrompt: "Name of your setup",
+      setupCustomEmpty: "Please enter a name.",
+      customSetupsTitle: "Custom setups",
+      customSetupsLead: "Delete custom setups that no trade uses.",
+      setupInUse: "This setup is used by a trade \u2013 cannot delete.",
+      setupDeleted: "Setup deleted.",
+      equityNeed2: "The curve appears from 2 trades onward",
+      autoTitle: "Calculated",
+      fillHint: "Fill entry, stop and quantity to see risk and R.",
+      riskUsdt: "Risk (USDT)",
+      riskPct: "Risk (%)",
+      plannedRR: "Planned R:R (gross)",
+      plannedNetRR: "Planned R:R (net)",
+      resultUsdt: "Result (USDT)",
+      resultR: "Result (R)",
+      liq: "Liquidation (est.)",
+      liqWarn: "Warning: estimated liquidation is before your stop-loss.",
+      exportJson: "Export JSON",
+      exportCsv: "Export CSV",
+      importJson: "Import JSON",
+      wipe: "Delete all",
+      confirmWipe: "Delete ALL journal trades on this device? This cannot be undone.",
+      emptyList: "No trades yet. Save your first trade in the New trade tab.",
+      noRuleBreaks: "No rule breaks recorded yet",
+      edit: "Edit",
+      del: "Delete",
+      confirmDel: "Delete this trade?",
+      equityTitle: "Equity curve",
+      breakTitle: "Cost of rule breaks",
+      breakLead: "Trades with a rule break vs. without that break.",
+      breakLine: "Without trades with \u201C{name}\u201D, your result would be {without} USDT instead of {actual} USDT.",
+      withBreak: "With break",
+      withoutBreak: "Without break",
+      avgR: "Avg. R",
+      total: "Total",
+      chkStatsTitle: "Checklist fidelity",
+      fullChk: "Full checklist",
+      partialChk: "Incomplete checklist",
+      breakdownTitle: "Breakdowns",
+      bySetup: "By setup",
+      byMarket: "By market",
+      bySide: "By side",
+      byWeekday: "By weekday",
+      byHour: "By hour",
+      byFeeling: "By feeling",
+      trades: "Trades",
+      winRate: "Win rate",
+      expectancy: "Expectancy",
+      pf: "Profit factor",
+      maxDd: "Max. drawdown",
+      backupBanner: "Your last backup is older than 7 days (or missing). Export JSON now. Safari can delete unused site data after 7 days \u2013 add Lotwise to your Home Screen.",
+      backupOk: "Backup noted.",
+      chkTrend: "Trend / structure checked",
+      chkConfirm: "Waited for confirmation",
+      chkRr: "R:R \u2265 my rule",
+      chkSlLiq: "SL behind liquidity",
+      chkLiqBehind: "Liquidation behind SL",
+      chkNews: "News checked",
+      chkBtc: "BTC checked",
+      feel_calm: "Calm",
+      feel_impatient: "Impatient",
+      feel_fomo: "FOMO",
+      feel_revenge: "Revenge",
+      feel_unsure: "Unsure",
+      feel_overconfident: "Overconfident",
+      rbEarly: "Entered too early",
+      rbChase: "Chasing",
+      rbMovedSl: "Moved SL",
+      rbHighLev: "Leverage too high",
+      rbBigRisk: "Risk too large",
+      rbRevenge: "Revenge trade",
+      rbIgnorePlan: "Ignored plan",
+      rbOvertrade: "Too many trades",
+      setupSweep: "Sweep \u2192 CHoCH \u2192 Retest",
+      setupBos: "BOS continuation",
+      setupFvg: "FVG retest",
+      setupBreakout: "Breakout",
+      setupOther: "Other",
+      g1h: "Outcome bias",
+      g1p: "A winning trade can still be a bad decision, and a losing trade can follow the plan. Judge the process (checklist, risk, wait for confirmation), not only the P&L.",
+      g2h: "Revenge trading",
+      g2p: "After a loss, size and rules often expand. Pre-commit: after two losses, stop for the day. Write the limit before you open the chart.",
+      g3h: "FOMO",
+      g3p: "Chasing a move that already ran is usually late. If the planned entry is gone, skip the trade. Missing a winner costs nothing; a forced entry does.",
+      g4h: "Rules before the trade",
+      g4p: "Fix risk %, max leverage, minimum R:R and the checklist while you are calm. During the trade you only execute \u2013 you do not negotiate with yourself.",
+      g5h: "Daily stop",
+      g5p: "A hard stop after two losses (or \u22122R / \u22122% of equity) protects the week. The journal shows when you ignored that stop.",
+      g6h: "Leverage vs risk",
+      g6p: "Leverage changes margin and liquidation distance, not the risk you chose in USDT \u2013 unless liquidation hits before the stop. Keep liquidation behind the stop.",
+      gDisclaimer: "Learning only. No signals, no investment advice, no buy/sell recommendations.",
+      disclaimer: "Journal data stays in this browser (localStorage). Export backups regularly. Safari may delete unused site data after 7 days \u2013 add Lotwise to your Home Screen.",
+      invalid: "Please enter valid numbers.",
+      importBad: "This file is not a Lotwise journal export.",
+      bug: "Report a bug",
+      reportTranslation: "Report a translation issue"
+    },
+    de: {
+      navNews: "News",
+      navPro: "Pro-Daten",
+      langAria: "Sprache",
+      navCalc: "Rechner",
+      navTrade: "\xDCben",
+      navJournal: "Journal",
+      navLearn: "Lernen",
+      navMarkets: "Markt heute",
+      navContact: "Kontakt",
+      navTeacher: "F\xFCr Lehrer",
+      navPrivacy: "Datenschutz",
+      exOther: "Andere",
+      title: "Echte Trades & Psychologie",
+      lead: "Logge echte Trades nur auf diesem Ger\xE4t. Checklisten, Kosten der Regelbr\xFCche und Statistik \u2013 kein Login, kein Server.",
+      tabNew: "Neuer Trade",
+      tabList: "Trades",
+      tabStats: "Statistik",
+      tabGuide: "Psychologie-Guide",
+      tabPro: "Pro: Import & Auswertung",
+      openedAt: "Datum / Uhrzeit",
+      exchange: "B\xF6rse",
+      market: "Markt",
+      setup: "Setup",
+      entry: "Einstieg",
+      stop: "Stop-Loss",
+      tp: "Take-Profit",
+      exit: "Ausstieg",
+      qty: "Menge",
+      lev: "Hebel",
+      feeIn: "Geb\xFChr Entry (%)",
+      feeOut: "Geb\xFChr Exit (%)",
+      equity: "Kontogr\xF6\xDFe (USDT)",
+      screenshot: "Screenshot-URL",
+      psychTitle: "Psychologie",
+      chkLead: "Vor dem Trade",
+      feeling: "Gef\xFChl vorher",
+      rbLead: "Regelbr\xFCche",
+      note: "Was habe ich gelernt?",
+      save: "Trade speichern",
+      reset: "Formular leeren",
+      saved: "Trade gespeichert \u2713",
+      setupCustom: "+ Eigenes Setup\u2026",
+      setupCustomPrompt: "Name deines Setups",
+      setupCustomEmpty: "Bitte einen Namen eingeben.",
+      customSetupsTitle: "Eigene Setups",
+      customSetupsLead: "Eigene Setups l\xF6schen, die kein Trade nutzt.",
+      setupInUse: "Dieses Setup wird von einem Trade genutzt \u2013 l\xF6schen nicht m\xF6glich.",
+      setupDeleted: "Setup gel\xF6scht.",
+      equityNeed2: "Die Kurve erscheint ab 2 Trades",
+      autoTitle: "Berechnet",
+      fillHint: "Entry, Stop und Menge ausf\xFCllen, um Risiko und R zu sehen.",
+      riskUsdt: "Risiko (USDT)",
+      riskPct: "Risiko (%)",
+      plannedRR: "Geplantes CRV (brutto)",
+      plannedNetRR: "Geplantes CRV (netto)",
+      resultUsdt: "Ergebnis (USDT)",
+      resultR: "Ergebnis (R)",
+      liq: "Liquidation (gesch\xE4tzt)",
+      liqWarn: "Warnung: gesch\xE4tzte Liquidation liegt vor dem Stop-Loss.",
+      exportJson: "JSON exportieren",
+      exportCsv: "CSV exportieren",
+      importJson: "JSON importieren",
+      wipe: "Alles l\xF6schen",
+      confirmWipe: "ALLE Journal-Trades auf diesem Ger\xE4t l\xF6schen? Das kann nicht r\xFCckg\xE4ngig gemacht werden.",
+      emptyList: "Noch keine Trades. Speichere den ersten unter \u201ENeuer Trade\u201C.",
+      noRuleBreaks: "Noch keine Regelbr\xFCche erfasst",
+      edit: "Bearbeiten",
+      del: "L\xF6schen",
+      confirmDel: "Diesen Trade l\xF6schen?",
+      equityTitle: "Equity-Kurve",
+      breakTitle: "Kosten der Regelbr\xFCche",
+      breakLead: "Trades mit einem Regelbruch vs. ohne diesen Bruch.",
+      breakLine: "Ohne Trades mit \u201E{name}\u201C w\xE4re dein Ergebnis {without} USDT statt {actual} USDT.",
+      withBreak: "Mit Bruch",
+      withoutBreak: "Ohne Bruch",
+      avgR: "\xD8 R",
+      total: "Summe",
+      chkStatsTitle: "Checklisten-Treue",
+      fullChk: "Checkliste voll",
+      partialChk: "Checkliste unvollst\xE4ndig",
+      breakdownTitle: "Aufschl\xFCsselung",
+      bySetup: "Nach Setup",
+      byMarket: "Nach Markt",
+      bySide: "Nach Richtung",
+      byWeekday: "Nach Wochentag",
+      byHour: "Nach Stunde",
+      byFeeling: "Nach Gef\xFChl",
+      trades: "Trades",
+      winRate: "Trefferquote",
+      expectancy: "Erwartungswert",
+      pf: "Profit Factor",
+      maxDd: "Max. Drawdown",
+      backupBanner: "Dein letztes Backup ist \xE4lter als 7 Tage (oder fehlt). Jetzt JSON exportieren. Safari kann ungenutzte Seitendaten nach 7 Tagen l\xF6schen \u2013 Lotwise zum Home-Bildschirm hinzuf\xFCgen.",
+      backupOk: "Backup vermerkt.",
+      chkTrend: "Trend/Struktur gepr\xFCft",
+      chkConfirm: "Best\xE4tigung abgewartet",
+      chkRr: "CRV \u2265 Regel",
+      chkSlLiq: "SL hinter Liquidit\xE4t",
+      chkLiqBehind: "Liquidation hinter SL",
+      chkNews: "News gepr\xFCft",
+      chkBtc: "BTC gepr\xFCft",
+      feel_calm: "Ruhig",
+      feel_impatient: "Ungeduldig",
+      feel_fomo: "FOMO",
+      feel_revenge: "Rache",
+      feel_unsure: "Unsicher",
+      feel_overconfident: "\xDCberm\xFCtig",
+      rbEarly: "Zu fr\xFCh rein",
+      rbChase: "Chasing",
+      rbMovedSl: "SL verschoben",
+      rbHighLev: "Zu hoher Hebel",
+      rbBigRisk: "Zu gro\xDFes Risiko",
+      rbRevenge: "Rache-Trade",
+      rbIgnorePlan: "Plan ignoriert",
+      rbOvertrade: "Zu viele Trades",
+      setupSweep: "Sweep \u2192 CHoCH \u2192 Retest",
+      setupBos: "BOS-Fortsetzung",
+      setupFvg: "FVG-Retest",
+      setupBreakout: "Ausbruch",
+      setupOther: "Sonstiges",
+      g1h: "Outcome Bias",
+      g1p: "Ein Gewinn-Trade kann trotzdem eine schlechte Entscheidung sein \u2013 und ein Verlust dem Plan folgen. Bewerte den Prozess (Checkliste, Risiko, Best\xE4tigung), nicht nur das Ergebnis.",
+      g2h: "Rache-Trading",
+      g2p: "Nach einem Verlust wachsen oft Gr\xF6\xDFe und Regelbruch. Vorher festlegen: nach zwei Verlusten Feierabend. Das Limit schreiben, bevor der Chart aufgeht.",
+      g3h: "FOMO",
+      g3p: "Einer schon gelaufenen Bewegung hinterherzulaufen kommt meist zu sp\xE4t. Ist der geplante Entry weg \u2013 Trade auslassen. Ein verpasster Gewinner kostet nichts; ein erzwungener Entry schon.",
+      g4h: "Regeln vor dem Trade",
+      g4p: "Risiko-%, Max-Hebel, Mindest-CRV und Checkliste in Ruhe festlegen. Im Trade nur ausf\xFChren \u2013 nicht mit sich selbst verhandeln.",
+      g5h: "Tageslimit",
+      g5p: "Ein harter Stopp nach zwei Verlusten (oder \u22122R / \u22122 % Equity) sch\xFCtzt die Woche. Das Journal zeigt, wann du ihn ignoriert hast.",
+      g6h: "Hebel vs. Risiko",
+      g6p: "Der Hebel \xE4ndert Margin und Liquidationsabstand, nicht das Risiko in USDT \u2013 au\xDFer die Liquidation kommt vor dem Stop. Liquidation hinter dem SL halten.",
+      gDisclaimer: "Nur zum Lernen. Keine Signale, keine Anlageberatung, keine Kauf-/Verkaufsempfehlungen.",
+      disclaimer: "Journal-Daten bleiben in diesem Browser (localStorage). Regelm\xE4\xDFig exportieren. Safari kann ungenutzte Daten nach 7 Tagen l\xF6schen \u2013 Lotwise zum Home-Bildschirm hinzuf\xFCgen.",
+      invalid: "Bitte g\xFCltige Zahlen eingeben.",
+      importBad: "Diese Datei ist kein Lotwise-Journal-Export.",
+      bug: "Fehler melden",
+      reportTranslation: "\xDCbersetzungsfehler melden"
+    },
+    tr: {
+      navNews: "Haberler",
+      navPro: "Pro veriler",
+      langAria: "Dil",
+      navCalc: "Hesaplay\u0131c\u0131",
+      navTrade: "Pratik",
+      navJournal: "G\xFCnl\xFCk",
+      navLearn: "\xD6\u011Fren",
+      navMarkets: "Piyasa bug\xFCn",
+      navContact: "\u0130leti\u015Fim",
+      navTeacher: "E\u011Fitmenler i\xE7in",
+      navPrivacy: "Gizlilik",
+      exOther: "Di\u011Fer",
+      title: "Ger\xE7ek i\u015Flem g\xFCnl\xFC\u011F\xFC & psikoloji",
+      lead: "Ger\xE7ek i\u015Flemleri yaln\u0131zca bu cihazda kaydet. Kontrol listeleri, kural ihlali maliyeti ve istatistik \u2013 giri\u015F yok, sunucu yok.",
+      tabNew: "Yeni i\u015Flem",
+      tabList: "\u0130\u015Flemler",
+      tabStats: "\u0130statistik",
+      tabGuide: "Psikoloji rehberi",
+      tabPro: "Pro: i\xE7e aktarma ve analiz",
+      openedAt: "Tarih / saat",
+      exchange: "Borsa",
+      market: "Piyasa",
+      setup: "Kurulum",
+      entry: "Giri\u015F",
+      stop: "Zarar durdur",
+      tp: "K\xE2r al",
+      exit: "\xC7\u0131k\u0131\u015F",
+      qty: "Miktar",
+      lev: "Kald\u0131ra\xE7",
+      feeIn: "Giri\u015F komisyonu (%)",
+      feeOut: "\xC7\u0131k\u0131\u015F komisyonu (%)",
+      equity: "Hesap b\xFCy\xFCkl\xFC\u011F\xFC (USDT)",
+      screenshot: "Ekran g\xF6r\xFCnt\xFCs\xFC URL",
+      psychTitle: "Psikoloji",
+      chkLead: "\u0130\u015Flemden \xF6nce",
+      feeling: "\xD6nceki duygu",
+      rbLead: "Kural ihlalleri",
+      note: "Ne \xF6\u011Frendim?",
+      save: "\u0130\u015Flemi kaydet",
+      reset: "Formu temizle",
+      saved: "\u0130\u015Flem kaydedildi \u2713",
+      setupCustom: "+ Kendi kurulum\u2026",
+      setupCustomPrompt: "Kurulum ad\u0131",
+      setupCustomEmpty: "L\xFCtfen bir ad girin.",
+      customSetupsTitle: "Kendi kurulumlar",
+      customSetupsLead: "Hi\xE7bir i\u015Flemde kullan\u0131lmayan \xF6zel kurulumlar\u0131 silin.",
+      setupInUse: "Bu kurulum bir i\u015Flemde kullan\u0131l\u0131yor \u2013 silinemez.",
+      setupDeleted: "Kurulum silindi.",
+      equityNeed2: "E\u011Fri 2 i\u015Flemden itibaren g\xF6r\xFCn\xFCr",
+      autoTitle: "Hesaplanan",
+      fillHint: "Risk ve R i\xE7in giri\u015F, stop ve miktar girin.",
+      riskUsdt: "Risk (USDT)",
+      riskPct: "Risk (%)",
+      plannedRR: "Planlanan R:R (br\xFCt)",
+      plannedNetRR: "Planlanan R:R (net)",
+      resultUsdt: "Sonu\xE7 (USDT)",
+      resultR: "Sonu\xE7 (R)",
+      liq: "Tasfiye (tahmini)",
+      liqWarn: "Uyar\u0131: tahmini tasfiye, zarar durdurdan \xF6nce.",
+      exportJson: "JSON d\u0131\u015Fa aktar",
+      exportCsv: "CSV d\u0131\u015Fa aktar",
+      importJson: "JSON i\xE7e aktar",
+      wipe: "T\xFCm\xFCn\xFC sil",
+      confirmWipe: "Bu cihazdaki T\xDCM g\xFCnl\xFCk i\u015Flemleri silinsin mi? Geri al\u0131namaz.",
+      emptyList: "Hen\xFCz i\u015Flem yok. \u0130lk i\u015Flemi Yeni i\u015Flem sekmesinde kaydedin.",
+      noRuleBreaks: "Hen\xFCz kural ihlali kayd\u0131 yok",
+      edit: "D\xFCzenle",
+      del: "Sil",
+      confirmDel: "Bu i\u015Flem silinsin mi?",
+      equityTitle: "\xD6zkaynak e\u011Frisi",
+      breakTitle: "Kural ihlali maliyeti",
+      breakLead: "\u0130hlalli i\u015Flemler ile ihlalsiz olanlar.",
+      breakLine: "\u201C{name}\u201D ihlalli i\u015Flemler olmadan sonucun {actual} USDT yerine {without} USDT olurdu.",
+      withBreak: "\u0130hlalli",
+      withoutBreak: "\u0130hlalsiz",
+      avgR: "Ort. R",
+      total: "Toplam",
+      chkStatsTitle: "Kontrol listesi sadakati",
+      fullChk: "Tam liste",
+      partialChk: "Eksik liste",
+      breakdownTitle: "K\u0131r\u0131l\u0131mlar",
+      bySetup: "Kuruluma g\xF6re",
+      byMarket: "Piyasaya g\xF6re",
+      bySide: "Y\xF6ne g\xF6re",
+      byWeekday: "G\xFCne g\xF6re",
+      byHour: "Saate g\xF6re",
+      byFeeling: "Duyguya g\xF6re",
+      trades: "\u0130\u015Flem",
+      winRate: "Kazanma oran\u0131",
+      expectancy: "Beklenti",
+      pf: "K\xE2r fakt\xF6r\xFC",
+      maxDd: "Maks. d\xFC\u015F\xFC\u015F",
+      backupBanner: "Son yedek 7 g\xFCnden eski (veya yok). \u015Eimdi JSON d\u0131\u015Fa aktar\u0131n. Safari 7 g\xFCn kullan\u0131lmayan site verisini silebilir \u2013 Lotwise\u2019\u0131 Ana Ekrana ekleyin.",
+      backupOk: "Yedek kaydedildi.",
+      chkTrend: "Trend/yap\u0131 kontrol",
+      chkConfirm: "Onay beklendi",
+      chkRr: "R:R \u2265 kural",
+      chkSlLiq: "SL likiditenin arkas\u0131nda",
+      chkLiqBehind: "Tasfiye SL arkas\u0131nda",
+      chkNews: "Haber kontrol",
+      chkBtc: "BTC kontrol",
+      feel_calm: "Sakin",
+      feel_impatient: "Sab\u0131rs\u0131z",
+      feel_fomo: "FOMO",
+      feel_revenge: "\u0130ntikam",
+      feel_unsure: "Emin de\u011Fil",
+      feel_overconfident: "A\u015F\u0131r\u0131 g\xFCven",
+      rbEarly: "\xC7ok erken giri\u015F",
+      rbChase: "Kovalama",
+      rbMovedSl: "SL kayd\u0131r\u0131ld\u0131",
+      rbHighLev: "\xC7ok y\xFCksek kald\u0131ra\xE7",
+      rbBigRisk: "\xC7ok b\xFCy\xFCk risk",
+      rbRevenge: "\u0130ntikam i\u015Flemi",
+      rbIgnorePlan: "Plan yok say\u0131ld\u0131",
+      rbOvertrade: "\xC7ok fazla i\u015Flem",
+      setupSweep: "Sweep \u2192 CHoCH \u2192 Retest",
+      setupBos: "BOS devam",
+      setupFvg: "FVG retest",
+      setupBreakout: "K\u0131r\u0131l\u0131m",
+      setupOther: "Di\u011Fer",
+      g1h: "Sonu\xE7 yanl\u0131l\u0131\u011F\u0131",
+      g1p: "Kazanan i\u015Flem k\xF6t\xFC karar olabilir; kaybeden i\u015Flem plana uygun olabilir. S\xFCreci (liste, risk, onay) yarg\u0131la, yaln\u0131zca P&L\u2019yi de\u011Fil.",
+      g2h: "\u0130ntikam i\u015Flemi",
+      g2p: "Kay\u0131ptan sonra boyut ve kurallar \u015Fi\u015Fer. \xD6nceden karar ver: iki kay\u0131ptan sonra g\xFCn biter. Limiti grafik a\xE7\u0131lmadan yaz.",
+      g3h: "FOMO",
+      g3p: "Ko\u015Fulmu\u015F hareketi kovalamak genelde ge\xE7 kalmakt\u0131r. Planl\u0131 giri\u015F gittiyse i\u015Flemi atla. Ka\xE7\u0131r\u0131lan kazan\xE7 bedava; zorla giri\u015F pahal\u0131d\u0131r.",
+      g4h: "\u0130\u015Flemden \xF6nce kurallar",
+      g4p: "Risk %, max kald\u0131ra\xE7, min R:R ve listeyi sakinken sabitle. \u0130\u015Flemde sadece uygula \u2013 kendinle pazarl\u0131k etme.",
+      g5h: "G\xFCnl\xFCk stop",
+      g5p: "\u0130ki kay\u0131ptan (veya \u22122R / \u2212%2) sonra sert durmak haftay\u0131 korur. G\xFCnl\xFCk, bunu ne zaman yok sayd\u0131\u011F\u0131n\u0131 g\xF6sterir.",
+      g6h: "Kald\u0131ra\xE7 vs risk",
+      g6p: "Kald\u0131ra\xE7 teminat\u0131 ve tasfiye mesafesini de\u011Fi\u015Ftirir; USDT riskini de\u011Fil \u2013 tasfiye stoptan \xF6nce gelmedik\xE7e. Tasfiyeyi SL\u2019nin arkas\u0131nda tut.",
+      gDisclaimer: "Yaln\u0131zca \xF6\u011Frenme. Sinyal yok, yat\u0131r\u0131m tavsiyesi yok, al/sat \xF6nerisi yok.",
+      disclaimer: "G\xFCnl\xFCk verileri bu taray\u0131c\u0131da kal\u0131r (localStorage). D\xFCzenli d\u0131\u015Fa aktar\u0131n. Safari 7 g\xFCn sonra silebilir \u2013 Lotwise\u2019\u0131 Ana Ekrana ekleyin.",
+      invalid: "L\xFCtfen ge\xE7erli say\u0131lar girin.",
+      importBad: "Bu dosya Lotwise g\xFCnl\xFCk d\u0131\u015Fa aktar\u0131m\u0131 de\u011Fil.",
+      bug: "Hata bildir",
+      reportTranslation: "\xC7eviri hatas\u0131 bildir"
+    },
+    ar: {
+      navNews: "\u0627\u0644\u0623\u062E\u0628\u0627\u0631",
+      navPro: "\u0628\u064A\u0627\u0646\u0627\u062A Pro",
+      langAria: "\u0627\u0644\u0644\u063A\u0629",
+      navCalc: "\u0627\u0644\u062D\u0627\u0633\u0628\u0629",
+      navTrade: "\u0627\u0644\u062A\u062F\u0631\u064A\u0628",
+      navJournal: "\u0627\u0644\u064A\u0648\u0645\u064A\u0629",
+      navLearn: "\u062A\u0639\u0644\u0651\u0645",
+      navMarkets: "\u0627\u0644\u0623\u0633\u0648\u0627\u0642 \u0627\u0644\u064A\u0648\u0645",
+      navContact: "\u0627\u062A\u0635\u0644 \u0628\u0646\u0627",
+      navTeacher: "\u0644\u0644\u0645\u0639\u0644\u0651\u0645\u064A\u0646",
+      navPrivacy: "\u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629",
+      exOther: "\u0623\u062E\u0631\u0649",
+      title: "\u064A\u0648\u0645\u064A\u0629 \u0627\u0644\u0635\u0641\u0642\u0627\u062A \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \u0648\u0639\u0644\u0645 \u0627\u0644\u0646\u0641\u0633",
+      lead: "\u0633\u062C\u0651\u0644 \u0635\u0641\u0642\u0627\u062A\u0643 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632 \u0641\u0642\u0637. \u0642\u0648\u0627\u0626\u0645 \u062A\u062D\u0642\u0642 \u0648\u062A\u0643\u0644\u0641\u0629 \u0643\u0633\u0631 \u0627\u0644\u0642\u0648\u0627\u0639\u062F \u0648\u0625\u062D\u0635\u0627\u0621\u0627\u062A \u2014 \u0628\u062F\u0648\u0646 \u062A\u0633\u062C\u064A\u0644 \u062F\u062E\u0648\u0644 \u0648\u0628\u062F\u0648\u0646 \u062E\u0627\u062F\u0645.",
+      tabNew: "\u0635\u0641\u0642\u0629 \u062C\u062F\u064A\u062F\u0629",
+      tabList: "\u0627\u0644\u0635\u0641\u0642\u0627\u062A",
+      tabStats: "\u0627\u0644\u0625\u062D\u0635\u0627\u0621\u0627\u062A",
+      tabGuide: "\u062F\u0644\u064A\u0644 \u0639\u0644\u0645 \u0627\u0644\u0646\u0641\u0633",
+      tabPro: "Pro: \u0627\u0633\u062A\u064A\u0631\u0627\u062F \u0648\u062A\u062D\u0644\u064A\u0644",
+      openedAt: "\u0627\u0644\u062A\u0627\u0631\u064A\u062E / \u0627\u0644\u0648\u0642\u062A",
+      exchange: "\u0627\u0644\u0645\u0646\u0635\u0629",
+      market: "\u0627\u0644\u0633\u0648\u0642",
+      setup: "\u0627\u0644\u0625\u0639\u062F\u0627\u062F",
+      entry: "\u0627\u0644\u062F\u062E\u0648\u0644",
+      stop: "\u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629",
+      tp: "\u062C\u0646\u064A \u0627\u0644\u0623\u0631\u0628\u0627\u062D",
+      exit: "\u0627\u0644\u062E\u0631\u0648\u062C",
+      qty: "\u0627\u0644\u0643\u0645\u064A\u0629",
+      lev: "\u0627\u0644\u0631\u0627\u0641\u0639\u0629 \u0627\u0644\u0645\u0627\u0644\u064A\u0629",
+      feeIn: "\u0631\u0633\u0648\u0645 \u0627\u0644\u062F\u062E\u0648\u0644 (%)",
+      feeOut: "\u0631\u0633\u0648\u0645 \u0627\u0644\u062E\u0631\u0648\u062C (%)",
+      equity: "\u062D\u062C\u0645 \u0627\u0644\u062D\u0633\u0627\u0628 (USDT)",
+      screenshot: "\u0631\u0627\u0628\u0637 \u0644\u0642\u0637\u0629 \u0627\u0644\u0634\u0627\u0634\u0629",
+      psychTitle: "\u0639\u0644\u0645 \u0627\u0644\u0646\u0641\u0633",
+      chkLead: "\u0642\u0628\u0644 \u0627\u0644\u0635\u0641\u0642\u0629",
+      feeling: "\u0627\u0644\u0634\u0639\u0648\u0631 \u0645\u0633\u0628\u0642\u064B\u0627",
+      rbLead: "\u0643\u0633\u0631 \u0627\u0644\u0642\u0648\u0627\u0639\u062F",
+      note: "\u0645\u0627\u0630\u0627 \u062A\u0639\u0644\u0651\u0645\u062A\u061F",
+      save: "\u062D\u0641\u0638 \u0627\u0644\u0635\u0641\u0642\u0629",
+      reset: "\u0625\u0639\u0627\u062F\u0629 \u062A\u0639\u064A\u064A\u0646 \u0627\u0644\u0646\u0645\u0648\u0630\u062C",
+      saved: "\u062A\u0645 \u062D\u0641\u0638 \u0627\u0644\u0635\u0641\u0642\u0629 \u2713",
+      setupCustom: "+ \u0625\u0639\u062F\u0627\u062F \u0645\u062E\u0635\u0635\u2026",
+      setupCustomPrompt: "\u0627\u0633\u0645 \u0627\u0644\u0625\u0639\u062F\u0627\u062F",
+      setupCustomEmpty: "\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0627\u0633\u0645.",
+      customSetupsTitle: "\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0645\u062E\u0635\u0635\u0629",
+      customSetupsLead: "\u0627\u062D\u0630\u0641 \u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u062E\u0635\u0635\u0629 \u0627\u0644\u062A\u064A \u0644\u0627 \u062A\u0633\u062A\u062E\u062F\u0645\u0647\u0627 \u0623\u064A \u0635\u0641\u0642\u0629.",
+      setupInUse: "\u0647\u0630\u0627 \u0627\u0644\u0625\u0639\u062F\u0627\u062F \u0645\u0633\u062A\u062E\u062F\u0645 \u0641\u064A \u0635\u0641\u0642\u0629 \u2014 \u0644\u0627 \u064A\u0645\u0643\u0646 \u0627\u0644\u062D\u0630\u0641.",
+      setupDeleted: "\u062A\u0645 \u062D\u0630\u0641 \u0627\u0644\u0625\u0639\u062F\u0627\u062F.",
+      equityNeed2: "\u062A\u0638\u0647\u0631 \u0627\u0644\u0645\u0646\u062D\u0646\u0649 \u0645\u0646 \u0635\u0641\u0642\u062A\u064A\u0646 \u0641\u0623\u0643\u062B\u0631",
+      autoTitle: "\u0645\u062D\u0633\u0648\u0628",
+      fillHint: "\u0623\u062F\u062E\u0644 \u0627\u0644\u062F\u062E\u0648\u0644 \u0648\u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629 \u0648\u0627\u0644\u0643\u0645\u064A\u0629 \u0644\u0631\u0624\u064A\u0629 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0648R.",
+      riskUsdt: "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 (USDT)",
+      riskPct: "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 (%)",
+      plannedRR: "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629/\u0627\u0644\u0639\u0627\u0626\u062F \u0627\u0644\u0645\u062E\u0637\u0637 (\u0625\u062C\u0645\u0627\u0644\u064A)",
+      plannedNetRR: "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629/\u0627\u0644\u0639\u0627\u0626\u062F \u0627\u0644\u0645\u062E\u0637\u0637 (\u0635\u0627\u0641\u064A)",
+      resultUsdt: "\u0627\u0644\u0646\u062A\u064A\u062C\u0629 (USDT)",
+      resultR: "\u0627\u0644\u0646\u062A\u064A\u062C\u0629 (R)",
+      liq: "\u0627\u0644\u062A\u0635\u0641\u064A\u0629 (\u062A\u0642\u062F\u064A\u0631)",
+      liqWarn: "\u062A\u062D\u0630\u064A\u0631: \u0627\u0644\u062A\u0635\u0641\u064A\u0629 \u0627\u0644\u0645\u0642\u062F\u0631\u0629 \u0642\u0628\u0644 \u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629.",
+      exportJson: "\u062A\u0635\u062F\u064A\u0631 JSON",
+      exportCsv: "\u062A\u0635\u062F\u064A\u0631 CSV",
+      importJson: "\u0627\u0633\u062A\u064A\u0631\u0627\u062F JSON",
+      wipe: "\u062D\u0630\u0641 \u0627\u0644\u0643\u0644",
+      confirmWipe: "\u062D\u0630\u0641 \u0643\u0644 \u0635\u0641\u0642\u0627\u062A \u0627\u0644\u064A\u0648\u0645\u064A\u0629 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u062C\u0647\u0627\u0632\u061F \u0644\u0627 \u064A\u0645\u0643\u0646 \u0627\u0644\u062A\u0631\u0627\u062C\u0639.",
+      emptyList: "\u0644\u0627 \u0635\u0641\u0642\u0627\u062A \u0628\u0639\u062F. \u0627\u062D\u0641\u0638 \u0623\u0648\u0644 \u0635\u0641\u0642\u0629 \u0641\u064A \u062A\u0628\u0648\u064A\u0628 \u0635\u0641\u0642\u0629 \u062C\u062F\u064A\u062F\u0629.",
+      noRuleBreaks: "\u0644\u0627 \u0645\u062E\u0627\u0644\u0641\u0627\u062A \u0642\u0648\u0627\u0639\u062F \u0645\u0633\u062C\u0651\u0644\u0629 \u0628\u0639\u062F",
+      edit: "\u062A\u0639\u062F\u064A\u0644",
+      del: "\u062D\u0630\u0641",
+      confirmDel: "\u062D\u0630\u0641 \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u0642\u0629\u061F",
+      equityTitle: "\u0645\u0646\u062D\u0646\u0649 \u062D\u0642\u0648\u0642 \u0627\u0644\u0645\u0644\u0643\u064A\u0629",
+      breakTitle: "\u062A\u0643\u0644\u0641\u0629 \u0643\u0633\u0631 \u0627\u0644\u0642\u0648\u0627\u0639\u062F",
+      breakLead: "\u0635\u0641\u0642\u0627\u062A \u0645\u0639 \u0643\u0633\u0631 \u0642\u0627\u0639\u062F\u0629 \u0645\u0642\u0627\u0628\u0644 \u0628\u062F\u0648\u0646\u0647.",
+      breakLine: "\u0628\u062F\u0648\u0646 \u0635\u0641\u0642\u0627\u062A \u0641\u064A\u0647\u0627 \xAB{name}\xBB\u060C \u0633\u062A\u0643\u0648\u0646 \u0646\u062A\u064A\u062C\u062A\u0643 {without} USDT \u0628\u062F\u0644 {actual} USDT.",
+      withBreak: "\u0645\u0639 \u0643\u0633\u0631",
+      withoutBreak: "\u0628\u062F\u0648\u0646 \u0643\u0633\u0631",
+      avgR: "\u0645\u062A\u0648\u0633\u0637 R",
+      total: "\u0627\u0644\u0625\u062C\u0645\u0627\u0644\u064A",
+      chkStatsTitle: "\u0627\u0644\u0627\u0644\u062A\u0632\u0627\u0645 \u0628\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062A\u062D\u0642\u0642",
+      fullChk: "\u0642\u0627\u0626\u0645\u0629 \u0643\u0627\u0645\u0644\u0629",
+      partialChk: "\u0642\u0627\u0626\u0645\u0629 \u063A\u064A\u0631 \u0645\u0643\u062A\u0645\u0644\u0629",
+      breakdownTitle: "\u0627\u0644\u062A\u0641\u0635\u064A\u0644",
+      bySetup: "\u062D\u0633\u0628 \u0627\u0644\u0625\u0639\u062F\u0627\u062F",
+      byMarket: "\u062D\u0633\u0628 \u0627\u0644\u0633\u0648\u0642",
+      bySide: "\u062D\u0633\u0628 \u0627\u0644\u0627\u062A\u062C\u0627\u0647",
+      byWeekday: "\u062D\u0633\u0628 \u064A\u0648\u0645 \u0627\u0644\u0623\u0633\u0628\u0648\u0639",
+      byHour: "\u062D\u0633\u0628 \u0627\u0644\u0633\u0627\u0639\u0629",
+      byFeeling: "\u062D\u0633\u0628 \u0627\u0644\u0634\u0639\u0648\u0631",
+      trades: "\u0627\u0644\u0635\u0641\u0642\u0627\u062A",
+      winRate: "\u0646\u0633\u0628\u0629 \u0627\u0644\u0631\u0628\u062D",
+      expectancy: "\u0627\u0644\u062A\u0648\u0642\u0639",
+      pf: "\u0639\u0627\u0645\u0644 \u0627\u0644\u0631\u0628\u062D",
+      maxDd: "\u0623\u0642\u0635\u0649 Drawdown",
+      backupBanner: "\u0622\u062E\u0631 \u0646\u0633\u062E\u0629 \u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629 \u0623\u0642\u062F\u0645 \u0645\u0646 7 \u0623\u064A\u0627\u0645 (\u0623\u0648 \u0645\u0641\u0642\u0648\u062F\u0629). \u0635\u062F\u0651\u0631 JSON \u0627\u0644\u0622\u0646. \u0642\u062F \u064A\u062D\u0630\u0641 Safari \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u0648\u0642\u0639 \u063A\u064A\u0631 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645\u0629 \u0628\u0639\u062F 7 \u0623\u064A\u0627\u0645 \u2014 \u0623\u0636\u0641 Lotwise \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629.",
+      backupOk: "\u062A\u0645 \u062A\u0633\u062C\u064A\u0644 \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629.",
+      chkTrend: "\u062A\u0645 \u0641\u062D\u0635 \u0627\u0644\u0627\u062A\u062C\u0627\u0647 / \u0627\u0644\u0628\u0646\u064A\u0629",
+      chkConfirm: "\u0627\u0646\u062A\u0638\u0631\u062A \u0627\u0644\u062A\u0623\u0643\u064A\u062F",
+      chkRr: "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629/\u0627\u0644\u0639\u0627\u0626\u062F \u2265 \u0642\u0627\u0639\u062F\u062A\u064A",
+      chkSlLiq: "SL \u062E\u0644\u0641 \u0627\u0644\u0633\u064A\u0648\u0644\u0629",
+      chkLiqBehind: "\u0627\u0644\u062A\u0635\u0641\u064A\u0629 \u062E\u0644\u0641 SL",
+      chkNews: "\u062A\u0645 \u0641\u062D\u0635 \u0627\u0644\u0623\u062E\u0628\u0627\u0631",
+      chkBtc: "\u062A\u0645 \u0641\u062D\u0635 BTC",
+      feel_calm: "\u0647\u0627\u062F\u0626",
+      feel_impatient: "\u063A\u064A\u0631 \u0635\u0628\u0648\u0631",
+      feel_fomo: "FOMO",
+      feel_revenge: "\u0627\u0646\u062A\u0642\u0627\u0645",
+      feel_unsure: "\u063A\u064A\u0631 \u0645\u062A\u0623\u0643\u062F",
+      feel_overconfident: "\u0645\u0641\u0631\u0637 \u0627\u0644\u062B\u0642\u0629",
+      rbEarly: "\u062F\u062E\u0644\u062A \u0645\u0628\u0643\u0631\u064B\u0627 \u062C\u062F\u064B\u0627",
+      rbChase: "\u0645\u0637\u0627\u0631\u062F\u0629",
+      rbMovedSl: "\u0646\u0642\u0644\u062A SL",
+      rbHighLev: "\u0631\u0627\u0641\u0639\u0629 \u0639\u0627\u0644\u064A\u0629 \u062C\u062F\u064B\u0627",
+      rbBigRisk: "\u0645\u062E\u0627\u0637\u0631\u0629 \u0643\u0628\u064A\u0631\u0629 \u062C\u062F\u064B\u0627",
+      rbRevenge: "\u0635\u0641\u0642\u0629 \u0627\u0646\u062A\u0642\u0627\u0645",
+      rbIgnorePlan: "\u062A\u062C\u0627\u0647\u0644\u062A \u0627\u0644\u062E\u0637\u0629",
+      rbOvertrade: "\u0635\u0641\u0642\u0627\u062A \u0643\u062B\u064A\u0631\u0629 \u062C\u062F\u064B\u0627",
+      setupSweep: "Sweep \u2192 CHoCH \u2192 Retest",
+      setupBos: "\u0627\u0633\u062A\u0645\u0631\u0627\u0631 BOS",
+      setupFvg: "FVG retest",
+      setupBreakout: "\u0627\u062E\u062A\u0631\u0627\u0642",
+      setupOther: "\u0623\u062E\u0631\u0649",
+      g1h: "\u062A\u062D\u064A\u0651\u0632 \u0627\u0644\u0646\u062A\u064A\u062C\u0629",
+      g1p: "\u0635\u0641\u0642\u0629 \u0631\u0627\u0628\u062D\u0629 \u0642\u062F \u062A\u0643\u0648\u0646 \u0642\u0631\u0627\u0631\u064B\u0627 \u0633\u064A\u0626\u064B\u0627\u060C \u0648\u0635\u0641\u0642\u0629 \u062E\u0627\u0633\u0631\u0629 \u0642\u062F \u062A\u062A\u0628\u0639 \u0627\u0644\u062E\u0637\u0629. \u0642\u064A\u0651\u0645 \u0627\u0644\u0639\u0645\u0644\u064A\u0629 (\u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0648\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0648\u0627\u0646\u062A\u0638\u0627\u0631 \u0627\u0644\u062A\u0623\u0643\u064A\u062F) \u0644\u0627 \u0627\u0644\u0631\u0628\u062D \u0648\u0627\u0644\u062E\u0633\u0627\u0631\u0629 \u0641\u0642\u0637.",
+      g2h: "\u062A\u062F\u0627\u0648\u0644 \u0627\u0644\u0627\u0646\u062A\u0642\u0627\u0645",
+      g2p: "\u0628\u0639\u062F \u062E\u0633\u0627\u0631\u0629\u060C \u063A\u0627\u0644\u0628\u064B\u0627 \u062A\u062A\u0633\u0639 \u0627\u0644\u0642\u0648\u0627\u0639\u062F \u0648\u0627\u0644\u062D\u062C\u0645. \u0627\u0644\u062A\u0632\u0645 \u0645\u0633\u0628\u0642\u064B\u0627: \u0628\u0639\u062F \u062E\u0633\u0627\u0631\u062A\u064A\u0646\u060C \u062A\u0648\u0642\u0641 \u0644\u0644\u064A\u0648\u0645. \u0627\u0643\u062A\u0628 \u0627\u0644\u062D\u062F \u0642\u0628\u0644 \u0641\u062A\u062D \u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0628\u064A\u0627\u0646\u064A.",
+      g3h: "FOMO",
+      g3p: "\u0645\u0637\u0627\u0631\u062F\u0629 \u062D\u0631\u0643\u0629 \u0627\u0646\u062A\u0647\u062A \u0639\u0627\u062F\u0629\u064B \u0645\u062A\u0623\u062E\u0631. \u0625\u0646 \u0630\u0647\u0628 \u062F\u062E\u0648\u0644\u0643 \u0627\u0644\u0645\u062E\u0637\u0637\u060C \u062A\u062E\u0637\u0651\u064E \u0627\u0644\u0635\u0641\u0642\u0629. \u062A\u0641\u0648\u064A\u062A \u0631\u0627\u0628\u062D \u0644\u0627 \u064A\u0643\u0644\u0641 \u0634\u064A\u0626\u064B\u0627\u061B \u0627\u0644\u062F\u062E\u0648\u0644 \u0627\u0644\u0642\u0633\u0631\u064A \u064A\u0643\u0644\u0641.",
+      g4h: "\u0627\u0644\u0642\u0648\u0627\u0639\u062F \u0642\u0628\u0644 \u0627\u0644\u0635\u0641\u0642\u0629",
+      g4p: "\u062B\u0628\u0651\u062A \u0646\u0633\u0628\u0629 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0648\u0623\u0642\u0635\u0649 \u0631\u0627\u0641\u0639\u0629 \u0648\u0623\u062F\u0646\u0649 \u0645\u062E\u0627\u0637\u0631\u0629/\u0639\u0627\u0626\u062F \u0648\u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0648\u0623\u0646\u062A \u0647\u0627\u062F\u0626. \u0623\u062B\u0646\u0627\u0621 \u0627\u0644\u0635\u0641\u0642\u0629 \u0646\u0641\u0651\u0630 \u0641\u0642\u0637 \u2014 \u0644\u0627 \u062A\u0641\u0627\u0648\u0636 \u0645\u0639 \u0646\u0641\u0633\u0643.",
+      g5h: "\u062A\u0648\u0642\u0641 \u064A\u0648\u0645\u064A",
+      g5p: "\u062A\u0648\u0642\u0641 \u0635\u0627\u0631\u0645 \u0628\u0639\u062F \u062E\u0633\u0627\u0631\u062A\u064A\u0646 (\u0623\u0648 \u22122R / \u22122% \u0645\u0646 \u062D\u0642\u0648\u0642 \u0627\u0644\u0645\u0644\u0643\u064A\u0629) \u064A\u062D\u0645\u064A \u0627\u0644\u0623\u0633\u0628\u0648\u0639. \u0627\u0644\u064A\u0648\u0645\u064A\u0629 \u062A\u0638\u0647\u0631 \u0645\u062A\u0649 \u062A\u062C\u0627\u0647\u0644\u062A \u0647\u0630\u0627 \u0627\u0644\u062A\u0648\u0642\u0641.",
+      g6h: "\u0627\u0644\u0631\u0627\u0641\u0639\u0629 \u0645\u0642\u0627\u0628\u0644 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629",
+      g6p: "\u0627\u0644\u0631\u0627\u0641\u0639\u0629 \u062A\u063A\u064A\u0651\u0631 \u0627\u0644\u0647\u0627\u0645\u0634 \u0648\u0645\u0633\u0627\u0641\u0629 \u0627\u0644\u062A\u0635\u0641\u064A\u0629\u060C \u0644\u0627 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0627\u0644\u062A\u064A \u0627\u062E\u062A\u0631\u062A\u0647\u0627 \u0628\u0640 USDT \u2014 \u0645\u0627 \u0644\u0645 \u062A\u0633\u0628\u0642 \u0627\u0644\u062A\u0635\u0641\u064A\u0629 \u0627\u0644\u0633\u062A\u0648\u0628. \u0623\u0628\u0642\u0650 \u0627\u0644\u062A\u0635\u0641\u064A\u0629 \u062E\u0644\u0641 \u0627\u0644\u0633\u062A\u0648\u0628.",
+      gDisclaimer: "\u0644\u0644\u062A\u0639\u0644\u0645 \u0641\u0642\u0637. \u0644\u0627 \u0625\u0634\u0627\u0631\u0627\u062A \u0648\u0644\u0627 \u0646\u0635\u0627\u0626\u062D \u0627\u0633\u062A\u062B\u0645\u0627\u0631\u064A\u0629 \u0648\u0644\u0627 \u062A\u0648\u0635\u064A\u0627\u062A \u0634\u0631\u0627\u0621/\u0628\u064A\u0639.",
+      disclaimer: "\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u064A\u0648\u0645\u064A\u0629 \u062A\u0628\u0642\u0649 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D (localStorage). \u0635\u062F\u0651\u0631 \u0646\u0633\u062E\u064B\u0627 \u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629 \u0628\u0627\u0646\u062A\u0638\u0627\u0645. \u0642\u062F \u064A\u062D\u0630\u0641 Safari \u0628\u064A\u0627\u0646\u0627\u062A \u063A\u064A\u0631 \u0645\u0633\u062A\u062E\u062F\u0645\u0629 \u0628\u0639\u062F 7 \u0623\u064A\u0627\u0645 \u2014 \u0623\u0636\u0641 Lotwise \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629.",
+      invalid: "\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0623\u0631\u0642\u0627\u0645 \u0635\u0627\u0644\u062D\u0629.",
+      importBad: "\u0647\u0630\u0627 \u0627\u0644\u0645\u0644\u0641 \u0644\u064A\u0633 \u062A\u0635\u062F\u064A\u0631\u064B\u0627 \u0644\u064A\u0648\u0645\u064A\u0629 Lotwise.",
+      bug: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u062E\u0644\u0644",
+      reportTranslation: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u0645\u0634\u0643\u0644\u0629 \u0641\u064A \u0627\u0644\u062A\u0631\u062C\u0645\u0629",
+      free: "\u0645\u062C\u0627\u0646\u064A \u0648\u0645\u0641\u062A\u0648\u062D \u0627\u0644\u0645\u0635\u062F\u0631",
+      changes: "\u0633\u062C\u0644 \u0627\u0644\u062A\u063A\u064A\u064A\u0631\u0627\u062A",
+      langSuggest: "\u062A\u0641\u0636\u0651\u0644 %s\u061F",
+      langKeep: "\u0627\u0644\u0628\u0642\u0627\u0621 \u0639\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u0644\u063A\u0629",
+      langSwitch: "\u062A\u0628\u062F\u064A\u0644",
+      safetyNoSignals: "\u0644\u0627 \u0625\u0634\u0627\u0631\u0627\u062A \u0648\u0644\u0627 \u0646\u0635\u0627\u0626\u062D \u0627\u0633\u062A\u062B\u0645\u0627\u0631\u064A\u0629",
+      safetyVirtual: "\u0623\u0645\u0648\u0627\u0644 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629",
+      safetyNoOrders: "\u0644\u0627 \u0623\u0648\u0627\u0645\u0631 \u062D\u0642\u064A\u0642\u064A\u0629",
+      install: "\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642",
+      later: "\u0644\u0627\u062D\u0642\u064B\u0627",
+      banner: "\u062B\u0628\u0651\u062A Lotwise \u0643\u062A\u0637\u0628\u064A\u0642 \u0644\u0644\u0648\u0635\u0648\u0644 \u0627\u0644\u0633\u0631\u064A\u0639.",
+      update: "\u064A\u062A\u0648\u0641\u0631 \u062A\u062D\u062F\u064A\u062B \u2013 \u0623\u0639\u062F \u0627\u0644\u062A\u062D\u0645\u064A\u0644",
+      iosTitle: "\u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0639\u0644\u0649 iPhone",
+      iosBody: "\u0627\u0636\u063A\u0637 \u0645\u0634\u0627\u0631\u0643\u0629\u060C \u062B\u0645 \xAB\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\xBB.",
+      close: "\u0625\u063A\u0644\u0627\u0642",
+      ask: "\u0623\u0633\u0626\u0644\u0629\u061F",
+      askShort: "\u061F",
+      helpTitle: "\u0627\u0644\u0645\u0633\u0627\u0639\u062F\u0629",
+      placeholder: "\u0627\u0633\u0623\u0644 \u0639\u0646 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0623\u0648 Replay \u0623\u0648 \u0627\u0644\u064A\u0648\u0645\u064A\u0629\u2026",
+      send: "\u0627\u0633\u0623\u0644",
+      empty: "\u0644\u064A\u0633 \u0644\u062F\u064A \u0625\u062C\u0627\u0628\u0629 \u0639\u0644\u0649 \u0630\u0644\u0643. \u0631\u0627\u0633\u0644\u0646\u0627 \u0645\u0646 \u0635\u0641\u062D\u0629 \u0627\u062A\u0635\u0644 \u0628\u0646\u0627.",
+      refuse: "\u0644\u0627 \u064A\u0642\u062F\u0651\u0645 Lotwise \u062A\u0648\u0635\u064A\u0627\u062A \u062A\u062F\u0627\u0648\u0644 \u0623\u0648 \u0625\u0634\u0627\u0631\u0627\u062A. \u064A\u0645\u0643\u0646\u0646\u064A \u0623\u0646 \u0623\u0634\u0631\u062D \u0643\u064A\u0641 \u062A\u062D\u0633\u0628 \u0645\u062E\u0627\u0637\u0631\u062A\u0643 \u0628\u062F\u0644\u064B\u0627 \u0645\u0646 \u0630\u0644\u0643."
+    },
+    es: {
+      navNews: "Noticias",
+      navPro: "Datos Pro",
+      langAria: "Idioma",
+      navCalc: "Calculadora",
+      navTrade: "Pr\xE1ctica",
+      navJournal: "Diario",
+      navLearn: "Aprender",
+      navMarkets: "Mercados hoy",
+      navContact: "Contacto",
+      navTeacher: "Para profesores",
+      navPrivacy: "Privacidad",
+      exOther: "Otro",
+      title: "Diario de operaciones reales y psicolog\xEDa",
+      lead: "Registra tus operaciones reales solo en este dispositivo. Listas de control, costo de romper reglas y estad\xEDsticas \u2014 sin login ni servidor.",
+      tabNew: "Nueva operaci\xF3n",
+      tabList: "Operaciones",
+      tabStats: "Estad\xEDsticas",
+      tabGuide: "Gu\xEDa de psicolog\xEDa",
+      tabPro: "Pro: importar y analizar",
+      openedAt: "Fecha / hora",
+      exchange: "Exchange",
+      market: "Mercado",
+      setup: "Setup",
+      entry: "Entrada",
+      stop: "Stop-Loss",
+      tp: "Take-Profit",
+      exit: "Salida",
+      qty: "Cantidad",
+      lev: "Apalancamiento",
+      feeIn: "Comisi\xF3n de entrada (%)",
+      feeOut: "Comisi\xF3n de salida (%)",
+      equity: "Tama\xF1o de cuenta (USDT)",
+      screenshot: "URL de captura",
+      psychTitle: "Psicolog\xEDa",
+      chkLead: "Antes de la operaci\xF3n",
+      feeling: "Sensaci\xF3n previa",
+      rbLead: "Romper reglas",
+      note: "\xBFQu\xE9 aprend\xED?",
+      save: "Guardar operaci\xF3n",
+      reset: "Restablecer formulario",
+      saved: "Operaci\xF3n guardada \u2713",
+      setupCustom: "+ Setup personalizado\u2026",
+      setupCustomPrompt: "Nombre de tu setup",
+      setupCustomEmpty: "Ingresa un nombre.",
+      customSetupsTitle: "Setups personalizados",
+      customSetupsLead: "Elimina setups personalizados que ninguna operaci\xF3n usa.",
+      setupInUse: "Este setup est\xE1 en uso \u2014 no se puede eliminar.",
+      setupDeleted: "Setup eliminado.",
+      equityNeed2: "La curva aparece a partir de 2 operaciones",
+      autoTitle: "Calculado",
+      fillHint: "Completa entrada, stop y cantidad para ver riesgo y R.",
+      riskUsdt: "Riesgo (USDT)",
+      riskPct: "Riesgo (%)",
+      plannedRR: "Riesgo/recompensa planeado (bruto)",
+      plannedNetRR: "Riesgo/recompensa planeado (neto)",
+      resultUsdt: "Resultado (USDT)",
+      resultR: "Resultado (R)",
+      liq: "Liquidaci\xF3n (est.)",
+      liqWarn: "Aviso: la liquidaci\xF3n estimada est\xE1 antes del Stop-Loss.",
+      exportJson: "Exportar JSON",
+      exportCsv: "Exportar CSV",
+      importJson: "Importar JSON",
+      wipe: "Borrar todo",
+      confirmWipe: "\xBFBorrar TODAS las operaciones del diario en este dispositivo? No se puede deshacer.",
+      emptyList: "A\xFAn no hay operaciones. Guarda la primera en la pesta\xF1a Nueva operaci\xF3n.",
+      noRuleBreaks: "A\xFAn no hay rupturas de reglas registradas",
+      edit: "Editar",
+      del: "Eliminar",
+      confirmDel: "\xBFEliminar esta operaci\xF3n?",
+      equityTitle: "Curva de equity",
+      breakTitle: "Costo de romper reglas",
+      breakLead: "Operaciones con rotura de regla vs. sin esa rotura.",
+      breakLine: "Sin operaciones con \xAB{name}\xBB, tu resultado ser\xEDa {without} USDT en lugar de {actual} USDT.",
+      withBreak: "Con rotura",
+      withoutBreak: "Sin rotura",
+      avgR: "R prom.",
+      total: "Total",
+      chkStatsTitle: "Fidelidad a la lista",
+      fullChk: "Lista completa",
+      partialChk: "Lista incompleta",
+      breakdownTitle: "Desglose",
+      bySetup: "Por setup",
+      byMarket: "Por mercado",
+      bySide: "Por lado",
+      byWeekday: "Por d\xEDa",
+      byHour: "Por hora",
+      byFeeling: "Por sensaci\xF3n",
+      trades: "Operaciones",
+      winRate: "Tasa de acierto",
+      expectancy: "Expectativa",
+      pf: "Factor de beneficio",
+      maxDd: "Drawdown m\xE1x.",
+      backupBanner: "Tu \xFAltimo respaldo tiene m\xE1s de 7 d\xEDas (o falta). Exporta JSON ahora. Safari puede borrar datos del sitio tras 7 d\xEDas \u2014 a\xF1ade Lotwise a la pantalla de inicio.",
+      backupOk: "Respaldo anotado.",
+      chkTrend: "Tendencia / estructura revisada",
+      chkConfirm: "Esper\xE9 confirmaci\xF3n",
+      chkRr: "Riesgo/recompensa \u2265 mi regla",
+      chkSlLiq: "SL detr\xE1s de la liquidez",
+      chkLiqBehind: "Liquidaci\xF3n detr\xE1s del SL",
+      chkNews: "Noticias revisadas",
+      chkBtc: "BTC revisado",
+      feel_calm: "Calma",
+      feel_impatient: "Impaciente",
+      feel_fomo: "FOMO",
+      feel_revenge: "Venganza",
+      feel_unsure: "Inseguro",
+      feel_overconfident: "Exceso de confianza",
+      rbEarly: "Entr\xE9 demasiado pronto",
+      rbChase: "Perseguir precio",
+      rbMovedSl: "Mov\xED el SL",
+      rbHighLev: "Apalancamiento muy alto",
+      rbBigRisk: "Riesgo muy grande",
+      rbRevenge: "Operaci\xF3n de venganza",
+      rbIgnorePlan: "Ignor\xE9 el plan",
+      rbOvertrade: "Demasiadas operaciones",
+      setupSweep: "Sweep \u2192 CHoCH \u2192 Retest",
+      setupBos: "Continuaci\xF3n BOS",
+      setupFvg: "FVG retest",
+      setupBreakout: "Ruptura",
+      setupOther: "Otro",
+      g1h: "Sesgo del resultado",
+      g1p: "Una operaci\xF3n ganadora puede ser mala decisi\xF3n; una perdedora puede seguir el plan. Juzga el proceso (lista, riesgo, esperar confirmaci\xF3n), no solo el P&L.",
+      g2h: "Trading de venganza",
+      g2p: "Tras una p\xE9rdida, a menudo crecen tama\xF1o y reglas rotas. Comprom\xE9tete antes: tras dos p\xE9rdidas, para el d\xEDa. Escribe el l\xEDmite antes de abrir el gr\xE1fico.",
+      g3h: "FOMO",
+      g3p: "Perseguir un movimiento que ya corri\xF3 suele ser tarde. Si se fue tu entrada planificada, omite la operaci\xF3n. Perder un ganador no cuesta; forzar entrada s\xED.",
+      g4h: "Reglas antes de operar",
+      g4p: "Fija % de riesgo, apalancamiento m\xE1ximo, R:R m\xEDnimo y la lista con calma. En la operaci\xF3n solo ejecutas \u2014 no negocies contigo.",
+      g5h: "Parada diaria",
+      g5p: "Parar en seco tras dos p\xE9rdidas (o \u22122R / \u22122% de equity) protege la semana. El diario muestra cu\xE1ndo ignoraste esa parada.",
+      g6h: "Apalancamiento vs riesgo",
+      g6p: "El apalancamiento cambia margen y distancia a liquidaci\xF3n, no el riesgo en USDT que elegiste \u2014 salvo que liquide antes del stop. Mant\xE9n la liquidaci\xF3n detr\xE1s del stop.",
+      gDisclaimer: "Solo aprendizaje. Sin se\xF1ales, sin asesoramiento de inversi\xF3n, sin recomendaciones de compra/venta.",
+      disclaimer: "Los datos del diario permanecen en este navegador (localStorage). Exporta respaldos con frecuencia. Safari puede borrar datos tras 7 d\xEDas \u2014 a\xF1ade Lotwise a la pantalla de inicio.",
+      invalid: "Ingresa n\xFAmeros v\xE1lidos.",
+      importBad: "Este archivo no es una exportaci\xF3n del diario Lotwise.",
+      bug: "Reportar un error",
+      reportTranslation: "Reportar un problema de traducci\xF3n",
+      free: "gratis y de c\xF3digo abierto",
+      changes: "Cambios",
+      langSuggest: "\xBFPrefieres %s?",
+      langKeep: "Quedarse en este idioma",
+      langSwitch: "Cambiar",
+      safetyNoSignals: "Sin se\xF1ales ni asesoramiento de inversi\xF3n",
+      safetyVirtual: "dinero virtual",
+      safetyNoOrders: "sin \xF3rdenes reales",
+      install: "Instalar app",
+      later: "M\xE1s tarde",
+      banner: "Instala Lotwise como app para acceso r\xE1pido.",
+      update: "Actualizaci\xF3n disponible \u2013 recargar",
+      iosTitle: "Instalar en iPhone",
+      iosBody: "Toca Compartir y luego \xABA\xF1adir a pantalla de inicio\xBB.",
+      close: "Cerrar",
+      ask: "\xBFPreguntas?",
+      askShort: "?",
+      helpTitle: "Ayuda",
+      placeholder: "Pregunta sobre riesgo, Replay, diario\u2026",
+      send: "Preguntar",
+      empty: "No tengo respuesta para eso. Escr\xEDbenos en la p\xE1gina de Contacto.",
+      refuse: "Lotwise no da recomendaciones ni se\xF1ales de trading. Puedo explicarte c\xF3mo calcular tu riesgo."
+    },
+    ru: {
+      navNews: "\u041D\u043E\u0432\u043E\u0441\u0442\u0438",
+      navPro: "Pro-\u0434\u0430\u043D\u043D\u044B\u0435",
+      langAria: "\u042F\u0437\u044B\u043A",
+      navCalc: "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
+      navTrade: "\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430",
+      navJournal: "\u0416\u0443\u0440\u043D\u0430\u043B",
+      navLearn: "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435",
+      navMarkets: "\u0420\u044B\u043D\u043A\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F",
+      navContact: "\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B",
+      navTeacher: "\u0414\u043B\u044F \u043F\u0440\u0435\u043F\u043E\u0434\u0430\u0432\u0430\u0442\u0435\u043B\u0435\u0439",
+      navPrivacy: "\u041A\u043E\u043D\u0444\u0438\u0434\u0435\u043D\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C",
+      exOther: "\u0414\u0440\u0443\u0433\u043E\u0435",
+      title: "\u0416\u0443\u0440\u043D\u0430\u043B \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0445 \u0441\u0434\u0435\u043B\u043E\u043A \u0438 \u043F\u0441\u0438\u0445\u043E\u043B\u043E\u0433\u0438\u044F",
+      lead: "\u0417\u0430\u043F\u0438\u0441\u044B\u0432\u0430\u0439\u0442\u0435 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0435 \u0441\u0434\u0435\u043B\u043A\u0438 \u0442\u043E\u043B\u044C\u043A\u043E \u043D\u0430 \u044D\u0442\u043E\u043C \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435. \u0427\u0435\u043A-\u043B\u0438\u0441\u0442\u044B, \u0446\u0435\u043D\u0430 \u043D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u0439 \u043F\u0440\u0430\u0432\u0438\u043B \u0438 \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430 \u2014 \u0431\u0435\u0437 \u0432\u0445\u043E\u0434\u0430 \u0438 \u0431\u0435\u0437 \u0441\u0435\u0440\u0432\u0435\u0440\u0430.",
+      tabNew: "\u041D\u043E\u0432\u0430\u044F \u0441\u0434\u0435\u043B\u043A\u0430",
+      tabList: "\u0421\u0434\u0435\u043B\u043A\u0438",
+      tabStats: "\u0421\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430",
+      tabGuide: "\u0413\u0438\u0434 \u043F\u043E \u043F\u0441\u0438\u0445\u043E\u043B\u043E\u0433\u0438\u0438",
+      tabPro: "Pro: \u0438\u043C\u043F\u043E\u0440\u0442 \u0438 \u0430\u043D\u0430\u043B\u0438\u0437",
+      openedAt: "\u0414\u0430\u0442\u0430 / \u0432\u0440\u0435\u043C\u044F",
+      exchange: "\u0411\u0438\u0440\u0436\u0430",
+      market: "\u0420\u044B\u043D\u043E\u043A",
+      setup: "\u0421\u0435\u0442\u0430\u043F",
+      entry: "\u0412\u0445\u043E\u0434",
+      stop: "\u0421\u0442\u043E\u043F-\u043B\u043E\u0441\u0441",
+      tp: "Take-Profit",
+      exit: "\u0412\u044B\u0445\u043E\u0434",
+      qty: "\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E",
+      lev: "\u041A\u0440\u0435\u0434\u0438\u0442\u043D\u043E\u0435 \u043F\u043B\u0435\u0447\u043E",
+      feeIn: "\u041A\u043E\u043C\u0438\u0441\u0441\u0438\u044F \u0432\u0445\u043E\u0434\u0430 (%)",
+      feeOut: "\u041A\u043E\u043C\u0438\u0441\u0441\u0438\u044F \u0432\u044B\u0445\u043E\u0434\u0430 (%)",
+      equity: "\u0420\u0430\u0437\u043C\u0435\u0440 \u0441\u0447\u0451\u0442\u0430 (USDT)",
+      screenshot: "URL \u0441\u043A\u0440\u0438\u043D\u0448\u043E\u0442\u0430",
+      psychTitle: "\u041F\u0441\u0438\u0445\u043E\u043B\u043E\u0433\u0438\u044F",
+      chkLead: "\u0414\u043E \u0441\u0434\u0435\u043B\u043A\u0438",
+      feeling: "\u0421\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u0434\u043E",
+      rbLead: "\u041D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u044F \u043F\u0440\u0430\u0432\u0438\u043B",
+      note: "\u0427\u0435\u043C\u0443 \u043D\u0430\u0443\u0447\u0438\u043B\u0441\u044F?",
+      save: "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0441\u0434\u0435\u043B\u043A\u0443",
+      reset: "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u0444\u043E\u0440\u043C\u0443",
+      saved: "\u0421\u0434\u0435\u043B\u043A\u0430 \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0430 \u2713",
+      setupCustom: "+ \u0421\u0432\u043E\u0439 \u0441\u0435\u0442\u0430\u043F\u2026",
+      setupCustomPrompt: "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0441\u0435\u0442\u0430\u043F\u0430",
+      setupCustomEmpty: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435.",
+      customSetupsTitle: "\u0421\u0432\u043E\u0438 \u0441\u0435\u0442\u0430\u043F\u044B",
+      customSetupsLead: "\u0423\u0434\u0430\u043B\u0438\u0442\u0435 \u0441\u0435\u0442\u0430\u043F\u044B, \u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u043D\u0435 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u0442 \u043D\u0438 \u043E\u0434\u043D\u0430 \u0441\u0434\u0435\u043B\u043A\u0430.",
+      setupInUse: "\u042D\u0442\u043E\u0442 \u0441\u0435\u0442\u0430\u043F \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u0442\u0441\u044F \u2014 \u0443\u0434\u0430\u043B\u0438\u0442\u044C \u043D\u0435\u043B\u044C\u0437\u044F.",
+      setupDeleted: "\u0421\u0435\u0442\u0430\u043F \u0443\u0434\u0430\u043B\u0451\u043D.",
+      equityNeed2: "\u041A\u0440\u0438\u0432\u0430\u044F \u043F\u043E\u044F\u0432\u043B\u044F\u0435\u0442\u0441\u044F \u043E\u0442 2 \u0441\u0434\u0435\u043B\u043E\u043A",
+      autoTitle: "\u0420\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u043D\u043E",
+      fillHint: "\u0417\u0430\u043F\u043E\u043B\u043D\u0438\u0442\u0435 \u0432\u0445\u043E\u0434, \u0441\u0442\u043E\u043F \u0438 \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E, \u0447\u0442\u043E\u0431\u044B \u0443\u0432\u0438\u0434\u0435\u0442\u044C \u0440\u0438\u0441\u043A \u0438 R.",
+      riskUsdt: "\u0420\u0438\u0441\u043A (USDT)",
+      riskPct: "\u0420\u0438\u0441\u043A (%)",
+      plannedRR: "\u041F\u043B\u0430\u043D\u043E\u0432\u044B\u0439 \u0440\u0438\u0441\u043A/\u043F\u0440\u0438\u0431\u044B\u043B\u044C (\u0431\u0440\u0443\u0442\u0442\u043E)",
+      plannedNetRR: "\u041F\u043B\u0430\u043D\u043E\u0432\u044B\u0439 \u0440\u0438\u0441\u043A/\u043F\u0440\u0438\u0431\u044B\u043B\u044C (\u043D\u0435\u0442\u0442\u043E)",
+      resultUsdt: "\u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 (USDT)",
+      resultR: "\u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 (R)",
+      liq: "\u041B\u0438\u043A\u0432\u0438\u0434\u0430\u0446\u0438\u044F (\u043E\u0446\u0435\u043D\u043A\u0430)",
+      liqWarn: "\u0412\u043D\u0438\u043C\u0430\u043D\u0438\u0435: \u043E\u0446\u0435\u043D\u043E\u0447\u043D\u0430\u044F \u043B\u0438\u043A\u0432\u0438\u0434\u0430\u0446\u0438\u044F \u0440\u0430\u043D\u044C\u0448\u0435 \u0441\u0442\u043E\u043F-\u043B\u043E\u0441\u0441\u0430.",
+      exportJson: "\u042D\u043A\u0441\u043F\u043E\u0440\u0442 JSON",
+      exportCsv: "\u042D\u043A\u0441\u043F\u043E\u0440\u0442 CSV",
+      importJson: "\u0418\u043C\u043F\u043E\u0440\u0442 JSON",
+      wipe: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0432\u0441\u0451",
+      confirmWipe: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0412\u0421\u0415 \u0441\u0434\u0435\u043B\u043A\u0438 \u0436\u0443\u0440\u043D\u0430\u043B\u0430 \u043D\u0430 \u044D\u0442\u043E\u043C \u0443\u0441\u0442\u0440\u043E\u0439\u0441\u0442\u0432\u0435? \u042D\u0442\u043E \u043D\u0435\u043E\u0431\u0440\u0430\u0442\u0438\u043C\u043E.",
+      emptyList: "\u0421\u0434\u0435\u043B\u043E\u043A \u043F\u043E\u043A\u0430 \u043D\u0435\u0442. \u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u0435 \u043F\u0435\u0440\u0432\u0443\u044E \u0432\u043E \u0432\u043A\u043B\u0430\u0434\u043A\u0435 \xAB\u041D\u043E\u0432\u0430\u044F \u0441\u0434\u0435\u043B\u043A\u0430\xBB.",
+      noRuleBreaks: "\u041D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u0439 \u043F\u0440\u0430\u0432\u0438\u043B \u043F\u043E\u043A\u0430 \u043D\u0435 \u0437\u0430\u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043E",
+      edit: "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C",
+      del: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C",
+      confirmDel: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u044D\u0442\u0443 \u0441\u0434\u0435\u043B\u043A\u0443?",
+      equityTitle: "\u041A\u0440\u0438\u0432\u0430\u044F \u044D\u043A\u0432\u0438\u0442\u0438",
+      breakTitle: "\u0426\u0435\u043D\u0430 \u043D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u0439 \u043F\u0440\u0430\u0432\u0438\u043B",
+      breakLead: "\u0421\u0434\u0435\u043B\u043A\u0438 \u0441 \u043D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u0435\u043C vs \u0431\u0435\u0437 \u043D\u0435\u0433\u043E.",
+      breakLine: "\u0411\u0435\u0437 \u0441\u0434\u0435\u043B\u043E\u043A \u0441 \xAB{name}\xBB \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 \u0431\u044B\u043B \u0431\u044B {without} USDT \u0432\u043C\u0435\u0441\u0442\u043E {actual} USDT.",
+      withBreak: "\u0421 \u043D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u0435\u043C",
+      withoutBreak: "\u0411\u0435\u0437 \u043D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u044F",
+      avgR: "\u0421\u0440\u0435\u0434. R",
+      total: "\u0418\u0442\u043E\u0433\u043E",
+      chkStatsTitle: "\u0421\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u0435 \u0447\u0435\u043A-\u043B\u0438\u0441\u0442\u0443",
+      fullChk: "\u041F\u043E\u043B\u043D\u044B\u0439 \u0447\u0435\u043A-\u043B\u0438\u0441\u0442",
+      partialChk: "\u041D\u0435\u043F\u043E\u043B\u043D\u044B\u0439 \u0447\u0435\u043A-\u043B\u0438\u0441\u0442",
+      breakdownTitle: "\u0420\u0430\u0437\u0431\u0438\u0432\u043A\u0438",
+      bySetup: "\u041F\u043E \u0441\u0435\u0442\u0430\u043F\u0443",
+      byMarket: "\u041F\u043E \u0440\u044B\u043D\u043A\u0443",
+      bySide: "\u041F\u043E \u0441\u0442\u043E\u0440\u043E\u043D\u0435",
+      byWeekday: "\u041F\u043E \u0434\u043D\u044E \u043D\u0435\u0434\u0435\u043B\u0438",
+      byHour: "\u041F\u043E \u0447\u0430\u0441\u0443",
+      byFeeling: "\u041F\u043E \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u044E",
+      trades: "\u0421\u0434\u0435\u043B\u043A\u0438",
+      winRate: "\u0412\u0438\u043D\u0440\u0435\u0439\u0442",
+      expectancy: "\u041C\u0430\u0442\u043E\u0436\u0438\u0434\u0430\u043D\u0438\u0435",
+      pf: "\u041F\u0440\u043E\u0444\u0438\u0442-\u0444\u0430\u043A\u0442\u043E\u0440",
+      maxDd: "\u041C\u0430\u043A\u0441. \u043F\u0440\u043E\u0441\u0430\u0434\u043A\u0430",
+      backupBanner: "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0431\u044D\u043A\u0430\u043F \u0441\u0442\u0430\u0440\u0448\u0435 7 \u0434\u043D\u0435\u0439 (\u0438\u043B\u0438 \u043E\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442). \u042D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u0443\u0439\u0442\u0435 JSON \u0441\u0435\u0439\u0447\u0430\u0441. Safari \u043C\u043E\u0436\u0435\u0442 \u0443\u0434\u0430\u043B\u0438\u0442\u044C \u0434\u0430\u043D\u043D\u044B\u0435 \u0441\u0430\u0439\u0442\u0430 \u0447\u0435\u0440\u0435\u0437 7 \u0434\u043D\u0435\u0439 \u2014 \u0434\u043E\u0431\u0430\u0432\u044C\u0442\u0435 Lotwise \u043D\u0430 \u0433\u043B\u0430\u0432\u043D\u044B\u0439 \u044D\u043A\u0440\u0430\u043D.",
+      backupOk: "\u0411\u044D\u043A\u0430\u043F \u043E\u0442\u043C\u0435\u0447\u0435\u043D.",
+      chkTrend: "\u0422\u0440\u0435\u043D\u0434 / \u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430 \u043F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u044B",
+      chkConfirm: "\u0414\u043E\u0436\u0434\u0430\u043B\u0441\u044F \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u044F",
+      chkRr: "\u0420\u0438\u0441\u043A/\u043F\u0440\u0438\u0431\u044B\u043B\u044C \u2265 \u043C\u043E\u0451 \u043F\u0440\u0430\u0432\u0438\u043B\u043E",
+      chkSlLiq: "SL \u0437\u0430 \u043B\u0438\u043A\u0432\u0438\u0434\u043D\u043E\u0441\u0442\u044C\u044E",
+      chkLiqBehind: "\u041B\u0438\u043A\u0432\u0438\u0434\u0430\u0446\u0438\u044F \u0437\u0430 SL",
+      chkNews: "\u041D\u043E\u0432\u043E\u0441\u0442\u0438 \u043F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u044B",
+      chkBtc: "BTC \u043F\u0440\u043E\u0432\u0435\u0440\u0435\u043D",
+      feel_calm: "\u0421\u043F\u043E\u043A\u043E\u0439\u0441\u0442\u0432\u0438\u0435",
+      feel_impatient: "\u041D\u0435\u0442\u0435\u0440\u043F\u0435\u043D\u0438\u0435",
+      feel_fomo: "FOMO",
+      feel_revenge: "\u041C\u0435\u0441\u0442\u044C",
+      feel_unsure: "\u041D\u0435\u0443\u0432\u0435\u0440\u0435\u043D\u043D\u043E\u0441\u0442\u044C",
+      feel_overconfident: "\u0421\u0430\u043C\u043E\u0443\u0432\u0435\u0440\u0435\u043D\u043D\u043E\u0441\u0442\u044C",
+      rbEarly: "\u0412\u043E\u0448\u0451\u043B \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0440\u0430\u043D\u043E",
+      rbChase: "\u041F\u043E\u0433\u043E\u043D\u044F",
+      rbMovedSl: "\u0421\u0434\u0432\u0438\u043D\u0443\u043B SL",
+      rbHighLev: "\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u0432\u044B\u0441\u043E\u043A\u043E\u0435 \u043F\u043B\u0435\u0447\u043E",
+      rbBigRisk: "\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u0431\u043E\u043B\u044C\u0448\u043E\u0439 \u0440\u0438\u0441\u043A",
+      rbRevenge: "\u0421\u0434\u0435\u043B\u043A\u0430 \u043C\u0435\u0441\u0442\u0438",
+      rbIgnorePlan: "\u0418\u0433\u043D\u043E\u0440\u0438\u0440\u043E\u0432\u0430\u043B \u043F\u043B\u0430\u043D",
+      rbOvertrade: "\u0421\u043B\u0438\u0448\u043A\u043E\u043C \u043C\u043D\u043E\u0433\u043E \u0441\u0434\u0435\u043B\u043E\u043A",
+      setupSweep: "Sweep \u2192 CHoCH \u2192 Retest",
+      setupBos: "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0435\u043D\u0438\u0435 BOS",
+      setupFvg: "FVG retest",
+      setupBreakout: "\u041F\u0440\u043E\u0431\u043E\u0439",
+      setupOther: "\u0414\u0440\u0443\u0433\u043E\u0435",
+      g1h: "\u0418\u0441\u043A\u0430\u0436\u0435\u043D\u0438\u0435 \u0438\u0441\u0445\u043E\u0434\u0430",
+      g1p: "\u041F\u0440\u0438\u0431\u044B\u043B\u044C\u043D\u0430\u044F \u0441\u0434\u0435\u043B\u043A\u0430 \u043C\u043E\u0436\u0435\u0442 \u0431\u044B\u0442\u044C \u043F\u043B\u043E\u0445\u0438\u043C \u0440\u0435\u0448\u0435\u043D\u0438\u0435\u043C, \u0443\u0431\u044B\u0442\u043E\u0447\u043D\u0430\u044F \u2014 \u043F\u043E \u043F\u043B\u0430\u043D\u0443. \u041E\u0446\u0435\u043D\u0438\u0432\u0430\u0439\u0442\u0435 \u043F\u0440\u043E\u0446\u0435\u0441\u0441 (\u0447\u0435\u043A-\u043B\u0438\u0441\u0442, \u0440\u0438\u0441\u043A, \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u044F), \u0430 \u043D\u0435 \u0442\u043E\u043B\u044C\u043A\u043E P&L.",
+      g2h: "\u041C\u0435\u0441\u0442\u044C \u0440\u044B\u043D\u043A\u0443",
+      g2p: "\u041F\u043E\u0441\u043B\u0435 \u0443\u0431\u044B\u0442\u043A\u0430 \u0447\u0430\u0441\u0442\u043E \u0440\u0430\u0441\u0442\u0443\u0442 \u0440\u0430\u0437\u043C\u0435\u0440 \u0438 \u043D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u044F. \u0420\u0435\u0448\u0438\u0442\u0435 \u0437\u0430\u0440\u0430\u043D\u0435\u0435: \u043F\u043E\u0441\u043B\u0435 \u0434\u0432\u0443\u0445 \u0443\u0431\u044B\u0442\u043A\u043E\u0432 \u2014 \u0441\u0442\u043E\u043F \u043D\u0430 \u0434\u0435\u043D\u044C. \u0417\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043B\u0438\u043C\u0438\u0442 \u0434\u043E \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u044F \u0433\u0440\u0430\u0444\u0438\u043A\u0430.",
+      g3h: "FOMO",
+      g3p: "\u0414\u043E\u0433\u043E\u043D\u044F\u0442\u044C \u0443\u0436\u0435 \u043E\u0442\u044B\u0433\u0440\u0430\u0432\u0448\u0435\u0435 \u0434\u0432\u0438\u0436\u0435\u043D\u0438\u0435 \u043E\u0431\u044B\u0447\u043D\u043E \u043F\u043E\u0437\u0434\u043D\u043E. \u041F\u043B\u0430\u043D\u043E\u0432\u044B\u0439 \u0432\u0445\u043E\u0434 \u0443\u0448\u0451\u043B \u2014 \u043F\u0440\u043E\u043F\u0443\u0441\u0442\u0438\u0442\u0435 \u0441\u0434\u0435\u043B\u043A\u0443. \u0423\u043F\u0443\u0449\u0435\u043D\u043D\u044B\u0439 \u043F\u0440\u043E\u0444\u0438\u0442 \u043D\u0435 \u0441\u0442\u043E\u0438\u0442 \u0434\u0435\u043D\u0435\u0433; \u0432\u044B\u043D\u0443\u0436\u0434\u0435\u043D\u043D\u044B\u0439 \u0432\u0445\u043E\u0434 \u0441\u0442\u043E\u0438\u0442.",
+      g4h: "\u041F\u0440\u0430\u0432\u0438\u043B\u0430 \u0434\u043E \u0441\u0434\u0435\u043B\u043A\u0438",
+      g4p: "\u0417\u0430\u0444\u0438\u043A\u0441\u0438\u0440\u0443\u0439\u0442\u0435 \u0440\u0438\u0441\u043A %, \u043C\u0430\u043A\u0441. \u043F\u043B\u0435\u0447\u043E, \u043C\u0438\u043D. \u0440\u0438\u0441\u043A/\u043F\u0440\u0438\u0431\u044B\u043B\u044C \u0438 \u0447\u0435\u043A-\u043B\u0438\u0441\u0442 \u0432 \u0441\u043F\u043E\u043A\u043E\u0439\u0441\u0442\u0432\u0438\u0438. \u0412 \u0441\u0434\u0435\u043B\u043A\u0435 \u0442\u043E\u043B\u044C\u043A\u043E \u0438\u0441\u043F\u043E\u043B\u043D\u044F\u0439\u0442\u0435 \u2014 \u043D\u0435 \u0442\u043E\u0440\u0433\u0443\u0439\u0442\u0435\u0441\u044C \u0441 \u0441\u043E\u0431\u043E\u0439.",
+      g5h: "\u0414\u043D\u0435\u0432\u043D\u043E\u0439 \u0441\u0442\u043E\u043F",
+      g5p: "\u0416\u0451\u0441\u0442\u043A\u0438\u0439 \u0441\u0442\u043E\u043F \u043F\u043E\u0441\u043B\u0435 \u0434\u0432\u0443\u0445 \u0443\u0431\u044B\u0442\u043A\u043E\u0432 (\u0438\u043B\u0438 \u22122R / \u22122% \u044D\u043A\u0432\u0438\u0442\u0438) \u0437\u0430\u0449\u0438\u0449\u0430\u0435\u0442 \u043D\u0435\u0434\u0435\u043B\u044E. \u0416\u0443\u0440\u043D\u0430\u043B \u043F\u043E\u043A\u0430\u0436\u0435\u0442, \u043A\u043E\u0433\u0434\u0430 \u0432\u044B \u0435\u0433\u043E \u0438\u0433\u043D\u043E\u0440\u0438\u0440\u043E\u0432\u0430\u043B\u0438.",
+      g6h: "\u041F\u043B\u0435\u0447\u043E vs \u0440\u0438\u0441\u043A",
+      g6p: "\u041F\u043B\u0435\u0447\u043E \u043C\u0435\u043D\u044F\u0435\u0442 \u043C\u0430\u0440\u0436\u0443 \u0438 \u0440\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u0434\u043E \u043B\u0438\u043A\u0432\u0438\u0434\u0430\u0446\u0438\u0438, \u043D\u0435 \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0439 \u0440\u0438\u0441\u043A \u0432 USDT \u2014 \u0435\u0441\u043B\u0438 \u043B\u0438\u043A\u0432\u0438\u0434\u0430\u0446\u0438\u044F \u043D\u0435 \u0440\u0430\u043D\u044C\u0448\u0435 \u0441\u0442\u043E\u043F\u0430. \u0414\u0435\u0440\u0436\u0438\u0442\u0435 \u043B\u0438\u043A\u0432\u0438\u0434\u0430\u0446\u0438\u044E \u0437\u0430 \u0441\u0442\u043E\u043F\u043E\u043C.",
+      gDisclaimer: "\u0422\u043E\u043B\u044C\u043A\u043E \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u0435. \u0411\u0435\u0437 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432, \u0438\u043D\u0432\u0435\u0441\u0442\u0438\u0446\u0438\u043E\u043D\u043D\u044B\u0445 \u0441\u043E\u0432\u0435\u0442\u043E\u0432 \u0438 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439 \u043A\u0443\u043F\u0438\u0442\u044C/\u043F\u0440\u043E\u0434\u0430\u0442\u044C.",
+      disclaimer: "\u0414\u0430\u043D\u043D\u044B\u0435 \u0436\u0443\u0440\u043D\u0430\u043B\u0430 \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u0432 \u044D\u0442\u043E\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435 (localStorage). \u0420\u0435\u0433\u0443\u043B\u044F\u0440\u043D\u043E \u044D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u0443\u0439\u0442\u0435 \u0431\u044D\u043A\u0430\u043F\u044B. Safari \u043C\u043E\u0436\u0435\u0442 \u0443\u0434\u0430\u043B\u0438\u0442\u044C \u0434\u0430\u043D\u043D\u044B\u0435 \u0447\u0435\u0440\u0435\u0437 7 \u0434\u043D\u0435\u0439 \u2014 \u0434\u043E\u0431\u0430\u0432\u044C\u0442\u0435 Lotwise \u043D\u0430 \u0433\u043B\u0430\u0432\u043D\u044B\u0439 \u044D\u043A\u0440\u0430\u043D.",
+      invalid: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u044B\u0435 \u0447\u0438\u0441\u043B\u0430.",
+      importBad: "\u042D\u0442\u043E\u0442 \u0444\u0430\u0439\u043B \u043D\u0435 \u044D\u043A\u0441\u043F\u043E\u0440\u0442 \u0436\u0443\u0440\u043D\u0430\u043B\u0430 Lotwise.",
+      bug: "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E\u0431 \u043E\u0448\u0438\u0431\u043A\u0435",
+      reportTranslation: "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E \u043F\u0440\u043E\u0431\u043B\u0435\u043C\u0435 \u0441 \u043F\u0435\u0440\u0435\u0432\u043E\u0434\u043E\u043C",
+      free: "\u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E \u0438 \u0441 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u043C \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u043C \u043A\u043E\u0434\u043E\u043C",
+      changes: "\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F",
+      langSuggest: "\u041F\u0440\u0435\u0434\u043F\u043E\u0447\u0438\u0442\u0430\u0435\u0442\u0435 %s?",
+      langKeep: "\u041E\u0441\u0442\u0430\u0442\u044C\u0441\u044F \u043D\u0430 \u044D\u0442\u043E\u043C \u044F\u0437\u044B\u043A\u0435",
+      langSwitch: "\u041F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u044C",
+      safetyNoSignals: "\u0411\u0435\u0437 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432 \u0438 \u0438\u043D\u0432\u0435\u0441\u0442\u0438\u0446\u0438\u043E\u043D\u043D\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439",
+      safetyVirtual: "\u0432\u0438\u0440\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u0434\u0435\u043D\u044C\u0433\u0438",
+      safetyNoOrders: "\u0431\u0435\u0437 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0445 \u043E\u0440\u0434\u0435\u0440\u043E\u0432",
+      install: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435",
+      later: "\u041F\u043E\u0437\u0436\u0435",
+      banner: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0435 Lotwise \u043A\u0430\u043A \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0434\u043B\u044F \u0431\u044B\u0441\u0442\u0440\u043E\u0433\u043E \u0434\u043E\u0441\u0442\u0443\u043F\u0430.",
+      update: "\u0414\u043E\u0441\u0442\u0443\u043F\u043D\u043E \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u2013 \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C",
+      iosTitle: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0430 \u043D\u0430 iPhone",
+      iosBody: "\u041D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u041F\u043E\u0434\u0435\u043B\u0438\u0442\u044C\u0441\u044F\xBB, \u0437\u0430\u0442\u0435\u043C \xAB\u041D\u0430 \u044D\u043A\u0440\u0430\u043D \u201E\u0414\u043E\u043C\u043E\u0439\u201C\xBB.",
+      close: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C",
+      ask: "\u0412\u043E\u043F\u0440\u043E\u0441\u044B?",
+      askShort: "?",
+      helpTitle: "\u0421\u043F\u0440\u0430\u0432\u043A\u0430",
+      placeholder: "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u0435 \u043E \u0440\u0438\u0441\u043A\u0435, Replay, \u0436\u0443\u0440\u043D\u0430\u043B\u0435\u2026",
+      send: "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u044C",
+      empty: "\u0423 \u043C\u0435\u043D\u044F \u043D\u0435\u0442 \u043E\u0442\u0432\u0435\u0442\u0430 \u043D\u0430 \u044D\u0442\u043E. \u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043D\u0430\u043C \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \xAB\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B\xBB.",
+      refuse: "Lotwise \u043D\u0435 \u0434\u0430\u0451\u0442 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439 \u0438 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432. \u041C\u043E\u0433\u0443 \u043E\u0431\u044A\u044F\u0441\u043D\u0438\u0442\u044C, \u043A\u0430\u043A \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0440\u0438\u0441\u043A."
+    },
+    pt: {
+      navNews: "Not\xEDcias",
+      navPro: "Dados Pro",
+      langAria: "Idioma",
+      navCalc: "Calculadora",
+      navTrade: "Pr\xE1tica",
+      navJournal: "Di\xE1rio",
+      navLearn: "Aprender",
+      navMarkets: "Mercados hoje",
+      navContact: "Contato",
+      navTeacher: "Para professores",
+      navPrivacy: "Privacidade",
+      exOther: "Outro",
+      title: "Di\xE1rio de trades reais e psicologia",
+      lead: "Registre seus trades reais s\xF3 neste dispositivo. Checklists, custo de quebrar regras e estat\xEDsticas \u2014 sem login e sem servidor.",
+      tabNew: "Novo trade",
+      tabList: "Trades",
+      tabStats: "Estat\xEDsticas",
+      tabGuide: "Guia de psicologia",
+      tabPro: "Pro: importar e analisar",
+      openedAt: "Data / hora",
+      exchange: "Exchange",
+      market: "Mercado",
+      setup: "Setup",
+      entry: "Entrada",
+      stop: "Stop-Loss",
+      tp: "Take-Profit",
+      exit: "Sa\xEDda",
+      qty: "Quantidade",
+      lev: "Alavancagem",
+      feeIn: "Taxa de entrada (%)",
+      feeOut: "Taxa de sa\xEDda (%)",
+      equity: "Tamanho da conta (USDT)",
+      screenshot: "URL do print",
+      psychTitle: "Psicologia",
+      chkLead: "Antes do trade",
+      feeling: "Sensa\xE7\xE3o antes",
+      rbLead: "Quebra de regras",
+      note: "O que aprendi?",
+      save: "Salvar trade",
+      reset: "Limpar formul\xE1rio",
+      saved: "Trade salvo \u2713",
+      setupCustom: "+ Setup personalizado\u2026",
+      setupCustomPrompt: "Nome do seu setup",
+      setupCustomEmpty: "Digite um nome.",
+      customSetupsTitle: "Setups personalizados",
+      customSetupsLead: "Exclua setups personalizados que nenhum trade usa.",
+      setupInUse: "Este setup est\xE1 em uso \u2014 n\xE3o pode excluir.",
+      setupDeleted: "Setup exclu\xEDdo.",
+      equityNeed2: "A curva aparece a partir de 2 trades",
+      autoTitle: "Calculado",
+      fillHint: "Preencha entrada, stop e quantidade para ver risco e R.",
+      riskUsdt: "Risco (USDT)",
+      riskPct: "Risco (%)",
+      plannedRR: "Risco/recompensa planejado (bruto)",
+      plannedNetRR: "Risco/recompensa planejado (l\xEDquido)",
+      resultUsdt: "Resultado (USDT)",
+      resultR: "Resultado (R)",
+      liq: "Liquida\xE7\xE3o (est.)",
+      liqWarn: "Aviso: liquida\xE7\xE3o estimada antes do Stop-Loss.",
+      exportJson: "Exportar JSON",
+      exportCsv: "Exportar CSV",
+      importJson: "Importar JSON",
+      wipe: "Apagar tudo",
+      confirmWipe: "Apagar TODOS os trades do di\xE1rio neste dispositivo? N\xE3o d\xE1 para desfazer.",
+      emptyList: "Ainda n\xE3o h\xE1 trades. Salve o primeiro na aba Novo trade.",
+      noRuleBreaks: "Ainda n\xE3o h\xE1 quebras de regra registradas",
+      edit: "Editar",
+      del: "Excluir",
+      confirmDel: "Excluir este trade?",
+      equityTitle: "Curva de equity",
+      breakTitle: "Custo de quebrar regras",
+      breakLead: "Trades com quebra de regra vs. sem essa quebra.",
+      breakLine: "Sem trades com \xAB{name}\xBB, seu resultado seria {without} USDT em vez de {actual} USDT.",
+      withBreak: "Com quebra",
+      withoutBreak: "Sem quebra",
+      avgR: "R m\xE9d.",
+      total: "Total",
+      chkStatsTitle: "Fidelidade ao checklist",
+      fullChk: "Checklist completo",
+      partialChk: "Checklist incompleto",
+      breakdownTitle: "Detalhamento",
+      bySetup: "Por setup",
+      byMarket: "Por mercado",
+      bySide: "Por lado",
+      byWeekday: "Por dia da semana",
+      byHour: "Por hora",
+      byFeeling: "Por sensa\xE7\xE3o",
+      trades: "Trades",
+      winRate: "Taxa de acerto",
+      expectancy: "Expectativa",
+      pf: "Fator de lucro",
+      maxDd: "Drawdown m\xE1x.",
+      backupBanner: "Seu \xFAltimo backup tem mais de 7 dias (ou est\xE1 ausente). Exporte JSON agora. O Safari pode apagar dados do site ap\xF3s 7 dias \u2014 adicione o Lotwise \xE0 Tela de In\xEDcio.",
+      backupOk: "Backup registrado.",
+      chkTrend: "Tend\xEAncia / estrutura conferidas",
+      chkConfirm: "Esperei confirma\xE7\xE3o",
+      chkRr: "Risco/recompensa \u2265 minha regra",
+      chkSlLiq: "SL atr\xE1s da liquidez",
+      chkLiqBehind: "Liquida\xE7\xE3o atr\xE1s do SL",
+      chkNews: "Not\xEDcias conferidas",
+      chkBtc: "BTC conferido",
+      feel_calm: "Calmo",
+      feel_impatient: "Impaciente",
+      feel_fomo: "FOMO",
+      feel_revenge: "Vingan\xE7a",
+      feel_unsure: "Inseguro",
+      feel_overconfident: "Excesso de confian\xE7a",
+      rbEarly: "Entrei cedo demais",
+      rbChase: "Perseguindo",
+      rbMovedSl: "Movi o SL",
+      rbHighLev: "Alavancagem alta demais",
+      rbBigRisk: "Risco grande demais",
+      rbRevenge: "Trade de vingan\xE7a",
+      rbIgnorePlan: "Ignorei o plano",
+      rbOvertrade: "Trades demais",
+      setupSweep: "Sweep \u2192 CHoCH \u2192 Retest",
+      setupBos: "Continua\xE7\xE3o BOS",
+      setupFvg: "FVG retest",
+      setupBreakout: "Rompimento",
+      setupOther: "Outro",
+      g1h: "Vi\xE9s do resultado",
+      g1p: "Um trade vencedor pode ser m\xE1 decis\xE3o; um perdedor pode seguir o plano. Julgue o processo (checklist, risco, esperar confirma\xE7\xE3o), n\xE3o s\xF3 o P&L.",
+      g2h: "Trade de vingan\xE7a",
+      g2p: "Ap\xF3s perda, tamanho e regras costumam crescer. Comprometa-se antes: ap\xF3s duas perdas, pare no dia. Escreva o limite antes de abrir o gr\xE1fico.",
+      g3h: "FOMO",
+      g3p: "Perseguir movimento que j\xE1 correu costuma ser tarde. Se a entrada planejada sumiu, pule o trade. Perder um ganho n\xE3o custa; for\xE7ar entrada custa.",
+      g4h: "Regras antes do trade",
+      g4p: "Defina % de risco, alavancagem m\xE1x., R:R m\xEDnimo e checklist com calma. No trade s\xF3 execute \u2014 n\xE3o negocie consigo.",
+      g5h: "Stop di\xE1rio",
+      g5p: "Parar seco ap\xF3s duas perdas (ou \u22122R / \u22122% de equity) protege a semana. O di\xE1rio mostra quando voc\xEA ignorou esse stop.",
+      g6h: "Alavancagem vs risco",
+      g6p: "Alavancagem muda margem e dist\xE2ncia \xE0 liquida\xE7\xE3o, n\xE3o o risco em USDT que voc\xEA escolheu \u2014 a menos que liquide antes do stop. Mantenha a liquida\xE7\xE3o atr\xE1s do stop.",
+      gDisclaimer: "S\xF3 para aprendizado. Sem sinais, sem assessoria de investimento, sem recomenda\xE7\xF5es de compra/venda.",
+      disclaimer: "Os dados do di\xE1rio ficam neste navegador (localStorage). Exporte backups com frequ\xEAncia. O Safari pode apagar dados ap\xF3s 7 dias \u2014 adicione o Lotwise \xE0 Tela de In\xEDcio.",
+      invalid: "Digite n\xFAmeros v\xE1lidos.",
+      importBad: "Este arquivo n\xE3o \xE9 uma exporta\xE7\xE3o do di\xE1rio Lotwise.",
+      bug: "Reportar um bug",
+      reportTranslation: "Reportar problema de tradu\xE7\xE3o",
+      free: "gr\xE1tis e c\xF3digo aberto",
+      changes: "Altera\xE7\xF5es",
+      langSuggest: "Prefere %s?",
+      langKeep: "Permanecer neste idioma",
+      langSwitch: "Trocar",
+      safetyNoSignals: "Sem sinais nem recomenda\xE7\xE3o de investimento",
+      safetyVirtual: "dinheiro virtual",
+      safetyNoOrders: "sem ordens reais",
+      install: "Instalar app",
+      later: "Depois",
+      banner: "Instale o Lotwise como app para acesso r\xE1pido.",
+      update: "Atualiza\xE7\xE3o dispon\xEDvel \u2013 recarregar",
+      iosTitle: "Instalar no iPhone",
+      iosBody: "Toque em Compartilhar e depois em \xABAdicionar \xE0 Tela de In\xEDcio\xBB.",
+      close: "Fechar",
+      ask: "D\xFAvidas?",
+      askShort: "?",
+      helpTitle: "Ajuda",
+      placeholder: "Pergunte sobre risco, Replay, di\xE1rio\u2026",
+      send: "Perguntar",
+      empty: "N\xE3o tenho resposta para isso. Escreva na p\xE1gina de Contato.",
+      refuse: "O Lotwise n\xE3o d\xE1 recomenda\xE7\xF5es nem sinais de trading. Posso explicar como calcular seu risco."
+    }
+  };
+  let lang = "en", side = "LONG", editingId = null, store = Journal.load();
+  const G = LotwiseGuideCore, LS = (function() {
+    try {
+      return window.localStorage;
+    } catch (e) {
+      return null;
+    }
+  })();
+  let sampleMode = false, srcFilter = "all", formSource = "real", reviewWeek = null;
+  if (LS && !store.trades.length && G.sampleJournalStore(LS)) {
+    store = G.sampleJournalStore(LS);
+    sampleMode = true;
+  }
+  (function initLang() {
+    let pageLang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+    if (pageLang.indexOf("pt") === 0) pageLang = "pt";
+    else pageLang = pageLang.slice(0, 2);
+    if (T[pageLang]) lang = pageLang;
+    else {
+      try {
+        lang = localStorage.getItem("tc_lang") || (navigator.language || "en").slice(0, 2);
+      } catch (e) {
+      }
+      if (!T[lang]) lang = "en";
+    }
+    try {
+      localStorage.setItem("tc_lang", lang);
+    } catch (e) {
+    }
+  })();
+  const $ = (s) => document.querySelector(s);
+  document.addEventListener("submit", (e) => {
+    if (e.target && /^(form)$/.test(e.target.id)) e.preventDefault();
+  });
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const t = (k) => T[lang][k] !== void 0 ? T[lang][k] : T.en[k] !== void 0 ? T.en[k] : k;
+  const FX = typeof LotwiseCurrency !== "undefined" ? LotwiseCurrency : null;
+  let saveMsgTimer = null, setupPrev = "sweep_choch";
+  const SETUP_NEW = "__custom_new__";
+  window.lwgJournalReload = function() {
+    store = Journal.load();
+    sampleMode = false;
+    if (LS && !store.trades.length && G.sampleJournalStore(LS)) {
+      store = G.sampleJournalStore(LS);
+      sampleMode = true;
+    }
+    reviewWeek = null;
+    applyLang2();
+  };
+  const JD = typeof JournalDash !== "undefined" ? JournalDash : null;
+  document.querySelectorAll("[data-side]").forEach((b) => b.addEventListener("click", () => {
+    side = b.dataset.side;
+    document.querySelectorAll("[data-side]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    renderMetrics2();
+  }));
+  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    ["new", "list", "stats", "review", "guide", "pro"].forEach((id) => {
+      $("#panel_" + id).hidden = b.dataset.tab !== id;
+    });
+    if (b.dataset.tab === "stats" && LS) G.tick(LS, "stats");
+    if (b.dataset.tab === "review") renderReview2();
+    if (b.dataset.tab === "pro" && typeof LotwiseProJournalUI !== "undefined" && LotwiseProJournalUI) LotwiseProJournalUI.show();
+    if (b.dataset.tab === "stats") renderStats2();
+    if (b.dataset.tab === "list") renderList2();
+  }));
+  ["#entry", "#stop", "#tp", "#exit", "#qty", "#lev", "#feeIn", "#feeOut", "#equity"].forEach((id) => {
+    $(id).addEventListener("input", () => {
+      const msg = $("#formMsg");
+      if (msg && msg.className === "err") {
+        msg.hidden = true;
+        msg.textContent = "";
+      }
+      renderMetrics2();
+    });
+  });
+  $("#setup").addEventListener("change", onSetupChange2);
+  $("#exchange").addEventListener("change", () => {
+    const other = $("#exchange").value === "__other__";
+    $("#exchangeOther").hidden = !other;
+    if (!other) $("#exchangeOther").value = "";
+  });
+  $("#saveBtn").onclick = saveTrade2;
+  $("#resetBtn").onclick = () => resetForm2(true);
+  $("#exportJson").onclick = () => {
+    let learn = null;
+    try {
+      const raw = localStorage.getItem("lw_learn_progress");
+      if (raw) learn = JSON.parse(raw);
+    } catch (e) {
+    }
+    const payload = { lotwise: "journal", version: Journal.VERSION, exported: (/* @__PURE__ */ new Date()).toISOString(), data: store };
+    if (learn) payload.learn = learn;
+    download2("lotwise-journal.json", JSON.stringify(payload, null, 2), "application/json");
+  };
+  $("#exportCsv").onclick = () => download2("lotwise-journal.csv", Journal.toCSV(store.trades), "text/csv");
+  $("#importBtn").onclick = () => $("#importFile").click();
+  $("#importFile").onchange = () => {
+    const f = $("#importFile").files[0];
+    if (!f) return;
+    if (f.size > 10 * 1024 * 1024) {
+      alert(t("importBad"));
+      $("#importFile").value = "";
+      return;
+    }
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const j = JSON.parse(r.result);
+        if (sampleMode) leaveSample2();
+        if (typeof LotwiseMigrate !== "undefined" && LotwiseMigrate.isMigrateBundle(j)) {
+          const jp = LotwiseMigrate.journalPayload(j);
+          LotwiseMigrate.applyImport(j, localStorage);
+          if (jp && jp.data) {
+            store = Journal.sanitizeStore(jp.data);
+            Journal.markBackup(store);
+            persist2();
+          }
+          applyLang2();
+          return;
+        }
+        const payload = typeof LotwiseMigrate !== "undefined" ? LotwiseMigrate.journalPayload(j) : j.lotwise === "journal" && j.data && Array.isArray(j.data.trades) ? j : null;
+        if (!payload || !payload.data || !Array.isArray(payload.data.trades)) throw new Error("bad");
+        store = Journal.sanitizeStore(payload.data);
+        if (j.learn && typeof j.learn === "object" && !Array.isArray(j.learn)) {
+          try {
+            localStorage.setItem("lw_learn_progress", JSON.stringify(j.learn));
+          } catch (e2) {
+          }
+        }
+        Journal.markBackup(store);
+        persist2();
+        applyLang2();
+      } catch (e) {
+        alert(t("importBad"));
+      }
+      $("#importFile").value = "";
+    };
+    r.readAsText(f);
+  };
+  $("#wipeBtn").onclick = () => {
+    if (!confirm(t("confirmWipe"))) return;
+    if (sampleMode) {
+      if (LS) G.removeSample(LS);
+      sampleMode = false;
+    }
+    store = Journal.emptyStore();
+    persist2();
+    applyLang2();
+  };
+  applyLang2();
+  restoreEquityField2();
+  applyDraft2();
+  if (FX) FX.onChange(() => {
+    renderMetrics2();
+    renderStats2();
+    const ta = $("#wrTake"), typed = ta ? ta.value : null, focused = ta && document.activeElement === ta;
+    if (focused) return;
+    renderReview2();
+    if (typed !== null && $("#wrTake")) $("#wrTake").value = typed;
+  });
+}
+</script>
+<script src="../../pro-i18n.js?v=da4dbdc2"></script>
+<script src="../../pro-math.js?v=faf8a017"></script>
+<script src="../../pro-data.js?v=bb8fa558"></script>
+<script src="../../pro-charts.js?v=fdb7dd41"></script>
+<script src="../../pro-journal.js?v=423ac579"></script>
+<script src="/staging/journal/pro-journal-ui.js?v=98993062"></script>
+<script>
+if (/^#(pro|stats|review|list|guide)$/.test(location.hash)) {
+  const pb = document.querySelector('.tabs [data-tab="' + location.hash.slice(1) + '"]');
+  if (pb) pb.click();
+}
+</script>
+
+<script src="../../lotwise-lang.js?v=8ebaeadd"></script>
+<script src="../../lotwise-pwa.js?v=04b5ac53"></script>
+<script src="../../lotwise-native.js?v=2638d06c"></script>
+
+<script src="../../lotwise-config.js?v=f416a5ed"></script>
+<script src="../../knowledge-terms.js?v=422a6c00"></script>
+<script src="../../lotwise-terms.js?v=d0491609"></script>
+<script src="../../help-data.js?v=486477a7"></script>
+<script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
+<script src="../../lotwise-help.js?v=b76e9cbc"></script>
+<script src="/staging/lotwise-guide.js?v=daac0679"></script>
+<script src="/staging/lotwise-stats.js?v=098f29af" data-gc=""></script>
+<script src="/staging/lotwise-nav.js?v=36efdbb6"></script>
+</body>
+</html>

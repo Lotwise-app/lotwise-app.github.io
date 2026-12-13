@@ -1,0 +1,6 @@
+# Lotwise – security contact (RFC 9116)
+Contact: https://github.com/Lotwise-app/lotwise-app.github.io/security/advisories/new
+Policy: https://github.com/Lotwise-app/lotwise-app.github.io/blob/main/SECURITY.md
+Preferred-Languages: en, de
+Canonical: https://lotwise-app.github.io/.well-known/security.txt
+Expires: 2027-12-01T00:00:00.000Z

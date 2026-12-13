@@ -1,4 +1,4 @@
-/* Lotwise v3.7.0 – exact-decimal helpers for the knowledge lessons (examples at build time + live widgets).
+/* Lotwise v3.8.0 – exact-decimal helpers for the knowledge lessons (examples at build time + live widgets).
    Built on engine.js (Dec / positionSize / riskReward); no floats in the calculations. */
 (function (root) {
   "use strict";

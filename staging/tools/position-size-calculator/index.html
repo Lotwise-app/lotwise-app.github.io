@@ -1,0 +1,98 @@
+<!-- Generated from src/ – do not edit, run npm run build -->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow">
+<script>
+if (location.pathname.indexOf("/src/") === 0) {
+  try {
+    window.stop();
+  } catch (e) {
+  }
+  location.replace("/");
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Position size calculator for crypto – free, no account | Lotwise</title>
+<meta name="description" content="Free crypto position size calculator: enter account, risk % and stop-loss, get the quantity, the risk in USDT and the CRV. Fees included, no sign-up.">
+<meta property="og:title" content="Position size calculator for crypto – free, no account | Lotwise">
+<meta property="og:description" content="Free crypto position size calculator: enter account, risk % and stop-loss, get the quantity, the risk in USDT and the CRV. Fees included, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lotwise-app.github.io/tools/position-size-calculator/">
+<meta property="og:image" content="https://lotwise-app.github.io/img/lotwise.png">
+<link rel="canonical" href="https://lotwise-app.github.io/tools/position-size-calculator/">
+<link rel="alternate" hreflang="en" href="https://lotwise-app.github.io/tools/position-size-calculator/">
+<link rel="alternate" hreflang="de" href="https://lotwise-app.github.io/de/tools/position-size-calculator/">
+<link rel="alternate" hreflang="tr" href="https://lotwise-app.github.io/tr/tools/position-size-calculator/">
+<link rel="alternate" hreflang="ar" href="https://lotwise-app.github.io/ar/tools/position-size-calculator/">
+<link rel="alternate" hreflang="es" href="https://lotwise-app.github.io/es/tools/position-size-calculator/">
+<link rel="alternate" hreflang="ru" href="https://lotwise-app.github.io/ru/tools/position-size-calculator/">
+<link rel="alternate" hreflang="pt-BR" href="https://lotwise-app.github.io/pt/tools/position-size-calculator/">
+<link rel="alternate" hreflang="x-default" href="https://lotwise-app.github.io/tools/position-size-calculator/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Lotwise – Position size calculator for crypto","url":"https://lotwise-app.github.io/calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free crypto position size calculator: enter account, risk % and stop-loss, get the quantity, the risk in USDT and the CRV. Fees included, no sign-up."},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is position sizing?","acceptedAnswer":{"@type":"Answer","text":"Choosing the quantity so that the loss at your stop-loss equals the amount you decided to risk – for example 1 % of the account."}},{"@type":"Question","name":"Does leverage change the risk?","acceptedAnswer":{"@type":"Answer","text":"No. Leverage only changes the margin you need. The loss at the stop depends on quantity and stop distance."}},{"@type":"Question","name":"Are fees included?","acceptedAnswer":{"@type":"Answer","text":"Yes, you can enter maker/taker fees and slippage; the calculator reduces the quantity so the planned risk still holds."}},{"@type":"Question","name":"Is my data stored on a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is calculated in your browser and stays on your device."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lotwise-app.github.io/"},{"@type":"ListItem","position":2,"name":"Position size calculator for crypto","item":"https://lotwise-app.github.io/tools/position-size-calculator/"}]}]}</script>
+<link rel="manifest" href="/staging/manifest.webmanifest">
+<meta name="theme-color" content="#101412">
+<link rel="icon" type="image/svg+xml" href="/staging/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/staging/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/staging/img/icon-192.png">
+<link rel="apple-touch-icon" href="/staging/img/apple-touch-icon.png">
+<link rel="stylesheet" href="/staging/lotwise-fonts.css?v=1181694d">
+<link rel="stylesheet" href="/staging/lotwise-rtl.css?v=b9464d18">
+<link rel="stylesheet" href="/staging/lotwise-chrome.css?v=2f11cffe">
+<link rel="stylesheet" href="/staging/lotwise-theme.css?v=fca6a0e9">
+<link rel="stylesheet" href="/staging/knowledge/knowledge.css?v=64787a1a">
+</head>
+<body class="lp-page">
+<div id="lwStagingBar" role="note" style="position:sticky;top:0;z-index:9999;background:#FCD34D;color:#111;font:600 13px/1.4 system-ui,sans-serif;padding:6px 12px;text-align:center">TESTSEITE v3.8.0 – nicht die Live-Seite · TEST PAGE – not the live site. <span style="font-weight:400">Daten auf diesem Gerät werden mit der Live-Seite geteilt · data on this device is shared with the live site.</span></div>
+<!-- Generated by scripts/gen-knowledge.mjs from scripts/knowledge-content/ – edit the content modules, not this file -->
+<header>
+  <div class="wrap lw-hwrap"><div class="lw-top"><a class="brand" href="../../" aria-label="Lotwise – Home"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Menu</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Main navigation"><a href="../../" data-nav="home">Home</a><a href="../../trade/" data-nav="trade">Trade</a><a href="../../learn/" data-nav="learn">Learn</a><a href="../../journal/" data-nav="journal">Journal</a><a href="../../markets/" data-nav="markets">Markets</a><a href="../../news/" data-nav="news">News</a><a href="../../teacher/" data-nav="teacher">For teachers</a><a href="../../kontakt/" data-nav="contact">Contact</a><div class="lw-more is-active"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">More<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../../knowledge/" data-nav="knowledge" aria-current="page">Knowledge</a><a href="../../calculator/" data-nav="calc">Calculator</a><a href="../../brokers/" data-nav="brokers">Brokers &amp; exchanges</a><a href="../../pro/" data-nav="pro">Pro data</a><a href="../../about/" data-nav="about">About Lotwise</a><a href="../../faq/" data-nav="faq">FAQ</a><a href="../../storage/" data-nav="storage">Your data</a><a href="../../legal/" data-nav="legal">Legal &amp; disclaimer</a><a href="../../datenschutz/" data-nav="privacy">Privacy</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Language &amp; currency</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Language</span><select id="langSelect" class="lang-select" aria-label="Language" data-i18n-aria="langAria" data-en-path="/staging/tools/position-size-calculator/"><option value="en" lang="en" hreflang="en" selected>English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+</header>
+<main class="wrap kn-main">
+<article class="lp" data-landing="position-size-calculator">
+<p class="lp-kw">Free · no account · runs in your browser · 7 languages</p>
+<h1>Position size calculator for crypto</h1>
+<p class="lp-lead">How much BTC, ETH or SOL may you buy so that a stop-loss costs you only 1 % of your account? The calculator answers that before you trade – with fees and slippage included.</p>
+<p><a class="btn primary lp-cta" href="../../calculator/" data-lp-tool>Open the tool – free →</a></p>
+<section class="card lp-card" aria-labelledby="lpHow"><h2 id="lpHow">How it works</h2>
+<ol class="lp-steps"><li>Enter your account size and the risk per trade (for example 1 %).</li><li>Enter entry price and stop-loss. Long or short is detected from the prices.</li><li>Read the quantity, the position value, the margin with leverage and the CRV if you add a target.</li></ol></section>
+<section class="card lp-card lp-ex" aria-labelledby="lpEx"><h2 id="lpEx">Example calculation</h2>
+<h3>Account 1,000 USDT, 1 % risk, BTC long</h3>
+<p class="num" data-lp-example>Risk = 10 USDT. Entry 60,000, stop 59,400 → distance 600 USDT per BTC. Quantity = 10 ÷ 600 = 0.016667 BTC (position value about 1,000 USDT). If the stop is hit you lose about 10 USDT before fees.</p></section>
+<section class="card lp-card" aria-labelledby="lpFaq"><h2 id="lpFaq">Frequently asked questions</h2>
+<details class="lp-faq"><summary>What is position sizing?</summary><p>Choosing the quantity so that the loss at your stop-loss equals the amount you decided to risk – for example 1 % of the account.</p></details>
+<details class="lp-faq"><summary>Does leverage change the risk?</summary><p>No. Leverage only changes the margin you need. The loss at the stop depends on quantity and stop distance.</p></details>
+<details class="lp-faq"><summary>Are fees included?</summary><p>Yes, you can enter maker/taker fees and slippage; the calculator reduces the quantity so the planned risk still holds.</p></details>
+<details class="lp-faq"><summary>Is my data stored on a server?</summary><p>No. Everything is calculated in your browser and stays on your device.</p></details></section>
+<p><a class="btn primary lp-cta" href="../../calculator/">Open the tool – free →</a></p>
+<nav class="lp-more" aria-labelledby="lpMore"><h2 id="lpMore">More free tools</h2><ul>
+<li><a href="../paper-trading/">Free paper trading with live charts</a></li><li><a href="../trading-journal/">Free trading journal</a></li><li><a href="../replay-trading/">Free replay trading on past charts</a></li></ul></nav>
+<p class="lp-disc">Lotwise is a learning tool. No signals, no buy or sell recommendations, no profit promises. Trading with real money can lose more than you plan.</p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Lotwise v3.8.0 · <a href="../../calculator/">Calculator</a> · <a href="../../trade/">Practice</a> · <a href="../../journal/">Journal</a> · <a href="../../learn/">Learn</a> · <a href="../../markets/">Markets</a> · <a href="../../news/">News</a> · <a href="../../pro/">Pro data</a> · <a href="../../knowledge/" data-foot="knowledge">Knowledge</a> · <a href="../../brokers/" data-foot="brokers">Brokers &amp; exchanges</a> · <a href="../../about/" data-foot="about">About Lotwise</a> · <a href="../../faq/" data-foot="faq">FAQ</a> · <a href="../../storage/" data-foot="storage">Your data</a> · <a href="../../legal/" data-foot="legal">Legal &amp; disclaimer</a> · <a href="../../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../../teacher/">For teachers</a> · <a href="../../kontakt/">Contact</a> · <a href="../../datenschutz/">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" rel="noopener noreferrer">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" rel="noopener noreferrer">Report a translation issue</a></div>
+  </div>
+</footer>
+
+<script src="/staging/lotwise-lang.js?v=8ebaeadd"></script>
+<script src="/staging/lotwise-currency.js?v=35dbffb2"></script>
+<script src="/staging/migrate.js?v=76c3bda3"></script>
+<script src="/staging/lotwise-pwa.js?v=04b5ac53"></script>
+<script src="/staging/lotwise-native.js?v=2638d06c"></script>
+<script src="/staging/lotwise-config.js?v=f416a5ed"></script>
+<script src="/staging/help-data.js?v=486477a7"></script>
+<script src="/staging/lotwise-chat.js?v=a4fbc3a9"></script>
+<script src="/staging/lotwise-help.js?v=b76e9cbc"></script>
+<script src="/staging/lotwise-guide-i18n.js?v=b5c23528"></script>
+<script src="/staging/lotwise-guide-core.js?v=d5e81e94"></script>
+<script src="/staging/search-data.js?v=4edd37d0"></script>
+<script src="/staging/lotwise-guide.js?v=daac0679"></script>
+<script src="/staging/lotwise-stats.js?v=098f29af" data-gc=""></script>
+<script src="/staging/lotwise-nav.js?v=36efdbb6"></script>
+</body>
+</html>

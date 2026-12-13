@@ -1,0 +1,1501 @@
+<!-- Generated from src/ – do not edit, run npm run build -->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-cZn6sXAH01/0p1uGAHeLnwqoDtUk1w0HvoDX1QCH46c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow">
+<script>
+if (location.pathname.indexOf("/src/") === 0) {
+  try {
+    window.stop();
+  } catch (e) {
+  }
+  location.replace("/");
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotwise – For teachers</title>
+<meta name="description" content="Teacher mode for trading schools: create a Replay practice task as a link, students send back a result file. No server, nothing is uploaded.">
+<link rel="canonical" href="https://lotwise-app.github.io/teacher/">
+<link rel="alternate" hreflang="en" href="https://lotwise-app.github.io/teacher/">
+<link rel="alternate" hreflang="de" href="https://lotwise-app.github.io/de/teacher/">
+<link rel="alternate" hreflang="tr" href="https://lotwise-app.github.io/tr/teacher/">
+<link rel="alternate" hreflang="ar" href="https://lotwise-app.github.io/ar/teacher/">
+<link rel="alternate" hreflang="es" href="https://lotwise-app.github.io/es/teacher/">
+<link rel="alternate" hreflang="ru" href="https://lotwise-app.github.io/ru/teacher/">
+<link rel="alternate" hreflang="pt-BR" href="https://lotwise-app.github.io/pt/teacher/">
+<link rel="alternate" hreflang="x-default" href="https://lotwise-app.github.io/teacher/">
+<style>
+:root{--bg:#101412;--panel:#151B18;--panel2:#1B2420;--line:#2A3630;--ink:#E4E8E5;--muted:#A1AAA3;--accent:#35C982;--good:#35C982;--bad:#F43F5E;--warn:#F59E0B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line);padding:22px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;font-size:14px}
+main{padding:32px 0 48px}
+h1{font-size:clamp(28px,4vw,40px);margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:20px;margin:0 0 6px}
+h3{font-size:16px;margin:18px 0 8px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;min-width:0}
+.note{background:rgba(53,201,130,.10);border:1px solid rgba(53,201,130,.35);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:14px;margin:0 0 14px}
+.muted{color:var(--muted)}
+.draw-attach{display:flex;flex-direction:column;gap:4px}.draw-attach input[type=file]{min-height:44px}
+.tpl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px}
+.full{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;min-width:0}
+label.f small{font-weight:400;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;min-height:44px}
+.check input{width:20px;height:20px;min-height:0}
+.colors{display:flex;gap:8px;flex-wrap:wrap;border:0;padding:0;margin:0}
+.colors legend{font-size:14px;font-weight:600;margin-bottom:4px;padding:0}
+.sw{position:relative;display:inline-flex}
+.sw input{position:absolute;opacity:0;width:44px;height:44px;margin:0;cursor:pointer}
+.sw span{width:44px;height:44px;border-radius:10px;border:3px solid transparent;display:block}
+.sw input:checked+span{border-color:#fff}
+.sw input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--accent);color:#101412;font:600 15px/1.2 Inter,system-ui,sans-serif;border:0;cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.err{color:#FCA5A5;font-weight:600;min-height:1.4em;margin:8px 0 0}
+.out{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;margin-top:16px}
+.out textarea{min-height:110px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;direction:ltr}
+.qr{background:#fff;border-radius:10px;padding:8px;width:220px;max-width:100%}
+.qr svg{display:block;width:100%;height:auto}
+.count{font-weight:400;color:var(--muted);font-size:12px}
+.warns{list-style:none;padding:0;margin:10px 0 0}
+.warns li{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:14px}
+.warns li.bad{background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.45)}
+.tablewrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
+th button{all:unset;cursor:pointer;font-weight:700;display:inline-flex;gap:4px;align-items:center;min-height:32px}
+th button:focus-visible{outline:2px solid var(--accent)}
+tbody tr.pick{cursor:pointer}
+tbody tr.pick:hover,tbody tr.pick[aria-selected=true]{background:var(--panel2)}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:10px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:12px;color:var(--muted)}
+.chart{width:100%;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#101412;margin-top:10px}
+.chart svg{display:block;width:100%;height:auto}
+.chart{touch-action:pan-y}
+.chart-frame.lw-fs{padding:8px;background:#101412}
+.chart-frame.lw-fs .chart{border:0}
+#dChartFs{margin-top:10px}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;background:rgba(244,63,94,.18);color:#FDA4AF;margin:2px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--ink)}
+[hidden]{display:none!important}
+@media (max-width:620px){.out{grid-template-columns:1fr}.qr{width:200px}}
+@media print{
+  header,footer,#create,.tabs,.lead,.noprint,.lw-help-btn,.lw-pwa,#lwHelpBtn{display:none!important}
+  body{background:#fff;color:#000}.card{border:0;background:#fff;padding:0}
+  .tablewrap{border:0;overflow:visible}th,td{border-bottom:1px solid #999;color:#000}
+  .stat{background:#fff;border:1px solid #999}.stat span,.muted{color:#333}.pos,.neg{color:#000}
+  .chart{background:#fff}
+}
+.free-list{margin:6px 0 12px;padding-inline-start:22px;line-height:1.55}.free-list li{margin:6px 0}.free-actions{display:flex;flex-wrap:wrap;gap:10px}.free-actions .btn{min-height:44px;display:inline-flex;align-items:center}
+</style>
+
+<link rel="manifest" href="/staging/manifest.webmanifest">
+<meta name="theme-color" content="#101412">
+<link rel="icon" type="image/svg+xml" href="/staging/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/staging/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/staging/img/icon-192.png">
+<link rel="apple-touch-icon" href="/staging/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../lotwise-fonts.css?v=1181694d">
+<link rel="stylesheet" href="../lotwise-rtl.css?v=b9464d18">
+<link rel="stylesheet" href="../lotwise-chrome.css?v=2f11cffe">
+<link rel="stylesheet" href="../lotwise-theme.css?v=fca6a0e9">
+<style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
+</head>
+<body>
+<div id="lwStagingBar" role="note" style="position:sticky;top:0;z-index:9999;background:#FCD34D;color:#111;font:600 13px/1.4 system-ui,sans-serif;padding:6px 12px;text-align:center">TESTSEITE v3.8.0 – nicht die Live-Seite · TEST PAGE – not the live site. <span style="font-weight:400">Daten auf diesem Gerät werden mit der Live-Seite geteilt · data on this device is shared with the live site.</span></div>
+<header>
+  <div class="wrap lw-hwrap"><div class="lw-top"><a class="brand" href="../" aria-label="Lotwise – Home"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Menu</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Main navigation"><a href="../" data-nav="home">Home</a><a href="../trade/" data-nav="trade">Trade</a><a href="../learn/" data-nav="learn">Learn</a><a href="../journal/" data-nav="journal">Journal</a><a href="../markets/" data-nav="markets">Markets</a><a href="../news/" data-nav="news">News</a><a href="../teacher/" data-nav="teacher" aria-current="page">For teachers</a><a href="../kontakt/" data-nav="contact">Contact</a><div class="lw-more"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">More<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../knowledge/" data-nav="knowledge">Knowledge</a><a href="../calculator/" data-nav="calc">Calculator</a><a href="../brokers/" data-nav="brokers">Brokers &amp; exchanges</a><a href="../pro/" data-nav="pro">Pro data</a><a href="../about/" data-nav="about">About Lotwise</a><a href="../faq/" data-nav="faq">FAQ</a><a href="../storage/" data-nav="storage">Your data</a><a href="../legal/" data-nav="legal">Legal &amp; disclaimer</a><a href="../datenschutz/" data-nav="privacy">Privacy</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Language &amp; currency</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Language</span><select id="langSelect" class="lang-select" aria-label="Language" data-i18n-aria="langAria" data-en-path="/staging/teacher/"><option value="en" lang="en" hreflang="en" selected>English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+</header>
+<main class="wrap">
+  <h1 data-i18n="title">For teachers</h1>
+  <p class="lead" data-i18n="lead">Create a practice task as a link. Your students trade on past charts (Replay) with virtual money and send you a result file. No server and no account: everything runs in the browser.</p>
+  <p class="note" data-i18n="privacyNote">Nothing is uploaded. The task is stored inside the link. Results reach you only as files or codes that your students send you themselves.</p>
+  <nav class="tabs" aria-label="Teacher">
+    <a href="#create" data-i18n="tabCreate">Create a task</a>
+    <a href="#review" data-i18n="tabReview">Review results</a>
+    <a href="#free" data-i18n="freeTab">Free for your students</a>
+  </nav>
+
+  <section class="card" id="create" aria-labelledby="hCreate">
+    <h2 id="hCreate" data-i18n="tabCreate">Create a task</h2>
+    <p class="muted" data-i18n="createLead">Fill in the rules. Students cannot change these settings.</p>
+    <form id="taskForm" novalidate>
+      <p class="tpl-row"><span class="muted" data-i18n="tplLabel">Template:</span> <button type="button" class="btn" id="tplSd" data-i18n="tplSd">Mark 2 demand and 2 supply zones in Replay</button></p>
+      <div class="grid">
+        <label class="f full"><span data-i18n="fTitle">Task title</span><input id="fTitle" maxlength="80" required autocomplete="off"></label>
+        <label class="f full"><span><span data-i18n="fInstr">Instruction (plain text)</span> <span class="count" id="instrCount">0/500</span></span><textarea id="fInstr" maxlength="500"></textarea></label>
+        <label class="f"><span data-i18n="fSchool">School or course name</span><input id="fSchool" maxlength="40" autocomplete="organization"></label>
+        <fieldset class="colors" id="fColor"><legend data-i18n="fColor">Accent colour</legend></fieldset>
+        <label class="f"><span data-i18n="fEx">Exchange</span><select id="fEx"></select><small data-i18n="fExHint">Only exchanges with past charts (Replay).</small></label>
+        <label class="f"><span data-i18n="fSym">Market</span><select id="fSym"></select></label>
+        <label class="f"><span data-i18n="fTf">Timeframe (candle length)</span><select id="fTf"></select></label>
+        <label class="f"><span data-i18n="fStart">Start time (UTC)</span><input id="fStart" type="datetime-local" step="60"></label>
+        <label class="f"><span data-i18n="fN">Number of candles</span><input id="fN" type="number" inputmode="numeric" min="20" max="500" step="1" value="100"><small>20–500</small></label>
+        <label class="f"><span data-i18n="fCap">Starting capital (USDT)</span><input id="fCap" type="number" inputmode="decimal" min="100" step="any" value="10000"></label>
+        <label class="f"><span data-i18n="fRisk">Max. risk per trade (% of account)</span><input id="fRisk" type="number" inputmode="decimal" min="0.1" max="10" step="0.1" value="1"></label>
+        <label class="f"><span data-i18n="fLev">Max. leverage</span><input id="fLev" type="number" inputmode="numeric" min="1" max="125" step="1" value="5"></label>
+        <label class="check"><input id="fSlReq" type="checkbox" checked><span data-i18n="fSlReq">Stop-loss (SL) required</span></label>
+        <label class="check"><input id="fOverlay" type="checkbox"><span data-i18n="fOverlay">Learning overlay allowed</span></label>
+        <label class="f"><span data-i18n="fChapter">Learn chapter for a short quiz (optional)</span><select id="fChapter"><option value="" data-i18n="chapterNone">No chapter</option></select></label>
+        <div class="f full draw-attach"><label for="fDraw"><span data-i18n="fDraw">Attach drawings (optional)</span></label>
+          <input id="fDraw" type="file" accept="application/json,.json" aria-describedby="fDrawHint fDrawMsg">
+          <small class="muted" id="fDrawHint" data-i18n="fDrawHint">A JSON file from Practice → Objects → Export.</small>
+          <span id="fDrawMsg" role="status"></span> <button type="button" class="btn" id="fDrawRemove" hidden data-i18n="drawRemove">Remove drawings</button></div>
+        <label class="f"><span data-i18n="fDue">Due date (optional, display only)</span><input id="fDue" type="date"></label>
+      </div>
+      <p class="err" id="formErr" role="alert"></p>
+      <button class="btn" type="submit" id="createBtn" data-i18n="create">Create link</button>
+    </form>
+    <div id="outBox" hidden>
+      <h3 data-i18n="outTitle">Your task link</h3>
+      <p class="muted" data-i18n="linkHint">Share this link with your class, for example in your school chat. Anyone with the link can see the task.</p>
+      <div class="out">
+        <div>
+          <label class="visually-hidden" for="outLink" data-i18n="outTitle">Your task link</label>
+          <textarea id="outLink" readonly></textarea>
+          <div class="row" style="margin-top:8px">
+            <button class="btn" type="button" id="copyBtn" data-i18n="copy">Copy link</button>
+            <a class="btn ghost" id="openLink" target="_blank" rel="noopener noreferrer" data-i18n="open">Open as student</a>
+            <span class="muted" id="copyMsg" role="status"></span>
+          </div>
+          <p class="muted"><span data-i18n="taskIdLbl">Task ID</span>: <code id="outId"></code></p>
+        </div>
+        <div class="qr" id="qr" role="img"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="review" aria-labelledby="hReview">
+    <h2 id="hReview" data-i18n="tabReview">Review results</h2>
+    <p class="muted" data-i18n="revLead">Add the result files from your students, or paste their text codes. Only results for the same task are counted.</p>
+    <p class="note" data-i18n="nothingUploaded">Nothing is uploaded – files are read only in this browser.</p>
+    <div class="grid noprint">
+      <label class="f full"><span data-i18n="revTask">Task link or task ID</span><input id="revTask" autocomplete="off" spellcheck="false"><small data-i18n="revTaskHint">Empty: the first result decides the task.</small></label>
+      <label class="f"><span data-i18n="revFiles">Result files (.json)</span><input id="revFiles" type="file" accept=".json,application/json" multiple></label>
+      <label class="f full"><span data-i18n="revPaste">Or paste text codes</span><textarea id="revCodes" spellcheck="false" placeholder="LWR1.…"></textarea></label>
+    </div>
+    <div class="row noprint" style="margin-top:10px">
+      <button class="btn" type="button" id="revAdd" data-i18n="revAdd">Add codes</button>
+      <button class="btn ghost" type="button" id="revClear" data-i18n="revClear">Clear list</button>
+      <button class="btn ghost" type="button" id="revCsv" data-i18n="csv">Export CSV</button>
+      <button class="btn ghost" type="button" id="revPrint" data-i18n="print">Print</button>
+    </div>
+    <ul class="warns" id="revWarn" aria-live="polite"></ul>
+    <p class="muted" style="font-size:13px" data-i18n="checksumNote">The checksum only shows accidental changes. It does not protect against cheating.</p>
+    <p class="muted" id="revTaskInfo"></p>
+
+    <h3 data-i18n="classTitle">Class overview</h3>
+    <div id="classBox"><p class="muted" data-i18n="emptyTable">No results yet.</p></div>
+
+    <div class="tablewrap" id="tableWrap" hidden>
+      <table id="resTable">
+        <thead><tr></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted noprint" style="font-size:13px" id="rowHint" hidden data-i18n="rowHint">Select a row to see trades and the chart.</p>
+
+    <div id="detail" hidden>
+      <h3 id="dTitle"></h3>
+      <div class="stats" id="dStats"></div>
+      <div id="dViol"></div>
+      <h3 data-i18n="dChart">Chart with the student's trades</h3>
+      <div class="chart" id="dChart"><p class="muted" style="padding:12px" data-i18n="chartLoading">Loading chart…</p></div>
+      <p class="muted" style="font-size:13px" data-i18n="chartLegend">▲ entry Long · ▼ entry Short · ● exit · dashed line: stop-loss</p>
+      <h3 data-i18n="dTrades">Trades</h3>
+      <div class="tablewrap"><table id="dTable"><thead></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+  <section class="card free-card" id="free" aria-labelledby="hFree">
+    <h2 id="hFree" data-i18n="freeH">Free for your students</h2>
+    <p data-i18n="freeLead">Lotwise costs nothing – for you and for your students. No sign-up, no app store, no hidden paid version.</p>
+    <ol class="free-list">
+      <li data-i18n="free1">No accounts: students open your link and start. No e-mail addresses, nothing to manage.</li>
+      <li data-i18n="free2">Practice without risk: Replay on real past charts with virtual money, stop-loss rule and risk limit set by you.</li>
+      <li data-i18n="free3">Results as a file: students send you their result file or code; you compare the class here in your browser.</li>
+    </ol>
+    <h3 data-i18n="freeExH">Example task</h3>
+    <p class="muted" data-i18n="freeEx">“Supply &amp; demand: mark 4 zones” – 150 one-hour candles in Replay, 1 % risk per trade, stop-loss required, short quiz from Learn stage 5.</p>
+    <p class="free-actions"><button type="button" class="btn" id="freeExBtn" data-i18n="freeExBtn">Load example task</button>
+      <a class="btn ghost" href="../kontakt/" data-i18n="freeContactLink">Go to contact</a></p>
+    <p class="muted" data-i18n="freeContact">Questions, a wish for your course or a bug? Write via the contact page.</p>
+    <p class="note" data-i18n="freeNote">Lotwise is a learning tool. It gives no signals and no recommendations.</p>
+  </section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div>Lotwise v3.8.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <a href="../knowledge/" data-foot="knowledge">Knowledge</a> · <a href="../brokers/" data-foot="brokers">Brokers &amp; exchanges</a> · <a href="../about/" data-foot="about">About Lotwise</a> · <a href="../faq/" data-foot="faq">FAQ</a> · <a href="../storage/" data-foot="storage">Your data</a> · <a href="../legal/" data-foot="legal">Legal &amp; disclaimer</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Report a translation issue</a></div>
+  </div>
+</footer>
+<script>
+const T = {
+  en: {
+    navNews: "News",
+    navPro: "Pro data",
+    langAria: "Language",
+    navCalc: "Calculator",
+    navTrade: "Practice",
+    navJournal: "Journal",
+    navLearn: "Learn",
+    navMarkets: "Markets today",
+    navTeacher: "For teachers",
+    navContact: "Contact",
+    navPrivacy: "Privacy",
+    bug: "Report a bug",
+    reportTranslation: "Report a translation issue",
+    title: "For teachers",
+    lead: "Create a practice task as a link. Your students trade on past charts (Replay) with virtual money and send you a result file. No server and no account: everything runs in the browser.",
+    privacyNote: "Nothing is uploaded. The task is stored inside the link. Results reach you only as files or codes that your students send you themselves.",
+    tabCreate: "Create a task",
+    tabReview: "Review results",
+    createLead: "Fill in the rules. Students cannot change these settings.",
+    fTitle: "Task title",
+    fInstr: "Instruction (plain text)",
+    fSchool: "School or course name",
+    fColor: "Accent colour",
+    color_blue: "Blue",
+    color_green: "Green",
+    color_violet: "Violet",
+    color_amber: "Amber",
+    color_rose: "Rose",
+    color_teal: "Teal",
+    fEx: "Exchange",
+    fExHint: "Only exchanges with past charts (Replay).",
+    fSym: "Market",
+    fTf: "Timeframe (candle length)",
+    fStart: "Start time (UTC)",
+    fN: "Number of candles",
+    fCap: "Starting capital (USDT)",
+    fRisk: "Max. risk per trade (% of account)",
+    fLev: "Max. leverage",
+    fSlReq: "Stop-loss (SL) required",
+    fOverlay: "Learning overlay allowed (structure, FVG, order blocks)",
+    fChapter: "Learn chapter for a short quiz (optional)",
+    chapterNone: "No chapter",
+    fDue: "Due date (optional, display only)",
+    freeTab: "Free for your students",
+    freeH: "Free for your students",
+    freeLead: "Lotwise costs nothing \u2013 for you and for your students. No sign-up, no app store, no hidden paid version.",
+    free1: "No accounts: students open your link and start. No e-mail addresses, nothing to manage.",
+    free2: "Practice without risk: Replay on real past charts with virtual money, stop-loss rule and risk limit set by you.",
+    free3: "Results as a file: students send you their result file or code; you compare the class here in your browser.",
+    freeExH: "Example task",
+    freeEx: "\u201CSupply & demand: mark 4 zones\u201D \u2013 150 one-hour candles in Replay, 1 % risk per trade, stop-loss required, short quiz from Learn stage 5.",
+    freeExBtn: "Load example task",
+    freeContact: "Questions, a wish for your course or a bug? Write via the contact page.",
+    freeContactLink: "Go to contact",
+    freeNote: "Lotwise is a learning tool. It gives no signals and no recommendations.",
+    tplLabel: "Template:",
+    tplSd: "Mark 2 demand and 2 supply zones in Replay",
+    tplSdTitle: "Supply & demand: mark 4 zones",
+    tplSdInstr: "Step through the candles in Replay. Use the rectangle tool to mark 2 demand zones and 2 supply zones (base of 1\u20133 candles, wick to wick). Write the proximal and distal edge of each zone in your notes. Then answer the short quiz. No signals: you only describe what you see.",
+    fDraw: "Attach drawings (optional)",
+    fDrawHint: "A JSON file from Practice \u2192 Objects \u2192 Export. Up to 20 drawings; students see them locked on the chart.",
+    drawOk: "{n} drawings attached.",
+    drawBad: "This file has no drawings that can be attached.",
+    drawRemove: "Remove drawings",
+    create: "Create link",
+    outTitle: "Your task link",
+    linkHint: "Share this link with your class, for example in your school chat. Anyone with the link can see the task.",
+    copy: "Copy link",
+    copied: "Copied.",
+    copyFail: "Could not copy \u2013 select the text and copy it by hand.",
+    open: "Open as student",
+    taskIdLbl: "Task ID",
+    qrAlt: "QR code with the task link",
+    errTITLE: "Please enter a title (max. 80 characters).",
+    errINSTR: "The instruction can have at most 500 characters.",
+    errSCHOOL: "The school name can have at most 40 characters.",
+    errCOLOR: "Please choose an accent colour.",
+    errEXCHANGE: "This exchange has no past charts (Replay). Please choose another one.",
+    errMARKET: "This market is not available on this exchange.",
+    errTIMEFRAME: "Please choose a timeframe.",
+    errSTART: "Please choose a valid start time.",
+    errSTART_FUTURE: "The start time plus all candles must lie in the past.",
+    errCANDLES: "Number of candles: a whole number from 20 to 500.",
+    errCAPITAL: "Starting capital: 100 to 10,000,000 USDT.",
+    errRISK: "Max. risk: 0.1 to 10 %.",
+    errLEVERAGE: "Max. leverage: a whole number from 1 to 125.",
+    errCHAPTER: "Please choose a chapter from the list.",
+    errDUE: "Please enter a valid date.",
+    errFORMAT: "Something is wrong with the input.",
+    errQr: "The link is too long for a QR code. Copy the link instead.",
+    revLead: "Add the result files from your students, or paste their text codes. Only results for the same task are counted.",
+    nothingUploaded: "Nothing is uploaded \u2013 files are read only in this browser.",
+    revTask: "Task link or task ID",
+    revTaskHint: "Empty: the first result decides the task.",
+    revFiles: "Result files (.json)",
+    revPaste: "Or paste text codes",
+    revAdd: "Add codes",
+    revClear: "Clear list",
+    csv: "Export CSV",
+    print: "Print",
+    checksumNote: "The checksum only shows accidental changes. It does not protect against cheating.",
+    taskInfo: "Task: %t (ID %i)",
+    taskInfoId: "Task ID: %i",
+    taskFromFirst: "The task was taken from the first result.",
+    warnOther: "%n: belongs to a different task (ID %i) \u2013 not counted.",
+    warnBad: "%n: this is not a valid Lotwise result.",
+    warnChecksum: "%n: the checksum does not match \u2013 the result was changed after export.",
+    warnDup: "%n: already in the list \u2013 replaced.",
+    warnTask: "This is not a valid task link or task ID.",
+    classTitle: "Class overview",
+    emptyTable: "No results yet.",
+    clsStudents: "Students",
+    clsAvg: "Class average",
+    clsTop: "Most common rule breaks",
+    clsNone: "No rule breaks.",
+    colName: "Name",
+    colTrades: "Trades",
+    colWin: "Win rate",
+    colAvgR: "Avg R",
+    colNet: "Net",
+    colDd: "Max DD",
+    colViol: "Rule breaks",
+    colQuiz: "Quiz %",
+    sortBy: "Sort by %s",
+    rowHint: "Select a row to see trades and the chart.",
+    dChart: "Chart with the student's trades",
+    chartLoading: "Loading chart\u2026",
+    chartFail: "The chart could not be loaded. It needs an internet connection to the exchange.",
+    chartNoTask: "The chart needs the task data. Enter the task link above.",
+    chartLegend: "\u25B2 entry Long \xB7 \u25BC entry Short \xB7 \u25CF exit \xB7 dashed line: stop-loss",
+    dTrades: "Trades",
+    dFinished: "Handed in",
+    dCandles: "Candles seen",
+    dEnd: "Final capital",
+    dPf: "Profit factor",
+    dChecksum: "Checksum",
+    checksumOk: "ok",
+    checksumBad: "does not match",
+    dSide: "Side",
+    dEntry: "Entry",
+    dExit: "Exit",
+    dSl: "SL",
+    dTp: "TP",
+    dQty: "Size",
+    dLev: "Leverage",
+    dNet: "Result",
+    dR: "R",
+    dNote: "Note",
+    long: "Long",
+    short: "Short",
+    noTrades: "No trades.",
+    v_noSl: "No stop-loss",
+    v_riskOver: "Risk above the limit",
+    v_levOver: "Leverage above the limit",
+    v_slWidened: "Stop-loss moved further away",
+    v_noNote: "Trade without a note",
+    trade: "Trade %s",
+    csvFile: "lotwise-class"
+  },
+  de: {
+    navNews: "News",
+    navPro: "Pro-Daten",
+    langAria: "Sprache",
+    navCalc: "Rechner",
+    navTrade: "\xDCben",
+    navJournal: "Journal",
+    navLearn: "Lernen",
+    navMarkets: "Markt heute",
+    navTeacher: "F\xFCr Lehrer",
+    navContact: "Kontakt",
+    navPrivacy: "Datenschutz",
+    bug: "Fehler melden",
+    reportTranslation: "\xDCbersetzungsfehler melden",
+    title: "F\xFCr Lehrer",
+    lead: "Erstelle eine \xDCbungsaufgabe als Link. Deine Sch\xFCler handeln auf vergangenen Charts (Replay) mit Spielgeld und schicken dir eine Ergebnis-Datei. Kein Server und kein Konto: Alles l\xE4uft im Browser.",
+    privacyNote: "Es wird nichts hochgeladen. Die Aufgabe steckt im Link selbst. Ergebnisse bekommst du nur als Datei oder Code, den deine Sch\xFCler dir selbst schicken.",
+    tabCreate: "Aufgabe erstellen",
+    tabReview: "Ergebnisse auswerten",
+    createLead: "Lege die Regeln fest. Sch\xFCler k\xF6nnen diese Einstellungen nicht \xE4ndern.",
+    fTitle: "Titel der Aufgabe",
+    fInstr: "Anweisung (nur Text)",
+    fSchool: "Name der Schule oder des Kurses",
+    fColor: "Akzentfarbe",
+    color_blue: "Blau",
+    color_green: "Gr\xFCn",
+    color_violet: "Violett",
+    color_amber: "Bernstein",
+    color_rose: "Rosa",
+    color_teal: "T\xFCrkis",
+    fEx: "B\xF6rse",
+    fExHint: "Nur B\xF6rsen mit vergangenen Charts (Replay).",
+    fSym: "Markt",
+    fTf: "Zeiteinheit (L\xE4nge einer Kerze)",
+    fStart: "Startzeit (UTC)",
+    fN: "Anzahl Kerzen",
+    fCap: "Startkapital (USDT)",
+    fRisk: "Max. Risiko pro Trade (% vom Konto)",
+    fLev: "Max. Hebel",
+    fSlReq: "Stop-Loss (SL) ist Pflicht",
+    fOverlay: "Lern-Overlay erlaubt (Struktur, FVG, Order Blocks)",
+    fChapter: "Lernkapitel f\xFCr ein kurzes Quiz (optional)",
+    chapterNone: "Kein Kapitel",
+    fDue: "Abgabedatum (optional, nur Anzeige)",
+    freeTab: "Kostenlos f\xFCr deine Sch\xFCler",
+    freeH: "Kostenlos f\xFCr deine Sch\xFCler",
+    freeLead: "Lotwise kostet nichts \u2013 f\xFCr dich und f\xFCr deine Sch\xFCler. Keine Anmeldung, kein App-Store, keine versteckte Bezahlversion.",
+    free1: "Keine Konten: Sch\xFCler \xF6ffnen deinen Link und legen los. Keine E-Mail-Adressen, nichts zu verwalten.",
+    free2: "\xDCben ohne Risiko: Replay auf echten vergangenen Charts mit virtuellem Geld \u2013 Stop-Loss-Pflicht und Risikogrenze legst du fest.",
+    free3: "Ergebnisse als Datei: Sch\xFCler schicken dir ihre Ergebnisdatei oder ihren Code; du vergleichst die Klasse hier in deinem Browser.",
+    freeExH: "Beispielaufgabe",
+    freeEx: "\u201ESupply & Demand: 4 Zonen markieren\u201C \u2013 150 Stundenkerzen im Replay, 1 % Risiko pro Trade, Stop-Loss Pflicht, kurzes Quiz aus Lernstufe 5.",
+    freeExBtn: "Beispielaufgabe laden",
+    freeContact: "Fragen, ein Wunsch f\xFCr deinen Kurs oder ein Fehler? Schreib \xFCber die Kontaktseite.",
+    freeContactLink: "Zur Kontaktseite",
+    freeNote: "Lotwise ist ein Lernwerkzeug. Es gibt keine Signale und keine Empfehlungen.",
+    tplLabel: "Vorlage:",
+    tplSd: "Markiere 2 Nachfrage- und 2 Angebotszonen im Replay",
+    tplSdTitle: "Supply & Demand: 4 Zonen markieren",
+    tplSdInstr: "Geh im Replay durch die Kerzen. Markiere mit dem Rechteck-Werkzeug 2 Nachfragezonen und 2 Angebotszonen (Basis aus 1\u20133 Kerzen, Docht zu Docht). Schreibe f\xFCr jede Zone die proximale und die distale Kante in deine Notizen. Beantworte danach das kurze Quiz. Keine Signale: Du beschreibst nur, was du siehst.",
+    fDraw: "Zeichnungen anh\xE4ngen (optional)",
+    fDrawHint: "Eine JSON-Datei aus \xDCben \u2192 Objekte \u2192 Exportieren. Bis zu 20 Zeichnungen; Sch\xFCler sehen sie gesperrt im Chart.",
+    drawOk: "{n} Zeichnungen angeh\xE4ngt.",
+    drawBad: "Diese Datei enth\xE4lt keine Zeichnungen, die angeh\xE4ngt werden k\xF6nnen.",
+    drawRemove: "Zeichnungen entfernen",
+    create: "Link erstellen",
+    outTitle: "Dein Aufgaben-Link",
+    linkHint: "Teile diesen Link mit deiner Klasse, zum Beispiel im Schul-Chat. Jeder mit dem Link sieht die Aufgabe.",
+    copy: "Link kopieren",
+    copied: "Kopiert.",
+    copyFail: "Kopieren nicht m\xF6glich \u2013 markiere den Text und kopiere ihn selbst.",
+    open: "Als Sch\xFCler \xF6ffnen",
+    taskIdLbl: "Aufgaben-ID",
+    qrAlt: "QR-Code mit dem Aufgaben-Link",
+    errTITLE: "Bitte gib einen Titel ein (max. 80 Zeichen).",
+    errINSTR: "Die Anweisung darf h\xF6chstens 500 Zeichen haben.",
+    errSCHOOL: "Der Schulname darf h\xF6chstens 40 Zeichen haben.",
+    errCOLOR: "Bitte w\xE4hle eine Akzentfarbe.",
+    errEXCHANGE: "Diese B\xF6rse hat keine vergangenen Charts (Replay). Bitte w\xE4hle eine andere.",
+    errMARKET: "Diesen Markt gibt es bei dieser B\xF6rse nicht.",
+    errTIMEFRAME: "Bitte w\xE4hle eine Zeiteinheit.",
+    errSTART: "Bitte w\xE4hle eine g\xFCltige Startzeit.",
+    errSTART_FUTURE: "Startzeit plus alle Kerzen m\xFCssen in der Vergangenheit liegen.",
+    errCANDLES: "Anzahl Kerzen: ganze Zahl von 20 bis 500.",
+    errCAPITAL: "Startkapital: 100 bis 10.000.000 USDT.",
+    errRISK: "Max. Risiko: 0,1 bis 10 %.",
+    errLEVERAGE: "Max. Hebel: ganze Zahl von 1 bis 125.",
+    errCHAPTER: "Bitte w\xE4hle ein Kapitel aus der Liste.",
+    errDUE: "Bitte gib ein g\xFCltiges Datum ein.",
+    errFORMAT: "Mit der Eingabe stimmt etwas nicht.",
+    errQr: "Der Link ist zu lang f\xFCr einen QR-Code. Kopiere stattdessen den Link.",
+    revLead: "F\xFCge die Ergebnis-Dateien deiner Sch\xFCler hinzu oder f\xFCge ihre Text-Codes ein. Es z\xE4hlen nur Ergebnisse zur selben Aufgabe.",
+    nothingUploaded: "Es wird nichts hochgeladen \u2013 die Dateien werden nur in diesem Browser gelesen.",
+    revTask: "Aufgaben-Link oder Aufgaben-ID",
+    revTaskHint: "Leer: Das erste Ergebnis legt die Aufgabe fest.",
+    revFiles: "Ergebnis-Dateien (.json)",
+    revPaste: "Oder Text-Codes einf\xFCgen",
+    revAdd: "Codes hinzuf\xFCgen",
+    revClear: "Liste leeren",
+    csv: "CSV exportieren",
+    print: "Drucken",
+    checksumNote: "Die Pr\xFCfsumme zeigt nur versehentliche \xC4nderungen. Sie ist kein Schutz gegen Betrug.",
+    taskInfo: "Aufgabe: %t (ID %i)",
+    taskInfoId: "Aufgaben-ID: %i",
+    taskFromFirst: "Die Aufgabe wurde aus dem ersten Ergebnis \xFCbernommen.",
+    warnOther: "%n: geh\xF6rt zu einer anderen Aufgabe (ID %i) \u2013 wird nicht gez\xE4hlt.",
+    warnBad: "%n: Das ist kein g\xFCltiges Lotwise-Ergebnis.",
+    warnChecksum: "%n: Die Pr\xFCfsumme passt nicht \u2013 das Ergebnis wurde nach dem Export ver\xE4ndert.",
+    warnDup: "%n: war schon in der Liste \u2013 ersetzt.",
+    warnTask: "Das ist kein g\xFCltiger Aufgaben-Link und keine g\xFCltige Aufgaben-ID.",
+    classTitle: "Klassen-\xDCbersicht",
+    emptyTable: "Noch keine Ergebnisse.",
+    clsStudents: "Sch\xFCler",
+    clsAvg: "Klassen-Durchschnitt",
+    clsTop: "H\xE4ufigste Regelverst\xF6\xDFe",
+    clsNone: "Keine Regelverst\xF6\xDFe.",
+    colName: "Name",
+    colTrades: "Trades",
+    colWin: "Trefferquote",
+    colAvgR: "\xD8 R",
+    colNet: "Netto",
+    colDd: "Max. DD",
+    colViol: "Verst\xF6\xDFe",
+    colQuiz: "Quiz %",
+    sortBy: "Sortieren nach %s",
+    rowHint: "W\xE4hle eine Zeile, um Trades und Chart zu sehen.",
+    dChart: "Chart mit den Trades des Sch\xFClers",
+    chartLoading: "Chart wird geladen\u2026",
+    chartFail: "Der Chart konnte nicht geladen werden. Daf\xFCr braucht es eine Internetverbindung zur B\xF6rse.",
+    chartNoTask: "F\xFCr den Chart braucht es die Aufgabendaten. Gib oben den Aufgaben-Link ein.",
+    chartLegend: "\u25B2 Einstieg Long \xB7 \u25BC Einstieg Short \xB7 \u25CF Ausstieg \xB7 gestrichelt: Stop-Loss",
+    dTrades: "Trades",
+    dFinished: "Abgegeben",
+    dCandles: "Gesehene Kerzen",
+    dEnd: "Endkapital",
+    dPf: "Profit Factor",
+    dChecksum: "Pr\xFCfsumme",
+    checksumOk: "ok",
+    checksumBad: "passt nicht",
+    dSide: "Richtung",
+    dEntry: "Einstieg",
+    dExit: "Ausstieg",
+    dSl: "SL",
+    dTp: "TP",
+    dQty: "Menge",
+    dLev: "Hebel",
+    dNet: "Ergebnis",
+    dR: "R",
+    dNote: "Notiz",
+    long: "Long",
+    short: "Short",
+    noTrades: "Keine Trades.",
+    v_noSl: "Kein Stop-Loss",
+    v_riskOver: "Risiko \xFCber dem Limit",
+    v_levOver: "Hebel \xFCber dem Limit",
+    v_slWidened: "Stop-Loss weiter weg gesetzt",
+    v_noNote: "Trade ohne Notiz",
+    trade: "Trade %s",
+    csvFile: "lotwise-klasse"
+  },
+  tr: {
+    navNews: "Haberler",
+    navPro: "Pro veriler",
+    langAria: "Dil",
+    navCalc: "Hesaplay\u0131c\u0131",
+    navTrade: "Pratik",
+    navJournal: "G\xFCnl\xFCk",
+    navLearn: "\xD6\u011Fren",
+    navMarkets: "Piyasa bug\xFCn",
+    navTeacher: "E\u011Fitmenler i\xE7in",
+    navContact: "\u0130leti\u015Fim",
+    navPrivacy: "Gizlilik",
+    bug: "Hata bildir",
+    reportTranslation: "\xC7eviri hatas\u0131 bildir",
+    title: "E\u011Fitmenler i\xE7in",
+    lead: "Bir al\u0131\u015Ft\u0131rma g\xF6revini ba\u011Flant\u0131 olarak olu\u015Fturun. \xD6\u011Frencileriniz ge\xE7mi\u015F grafiklerde (Replay) sanal parayla i\u015Flem yapar ve size bir sonu\xE7 dosyas\u0131 g\xF6nderir. Sunucu yok, hesap yok: her \u015Fey taray\u0131c\u0131da \xE7al\u0131\u015F\u0131r.",
+    privacyNote: "Hi\xE7bir \u015Fey y\xFCklenmez. G\xF6rev ba\u011Flant\u0131n\u0131n i\xE7inde saklan\u0131r. Sonu\xE7lar size yaln\u0131zca \xF6\u011Frencilerinizin kendisinin g\xF6nderdi\u011Fi dosya veya kod olarak ula\u015F\u0131r.",
+    tabCreate: "G\xF6rev olu\u015Ftur",
+    tabReview: "Sonu\xE7lar\u0131 de\u011Ferlendir",
+    createLead: "Kurallar\u0131 belirleyin. \xD6\u011Frenciler bu ayarlar\u0131 de\u011Fi\u015Ftiremez.",
+    fTitle: "G\xF6rev ba\u015Fl\u0131\u011F\u0131",
+    fInstr: "Talimat (yaln\u0131zca metin)",
+    fSchool: "Okul veya kurs ad\u0131",
+    fColor: "Vurgu rengi",
+    color_blue: "Mavi",
+    color_green: "Ye\u015Fil",
+    color_violet: "Mor",
+    color_amber: "Kehribar",
+    color_rose: "Pembe",
+    color_teal: "Turkuaz",
+    fEx: "Borsa",
+    fExHint: "Yaln\u0131zca ge\xE7mi\u015F grafikleri (Replay) olan borsalar.",
+    fSym: "Piyasa",
+    fTf: "Zaman dilimi (bir mumun s\xFCresi)",
+    fStart: "Ba\u015Flang\u0131\xE7 zaman\u0131 (UTC)",
+    fN: "Mum say\u0131s\u0131",
+    fCap: "Ba\u015Flang\u0131\xE7 sermayesi (USDT)",
+    fRisk: "\u0130\u015Flem ba\u015F\u0131na maks. risk (hesab\u0131n %'si)",
+    fLev: "Maks. kald\u0131ra\xE7",
+    fSlReq: "Stop-loss (SL) zorunlu",
+    fOverlay: "\xD6\u011Frenme katman\u0131na izin ver (yap\u0131, FVG, order block)",
+    fChapter: "K\u0131sa quiz i\xE7in ders b\xF6l\xFCm\xFC (iste\u011Fe ba\u011Fl\u0131)",
+    chapterNone: "B\xF6l\xFCm yok",
+    fDue: "Teslim tarihi (iste\u011Fe ba\u011Fl\u0131, yaln\u0131zca g\xF6sterim)",
+    freeTab: "\xD6\u011Frencilerin i\xE7in \xFCcretsiz",
+    freeH: "\xD6\u011Frencilerin i\xE7in \xFCcretsiz",
+    freeLead: "Lotwise \xFCcretsizdir \u2013 senin i\xE7in de \xF6\u011Frencilerin i\xE7in de. Kay\u0131t yok, uygulama ma\u011Fazas\u0131 yok, gizli \xFCcretli s\xFCr\xFCm yok.",
+    free1: "Hesap yok: \xF6\u011Frenciler linkini a\xE7ar ve ba\u015Flar. E-posta adresi yok, y\xF6netecek bir \u015Fey yok.",
+    free2: "Risksiz al\u0131\u015Ft\u0131rma: ger\xE7ek ge\xE7mi\u015F grafiklerde sanal parayla Replay \u2013 stop-loss zorunlulu\u011Funu ve risk s\u0131n\u0131r\u0131n\u0131 sen belirlersin.",
+    free3: "Sonu\xE7lar dosya olarak: \xF6\u011Frenciler sonu\xE7 dosyas\u0131n\u0131 veya kodunu sana g\xF6nderir; s\u0131n\u0131f\u0131 burada taray\u0131c\u0131nda kar\u015F\u0131la\u015Ft\u0131r\u0131rs\u0131n.",
+    freeExH: "\xD6rnek g\xF6rev",
+    freeEx: "\u201CArz ve talep: 4 b\xF6lge i\u015Faretle\u201D \u2013 Replay\u2019de 150 saatlik mum, i\u015Flem ba\u015F\u0131na %1 risk, stop-loss zorunlu, 5. \xF6\u011Frenme seviyesinden k\u0131sa test.",
+    freeExBtn: "\xD6rnek g\xF6revi y\xFCkle",
+    freeContact: "Sorun, kursun i\xE7in bir istek ya da bir hata m\u0131 var? \u0130leti\u015Fim sayfas\u0131ndan yaz.",
+    freeContactLink: "\u0130leti\u015Fim sayfas\u0131na git",
+    freeNote: "Lotwise bir \xF6\u011Frenme arac\u0131d\u0131r. Sinyal ve tavsiye vermez.",
+    tplLabel: "\u015Eablon:",
+    tplSd: "Replay\u2019de 2 talep ve 2 arz b\xF6lgesi i\u015Faretle",
+    tplSdTitle: "Arz ve talep: 4 b\xF6lge i\u015Faretle",
+    tplSdInstr: "Replay\u2019de mumlar aras\u0131nda ilerle. Dikd\xF6rtgen arac\u0131yla 2 talep ve 2 arz b\xF6lgesi i\u015Faretle (1\u20133 mumluk taban, fitilden fitile). Her b\xF6lgenin proksimal ve distal kenar\u0131n\u0131 notlar\u0131na yaz. Sonra k\u0131sa testi cevapla. Sinyal yok: sadece g\xF6rd\xFC\u011F\xFCn\xFC tarif edersin.",
+    fDraw: "\xC7izim ekle (iste\u011Fe ba\u011Fl\u0131)",
+    fDrawHint: "Al\u0131\u015Ft\u0131rma \u2192 Nesneler \u2192 D\u0131\u015Fa aktar ile al\u0131nan bir JSON dosyas\u0131. En fazla 20 \xE7izim; \xF6\u011Frenciler bunlar\u0131 grafikte kilitli g\xF6r\xFCr.",
+    drawOk: "{n} \xE7izim eklendi.",
+    drawBad: "Bu dosyada eklenebilecek \xE7izim yok.",
+    drawRemove: "\xC7izimleri kald\u0131r",
+    create: "Ba\u011Flant\u0131 olu\u015Ftur",
+    outTitle: "G\xF6rev ba\u011Flant\u0131n\u0131z",
+    linkHint: "Bu ba\u011Flant\u0131y\u0131 s\u0131n\u0131f\u0131n\u0131zla payla\u015F\u0131n, \xF6rne\u011Fin okul sohbetinde. Ba\u011Flant\u0131ya sahip herkes g\xF6revi g\xF6rebilir.",
+    copy: "Ba\u011Flant\u0131y\u0131 kopyala",
+    copied: "Kopyaland\u0131.",
+    copyFail: "Kopyalanamad\u0131 \u2013 metni se\xE7ip kendiniz kopyalay\u0131n.",
+    open: "\xD6\u011Frenci olarak a\xE7",
+    taskIdLbl: "G\xF6rev kimli\u011Fi",
+    qrAlt: "G\xF6rev ba\u011Flant\u0131s\u0131n\u0131 i\xE7eren QR kod",
+    errTITLE: "L\xFCtfen bir ba\u015Fl\u0131k girin (en fazla 80 karakter).",
+    errINSTR: "Talimat en fazla 500 karakter olabilir.",
+    errSCHOOL: "Okul ad\u0131 en fazla 40 karakter olabilir.",
+    errCOLOR: "L\xFCtfen bir vurgu rengi se\xE7in.",
+    errEXCHANGE: "Bu borsada ge\xE7mi\u015F grafik (Replay) yok. L\xFCtfen ba\u015Fka bir borsa se\xE7in.",
+    errMARKET: "Bu piyasa bu borsada yok.",
+    errTIMEFRAME: "L\xFCtfen bir zaman dilimi se\xE7in.",
+    errSTART: "L\xFCtfen ge\xE7erli bir ba\u015Flang\u0131\xE7 zaman\u0131 se\xE7in.",
+    errSTART_FUTURE: "Ba\u015Flang\u0131\xE7 zaman\u0131 ve t\xFCm mumlar ge\xE7mi\u015Fte olmal\u0131.",
+    errCANDLES: "Mum say\u0131s\u0131: 20 ile 500 aras\u0131nda tam say\u0131.",
+    errCAPITAL: "Ba\u015Flang\u0131\xE7 sermayesi: 100 ile 10.000.000 USDT aras\u0131.",
+    errRISK: "Maks. risk: %0,1 ile %10 aras\u0131.",
+    errLEVERAGE: "Maks. kald\u0131ra\xE7: 1 ile 125 aras\u0131nda tam say\u0131.",
+    errCHAPTER: "L\xFCtfen listeden bir b\xF6l\xFCm se\xE7in.",
+    errDUE: "L\xFCtfen ge\xE7erli bir tarih girin.",
+    errFORMAT: "Giri\u015Fte bir sorun var.",
+    errQr: "Ba\u011Flant\u0131 QR kod i\xE7in \xE7ok uzun. Bunun yerine ba\u011Flant\u0131y\u0131 kopyalay\u0131n.",
+    revLead: "\xD6\u011Frencilerinizin sonu\xE7 dosyalar\u0131n\u0131 ekleyin veya metin kodlar\u0131n\u0131 yap\u0131\u015Ft\u0131r\u0131n. Yaln\u0131zca ayn\u0131 g\xF6reve ait sonu\xE7lar say\u0131l\u0131r.",
+    nothingUploaded: "Hi\xE7bir \u015Fey y\xFCklenmez \u2013 dosyalar yaln\u0131zca bu taray\u0131c\u0131da okunur.",
+    revTask: "G\xF6rev ba\u011Flant\u0131s\u0131 veya g\xF6rev kimli\u011Fi",
+    revTaskHint: "Bo\u015F: g\xF6revi ilk sonu\xE7 belirler.",
+    revFiles: "Sonu\xE7 dosyalar\u0131 (.json)",
+    revPaste: "Veya metin kodlar\u0131n\u0131 yap\u0131\u015Ft\u0131r\u0131n",
+    revAdd: "Kodlar\u0131 ekle",
+    revClear: "Listeyi temizle",
+    csv: "CSV d\u0131\u015Fa aktar",
+    print: "Yazd\u0131r",
+    checksumNote: "Sa\u011Flama toplam\u0131 yaln\u0131zca yanl\u0131\u015Fl\u0131kla yap\u0131lan de\u011Fi\u015Fiklikleri g\xF6sterir. Kopyaya kar\u015F\u0131 koruma de\u011Fildir.",
+    taskInfo: "G\xF6rev: %t (Kimlik %i)",
+    taskInfoId: "G\xF6rev kimli\u011Fi: %i",
+    taskFromFirst: "G\xF6rev ilk sonu\xE7tan al\u0131nd\u0131.",
+    warnOther: "%n: ba\u015Fka bir g\xF6reve ait (kimlik %i) \u2013 say\u0131lmaz.",
+    warnBad: "%n: ge\xE7erli bir Lotwise sonucu de\u011Fil.",
+    warnChecksum: "%n: sa\u011Flama toplam\u0131 uyu\u015Fmuyor \u2013 sonu\xE7 d\u0131\u015Fa aktar\u0131ld\u0131ktan sonra de\u011Fi\u015Ftirilmi\u015F.",
+    warnDup: "%n: zaten listedeydi \u2013 de\u011Fi\u015Ftirildi.",
+    warnTask: "Bu ge\xE7erli bir g\xF6rev ba\u011Flant\u0131s\u0131 veya g\xF6rev kimli\u011Fi de\u011Fil.",
+    classTitle: "S\u0131n\u0131f \xF6zeti",
+    emptyTable: "Hen\xFCz sonu\xE7 yok.",
+    clsStudents: "\xD6\u011Frenci",
+    clsAvg: "S\u0131n\u0131f ortalamas\u0131",
+    clsTop: "En s\u0131k kural ihlalleri",
+    clsNone: "Kural ihlali yok.",
+    colName: "Ad",
+    colTrades: "\u0130\u015Flem",
+    colWin: "Kazanma oran\u0131",
+    colAvgR: "Ort. R",
+    colNet: "Net",
+    colDd: "Maks. DD",
+    colViol: "\u0130hlaller",
+    colQuiz: "Quiz %",
+    sortBy: "%s'e g\xF6re s\u0131rala",
+    rowHint: "\u0130\u015Flemleri ve grafi\u011Fi g\xF6rmek i\xE7in bir sat\u0131r se\xE7in.",
+    dChart: "\xD6\u011Frencinin i\u015Flemleriyle grafik",
+    chartLoading: "Grafik y\xFCkleniyor\u2026",
+    chartFail: "Grafik y\xFCklenemedi. Bunun i\xE7in borsaya internet ba\u011Flant\u0131s\u0131 gerekir.",
+    chartNoTask: "Grafik i\xE7in g\xF6rev verileri gerekir. Yukar\u0131ya g\xF6rev ba\u011Flant\u0131s\u0131n\u0131 girin.",
+    chartLegend: "\u25B2 Long giri\u015F \xB7 \u25BC Short giri\u015F \xB7 \u25CF \xE7\u0131k\u0131\u015F \xB7 kesikli \xE7izgi: stop-loss",
+    dTrades: "\u0130\u015Flemler",
+    dFinished: "Teslim edildi",
+    dCandles: "G\xF6r\xFClen mumlar",
+    dEnd: "Son sermaye",
+    dPf: "Profit factor",
+    dChecksum: "Sa\u011Flama toplam\u0131",
+    checksumOk: "tamam",
+    checksumBad: "uyu\u015Fmuyor",
+    dSide: "Y\xF6n",
+    dEntry: "Giri\u015F",
+    dExit: "\xC7\u0131k\u0131\u015F",
+    dSl: "SL",
+    dTp: "TP",
+    dQty: "Miktar",
+    dLev: "Kald\u0131ra\xE7",
+    dNet: "Sonu\xE7",
+    dR: "R",
+    dNote: "Not",
+    long: "Long",
+    short: "Short",
+    noTrades: "\u0130\u015Flem yok.",
+    v_noSl: "Stop-loss yok",
+    v_riskOver: "Risk s\u0131n\u0131r\u0131n \xFCzerinde",
+    v_levOver: "Kald\u0131ra\xE7 s\u0131n\u0131r\u0131n \xFCzerinde",
+    v_slWidened: "Stop-loss daha uza\u011Fa ta\u015F\u0131nd\u0131",
+    v_noNote: "Notsuz i\u015Flem",
+    trade: "\u0130\u015Flem %s",
+    csvFile: "lotwise-sinif"
+  },
+  ar: {
+    navNews: "\u0627\u0644\u0623\u062E\u0628\u0627\u0631",
+    navPro: "\u0628\u064A\u0627\u0646\u0627\u062A Pro",
+    langAria: "\u0627\u0644\u0644\u063A\u0629",
+    navCalc: "\u0627\u0644\u062D\u0627\u0633\u0628\u0629",
+    navTrade: "\u0627\u0644\u062A\u062F\u0631\u064A\u0628",
+    navJournal: "\u0627\u0644\u064A\u0648\u0645\u064A\u0629",
+    navLearn: "\u062A\u0639\u0644\u0651\u0645",
+    navMarkets: "\u0627\u0644\u0623\u0633\u0648\u0627\u0642 \u0627\u0644\u064A\u0648\u0645",
+    navTeacher: "\u0644\u0644\u0645\u0639\u0644\u0651\u0645\u064A\u0646",
+    navContact: "\u0627\u062A\u0635\u0644 \u0628\u0646\u0627",
+    navPrivacy: "\u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629",
+    bug: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u062E\u0644\u0644",
+    reportTranslation: "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u0645\u0634\u0643\u0644\u0629 \u0641\u064A \u0627\u0644\u062A\u0631\u062C\u0645\u0629",
+    title: "\u0644\u0644\u0645\u0639\u0644\u0651\u0645\u064A\u0646",
+    lead: "\u0623\u0646\u0634\u0626 \u0645\u0647\u0645\u0629 \u062A\u062F\u0631\u064A\u0628 \u0639\u0644\u0649 \u0634\u0643\u0644 \u0631\u0627\u0628\u0637. \u064A\u062A\u062F\u0627\u0648\u0644 \u0637\u0644\u0627\u0628\u0643 \u0639\u0644\u0649 \u0631\u0633\u0648\u0645 \u0628\u064A\u0627\u0646\u064A\u0629 \u0633\u0627\u0628\u0642\u0629 (Replay) \u0628\u0623\u0645\u0648\u0627\u0644 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629 \u062B\u0645 \u064A\u0631\u0633\u0644\u0648\u0646 \u0644\u0643 \u0645\u0644\u0641 \u0627\u0644\u0646\u062A\u064A\u062C\u0629. \u0644\u0627 \u062E\u0627\u062F\u0645 \u0648\u0644\u0627 \u062D\u0633\u0627\u0628: \u0643\u0644 \u0634\u064A\u0621 \u064A\u0639\u0645\u0644 \u0641\u064A \u0627\u0644\u0645\u062A\u0635\u0641\u062D.",
+    privacyNote: "\u0644\u0627 \u064A\u064F\u0631\u0641\u0639 \u0623\u064A \u0634\u064A\u0621. \u0627\u0644\u0645\u0647\u0645\u0629 \u0645\u062D\u0641\u0648\u0638\u0629 \u062F\u0627\u062E\u0644 \u0627\u0644\u0631\u0627\u0628\u0637 \u0646\u0641\u0633\u0647. \u062A\u0635\u0644\u0643 \u0627\u0644\u0646\u062A\u0627\u0626\u062C \u0641\u0642\u0637 \u0643\u0645\u0644\u0641\u0627\u062A \u0623\u0648 \u0631\u0645\u0648\u0632 \u064A\u0631\u0633\u0644\u0647\u0627 \u0644\u0643 \u0637\u0644\u0627\u0628\u0643 \u0628\u0623\u0646\u0641\u0633\u0647\u0645.",
+    tabCreate: "\u0625\u0646\u0634\u0627\u0621 \u0645\u0647\u0645\u0629",
+    tabReview: "\u062A\u0642\u064A\u064A\u0645 \u0627\u0644\u0646\u062A\u0627\u0626\u062C",
+    createLead: "\u062D\u062F\u0651\u062F \u0627\u0644\u0642\u0648\u0627\u0639\u062F. \u0644\u0627 \u064A\u0633\u062A\u0637\u064A\u0639 \u0627\u0644\u0637\u0644\u0627\u0628 \u062A\u063A\u064A\u064A\u0631 \u0647\u0630\u0647 \u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A.",
+    fTitle: "\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0645\u0647\u0645\u0629",
+    fInstr: "\u0627\u0644\u062A\u0639\u0644\u064A\u0645\u0627\u062A (\u0646\u0635 \u0641\u0642\u0637)",
+    fSchool: "\u0627\u0633\u0645 \u0627\u0644\u0645\u062F\u0631\u0633\u0629 \u0623\u0648 \u0627\u0644\u062F\u0648\u0631\u0629",
+    fColor: "\u0644\u0648\u0646 \u0627\u0644\u062A\u0645\u064A\u064A\u0632",
+    color_blue: "\u0623\u0632\u0631\u0642",
+    color_green: "\u0623\u062E\u0636\u0631",
+    color_violet: "\u0628\u0646\u0641\u0633\u062C\u064A",
+    color_amber: "\u0643\u0647\u0631\u0645\u0627\u0646\u064A",
+    color_rose: "\u0648\u0631\u062F\u064A",
+    color_teal: "\u0641\u064A\u0631\u0648\u0632\u064A",
+    fEx: "\u0627\u0644\u0645\u0646\u0635\u0629",
+    fExHint: "\u0641\u0642\u0637 \u0627\u0644\u0645\u0646\u0635\u0627\u062A \u0627\u0644\u062A\u064A \u0644\u062F\u064A\u0647\u0627 \u0631\u0633\u0648\u0645 \u0628\u064A\u0627\u0646\u064A\u0629 \u0633\u0627\u0628\u0642\u0629 (Replay).",
+    fSym: "\u0627\u0644\u0633\u0648\u0642",
+    fTf: "\u0627\u0644\u0625\u0637\u0627\u0631 \u0627\u0644\u0632\u0645\u0646\u064A (\u0645\u062F\u0629 \u0627\u0644\u0634\u0645\u0639\u0629)",
+    fStart: "\u0648\u0642\u062A \u0627\u0644\u0628\u062F\u0627\u064A\u0629 (UTC)",
+    fN: "\u0639\u062F\u062F \u0627\u0644\u0634\u0645\u0648\u0639",
+    fCap: "\u0631\u0623\u0633 \u0627\u0644\u0645\u0627\u0644 \u0627\u0644\u0627\u0628\u062A\u062F\u0627\u0626\u064A (USDT)",
+    fRisk: "\u0623\u0642\u0635\u0649 \u0645\u062E\u0627\u0637\u0631\u0629 \u0644\u0643\u0644 \u0635\u0641\u0642\u0629 (% \u0645\u0646 \u0627\u0644\u062D\u0633\u0627\u0628)",
+    fLev: "\u0623\u0642\u0635\u0649 \u0631\u0627\u0641\u0639\u0629 \u0645\u0627\u0644\u064A\u0629",
+    fSlReq: "\u0648\u0642\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629 (SL) \u0625\u0644\u0632\u0627\u0645\u064A",
+    fOverlay: "\u0627\u0644\u0633\u0645\u0627\u062D \u0628\u0637\u0628\u0642\u0629 \u0627\u0644\u062A\u0639\u0644\u0651\u0645 (\u0627\u0644\u0628\u0646\u064A\u0629\u060C FVG\u060C Order Blocks)",
+    fChapter: "\u0641\u0635\u0644 \u062A\u0639\u0644\u064A\u0645\u064A \u0644\u0627\u062E\u062A\u0628\u0627\u0631 \u0642\u0635\u064A\u0631 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A)",
+    chapterNone: "\u0628\u062F\u0648\u0646 \u0641\u0635\u0644",
+    fDue: "\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0633\u0644\u064A\u0645 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A\u060C \u0644\u0644\u0639\u0631\u0636 \u0641\u0642\u0637)",
+    freeTab: "\u0645\u062C\u0627\u0646\u064A \u0644\u0637\u0644\u0627\u0628\u0643",
+    freeH: "\u0645\u062C\u0627\u0646\u064A \u0644\u0637\u0644\u0627\u0628\u0643",
+    freeLead: "Lotwise \u0645\u062C\u0627\u0646\u064A \u2013 \u0644\u0643 \u0648\u0644\u0637\u0644\u0627\u0628\u0643. \u0644\u0627 \u062A\u0633\u062C\u064A\u0644\u060C \u0644\u0627 \u0645\u062A\u062C\u0631 \u062A\u0637\u0628\u064A\u0642\u0627\u062A\u060C \u0644\u0627 \u0646\u0633\u062E\u0629 \u0645\u062F\u0641\u0648\u0639\u0629 \u0645\u062E\u0641\u064A\u0629.",
+    free1: "\u0628\u0644\u0627 \u062D\u0633\u0627\u0628\u0627\u062A: \u064A\u0641\u062A\u062D \u0627\u0644\u0637\u0644\u0627\u0628 \u0631\u0627\u0628\u0637\u0643 \u0648\u064A\u0628\u062F\u0624\u0648\u0646. \u0644\u0627 \u0639\u0646\u0627\u0648\u064A\u0646 \u0628\u0631\u064A\u062F\u060C \u0644\u0627 \u0634\u064A\u0621 \u0644\u0625\u062F\u0627\u0631\u062A\u0647.",
+    free2: "\u062A\u062F\u0631\u064A\u0628 \u0628\u0644\u0627 \u0645\u062E\u0627\u0637\u0631\u0629: Replay \u0639\u0644\u0649 \u0631\u0633\u0648\u0645 \u0628\u064A\u0627\u0646\u064A\u0629 \u0633\u0627\u0628\u0642\u0629 \u062D\u0642\u064A\u0642\u064A\u0629 \u0628\u0623\u0645\u0648\u0627\u0644 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629 \u2013 \u0623\u0646\u062A \u062A\u062D\u062F\u062F \u0625\u0644\u0632\u0627\u0645\u064A\u0629 \u0648\u0642\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629 \u0648\u062D\u062F \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629.",
+    free3: "\u0627\u0644\u0646\u062A\u0627\u0626\u062C \u0643\u0645\u0644\u0641: \u064A\u0631\u0633\u0644 \u0644\u0643 \u0627\u0644\u0637\u0644\u0627\u0628 \u0645\u0644\u0641 \u0627\u0644\u0646\u062A\u064A\u062C\u0629 \u0623\u0648 \u0627\u0644\u0631\u0645\u0632\u061B \u0648\u062A\u0642\u0627\u0631\u0646 \u0627\u0644\u0635\u0641 \u0647\u0646\u0627 \u0641\u064A \u0645\u062A\u0635\u0641\u062D\u0643.",
+    freeExH: "\u0645\u062B\u0627\u0644 \u0639\u0644\u0649 \u0645\u0647\u0645\u0629",
+    freeEx: "\xAB\u0627\u0644\u0639\u0631\u0636 \u0648\u0627\u0644\u0637\u0644\u0628: \u062D\u062F\u0651\u062F 4 \u0645\u0646\u0627\u0637\u0642\xBB \u2013 150 \u0634\u0645\u0639\u0629 \u0633\u0627\u0639\u0629 \u0641\u064A Replay\u060C \u0645\u062E\u0627\u0637\u0631\u0629 1 % \u0644\u0643\u0644 \u0635\u0641\u0642\u0629\u060C \u0648\u0642\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629 \u0625\u0644\u0632\u0627\u0645\u064A\u060C \u0627\u062E\u062A\u0628\u0627\u0631 \u0642\u0635\u064A\u0631 \u0645\u0646 \u0627\u0644\u0645\u0631\u062D\u0644\u0629 5.",
+    freeExBtn: "\u062A\u062D\u0645\u064A\u0644 \u0645\u062B\u0627\u0644 \u0627\u0644\u0645\u0647\u0645\u0629",
+    freeContact: "\u0623\u0633\u0626\u0644\u0629 \u0623\u0648 \u0631\u063A\u0628\u0629 \u0644\u062F\u0648\u0631\u062A\u0643 \u0623\u0648 \u062E\u0637\u0623\u061F \u0627\u0643\u062A\u0628 \u0639\u0628\u0631 \u0635\u0641\u062D\u0629 \u0627\u0644\u062A\u0648\u0627\u0635\u0644.",
+    freeContactLink: "\u0625\u0644\u0649 \u0635\u0641\u062D\u0629 \u0627\u0644\u062A\u0648\u0627\u0635\u0644",
+    freeNote: "Lotwise \u0623\u062F\u0627\u0629 \u062A\u0639\u0644\u064A\u0645\u064A\u0629. \u0644\u0627 \u064A\u0642\u062F\u0651\u0645 \u0625\u0634\u0627\u0631\u0627\u062A \u0648\u0644\u0627 \u062A\u0648\u0635\u064A\u0627\u062A.",
+    tplLabel: "\u0642\u0627\u0644\u0628:",
+    tplSd: "\u062D\u062F\u0651\u062F \u0645\u0646\u0637\u0642\u062A\u064A \u0637\u0644\u0628 \u0648\u0645\u0646\u0637\u0642\u062A\u064A \u0639\u0631\u0636 \u0641\u064A Replay",
+    tplSdTitle: "\u0627\u0644\u0639\u0631\u0636 \u0648\u0627\u0644\u0637\u0644\u0628: \u062D\u062F\u0651\u062F 4 \u0645\u0646\u0627\u0637\u0642",
+    tplSdInstr: "\u062A\u0642\u062F\u0651\u0645 \u0639\u0628\u0631 \u0627\u0644\u0634\u0645\u0648\u0639 \u0641\u064A Replay. \u0627\u0633\u062A\u062E\u062F\u0645 \u0623\u062F\u0627\u0629 \u0627\u0644\u0645\u0633\u062A\u0637\u064A\u0644 \u0644\u062A\u062D\u062F\u064A\u062F \u0645\u0646\u0637\u0642\u062A\u064A \u0637\u0644\u0628 \u0648\u0645\u0646\u0637\u0642\u062A\u064A \u0639\u0631\u0636 (\u0642\u0627\u0639\u062F\u0629 \u0645\u0646 1\u20133 \u0634\u0645\u0648\u0639\u060C \u0645\u0646 \u0627\u0644\u0641\u062A\u064A\u0644 \u0625\u0644\u0649 \u0627\u0644\u0641\u062A\u064A\u0644). \u0627\u0643\u062A\u0628 \u0627\u0644\u062D\u0627\u0641\u0629 \u0627\u0644\u0642\u0631\u064A\u0628\u0629 \u0648\u0627\u0644\u0628\u0639\u064A\u062F\u0629 \u0644\u0643\u0644 \u0645\u0646\u0637\u0642\u0629 \u0641\u064A \u0645\u0644\u0627\u062D\u0638\u0627\u062A\u0643. \u062B\u0645 \u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u0627\u062E\u062A\u0628\u0627\u0631 \u0627\u0644\u0642\u0635\u064A\u0631. \u0644\u0627 \u0625\u0634\u0627\u0631\u0627\u062A: \u0623\u0646\u062A \u062A\u0635\u0641 \u0641\u0642\u0637 \u0645\u0627 \u062A\u0631\u0627\u0647.",
+    fDraw: "Attach drawings (optional)",
+    fDrawHint: "A JSON file from Practice \u2192 Objects \u2192 Export. Up to 20 drawings; students see them locked on the chart.",
+    drawOk: "{n} drawings attached.",
+    drawBad: "This file has no drawings that can be attached.",
+    drawRemove: "Remove drawings",
+    create: "\u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0631\u0627\u0628\u0637",
+    outTitle: "\u0631\u0627\u0628\u0637 \u0645\u0647\u0645\u062A\u0643",
+    linkHint: "\u0634\u0627\u0631\u0643 \u0647\u0630\u0627 \u0627\u0644\u0631\u0627\u0628\u0637 \u0645\u0639 \u0635\u0641\u0643\u060C \u0645\u062B\u0644\u064B\u0627 \u0641\u064A \u0645\u062D\u0627\u062F\u062B\u0629 \u0627\u0644\u0645\u062F\u0631\u0633\u0629. \u0643\u0644 \u0645\u0646 \u0644\u062F\u064A\u0647 \u0627\u0644\u0631\u0627\u0628\u0637 \u064A\u0631\u0649 \u0627\u0644\u0645\u0647\u0645\u0629.",
+    copy: "\u0646\u0633\u062E \u0627\u0644\u0631\u0627\u0628\u0637",
+    copied: "\u062A\u0645 \u0627\u0644\u0646\u0633\u062E.",
+    copyFail: "\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u0646\u0633\u062E \u2013 \u062D\u062F\u0651\u062F \u0627\u0644\u0646\u0635 \u0648\u0627\u0646\u0633\u062E\u0647 \u064A\u062F\u0648\u064A\u064B\u0627.",
+    open: "\u0641\u062A\u062D \u0643\u0637\u0627\u0644\u0628",
+    taskIdLbl: "\u0645\u0639\u0631\u0651\u0641 \u0627\u0644\u0645\u0647\u0645\u0629",
+    qrAlt: "\u0631\u0645\u0632 QR \u064A\u062D\u062A\u0648\u064A \u0639\u0644\u0649 \u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0647\u0645\u0629",
+    errTITLE: "\u0623\u062F\u062E\u0644 \u0639\u0646\u0648\u0627\u0646\u064B\u0627 (80 \u062D\u0631\u0641\u064B\u0627 \u0643\u062D\u062F \u0623\u0642\u0635\u0649).",
+    errINSTR: "\u0627\u0644\u062A\u0639\u0644\u064A\u0645\u0627\u062A 500 \u062D\u0631\u0641 \u0643\u062D\u062F \u0623\u0642\u0635\u0649.",
+    errSCHOOL: "\u0627\u0633\u0645 \u0627\u0644\u0645\u062F\u0631\u0633\u0629 40 \u062D\u0631\u0641\u064B\u0627 \u0643\u062D\u062F \u0623\u0642\u0635\u0649.",
+    errCOLOR: "\u0627\u062E\u062A\u0631 \u0644\u0648\u0646 \u0627\u0644\u062A\u0645\u064A\u064A\u0632.",
+    errEXCHANGE: "\u0647\u0630\u0647 \u0627\u0644\u0645\u0646\u0635\u0629 \u0644\u064A\u0633 \u0644\u062F\u064A\u0647\u0627 \u0631\u0633\u0648\u0645 \u0628\u064A\u0627\u0646\u064A\u0629 \u0633\u0627\u0628\u0642\u0629 (Replay). \u0627\u062E\u062A\u0631 \u0645\u0646\u0635\u0629 \u0623\u062E\u0631\u0649.",
+    errMARKET: "\u0647\u0630\u0627 \u0627\u0644\u0633\u0648\u0642 \u063A\u064A\u0631 \u0645\u062A\u0627\u062D \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0645\u0646\u0635\u0629.",
+    errTIMEFRAME: "\u0627\u062E\u062A\u0631 \u0625\u0637\u0627\u0631\u064B\u0627 \u0632\u0645\u0646\u064A\u064B\u0627.",
+    errSTART: "\u0627\u062E\u062A\u0631 \u0648\u0642\u062A \u0628\u062F\u0627\u064A\u0629 \u0635\u0627\u0644\u062D\u064B\u0627.",
+    errSTART_FUTURE: "\u064A\u062C\u0628 \u0623\u0646 \u064A\u0643\u0648\u0646 \u0648\u0642\u062A \u0627\u0644\u0628\u062F\u0627\u064A\u0629 \u0648\u0643\u0644 \u0627\u0644\u0634\u0645\u0648\u0639 \u0641\u064A \u0627\u0644\u0645\u0627\u0636\u064A.",
+    errCANDLES: "\u0639\u062F\u062F \u0627\u0644\u0634\u0645\u0648\u0639: \u0639\u062F\u062F \u0635\u062D\u064A\u062D \u0645\u0646 20 \u0625\u0644\u0649 500.",
+    errCAPITAL: "\u0631\u0623\u0633 \u0627\u0644\u0645\u0627\u0644 \u0627\u0644\u0627\u0628\u062A\u062F\u0627\u0626\u064A: \u0645\u0646 100 \u0625\u0644\u0649 10,000,000 USDT.",
+    errRISK: "\u0623\u0642\u0635\u0649 \u0645\u062E\u0627\u0637\u0631\u0629: \u0645\u0646 0.1 \u0625\u0644\u0649 10 %.",
+    errLEVERAGE: "\u0623\u0642\u0635\u0649 \u0631\u0627\u0641\u0639\u0629: \u0639\u062F\u062F \u0635\u062D\u064A\u062D \u0645\u0646 1 \u0625\u0644\u0649 125.",
+    errCHAPTER: "\u0627\u062E\u062A\u0631 \u0641\u0635\u0644\u064B\u0627 \u0645\u0646 \u0627\u0644\u0642\u0627\u0626\u0645\u0629.",
+    errDUE: "\u0623\u062F\u062E\u0644 \u062A\u0627\u0631\u064A\u062E\u064B\u0627 \u0635\u0627\u0644\u062D\u064B\u0627.",
+    errFORMAT: "\u0647\u0646\u0627\u0643 \u062E\u0637\u0623 \u0641\u064A \u0627\u0644\u0625\u062F\u062E\u0627\u0644.",
+    errQr: "\u0627\u0644\u0631\u0627\u0628\u0637 \u0637\u0648\u064A\u0644 \u062C\u062F\u064B\u0627 \u0644\u0631\u0645\u0632 QR. \u0627\u0646\u0633\u062E \u0627\u0644\u0631\u0627\u0628\u0637 \u0628\u062F\u0644\u064B\u0627 \u0645\u0646 \u0630\u0644\u0643.",
+    revLead: "\u0623\u0636\u0641 \u0645\u0644\u0641\u0627\u062A \u0627\u0644\u0646\u062A\u0627\u0626\u062C \u0645\u0646 \u0637\u0644\u0627\u0628\u0643 \u0623\u0648 \u0627\u0644\u0635\u0642 \u0631\u0645\u0648\u0632\u0647\u0645 \u0627\u0644\u0646\u0635\u064A\u0629. \u062A\u064F\u062D\u062A\u0633\u0628 \u0641\u0642\u0637 \u0627\u0644\u0646\u062A\u0627\u0626\u062C \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0627\u0644\u0645\u0647\u0645\u0629 \u0646\u0641\u0633\u0647\u0627.",
+    nothingUploaded: "\u0644\u0627 \u064A\u064F\u0631\u0641\u0639 \u0623\u064A \u0634\u064A\u0621 \u2013 \u062A\u064F\u0642\u0631\u0623 \u0627\u0644\u0645\u0644\u0641\u0627\u062A \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0641\u0642\u0637.",
+    revTask: "\u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0647\u0645\u0629 \u0623\u0648 \u0645\u0639\u0631\u0651\u0641\u0647\u0627",
+    revTaskHint: "\u0625\u0630\u0627 \u0643\u0627\u0646 \u0641\u0627\u0631\u063A\u064B\u0627: \u0623\u0648\u0644 \u0646\u062A\u064A\u062C\u0629 \u062A\u062D\u062F\u0651\u062F \u0627\u0644\u0645\u0647\u0645\u0629.",
+    revFiles: "\u0645\u0644\u0641\u0627\u062A \u0627\u0644\u0646\u062A\u0627\u0626\u062C (.json)",
+    revPaste: "\u0623\u0648 \u0627\u0644\u0635\u0642 \u0627\u0644\u0631\u0645\u0648\u0632 \u0627\u0644\u0646\u0635\u064A\u0629",
+    revAdd: "\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0631\u0645\u0648\u0632",
+    revClear: "\u0645\u0633\u062D \u0627\u0644\u0642\u0627\u0626\u0645\u0629",
+    csv: "\u062A\u0635\u062F\u064A\u0631 CSV",
+    print: "\u0637\u0628\u0627\u0639\u0629",
+    checksumNote: "\u0627\u0644\u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u0627\u062E\u062A\u0628\u0627\u0631\u064A (Checksum) \u064A\u0643\u0634\u0641 \u0627\u0644\u062A\u063A\u064A\u064A\u0631\u0627\u062A \u063A\u064A\u0631 \u0627\u0644\u0645\u0642\u0635\u0648\u062F\u0629 \u0641\u0642\u0637. \u0648\u0647\u0648 \u0644\u064A\u0633 \u062D\u0645\u0627\u064A\u0629 \u0645\u0646 \u0627\u0644\u063A\u0634.",
+    taskInfo: "\u0627\u0644\u0645\u0647\u0645\u0629: %t (\u0627\u0644\u0645\u0639\u0631\u0651\u0641 %i)",
+    taskInfoId: "\u0645\u0639\u0631\u0651\u0641 \u0627\u0644\u0645\u0647\u0645\u0629: %i",
+    taskFromFirst: "\u0623\u064F\u062E\u0630\u062A \u0627\u0644\u0645\u0647\u0645\u0629 \u0645\u0646 \u0623\u0648\u0644 \u0646\u062A\u064A\u062C\u0629.",
+    warnOther: "%n: \u062A\u0627\u0628\u0639\u0629 \u0644\u0645\u0647\u0645\u0629 \u0623\u062E\u0631\u0649 (\u0627\u0644\u0645\u0639\u0631\u0651\u0641 %i) \u2013 \u0644\u0627 \u062A\u064F\u062D\u062A\u0633\u0628.",
+    warnBad: "%n: \u0644\u064A\u0633\u062A \u0646\u062A\u064A\u062C\u0629 Lotwise \u0635\u0627\u0644\u062D\u0629.",
+    warnChecksum: "%n: \u0627\u0644\u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u0627\u062E\u062A\u0628\u0627\u0631\u064A \u0644\u0627 \u064A\u0637\u0627\u0628\u0642 \u2013 \u062A\u0645 \u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0646\u062A\u064A\u062C\u0629 \u0628\u0639\u062F \u0627\u0644\u062A\u0635\u062F\u064A\u0631.",
+    warnDup: "%n: \u0645\u0648\u062C\u0648\u062F\u0629 \u0645\u0633\u0628\u0642\u064B\u0627 \u0641\u064A \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u2013 \u062A\u0645 \u0627\u0633\u062A\u0628\u062F\u0627\u0644\u0647\u0627.",
+    warnTask: "\u0647\u0630\u0627 \u0644\u064A\u0633 \u0631\u0627\u0628\u0637 \u0645\u0647\u0645\u0629 \u0623\u0648 \u0645\u0639\u0631\u0651\u0641 \u0645\u0647\u0645\u0629 \u0635\u0627\u0644\u062D\u064B\u0627.",
+    classTitle: "\u0646\u0638\u0631\u0629 \u0639\u0627\u0645\u0629 \u0639\u0644\u0649 \u0627\u0644\u0635\u0641",
+    emptyTable: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0646\u062A\u0627\u0626\u062C \u0628\u0639\u062F.",
+    clsStudents: "\u0627\u0644\u0637\u0644\u0627\u0628",
+    clsAvg: "\u0645\u062A\u0648\u0633\u0637 \u0627\u0644\u0635\u0641",
+    clsTop: "\u0623\u0643\u062B\u0631 \u0645\u062E\u0627\u0644\u0641\u0627\u062A \u0627\u0644\u0642\u0648\u0627\u0639\u062F",
+    clsNone: "\u0644\u0627 \u0645\u062E\u0627\u0644\u0641\u0627\u062A \u0644\u0644\u0642\u0648\u0627\u0639\u062F.",
+    colName: "\u0627\u0644\u0627\u0633\u0645",
+    colTrades: "\u0627\u0644\u0635\u0641\u0642\u0627\u062A",
+    colWin: "\u0646\u0633\u0628\u0629 \u0627\u0644\u0631\u0628\u062D",
+    colAvgR: "\u0645\u062A\u0648\u0633\u0637 R",
+    colNet: "\u0627\u0644\u0635\u0627\u0641\u064A",
+    colDd: "\u0623\u0642\u0635\u0649 \u062A\u0631\u0627\u062C\u0639 (DD)",
+    colViol: "\u0627\u0644\u0645\u062E\u0627\u0644\u0641\u0627\u062A",
+    colQuiz: "\u0627\u0644\u0627\u062E\u062A\u0628\u0627\u0631 %",
+    sortBy: "\u062A\u0631\u062A\u064A\u0628 \u062D\u0633\u0628 %s",
+    rowHint: "\u0627\u062E\u062A\u0631 \u0635\u0641\u064B\u0627 \u0644\u0631\u0624\u064A\u0629 \u0627\u0644\u0635\u0641\u0642\u0627\u062A \u0648\u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0628\u064A\u0627\u0646\u064A.",
+    dChart: "\u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0628\u064A\u0627\u0646\u064A \u0645\u0639 \u0635\u0641\u0642\u0627\u062A \u0627\u0644\u0637\u0627\u0644\u0628",
+    chartLoading: "\u062C\u0627\u0631\u064D \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0628\u064A\u0627\u0646\u064A\u2026",
+    chartFail: "\u062A\u0639\u0630\u0651\u0631 \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0628\u064A\u0627\u0646\u064A. \u064A\u062D\u062A\u0627\u062C \u0625\u0644\u0649 \u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u0625\u0646\u062A\u0631\u0646\u062A \u0645\u0639 \u0627\u0644\u0645\u0646\u0635\u0629.",
+    chartNoTask: "\u064A\u062D\u062A\u0627\u062C \u0627\u0644\u0631\u0633\u0645 \u0627\u0644\u0628\u064A\u0627\u0646\u064A \u0625\u0644\u0649 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u0647\u0645\u0629. \u0623\u062F\u062E\u0644 \u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0647\u0645\u0629 \u0641\u064A \u0627\u0644\u0623\u0639\u0644\u0649.",
+    chartLegend: "\u25B2 \u062F\u062E\u0648\u0644 Long \xB7 \u25BC \u062F\u062E\u0648\u0644 Short \xB7 \u25CF \u062E\u0631\u0648\u062C \xB7 \u062E\u0637 \u0645\u062A\u0642\u0637\u0639: \u0648\u0642\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629",
+    dTrades: "\u0627\u0644\u0635\u0641\u0642\u0627\u062A",
+    dFinished: "\u062A\u0645 \u0627\u0644\u062A\u0633\u0644\u064A\u0645",
+    dCandles: "\u0627\u0644\u0634\u0645\u0648\u0639 \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629",
+    dEnd: "\u0631\u0623\u0633 \u0627\u0644\u0645\u0627\u0644 \u0627\u0644\u0646\u0647\u0627\u0626\u064A",
+    dPf: "Profit Factor",
+    dChecksum: "\u0627\u0644\u0645\u062C\u0645\u0648\u0639 \u0627\u0644\u0627\u062E\u062A\u0628\u0627\u0631\u064A",
+    checksumOk: "\u0633\u0644\u064A\u0645",
+    checksumBad: "\u0644\u0627 \u064A\u0637\u0627\u0628\u0642",
+    dSide: "\u0627\u0644\u0627\u062A\u062C\u0627\u0647",
+    dEntry: "\u0627\u0644\u062F\u062E\u0648\u0644",
+    dExit: "\u0627\u0644\u062E\u0631\u0648\u062C",
+    dSl: "SL",
+    dTp: "TP",
+    dQty: "\u0627\u0644\u0643\u0645\u064A\u0629",
+    dLev: "\u0627\u0644\u0631\u0627\u0641\u0639\u0629",
+    dNet: "\u0627\u0644\u0646\u062A\u064A\u062C\u0629",
+    dR: "R",
+    dNote: "\u0645\u0644\u0627\u062D\u0638\u0629",
+    long: "Long",
+    short: "Short",
+    noTrades: "\u0644\u0627 \u0635\u0641\u0642\u0627\u062A.",
+    v_noSl: "\u0628\u062F\u0648\u0646 \u0648\u0642\u0641 \u062E\u0633\u0627\u0631\u0629",
+    v_riskOver: "\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0641\u0648\u0642 \u0627\u0644\u062D\u062F",
+    v_levOver: "\u0627\u0644\u0631\u0627\u0641\u0639\u0629 \u0641\u0648\u0642 \u0627\u0644\u062D\u062F",
+    v_slWidened: "\u062A\u0645 \u0625\u0628\u0639\u0627\u062F \u0648\u0642\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629",
+    v_noNote: "\u0635\u0641\u0642\u0629 \u0628\u062F\u0648\u0646 \u0645\u0644\u0627\u062D\u0638\u0629",
+    trade: "\u0627\u0644\u0635\u0641\u0642\u0629 %s",
+    csvFile: "lotwise-class",
+    free: "\u0645\u062C\u0627\u0646\u064A \u0648\u0645\u0641\u062A\u0648\u062D \u0627\u0644\u0645\u0635\u062F\u0631",
+    changes: "\u0633\u062C\u0644 \u0627\u0644\u062A\u063A\u064A\u064A\u0631\u0627\u062A",
+    langSuggest: "\u062A\u0641\u0636\u0651\u0644 %s\u061F",
+    langKeep: "\u0627\u0644\u0628\u0642\u0627\u0621 \u0639\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u0644\u063A\u0629",
+    langSwitch: "\u062A\u0628\u062F\u064A\u0644",
+    safetyNoSignals: "\u0644\u0627 \u0625\u0634\u0627\u0631\u0627\u062A \u0648\u0644\u0627 \u0646\u0635\u0627\u0626\u062D \u0627\u0633\u062A\u062B\u0645\u0627\u0631\u064A\u0629",
+    safetyVirtual: "\u0623\u0645\u0648\u0627\u0644 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629",
+    safetyNoOrders: "\u0644\u0627 \u0623\u0648\u0627\u0645\u0631 \u062D\u0642\u064A\u0642\u064A\u0629",
+    install: "\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642",
+    later: "\u0644\u0627\u062D\u0642\u064B\u0627",
+    banner: "\u062B\u0628\u0651\u062A Lotwise \u0643\u062A\u0637\u0628\u064A\u0642 \u0644\u0644\u0648\u0635\u0648\u0644 \u0627\u0644\u0633\u0631\u064A\u0639.",
+    update: "\u064A\u062A\u0648\u0641\u0631 \u062A\u062D\u062F\u064A\u062B \u2013 \u0623\u0639\u062F \u0627\u0644\u062A\u062D\u0645\u064A\u0644",
+    iosTitle: "\u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0639\u0644\u0649 iPhone",
+    iosBody: "\u0627\u0636\u063A\u0637 \u0645\u0634\u0627\u0631\u0643\u0629\u060C \u062B\u0645 \xAB\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\xBB.",
+    close: "\u0625\u063A\u0644\u0627\u0642",
+    ask: "\u0623\u0633\u0626\u0644\u0629\u061F",
+    askShort: "\u061F",
+    helpTitle: "\u0627\u0644\u0645\u0633\u0627\u0639\u062F\u0629",
+    placeholder: "\u0627\u0633\u0623\u0644 \u0639\u0646 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0623\u0648 Replay \u0623\u0648 \u0627\u0644\u064A\u0648\u0645\u064A\u0629\u2026",
+    send: "\u0627\u0633\u0623\u0644",
+    empty: "\u0644\u064A\u0633 \u0644\u062F\u064A \u0625\u062C\u0627\u0628\u0629 \u0639\u0644\u0649 \u0630\u0644\u0643. \u0631\u0627\u0633\u0644\u0646\u0627 \u0645\u0646 \u0635\u0641\u062D\u0629 \u0627\u062A\u0635\u0644 \u0628\u0646\u0627.",
+    refuse: "\u0644\u0627 \u064A\u0642\u062F\u0651\u0645 Lotwise \u062A\u0648\u0635\u064A\u0627\u062A \u062A\u062F\u0627\u0648\u0644 \u0623\u0648 \u0625\u0634\u0627\u0631\u0627\u062A. \u064A\u0645\u0643\u0646\u0646\u064A \u0623\u0646 \u0623\u0634\u0631\u062D \u0643\u064A\u0641 \u062A\u062D\u0633\u0628 \u0645\u062E\u0627\u0637\u0631\u062A\u0643 \u0628\u062F\u0644\u064B\u0627 \u0645\u0646 \u0630\u0644\u0643."
+  },
+  es: {
+    navNews: "Noticias",
+    navPro: "Datos Pro",
+    langAria: "Idioma",
+    navCalc: "Calculadora",
+    navTrade: "Pr\xE1ctica",
+    navJournal: "Diario",
+    navLearn: "Aprender",
+    navMarkets: "Mercados hoy",
+    navTeacher: "Para profesores",
+    navContact: "Contacto",
+    navPrivacy: "Privacidad",
+    bug: "Reportar un error",
+    reportTranslation: "Reportar un problema de traducci\xF3n",
+    title: "Para profesores",
+    lead: "Crea una tarea de pr\xE1ctica como enlace. Tus alumnos operan sobre gr\xE1ficos pasados (Replay) con dinero virtual y te env\xEDan un archivo de resultado. Sin servidor y sin cuenta: todo funciona en el navegador.",
+    privacyNote: "No se sube nada. La tarea va dentro del enlace. Los resultados te llegan solo como archivos o c\xF3digos que tus alumnos te env\xEDan ellos mismos.",
+    tabCreate: "Crear tarea",
+    tabReview: "Evaluar resultados",
+    createLead: "Define las reglas. Los alumnos no pueden cambiar estos ajustes.",
+    fTitle: "T\xEDtulo de la tarea",
+    fInstr: "Instrucci\xF3n (solo texto)",
+    fSchool: "Nombre de la escuela o del curso",
+    fColor: "Color de acento",
+    color_blue: "Azul",
+    color_green: "Verde",
+    color_violet: "Violeta",
+    color_amber: "\xC1mbar",
+    color_rose: "Rosa",
+    color_teal: "Turquesa",
+    fEx: "Exchange",
+    fExHint: "Solo exchanges con gr\xE1ficos pasados (Replay).",
+    fSym: "Mercado",
+    fTf: "Temporalidad (duraci\xF3n de una vela)",
+    fStart: "Hora de inicio (UTC)",
+    fN: "N\xFAmero de velas",
+    fCap: "Capital inicial (USDT)",
+    fRisk: "Riesgo m\xE1x. por operaci\xF3n (% de la cuenta)",
+    fLev: "Apalancamiento m\xE1x.",
+    fSlReq: "Stop-loss (SL) obligatorio",
+    fOverlay: "Capa de aprendizaje permitida (estructura, FVG, order blocks)",
+    fChapter: "Cap\xEDtulo para un quiz corto (opcional)",
+    chapterNone: "Sin cap\xEDtulo",
+    fDue: "Fecha de entrega (opcional, solo se muestra)",
+    freeTab: "Gratis para tus alumnos",
+    freeH: "Gratis para tus alumnos",
+    freeLead: "Lotwise no cuesta nada, ni a ti ni a tus alumnos. Sin registro, sin tienda de apps, sin versi\xF3n de pago oculta.",
+    free1: "Sin cuentas: los alumnos abren tu enlace y empiezan. Sin correos, nada que administrar.",
+    free2: "Practicar sin riesgo: Replay sobre gr\xE1ficos pasados reales con dinero virtual; t\xFA fijas el stop-loss obligatorio y el l\xEDmite de riesgo.",
+    free3: "Resultados como archivo: los alumnos te env\xEDan su archivo o c\xF3digo; comparas la clase aqu\xED en tu navegador.",
+    freeExH: "Tarea de ejemplo",
+    freeEx: "\xABOferta y demanda: marca 4 zonas\xBB: 150 velas de una hora en Replay, 1 % de riesgo por operaci\xF3n, stop-loss obligatorio, quiz corto de la etapa 5.",
+    freeExBtn: "Cargar tarea de ejemplo",
+    freeContact: "\xBFPreguntas, un deseo para tu curso o un error? Escribe desde la p\xE1gina de contacto.",
+    freeContactLink: "Ir a contacto",
+    freeNote: "Lotwise es una herramienta de aprendizaje. No da se\xF1ales ni recomendaciones.",
+    tplLabel: "Plantilla:",
+    tplSd: "Marca 2 zonas de demanda y 2 de oferta en Replay",
+    tplSdTitle: "Oferta y demanda: marca 4 zonas",
+    tplSdInstr: "Avanza vela a vela en Replay. Con la herramienta rect\xE1ngulo marca 2 zonas de demanda y 2 de oferta (base de 1\u20133 velas, de mecha a mecha). Anota el borde proximal y distal de cada zona. Despu\xE9s responde el quiz corto. Sin se\xF1ales: solo describes lo que ves.",
+    fDraw: "Attach drawings (optional)",
+    fDrawHint: "A JSON file from Practice \u2192 Objects \u2192 Export. Up to 20 drawings; students see them locked on the chart.",
+    drawOk: "{n} drawings attached.",
+    drawBad: "This file has no drawings that can be attached.",
+    drawRemove: "Remove drawings",
+    create: "Crear enlace",
+    outTitle: "El enlace de tu tarea",
+    linkHint: "Comparte este enlace con tu clase, por ejemplo en el chat de la escuela. Cualquiera con el enlace puede ver la tarea.",
+    copy: "Copiar enlace",
+    copied: "Copiado.",
+    copyFail: "No se pudo copiar: selecciona el texto y c\xF3pialo t\xFA.",
+    open: "Abrir como alumno",
+    taskIdLbl: "ID de la tarea",
+    qrAlt: "C\xF3digo QR con el enlace de la tarea",
+    errTITLE: "Escribe un t\xEDtulo (m\xE1x. 80 caracteres).",
+    errINSTR: "La instrucci\xF3n puede tener como m\xE1ximo 500 caracteres.",
+    errSCHOOL: "El nombre de la escuela puede tener como m\xE1ximo 40 caracteres.",
+    errCOLOR: "Elige un color de acento.",
+    errEXCHANGE: "Este exchange no tiene gr\xE1ficos pasados (Replay). Elige otro.",
+    errMARKET: "Este mercado no est\xE1 disponible en este exchange.",
+    errTIMEFRAME: "Elige una temporalidad.",
+    errSTART: "Elige una hora de inicio v\xE1lida.",
+    errSTART_FUTURE: "La hora de inicio y todas las velas deben estar en el pasado.",
+    errCANDLES: "N\xFAmero de velas: un n\xFAmero entero de 20 a 500.",
+    errCAPITAL: "Capital inicial: de 100 a 10.000.000 USDT.",
+    errRISK: "Riesgo m\xE1x.: de 0,1 a 10 %.",
+    errLEVERAGE: "Apalancamiento m\xE1x.: un n\xFAmero entero de 1 a 125.",
+    errCHAPTER: "Elige un cap\xEDtulo de la lista.",
+    errDUE: "Escribe una fecha v\xE1lida.",
+    errFORMAT: "Algo no est\xE1 bien en los datos.",
+    errQr: "El enlace es demasiado largo para un c\xF3digo QR. Copia el enlace.",
+    revLead: "A\xF1ade los archivos de resultado de tus alumnos o pega sus c\xF3digos de texto. Solo cuentan los resultados de la misma tarea.",
+    nothingUploaded: "No se sube nada: los archivos se leen solo en este navegador.",
+    revTask: "Enlace o ID de la tarea",
+    revTaskHint: "Vac\xEDo: el primer resultado define la tarea.",
+    revFiles: "Archivos de resultado (.json)",
+    revPaste: "O pega los c\xF3digos de texto",
+    revAdd: "A\xF1adir c\xF3digos",
+    revClear: "Vaciar lista",
+    csv: "Exportar CSV",
+    print: "Imprimir",
+    checksumNote: "La suma de control (checksum) solo muestra cambios accidentales. No protege contra trampas.",
+    taskInfo: "Tarea: %t (ID %i)",
+    taskInfoId: "ID de la tarea: %i",
+    taskFromFirst: "La tarea se tom\xF3 del primer resultado.",
+    warnOther: "%n: pertenece a otra tarea (ID %i) \u2013 no cuenta.",
+    warnBad: "%n: no es un resultado v\xE1lido de Lotwise.",
+    warnChecksum: "%n: la suma de control no coincide \u2013 el resultado se cambi\xF3 despu\xE9s de exportarlo.",
+    warnDup: "%n: ya estaba en la lista \u2013 reemplazado.",
+    warnTask: "No es un enlace ni un ID de tarea v\xE1lido.",
+    classTitle: "Resumen de la clase",
+    emptyTable: "A\xFAn no hay resultados.",
+    clsStudents: "Alumnos",
+    clsAvg: "Promedio de la clase",
+    clsTop: "Faltas a las reglas m\xE1s frecuentes",
+    clsNone: "Sin faltas a las reglas.",
+    colName: "Nombre",
+    colTrades: "Operaciones",
+    colWin: "Tasa de acierto",
+    colAvgR: "R medio",
+    colNet: "Neto",
+    colDd: "DD m\xE1x.",
+    colViol: "Faltas",
+    colQuiz: "Quiz %",
+    sortBy: "Ordenar por %s",
+    rowHint: "Elige una fila para ver las operaciones y el gr\xE1fico.",
+    dChart: "Gr\xE1fico con las operaciones del alumno",
+    chartLoading: "Cargando gr\xE1fico\u2026",
+    chartFail: "No se pudo cargar el gr\xE1fico. Necesita conexi\xF3n a internet con el exchange.",
+    chartNoTask: "El gr\xE1fico necesita los datos de la tarea. Escribe arriba el enlace de la tarea.",
+    chartLegend: "\u25B2 entrada Long \xB7 \u25BC entrada Short \xB7 \u25CF salida \xB7 l\xEDnea discontinua: stop-loss",
+    dTrades: "Operaciones",
+    dFinished: "Entregado",
+    dCandles: "Velas vistas",
+    dEnd: "Capital final",
+    dPf: "Profit factor",
+    dChecksum: "Suma de control",
+    checksumOk: "ok",
+    checksumBad: "no coincide",
+    dSide: "Direcci\xF3n",
+    dEntry: "Entrada",
+    dExit: "Salida",
+    dSl: "SL",
+    dTp: "TP",
+    dQty: "Cantidad",
+    dLev: "Apalancamiento",
+    dNet: "Resultado",
+    dR: "R",
+    dNote: "Nota",
+    long: "Long",
+    short: "Short",
+    noTrades: "Sin operaciones.",
+    v_noSl: "Sin stop-loss",
+    v_riskOver: "Riesgo por encima del l\xEDmite",
+    v_levOver: "Apalancamiento por encima del l\xEDmite",
+    v_slWidened: "Stop-loss alejado",
+    v_noNote: "Operaci\xF3n sin nota",
+    trade: "Operaci\xF3n %s",
+    csvFile: "lotwise-clase",
+    free: "gratis y de c\xF3digo abierto",
+    changes: "Cambios",
+    langSuggest: "\xBFPrefieres %s?",
+    langKeep: "Quedarse en este idioma",
+    langSwitch: "Cambiar",
+    safetyNoSignals: "Sin se\xF1ales ni asesoramiento de inversi\xF3n",
+    safetyVirtual: "dinero virtual",
+    safetyNoOrders: "sin \xF3rdenes reales",
+    install: "Instalar app",
+    later: "M\xE1s tarde",
+    banner: "Instala Lotwise como app para acceso r\xE1pido.",
+    update: "Actualizaci\xF3n disponible \u2013 recargar",
+    iosTitle: "Instalar en iPhone",
+    iosBody: "Toca Compartir y luego \xABA\xF1adir a pantalla de inicio\xBB.",
+    close: "Cerrar",
+    ask: "\xBFPreguntas?",
+    askShort: "?",
+    helpTitle: "Ayuda",
+    placeholder: "Pregunta sobre riesgo, Replay, diario\u2026",
+    send: "Preguntar",
+    empty: "No tengo respuesta para eso. Escr\xEDbenos en la p\xE1gina de Contacto.",
+    refuse: "Lotwise no da recomendaciones ni se\xF1ales de trading. Puedo explicarte c\xF3mo calcular tu riesgo."
+  },
+  ru: {
+    navNews: "\u041D\u043E\u0432\u043E\u0441\u0442\u0438",
+    navPro: "Pro-\u0434\u0430\u043D\u043D\u044B\u0435",
+    langAria: "\u042F\u0437\u044B\u043A",
+    navCalc: "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
+    navTrade: "\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430",
+    navJournal: "\u0416\u0443\u0440\u043D\u0430\u043B",
+    navLearn: "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435",
+    navMarkets: "\u0420\u044B\u043D\u043A\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F",
+    navTeacher: "\u0414\u043B\u044F \u043F\u0440\u0435\u043F\u043E\u0434\u0430\u0432\u0430\u0442\u0435\u043B\u0435\u0439",
+    navContact: "\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B",
+    navPrivacy: "\u041A\u043E\u043D\u0444\u0438\u0434\u0435\u043D\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C",
+    bug: "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E\u0431 \u043E\u0448\u0438\u0431\u043A\u0435",
+    reportTranslation: "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E \u043F\u0440\u043E\u0431\u043B\u0435\u043C\u0435 \u0441 \u043F\u0435\u0440\u0435\u0432\u043E\u0434\u043E\u043C",
+    title: "\u0414\u043B\u044F \u043F\u0440\u0435\u043F\u043E\u0434\u0430\u0432\u0430\u0442\u0435\u043B\u0435\u0439",
+    lead: "\u0421\u043E\u0437\u0434\u0430\u0439\u0442\u0435 \u0443\u0447\u0435\u0431\u043D\u043E\u0435 \u0437\u0430\u0434\u0430\u043D\u0438\u0435 \u0432 \u0432\u0438\u0434\u0435 \u0441\u0441\u044B\u043B\u043A\u0438. \u0423\u0447\u0435\u043D\u0438\u043A\u0438 \u0442\u043E\u0440\u0433\u0443\u044E\u0442 \u043D\u0430 \u043F\u0440\u043E\u0448\u043B\u044B\u0445 \u0433\u0440\u0430\u0444\u0438\u043A\u0430\u0445 (Replay) \u0432\u0438\u0440\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u043C\u0438 \u0434\u0435\u043D\u044C\u0433\u0430\u043C\u0438 \u0438 \u043F\u0440\u0438\u0441\u044B\u043B\u0430\u044E\u0442 \u0432\u0430\u043C \u0444\u0430\u0439\u043B \u0441 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u043E\u043C. \u0411\u0435\u0437 \u0441\u0435\u0440\u0432\u0435\u0440\u0430 \u0438 \u0431\u0435\u0437 \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u0430: \u0432\u0441\u0451 \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0432 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435.",
+    privacyNote: "\u041D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u043D\u0430 \u0441\u0435\u0440\u0432\u0435\u0440. \u0417\u0430\u0434\u0430\u043D\u0438\u0435 \u0445\u0440\u0430\u043D\u0438\u0442\u0441\u044F \u0432 \u0441\u0430\u043C\u043E\u0439 \u0441\u0441\u044B\u043B\u043A\u0435. \u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u044B \u043F\u0440\u0438\u0445\u043E\u0434\u044F\u0442 \u043A \u0432\u0430\u043C \u0442\u043E\u043B\u044C\u043A\u043E \u043A\u0430\u043A \u0444\u0430\u0439\u043B\u044B \u0438\u043B\u0438 \u043A\u043E\u0434\u044B, \u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u0443\u0447\u0435\u043D\u0438\u043A\u0438 \u0441\u0430\u043C\u0438 \u0432\u0430\u043C \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u044E\u0442.",
+    tabCreate: "\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0437\u0430\u0434\u0430\u043D\u0438\u0435",
+    tabReview: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u044B",
+    createLead: "\u0417\u0430\u0434\u0430\u0439\u0442\u0435 \u043F\u0440\u0430\u0432\u0438\u043B\u0430. \u0423\u0447\u0435\u043D\u0438\u043A\u0438 \u043D\u0435 \u043C\u043E\u0433\u0443\u0442 \u043C\u0435\u043D\u044F\u0442\u044C \u044D\u0442\u0438 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438.",
+    fTitle: "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0437\u0430\u0434\u0430\u043D\u0438\u044F",
+    fInstr: "\u0418\u043D\u0441\u0442\u0440\u0443\u043A\u0446\u0438\u044F (\u0442\u043E\u043B\u044C\u043A\u043E \u0442\u0435\u043A\u0441\u0442)",
+    fSchool: "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0448\u043A\u043E\u043B\u044B \u0438\u043B\u0438 \u043A\u0443\u0440\u0441\u0430",
+    fColor: "\u0426\u0432\u0435\u0442 \u0430\u043A\u0446\u0435\u043D\u0442\u0430",
+    color_blue: "\u0421\u0438\u043D\u0438\u0439",
+    color_green: "\u0417\u0435\u043B\u0451\u043D\u044B\u0439",
+    color_violet: "\u0424\u0438\u043E\u043B\u0435\u0442\u043E\u0432\u044B\u0439",
+    color_amber: "\u042F\u043D\u0442\u0430\u0440\u043D\u044B\u0439",
+    color_rose: "\u0420\u043E\u0437\u043E\u0432\u044B\u0439",
+    color_teal: "\u0411\u0438\u0440\u044E\u0437\u043E\u0432\u044B\u0439",
+    fEx: "\u0411\u0438\u0440\u0436\u0430",
+    fExHint: "\u0422\u043E\u043B\u044C\u043A\u043E \u0431\u0438\u0440\u0436\u0438 \u0441 \u043F\u0440\u043E\u0448\u043B\u044B\u043C\u0438 \u0433\u0440\u0430\u0444\u0438\u043A\u0430\u043C\u0438 (Replay).",
+    fSym: "\u0420\u044B\u043D\u043E\u043A",
+    fTf: "\u0422\u0430\u0439\u043C\u0444\u0440\u0435\u0439\u043C (\u0434\u043B\u0438\u043D\u0430 \u0441\u0432\u0435\u0447\u0438)",
+    fStart: "\u0412\u0440\u0435\u043C\u044F \u043D\u0430\u0447\u0430\u043B\u0430 (UTC)",
+    fN: "\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0441\u0432\u0435\u0447\u0435\u0439",
+    fCap: "\u0421\u0442\u0430\u0440\u0442\u043E\u0432\u044B\u0439 \u043A\u0430\u043F\u0438\u0442\u0430\u043B (USDT)",
+    fRisk: "\u041C\u0430\u043A\u0441. \u0440\u0438\u0441\u043A \u043D\u0430 \u0441\u0434\u0435\u043B\u043A\u0443 (% \u0441\u0447\u0451\u0442\u0430)",
+    fLev: "\u041C\u0430\u043A\u0441. \u043F\u043B\u0435\u0447\u043E",
+    fSlReq: "\u0421\u0442\u043E\u043F-\u043B\u043E\u0441\u0441 (SL) \u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u0435\u043D",
+    fOverlay: "\u0423\u0447\u0435\u0431\u043D\u044B\u0439 \u0441\u043B\u043E\u0439 \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043D (\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430, FVG, order blocks)",
+    fChapter: "\u0413\u043B\u0430\u0432\u0430 \u043A\u0443\u0440\u0441\u0430 \u0434\u043B\u044F \u043A\u043E\u0440\u043E\u0442\u043A\u043E\u0433\u043E \u0442\u0435\u0441\u0442\u0430 (\u043D\u0435\u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E)",
+    chapterNone: "\u0411\u0435\u0437 \u0433\u043B\u0430\u0432\u044B",
+    fDue: "\u0421\u0440\u043E\u043A \u0441\u0434\u0430\u0447\u0438 (\u043D\u0435\u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E, \u0442\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F \u043F\u043E\u043A\u0430\u0437\u0430)",
+    freeTab: "\u0411\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E \u0434\u043B\u044F \u0443\u0447\u0435\u043D\u0438\u043A\u043E\u0432",
+    freeH: "\u0411\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E \u0434\u043B\u044F \u0432\u0430\u0448\u0438\u0445 \u0443\u0447\u0435\u043D\u0438\u043A\u043E\u0432",
+    freeLead: "Lotwise \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0441\u0442\u043E\u0438\u0442 \u2013 \u043D\u0438 \u0432\u0430\u043C, \u043D\u0438 \u0443\u0447\u0435\u043D\u0438\u043A\u0430\u043C. \u0411\u0435\u0437 \u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u0438, \u0431\u0435\u0437 \u043C\u0430\u0433\u0430\u0437\u0438\u043D\u0430 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0439, \u0431\u0435\u0437 \u0441\u043A\u0440\u044B\u0442\u043E\u0439 \u043F\u043B\u0430\u0442\u043D\u043E\u0439 \u0432\u0435\u0440\u0441\u0438\u0438.",
+    free1: "\u0411\u0435\u0437 \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u043E\u0432: \u0443\u0447\u0435\u043D\u0438\u043A\u0438 \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442 \u0432\u0430\u0448\u0443 \u0441\u0441\u044B\u043B\u043A\u0443 \u0438 \u043D\u0430\u0447\u0438\u043D\u0430\u044E\u0442. \u0411\u0435\u0437 e-mail, \u043D\u0435\u0447\u0435\u0433\u043E \u0430\u0434\u043C\u0438\u043D\u0438\u0441\u0442\u0440\u0438\u0440\u043E\u0432\u0430\u0442\u044C.",
+    free2: "\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430 \u0431\u0435\u0437 \u0440\u0438\u0441\u043A\u0430: Replay \u043D\u0430 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0445 \u043F\u0440\u043E\u0448\u043B\u044B\u0445 \u0433\u0440\u0430\u0444\u0438\u043A\u0430\u0445 \u0441 \u0432\u0438\u0440\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u043C\u0438 \u0434\u0435\u043D\u044C\u0433\u0430\u043C\u0438 \u2013 \u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u044B\u0439 \u0441\u0442\u043E\u043F-\u043B\u043E\u0441\u0441 \u0438 \u043B\u0438\u043C\u0438\u0442 \u0440\u0438\u0441\u043A\u0430 \u0437\u0430\u0434\u0430\u0451\u0442\u0435 \u0432\u044B.",
+    free3: "\u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u044B \u0444\u0430\u0439\u043B\u043E\u043C: \u0443\u0447\u0435\u043D\u0438\u043A\u0438 \u043F\u0440\u0438\u0441\u044B\u043B\u0430\u044E\u0442 \u0444\u0430\u0439\u043B \u0438\u043B\u0438 \u043A\u043E\u0434 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430; \u0432\u044B \u0441\u0440\u0430\u0432\u043D\u0438\u0432\u0430\u0435\u0442\u0435 \u043A\u043B\u0430\u0441\u0441 \u0437\u0434\u0435\u0441\u044C, \u0432 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435.",
+    freeExH: "\u041F\u0440\u0438\u043C\u0435\u0440 \u0437\u0430\u0434\u0430\u043D\u0438\u044F",
+    freeEx: "\xAB\u0421\u043F\u0440\u043E\u0441 \u0438 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435: \u043E\u0442\u043C\u0435\u0442\u044C 4 \u0437\u043E\u043D\u044B\xBB \u2013 150 \u0447\u0430\u0441\u043E\u0432\u044B\u0445 \u0441\u0432\u0435\u0447\u0435\u0439 \u0432 Replay, \u0440\u0438\u0441\u043A 1 % \u043D\u0430 \u0441\u0434\u0435\u043B\u043A\u0443, \u0441\u0442\u043E\u043F-\u043B\u043E\u0441\u0441 \u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u0435\u043D, \u043A\u043E\u0440\u043E\u0442\u043A\u0438\u0439 \u0442\u0435\u0441\u0442 \u0438\u0437 \u0441\u0442\u0443\u043F\u0435\u043D\u0438 5.",
+    freeExBtn: "\u0417\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u043F\u0440\u0438\u043C\u0435\u0440 \u0437\u0430\u0434\u0430\u043D\u0438\u044F",
+    freeContact: "\u0412\u043E\u043F\u0440\u043E\u0441\u044B, \u043F\u043E\u0436\u0435\u043B\u0430\u043D\u0438\u0435 \u0434\u043B\u044F \u0432\u0430\u0448\u0435\u0433\u043E \u043A\u0443\u0440\u0441\u0430 \u0438\u043B\u0438 \u043E\u0448\u0438\u0431\u043A\u0430? \u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u0447\u0435\u0440\u0435\u0437 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0443 \u043A\u043E\u043D\u0442\u0430\u043A\u0442\u043E\u0432.",
+    freeContactLink: "\u041A \u043A\u043E\u043D\u0442\u0430\u043A\u0442\u0430\u043C",
+    freeNote: "Lotwise \u2013 \u0443\u0447\u0435\u0431\u043D\u044B\u0439 \u0438\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442. \u041E\u043D \u043D\u0435 \u0434\u0430\u0451\u0442 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432 \u0438 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439.",
+    tplLabel: "\u0428\u0430\u0431\u043B\u043E\u043D:",
+    tplSd: "\u041E\u0442\u043C\u0435\u0442\u044C 2 \u0437\u043E\u043D\u044B \u0441\u043F\u0440\u043E\u0441\u0430 \u0438 2 \u0437\u043E\u043D\u044B \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u0432 Replay",
+    tplSdTitle: "\u0421\u043F\u0440\u043E\u0441 \u0438 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435: \u043E\u0442\u043C\u0435\u0442\u044C 4 \u0437\u043E\u043D\u044B",
+    tplSdInstr: "\u0418\u0434\u0438 \u043F\u043E \u0441\u0432\u0435\u0447\u0430\u043C \u0432 Replay. \u0418\u043D\u0441\u0442\u0440\u0443\u043C\u0435\u043D\u0442\u043E\u043C \xAB\u043F\u0440\u044F\u043C\u043E\u0443\u0433\u043E\u043B\u044C\u043D\u0438\u043A\xBB \u043E\u0442\u043C\u0435\u0442\u044C 2 \u0437\u043E\u043D\u044B \u0441\u043F\u0440\u043E\u0441\u0430 \u0438 2 \u0437\u043E\u043D\u044B \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F (\u0431\u0430\u0437\u0430 \u0438\u0437 1\u20133 \u0441\u0432\u0435\u0447\u0435\u0439, \u043E\u0442 \u0442\u0435\u043D\u0438 \u0434\u043E \u0442\u0435\u043D\u0438). \u0417\u0430\u043F\u0438\u0448\u0438 \u0431\u043B\u0438\u0436\u043D\u044E\u044E \u0438 \u0434\u0430\u043B\u044C\u043D\u044E\u044E \u0433\u0440\u0430\u043D\u0438\u0446\u0443 \u043A\u0430\u0436\u0434\u043E\u0439 \u0437\u043E\u043D\u044B \u0432 \u0437\u0430\u043C\u0435\u0442\u043A\u0430\u0445. \u0417\u0430\u0442\u0435\u043C \u043E\u0442\u0432\u0435\u0442\u044C \u043D\u0430 \u043A\u043E\u0440\u043E\u0442\u043A\u0438\u0439 \u0442\u0435\u0441\u0442. \u0411\u0435\u0437 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432: \u0442\u044B \u0442\u043E\u043B\u044C\u043A\u043E \u043E\u043F\u0438\u0441\u044B\u0432\u0430\u0435\u0448\u044C \u0442\u043E, \u0447\u0442\u043E \u0432\u0438\u0434\u0438\u0448\u044C.",
+    fDraw: "Attach drawings (optional)",
+    fDrawHint: "A JSON file from Practice \u2192 Objects \u2192 Export. Up to 20 drawings; students see them locked on the chart.",
+    drawOk: "{n} drawings attached.",
+    drawBad: "This file has no drawings that can be attached.",
+    drawRemove: "Remove drawings",
+    create: "\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0441\u0441\u044B\u043B\u043A\u0443",
+    outTitle: "\u0421\u0441\u044B\u043B\u043A\u0430 \u043D\u0430 \u0437\u0430\u0434\u0430\u043D\u0438\u0435",
+    linkHint: "\u041F\u043E\u0434\u0435\u043B\u0438\u0442\u0435\u0441\u044C \u0441\u0441\u044B\u043B\u043A\u043E\u0439 \u0441 \u043A\u043B\u0430\u0441\u0441\u043E\u043C, \u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440 \u0432 \u0448\u043A\u043E\u043B\u044C\u043D\u043E\u043C \u0447\u0430\u0442\u0435. \u041B\u044E\u0431\u043E\u0439, \u0443 \u043A\u043E\u0433\u043E \u0435\u0441\u0442\u044C \u0441\u0441\u044B\u043B\u043A\u0430, \u0432\u0438\u0434\u0438\u0442 \u0437\u0430\u0434\u0430\u043D\u0438\u0435.",
+    copy: "\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u0441\u044B\u043B\u043A\u0443",
+    copied: "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D\u043E.",
+    copyFail: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u2013 \u0432\u044B\u0434\u0435\u043B\u0438\u0442\u0435 \u0442\u0435\u043A\u0441\u0442 \u0438 \u0441\u043A\u043E\u043F\u0438\u0440\u0443\u0439\u0442\u0435 \u0432\u0440\u0443\u0447\u043D\u0443\u044E.",
+    open: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u043A \u0443\u0447\u0435\u043D\u0438\u043A",
+    taskIdLbl: "ID \u0437\u0430\u0434\u0430\u043D\u0438\u044F",
+    qrAlt: "QR-\u043A\u043E\u0434 \u0441\u043E \u0441\u0441\u044B\u043B\u043A\u043E\u0439 \u043D\u0430 \u0437\u0430\u0434\u0430\u043D\u0438\u0435",
+    errTITLE: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 (\u043C\u0430\u043A\u0441. 80 \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432).",
+    errINSTR: "\u0418\u043D\u0441\u0442\u0440\u0443\u043A\u0446\u0438\u044F \u2013 \u043D\u0435 \u0431\u043E\u043B\u0435\u0435 500 \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432.",
+    errSCHOOL: "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0448\u043A\u043E\u043B\u044B \u2013 \u043D\u0435 \u0431\u043E\u043B\u0435\u0435 40 \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432.",
+    errCOLOR: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0446\u0432\u0435\u0442 \u0430\u043A\u0446\u0435\u043D\u0442\u0430.",
+    errEXCHANGE: "\u0423 \u044D\u0442\u043E\u0439 \u0431\u0438\u0440\u0436\u0438 \u043D\u0435\u0442 \u043F\u0440\u043E\u0448\u043B\u044B\u0445 \u0433\u0440\u0430\u0444\u0438\u043A\u043E\u0432 (Replay). \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0440\u0443\u0433\u0443\u044E.",
+    errMARKET: "\u042D\u0442\u043E\u0433\u043E \u0440\u044B\u043D\u043A\u0430 \u043D\u0435\u0442 \u043D\u0430 \u044D\u0442\u043E\u0439 \u0431\u0438\u0440\u0436\u0435.",
+    errTIMEFRAME: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0442\u0430\u0439\u043C\u0444\u0440\u0435\u0439\u043C.",
+    errSTART: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u043E\u0435 \u0432\u0440\u0435\u043C\u044F \u043D\u0430\u0447\u0430\u043B\u0430.",
+    errSTART_FUTURE: "\u0412\u0440\u0435\u043C\u044F \u043D\u0430\u0447\u0430\u043B\u0430 \u0438 \u0432\u0441\u0435 \u0441\u0432\u0435\u0447\u0438 \u0434\u043E\u043B\u0436\u043D\u044B \u0431\u044B\u0442\u044C \u0432 \u043F\u0440\u043E\u0448\u043B\u043E\u043C.",
+    errCANDLES: "\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0441\u0432\u0435\u0447\u0435\u0439: \u0446\u0435\u043B\u043E\u0435 \u0447\u0438\u0441\u043B\u043E \u043E\u0442 20 \u0434\u043E 500.",
+    errCAPITAL: "\u0421\u0442\u0430\u0440\u0442\u043E\u0432\u044B\u0439 \u043A\u0430\u043F\u0438\u0442\u0430\u043B: \u043E\u0442 100 \u0434\u043E 10 000 000 USDT.",
+    errRISK: "\u041C\u0430\u043A\u0441. \u0440\u0438\u0441\u043A: \u043E\u0442 0,1 \u0434\u043E 10 %.",
+    errLEVERAGE: "\u041C\u0430\u043A\u0441. \u043F\u043B\u0435\u0447\u043E: \u0446\u0435\u043B\u043E\u0435 \u0447\u0438\u0441\u043B\u043E \u043E\u0442 1 \u0434\u043E 125.",
+    errCHAPTER: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0433\u043B\u0430\u0432\u0443 \u0438\u0437 \u0441\u043F\u0438\u0441\u043A\u0430.",
+    errDUE: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u0443\u044E \u0434\u0430\u0442\u0443.",
+    errFORMAT: "\u0412\u043E \u0432\u0432\u043E\u0434\u0435 \u0447\u0442\u043E-\u0442\u043E \u043D\u0435 \u0442\u0430\u043A.",
+    errQr: "\u0421\u0441\u044B\u043B\u043A\u0430 \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0434\u043B\u0438\u043D\u043D\u0430\u044F \u0434\u043B\u044F QR-\u043A\u043E\u0434\u0430. \u0421\u043A\u043E\u043F\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u0441\u044B\u043B\u043A\u0443.",
+    revLead: "\u0414\u043E\u0431\u0430\u0432\u044C\u0442\u0435 \u0444\u0430\u0439\u043B\u044B \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u043E\u0432 \u0443\u0447\u0435\u043D\u0438\u043A\u043E\u0432 \u0438\u043B\u0438 \u0432\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u0438\u0445 \u0442\u0435\u043A\u0441\u0442\u043E\u0432\u044B\u0435 \u043A\u043E\u0434\u044B. \u0423\u0447\u0438\u0442\u044B\u0432\u0430\u044E\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u044B \u043F\u043E \u0442\u043E\u043C\u0443 \u0436\u0435 \u0437\u0430\u0434\u0430\u043D\u0438\u044E.",
+    nothingUploaded: "\u041D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u2013 \u0444\u0430\u0439\u043B\u044B \u0447\u0438\u0442\u0430\u044E\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u044D\u0442\u043E\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435.",
+    revTask: "\u0421\u0441\u044B\u043B\u043A\u0430 \u0438\u043B\u0438 ID \u0437\u0430\u0434\u0430\u043D\u0438\u044F",
+    revTaskHint: "\u041F\u0443\u0441\u0442\u043E: \u0437\u0430\u0434\u0430\u043D\u0438\u0435 \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u044F\u0435\u0442 \u043F\u0435\u0440\u0432\u044B\u0439 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442.",
+    revFiles: "\u0424\u0430\u0439\u043B\u044B \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u043E\u0432 (.json)",
+    revPaste: "\u0418\u043B\u0438 \u0432\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u0442\u0435\u043A\u0441\u0442\u043E\u0432\u044B\u0435 \u043A\u043E\u0434\u044B",
+    revAdd: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u043A\u043E\u0434\u044B",
+    revClear: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C \u0441\u043F\u0438\u0441\u043E\u043A",
+    csv: "\u042D\u043A\u0441\u043F\u043E\u0440\u0442 CSV",
+    print: "\u041F\u0435\u0447\u0430\u0442\u044C",
+    checksumNote: "\u041A\u043E\u043D\u0442\u0440\u043E\u043B\u044C\u043D\u0430\u044F \u0441\u0443\u043C\u043C\u0430 (checksum) \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u0441\u043B\u0443\u0447\u0430\u0439\u043D\u044B\u0435 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F. \u042D\u0442\u043E \u043D\u0435 \u0437\u0430\u0449\u0438\u0442\u0430 \u043E\u0442 \u0441\u043F\u0438\u0441\u044B\u0432\u0430\u043D\u0438\u044F.",
+    taskInfo: "\u0417\u0430\u0434\u0430\u043D\u0438\u0435: %t (ID %i)",
+    taskInfoId: "ID \u0437\u0430\u0434\u0430\u043D\u0438\u044F: %i",
+    taskFromFirst: "\u0417\u0430\u0434\u0430\u043D\u0438\u0435 \u0432\u0437\u044F\u0442\u043E \u0438\u0437 \u043F\u0435\u0440\u0432\u043E\u0433\u043E \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u0430.",
+    warnOther: "%n: \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0441\u044F \u043A \u0434\u0440\u0443\u0433\u043E\u043C\u0443 \u0437\u0430\u0434\u0430\u043D\u0438\u044E (ID %i) \u2013 \u043D\u0435 \u0443\u0447\u0438\u0442\u044B\u0432\u0430\u0435\u0442\u0441\u044F.",
+    warnBad: "%n: \u044D\u0442\u043E \u043D\u0435 \u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u044B\u0439 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 Lotwise.",
+    warnChecksum: "%n: \u043A\u043E\u043D\u0442\u0440\u043E\u043B\u044C\u043D\u0430\u044F \u0441\u0443\u043C\u043C\u0430 \u043D\u0435 \u0441\u043E\u0432\u043F\u0430\u0434\u0430\u0435\u0442 \u2013 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 \u0438\u0437\u043C\u0435\u043D\u0451\u043D \u043F\u043E\u0441\u043B\u0435 \u044D\u043A\u0441\u043F\u043E\u0440\u0442\u0430.",
+    warnDup: "%n: \u0443\u0436\u0435 \u0431\u044B\u043B \u0432 \u0441\u043F\u0438\u0441\u043A\u0435 \u2013 \u0437\u0430\u043C\u0435\u043D\u0451\u043D.",
+    warnTask: "\u042D\u0442\u043E \u043D\u0435 \u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u0430\u044F \u0441\u0441\u044B\u043B\u043A\u0430 \u0438\u043B\u0438 ID \u0437\u0430\u0434\u0430\u043D\u0438\u044F.",
+    classTitle: "\u041E\u0431\u0437\u043E\u0440 \u043A\u043B\u0430\u0441\u0441\u0430",
+    emptyTable: "\u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u043E\u0432 \u043F\u043E\u043A\u0430 \u043D\u0435\u0442.",
+    clsStudents: "\u0423\u0447\u0435\u043D\u0438\u043A\u0438",
+    clsAvg: "\u0421\u0440\u0435\u0434\u043D\u0435\u0435 \u043F\u043E \u043A\u043B\u0430\u0441\u0441\u0443",
+    clsTop: "\u0427\u0430\u0441\u0442\u044B\u0435 \u043D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u044F \u043F\u0440\u0430\u0432\u0438\u043B",
+    clsNone: "\u041D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u0439 \u043F\u0440\u0430\u0432\u0438\u043B \u043D\u0435\u0442.",
+    colName: "\u0418\u043C\u044F",
+    colTrades: "\u0421\u0434\u0435\u043B\u043A\u0438",
+    colWin: "\u0414\u043E\u043B\u044F \u043F\u0440\u0438\u0431\u044B\u043B\u044C\u043D\u044B\u0445",
+    colAvgR: "\u0421\u0440\u0435\u0434\u043D\u0438\u0439 R",
+    colNet: "\u0418\u0442\u043E\u0433",
+    colDd: "\u041C\u0430\u043A\u0441. DD",
+    colViol: "\u041D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u044F",
+    colQuiz: "\u0422\u0435\u0441\u0442 %",
+    sortBy: "\u0421\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u043F\u043E: %s",
+    rowHint: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0441\u0442\u0440\u043E\u043A\u0443, \u0447\u0442\u043E\u0431\u044B \u0443\u0432\u0438\u0434\u0435\u0442\u044C \u0441\u0434\u0435\u043B\u043A\u0438 \u0438 \u0433\u0440\u0430\u0444\u0438\u043A.",
+    dChart: "\u0413\u0440\u0430\u0444\u0438\u043A \u0441\u043E \u0441\u0434\u0435\u043B\u043A\u0430\u043C\u0438 \u0443\u0447\u0435\u043D\u0438\u043A\u0430",
+    chartLoading: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u0433\u0440\u0430\u0444\u0438\u043A\u0430\u2026",
+    chartFail: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u0433\u0440\u0430\u0444\u0438\u043A. \u041D\u0443\u0436\u043D\u043E \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442-\u0441\u043E\u0435\u0434\u0438\u043D\u0435\u043D\u0438\u0435 \u0441 \u0431\u0438\u0440\u0436\u0435\u0439.",
+    chartNoTask: "\u0414\u043B\u044F \u0433\u0440\u0430\u0444\u0438\u043A\u0430 \u043D\u0443\u0436\u043D\u044B \u0434\u0430\u043D\u043D\u044B\u0435 \u0437\u0430\u0434\u0430\u043D\u0438\u044F. \u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0441\u0441\u044B\u043B\u043A\u0443 \u043D\u0430 \u0437\u0430\u0434\u0430\u043D\u0438\u0435 \u0432\u044B\u0448\u0435.",
+    chartLegend: "\u25B2 \u0432\u0445\u043E\u0434 Long \xB7 \u25BC \u0432\u0445\u043E\u0434 Short \xB7 \u25CF \u0432\u044B\u0445\u043E\u0434 \xB7 \u043F\u0443\u043D\u043A\u0442\u0438\u0440: \u0441\u0442\u043E\u043F-\u043B\u043E\u0441\u0441",
+    dTrades: "\u0421\u0434\u0435\u043B\u043A\u0438",
+    dFinished: "\u0421\u0434\u0430\u043D\u043E",
+    dCandles: "\u041F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0435\u043D\u043E \u0441\u0432\u0435\u0447\u0435\u0439",
+    dEnd: "\u0418\u0442\u043E\u0433\u043E\u0432\u044B\u0439 \u043A\u0430\u043F\u0438\u0442\u0430\u043B",
+    dPf: "Profit factor",
+    dChecksum: "\u041A\u043E\u043D\u0442\u0440\u043E\u043B\u044C\u043D\u0430\u044F \u0441\u0443\u043C\u043C\u0430",
+    checksumOk: "\u043E\u043A",
+    checksumBad: "\u043D\u0435 \u0441\u043E\u0432\u043F\u0430\u0434\u0430\u0435\u0442",
+    dSide: "\u041D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435",
+    dEntry: "\u0412\u0445\u043E\u0434",
+    dExit: "\u0412\u044B\u0445\u043E\u0434",
+    dSl: "SL",
+    dTp: "TP",
+    dQty: "\u041E\u0431\u044A\u0451\u043C",
+    dLev: "\u041F\u043B\u0435\u0447\u043E",
+    dNet: "\u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442",
+    dR: "R",
+    dNote: "\u0417\u0430\u043C\u0435\u0442\u043A\u0430",
+    long: "Long",
+    short: "Short",
+    noTrades: "\u0421\u0434\u0435\u043B\u043E\u043A \u043D\u0435\u0442.",
+    v_noSl: "\u0411\u0435\u0437 \u0441\u0442\u043E\u043F-\u043B\u043E\u0441\u0441\u0430",
+    v_riskOver: "\u0420\u0438\u0441\u043A \u0432\u044B\u0448\u0435 \u043B\u0438\u043C\u0438\u0442\u0430",
+    v_levOver: "\u041F\u043B\u0435\u0447\u043E \u0432\u044B\u0448\u0435 \u043B\u0438\u043C\u0438\u0442\u0430",
+    v_slWidened: "\u0421\u0442\u043E\u043F-\u043B\u043E\u0441\u0441 \u043E\u0442\u043E\u0434\u0432\u0438\u043D\u0443\u0442 \u0434\u0430\u043B\u044C\u0448\u0435",
+    v_noNote: "\u0421\u0434\u0435\u043B\u043A\u0430 \u0431\u0435\u0437 \u0437\u0430\u043C\u0435\u0442\u043A\u0438",
+    trade: "\u0421\u0434\u0435\u043B\u043A\u0430 %s",
+    csvFile: "lotwise-klass",
+    free: "\u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E \u0438 \u0441 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u043C \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u043C \u043A\u043E\u0434\u043E\u043C",
+    changes: "\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F",
+    langSuggest: "\u041F\u0440\u0435\u0434\u043F\u043E\u0447\u0438\u0442\u0430\u0435\u0442\u0435 %s?",
+    langKeep: "\u041E\u0441\u0442\u0430\u0442\u044C\u0441\u044F \u043D\u0430 \u044D\u0442\u043E\u043C \u044F\u0437\u044B\u043A\u0435",
+    langSwitch: "\u041F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u044C",
+    safetyNoSignals: "\u0411\u0435\u0437 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432 \u0438 \u0438\u043D\u0432\u0435\u0441\u0442\u0438\u0446\u0438\u043E\u043D\u043D\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439",
+    safetyVirtual: "\u0432\u0438\u0440\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u0434\u0435\u043D\u044C\u0433\u0438",
+    safetyNoOrders: "\u0431\u0435\u0437 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0445 \u043E\u0440\u0434\u0435\u0440\u043E\u0432",
+    install: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435",
+    later: "\u041F\u043E\u0437\u0436\u0435",
+    banner: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0435 Lotwise \u043A\u0430\u043A \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0434\u043B\u044F \u0431\u044B\u0441\u0442\u0440\u043E\u0433\u043E \u0434\u043E\u0441\u0442\u0443\u043F\u0430.",
+    update: "\u0414\u043E\u0441\u0442\u0443\u043F\u043D\u043E \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u2013 \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C",
+    iosTitle: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0430 \u043D\u0430 iPhone",
+    iosBody: "\u041D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u041F\u043E\u0434\u0435\u043B\u0438\u0442\u044C\u0441\u044F\xBB, \u0437\u0430\u0442\u0435\u043C \xAB\u041D\u0430 \u044D\u043A\u0440\u0430\u043D \u201E\u0414\u043E\u043C\u043E\u0439\u201C\xBB.",
+    close: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C",
+    ask: "\u0412\u043E\u043F\u0440\u043E\u0441\u044B?",
+    askShort: "?",
+    helpTitle: "\u0421\u043F\u0440\u0430\u0432\u043A\u0430",
+    placeholder: "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u0435 \u043E \u0440\u0438\u0441\u043A\u0435, Replay, \u0436\u0443\u0440\u043D\u0430\u043B\u0435\u2026",
+    send: "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u044C",
+    empty: "\u0423 \u043C\u0435\u043D\u044F \u043D\u0435\u0442 \u043E\u0442\u0432\u0435\u0442\u0430 \u043D\u0430 \u044D\u0442\u043E. \u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043D\u0430\u043C \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \xAB\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B\xBB.",
+    refuse: "Lotwise \u043D\u0435 \u0434\u0430\u0451\u0442 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439 \u0438 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432. \u041C\u043E\u0433\u0443 \u043E\u0431\u044A\u044F\u0441\u043D\u0438\u0442\u044C, \u043A\u0430\u043A \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0440\u0438\u0441\u043A."
+  },
+  pt: {
+    navNews: "Not\xEDcias",
+    navPro: "Dados Pro",
+    langAria: "Idioma",
+    navCalc: "Calculadora",
+    navTrade: "Pr\xE1tica",
+    navJournal: "Di\xE1rio",
+    navLearn: "Aprender",
+    navMarkets: "Mercados hoje",
+    navTeacher: "Para professores",
+    navContact: "Contato",
+    navPrivacy: "Privacidade",
+    bug: "Reportar um bug",
+    reportTranslation: "Reportar problema de tradu\xE7\xE3o",
+    title: "Para professores",
+    lead: "Crie uma tarefa de pr\xE1tica como link. Seus alunos operam em gr\xE1ficos passados (Replay) com dinheiro virtual e enviam a voc\xEA um arquivo de resultado. Sem servidor e sem conta: tudo roda no navegador.",
+    privacyNote: "Nada \xE9 enviado. A tarefa fica dentro do pr\xF3prio link. Os resultados chegam a voc\xEA s\xF3 como arquivos ou c\xF3digos que os alunos enviam por conta pr\xF3pria.",
+    tabCreate: "Criar tarefa",
+    tabReview: "Avaliar resultados",
+    createLead: "Defina as regras. Os alunos n\xE3o podem mudar essas configura\xE7\xF5es.",
+    fTitle: "T\xEDtulo da tarefa",
+    fInstr: "Instru\xE7\xE3o (s\xF3 texto)",
+    fSchool: "Nome da escola ou do curso",
+    fColor: "Cor de destaque",
+    color_blue: "Azul",
+    color_green: "Verde",
+    color_violet: "Violeta",
+    color_amber: "\xC2mbar",
+    color_rose: "Rosa",
+    color_teal: "Turquesa",
+    fEx: "Corretora",
+    fExHint: "S\xF3 corretoras com gr\xE1ficos passados (Replay).",
+    fSym: "Mercado",
+    fTf: "Tempo gr\xE1fico (dura\xE7\xE3o de um candle)",
+    fStart: "Hor\xE1rio de in\xEDcio (UTC)",
+    fN: "N\xFAmero de candles",
+    fCap: "Capital inicial (USDT)",
+    fRisk: "Risco m\xE1x. por trade (% da conta)",
+    fLev: "Alavancagem m\xE1x.",
+    fSlReq: "Stop-loss (SL) obrigat\xF3rio",
+    fOverlay: "Camada de aprendizado permitida (estrutura, FVG, order blocks)",
+    fChapter: "Cap\xEDtulo para um quiz curto (opcional)",
+    chapterNone: "Sem cap\xEDtulo",
+    fDue: "Prazo de entrega (opcional, s\xF3 exibi\xE7\xE3o)",
+    freeTab: "Gr\xE1tis para seus alunos",
+    freeH: "Gr\xE1tis para seus alunos",
+    freeLead: "O Lotwise n\xE3o custa nada \u2013 nem para voc\xEA nem para seus alunos. Sem cadastro, sem loja de apps, sem vers\xE3o paga escondida.",
+    free1: "Sem contas: os alunos abrem seu link e come\xE7am. Sem e-mails, nada para administrar.",
+    free2: "Praticar sem risco: Replay em gr\xE1ficos passados reais com dinheiro virtual \u2013 voc\xEA define o stop-loss obrigat\xF3rio e o limite de risco.",
+    free3: "Resultados como arquivo: os alunos enviam o arquivo ou c\xF3digo do resultado; voc\xEA compara a turma aqui no seu navegador.",
+    freeExH: "Tarefa de exemplo",
+    freeEx: "\u201COferta e demanda: marque 4 zonas\u201D \u2013 150 velas de uma hora no Replay, 1 % de risco por opera\xE7\xE3o, stop-loss obrigat\xF3rio, quiz curto da etapa 5.",
+    freeExBtn: "Carregar tarefa de exemplo",
+    freeContact: "D\xFAvidas, um pedido para o seu curso ou um erro? Escreva pela p\xE1gina de contato.",
+    freeContactLink: "Ir para contato",
+    freeNote: "O Lotwise \xE9 uma ferramenta de aprendizado. N\xE3o d\xE1 sinais nem recomenda\xE7\xF5es.",
+    tplLabel: "Modelo:",
+    tplSd: "Marque 2 zonas de demanda e 2 de oferta no Replay",
+    tplSdTitle: "Oferta e demanda: marque 4 zonas",
+    tplSdInstr: "Avance vela a vela no Replay. Com a ferramenta ret\xE2ngulo, marque 2 zonas de demanda e 2 de oferta (base de 1\u20133 velas, de pavio a pavio). Anote a borda proximal e distal de cada zona. Depois responda ao quiz curto. Sem sinais: voc\xEA s\xF3 descreve o que v\xEA.",
+    fDraw: "Attach drawings (optional)",
+    fDrawHint: "A JSON file from Practice \u2192 Objects \u2192 Export. Up to 20 drawings; students see them locked on the chart.",
+    drawOk: "{n} drawings attached.",
+    drawBad: "This file has no drawings that can be attached.",
+    drawRemove: "Remove drawings",
+    create: "Criar link",
+    outTitle: "O link da sua tarefa",
+    linkHint: "Compartilhe este link com sua turma, por exemplo no chat da escola. Qualquer pessoa com o link v\xEA a tarefa.",
+    copy: "Copiar link",
+    copied: "Copiado.",
+    copyFail: "N\xE3o foi poss\xEDvel copiar \u2013 selecione o texto e copie manualmente.",
+    open: "Abrir como aluno",
+    taskIdLbl: "ID da tarefa",
+    qrAlt: "QR code com o link da tarefa",
+    errTITLE: "Digite um t\xEDtulo (m\xE1x. 80 caracteres).",
+    errINSTR: "A instru\xE7\xE3o pode ter no m\xE1ximo 500 caracteres.",
+    errSCHOOL: "O nome da escola pode ter no m\xE1ximo 40 caracteres.",
+    errCOLOR: "Escolha uma cor de destaque.",
+    errEXCHANGE: "Esta corretora n\xE3o tem gr\xE1ficos passados (Replay). Escolha outra.",
+    errMARKET: "Este mercado n\xE3o est\xE1 dispon\xEDvel nesta corretora.",
+    errTIMEFRAME: "Escolha um tempo gr\xE1fico.",
+    errSTART: "Escolha um hor\xE1rio de in\xEDcio v\xE1lido.",
+    errSTART_FUTURE: "O hor\xE1rio de in\xEDcio e todos os candles precisam estar no passado.",
+    errCANDLES: "N\xFAmero de candles: n\xFAmero inteiro de 20 a 500.",
+    errCAPITAL: "Capital inicial: de 100 a 10.000.000 USDT.",
+    errRISK: "Risco m\xE1x.: de 0,1 a 10 %.",
+    errLEVERAGE: "Alavancagem m\xE1x.: n\xFAmero inteiro de 1 a 125.",
+    errCHAPTER: "Escolha um cap\xEDtulo da lista.",
+    errDUE: "Digite uma data v\xE1lida.",
+    errFORMAT: "H\xE1 algo errado nos dados.",
+    errQr: "O link \xE9 longo demais para um QR code. Copie o link.",
+    revLead: "Adicione os arquivos de resultado dos alunos ou cole os c\xF3digos de texto. S\xF3 contam resultados da mesma tarefa.",
+    nothingUploaded: "Nada \xE9 enviado \u2013 os arquivos s\xE3o lidos s\xF3 neste navegador.",
+    revTask: "Link ou ID da tarefa",
+    revTaskHint: "Vazio: o primeiro resultado define a tarefa.",
+    revFiles: "Arquivos de resultado (.json)",
+    revPaste: "Ou cole os c\xF3digos de texto",
+    revAdd: "Adicionar c\xF3digos",
+    revClear: "Limpar lista",
+    csv: "Exportar CSV",
+    print: "Imprimir",
+    checksumNote: "A soma de verifica\xE7\xE3o (checksum) s\xF3 mostra mudan\xE7as acidentais. N\xE3o \xE9 prote\xE7\xE3o contra cola.",
+    taskInfo: "Tarefa: %t (ID %i)",
+    taskInfoId: "ID da tarefa: %i",
+    taskFromFirst: "A tarefa foi tirada do primeiro resultado.",
+    warnOther: "%n: pertence a outra tarefa (ID %i) \u2013 n\xE3o conta.",
+    warnBad: "%n: n\xE3o \xE9 um resultado v\xE1lido da Lotwise.",
+    warnChecksum: "%n: a soma de verifica\xE7\xE3o n\xE3o confere \u2013 o resultado foi alterado depois da exporta\xE7\xE3o.",
+    warnDup: "%n: j\xE1 estava na lista \u2013 substitu\xEDdo.",
+    warnTask: "N\xE3o \xE9 um link nem um ID de tarefa v\xE1lido.",
+    classTitle: "Vis\xE3o geral da turma",
+    emptyTable: "Ainda sem resultados.",
+    clsStudents: "Alunos",
+    clsAvg: "M\xE9dia da turma",
+    clsTop: "Quebras de regra mais comuns",
+    clsNone: "Nenhuma quebra de regra.",
+    colName: "Nome",
+    colTrades: "Trades",
+    colWin: "Taxa de acerto",
+    colAvgR: "R m\xE9dio",
+    colNet: "L\xEDquido",
+    colDd: "DD m\xE1x.",
+    colViol: "Quebras de regra",
+    colQuiz: "Quiz %",
+    sortBy: "Ordenar por %s",
+    rowHint: "Escolha uma linha para ver os trades e o gr\xE1fico.",
+    dChart: "Gr\xE1fico com os trades do aluno",
+    chartLoading: "Carregando gr\xE1fico\u2026",
+    chartFail: "N\xE3o foi poss\xEDvel carregar o gr\xE1fico. \xC9 preciso conex\xE3o com a internet at\xE9 a corretora.",
+    chartNoTask: "O gr\xE1fico precisa dos dados da tarefa. Cole o link da tarefa acima.",
+    chartLegend: "\u25B2 entrada Long \xB7 \u25BC entrada Short \xB7 \u25CF sa\xEDda \xB7 linha tracejada: stop-loss",
+    dTrades: "Trades",
+    dFinished: "Entregue",
+    dCandles: "Candles vistos",
+    dEnd: "Capital final",
+    dPf: "Profit factor",
+    dChecksum: "Soma de verifica\xE7\xE3o",
+    checksumOk: "ok",
+    checksumBad: "n\xE3o confere",
+    dSide: "Dire\xE7\xE3o",
+    dEntry: "Entrada",
+    dExit: "Sa\xEDda",
+    dSl: "SL",
+    dTp: "TP",
+    dQty: "Quantidade",
+    dLev: "Alavancagem",
+    dNet: "Resultado",
+    dR: "R",
+    dNote: "Nota",
+    long: "Long",
+    short: "Short",
+    noTrades: "Sem trades.",
+    v_noSl: "Sem stop-loss",
+    v_riskOver: "Risco acima do limite",
+    v_levOver: "Alavancagem acima do limite",
+    v_slWidened: "Stop-loss afastado",
+    v_noNote: "Trade sem nota",
+    trade: "Trade %s",
+    csvFile: "lotwise-turma",
+    free: "gr\xE1tis e c\xF3digo aberto",
+    changes: "Altera\xE7\xF5es",
+    langSuggest: "Prefere %s?",
+    langKeep: "Permanecer neste idioma",
+    langSwitch: "Trocar",
+    safetyNoSignals: "Sem sinais nem recomenda\xE7\xE3o de investimento",
+    safetyVirtual: "dinheiro virtual",
+    safetyNoOrders: "sem ordens reais",
+    install: "Instalar app",
+    later: "Depois",
+    banner: "Instale o Lotwise como app para acesso r\xE1pido.",
+    update: "Atualiza\xE7\xE3o dispon\xEDvel \u2013 recarregar",
+    iosTitle: "Instalar no iPhone",
+    iosBody: "Toque em Compartilhar e depois em \xABAdicionar \xE0 Tela de In\xEDcio\xBB.",
+    close: "Fechar",
+    ask: "D\xFAvidas?",
+    askShort: "?",
+    helpTitle: "Ajuda",
+    placeholder: "Pergunte sobre risco, Replay, di\xE1rio\u2026",
+    send: "Perguntar",
+    empty: "N\xE3o tenho resposta para isso. Escreva na p\xE1gina de Contato.",
+    refuse: "O Lotwise n\xE3o d\xE1 recomenda\xE7\xF5es nem sinais de trading. Posso explicar como calcular seu risco."
+  }
+};
+let pageLang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+if (pageLang.indexOf("pt") === 0) pageLang = "pt";
+else pageLang = pageLang.slice(0, 2);
+let lang = T[pageLang] ? pageLang : "en";
+try {
+  localStorage.setItem("tc_lang", lang);
+} catch (e) {
+}
+const t = (k) => T[lang] && T[lang][k] || T.en[k] || k;
+document.querySelectorAll("[data-i18n]").forEach((el) => {
+  el.textContent = t(el.dataset.i18n);
+});
+</script>
+
+<script src="../lotwise-lang.js?v=8ebaeadd"></script>
+<script src="../lotwise-currency.js?v=35dbffb2"></script>
+<script src="../migrate.js?v=76c3bda3"></script>
+<script src="../lotwise-pwa.js?v=04b5ac53"></script>
+<script src="../lotwise-native.js?v=2638d06c"></script>
+<script src="../engine.js?v=c8d100cb"></script>
+<script src="../paper.js?v=4fec24a9"></script>
+<script src="../teacher-core.js?v=8a7bb90a"></script>
+<script src="/staging/trade/draw-core.js?v=06822735"></script>
+<script src="../vendor/qrcode.js?v=cdcb76bb"></script>
+<script src="../chart-touch.js?v=347ea782"></script>
+<script src="/staging/teacher/teacher-app.js?v=4471bb04"></script>
+<script src="../lotwise-config.js?v=f416a5ed"></script>
+<script src="../help-data.js?v=486477a7"></script>
+<script src="../lotwise-chat.js?v=a4fbc3a9"></script>
+<script src="../lotwise-help.js?v=b76e9cbc"></script>
+<script src="/staging/lotwise-guide-i18n.js?v=b5c23528"></script>
+<script src="/staging/lotwise-guide-core.js?v=d5e81e94"></script>
+<script src="/staging/search-data.js?v=4edd37d0"></script>
+<script src="/staging/lotwise-guide.js?v=daac0679"></script>
+<script src="/staging/lotwise-stats.js?v=098f29af" data-gc=""></script>
+<script src="/staging/lotwise-nav.js?v=36efdbb6"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* Arabic RTL layout mirror – numbers/charts stay LTR via lotwise-fonts.css */
+html[dir="rtl"] .top {
+  flex-direction: row-reverse;
+}
+html[dir="rtl"] .nav {
+  flex-direction: row-reverse;
+}
+html[dir="rtl"] .lang {
+  margin-inline-start: 0;
+}
+html[dir="rtl"] .hero,
+html[dir="rtl"] main,
+html[dir="rtl"] footer,
+html[dir="rtl"] .card,
+html[dir="rtl"] .fields,
+html[dir="rtl"] .f label,
+html[dir="rtl"] .ticket {
+  text-align: right;
+}
+html[dir="rtl"] .grid {
+  direction: rtl;
+}
+html[dir="rtl"] .side,
+html[dir="rtl"] .chips,
+html[dir="rtl"] .tabs {
+  flex-direction: row-reverse;
+}
+html[dir="rtl"] .fields {
+  direction: rtl;
+}
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea {
+  text-align: right;
+}
+html[dir="rtl"] input.num,
+html[dir="rtl"] .num,
+html[dir="rtl"] [data-ltr],
+html[dir="rtl"] .ticker {
+  text-align: left;
+  direction: ltr;
+}
+html[dir="rtl"] #lwHelpBtn {
+  right: auto !important;
+  left: 14px !important;
+}
+html[dir="rtl"] #lwHelpPanel {
+  right: auto !important;
+  left: 14px !important;
+}
+html[dir="rtl"] #lwHelpLog .bubble.me {
+  align-self: flex-start;
+}
+html[dir="rtl"] #lwHelpLog .chip {
+  text-align: right;
+}
+@media (max-width: 760px) {
+  html[dir="rtl"] main.wrap {
+    /* Logical end = away from the mirrored Help FAB (left in RTL) */
+    padding-inline-end: 64px !important;
+    padding-inline-start: max(4vw, 16px) !important;
+  }
+}
+html[dir="rtl"] #lwInstallBanner {
+  flex-direction: row-reverse;
+}
+html[dir="rtl"] .lw-lang-suggest {
+  flex-direction: row-reverse;
+  text-align: right;
+}

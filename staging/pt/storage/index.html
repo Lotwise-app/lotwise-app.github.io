@@ -1,0 +1,678 @@
+<!-- Generated from src/ – do not edit, run npm run build -->
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-Bjah2cSxPEyxPi+eAyVqUzfyks0CHXUxNiL4Ew+s6qs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow">
+<script>
+if (location.pathname.indexOf("/src/") === 0) {
+  try {
+    window.stop();
+  } catch (e) {
+  }
+  location.replace("/");
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotwise – Seus dados: o que fica guardado e onde</title>
+<meta name="description" content="Cada chave de armazenamento do Lotwise por recurso. Tudo fica no seu navegador (localStorage), nada é enviado. Exporte e apague em «Meus dados». E as fontes de dados.">
+<meta property="og:title" content="Lotwise – Seus dados: o que fica guardado e onde">
+<meta property="og:description" content="Cada chave de armazenamento do Lotwise por recurso. Tudo fica no seu navegador (localStorage), nada é enviado. Exporte e apague em «Meus dados». E as fontes de dados.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lotwise-app.github.io/pt/storage/">
+<meta property="og:image" content="https://lotwise-app.github.io/img/lotwise.png">
+<link rel="canonical" href="https://lotwise-app.github.io/pt/storage/">
+<link rel="alternate" hreflang="en" href="https://lotwise-app.github.io/storage/">
+<link rel="alternate" hreflang="de" href="https://lotwise-app.github.io/de/storage/">
+<link rel="alternate" hreflang="tr" href="https://lotwise-app.github.io/tr/storage/">
+<link rel="alternate" hreflang="ar" href="https://lotwise-app.github.io/ar/storage/">
+<link rel="alternate" hreflang="es" href="https://lotwise-app.github.io/es/storage/">
+<link rel="alternate" hreflang="ru" href="https://lotwise-app.github.io/ru/storage/">
+<link rel="alternate" hreflang="pt-BR" href="https://lotwise-app.github.io/pt/storage/">
+<link rel="alternate" hreflang="x-default" href="https://lotwise-app.github.io/storage/">
+<style>
+:root{--bg:#101412;--panel:#151B18;--panel2:#1B2420;--line:#2A3630;--ink:#E4E8E5;--muted:#A1AAA3;--accent:#35C982;--warn:#F59E0B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+main{padding:36px 0 48px}
+h1{font-size:clamp(28px,4vw,40px);margin:0 0 12px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.toc a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--muted);font-size:14px;font-weight:600;text-decoration:none}
+.toc a:hover{color:var(--ink);border-color:var(--accent)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px;scroll-margin-top:16px}
+.card h2{margin:0 0 10px;font-size:19px}
+.card p{margin:0 0 12px;color:var(--muted)}
+.tl{margin:0 0 12px;padding-inline-start:20px;color:var(--muted)}
+.tl li{margin:0 0 8px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 12px}
+.links:last-child{margin-bottom:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;line-height:1.3;text-align:center;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#101412}
+.btn:hover{border-color:var(--accent)}
+.ph{margin:0 0 12px;padding:12px 14px;border:1px dashed var(--warn);border-radius:12px;background:rgba(245,158,11,.08)}
+.ph strong{display:block;margin-bottom:4px;color:#FDE68A;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.ph p{margin:0;color:var(--ink)}
+.qa{border-top:1px solid var(--line);padding:4px 0}
+.qa:first-of-type{border-top:0}
+.qa summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ink);list-style-position:inside}
+.qa p{margin:0 0 12px}
+.live{font-weight:600;color:var(--ink)!important}
+.tbl-wrap{margin:0 0 12px}
+.keys{width:100%;border-collapse:collapse;font-size:14px}
+.keys th,.keys td{text-align:start;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+.keys thead th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.keys tbody th{color:var(--ink);font-weight:600;white-space:nowrap}
+.keys td{color:var(--muted)}
+.keys code{font:12.5px/1.5 "JetBrains Mono",ui-monospace,Menlo,monospace;color:#C9CFCB;overflow-wrap:anywhere;word-break:break-word;unicode-bidi:isolate}
+@media(max-width:640px){.keys thead{display:none}.keys,.keys tbody,.keys tr,.keys th,.keys td{display:block;width:100%}
+.keys tr{padding:10px 0;border-bottom:1px solid var(--line)}.keys th,.keys td{border:0;padding:2px 0}.keys tbody th{white-space:normal}}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--ink)}
+</style>
+<link rel="manifest" href="/staging/manifest.webmanifest">
+<meta name="theme-color" content="#101412">
+<link rel="icon" type="image/svg+xml" href="/staging/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/staging/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/staging/img/icon-192.png">
+<link rel="apple-touch-icon" href="/staging/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../lotwise-fonts.css?v=1181694d">
+<link rel="stylesheet" href="../../lotwise-rtl.css?v=b9464d18">
+<link rel="stylesheet" href="../../lotwise-chrome.css?v=2f11cffe">
+<link rel="stylesheet" href="../../lotwise-theme.css?v=fca6a0e9">
+<style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
+</head>
+<body data-trust="storage">
+<div id="lwStagingBar" role="note" style="position:sticky;top:0;z-index:9999;background:#FCD34D;color:#111;font:600 13px/1.4 system-ui,sans-serif;padding:6px 12px;text-align:center">TESTSEITE v3.8.0 – nicht die Live-Seite · TEST PAGE – not the live site. <span style="font-weight:400">Daten auf diesem Gerät werden mit der Live-Seite geteilt · data on this device is shared with the live site.</span></div>
+<!-- Generated by scripts/gen-trust-pages.mjs from scripts/trust-content.mjs – edit the content module, not this file -->
+<header>
+  <div class="wrap lw-hwrap"><div class="lw-top"><a class="brand" href="../" aria-label="Lotwise – Início"><span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14l4-5 3 3 6-8" stroke="#35C982" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">Lotwise</span></a><div class="lw-menu" id="lwMenu"><div class="lw-menu-head"><span class="lw-menu-title">Menu</span><button type="button" class="lw-menu-close" id="lwMenuClose" aria-label="Fechar menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><nav class="nav lw-nav" aria-label="Navegação principal"><a href="../" data-nav="home">Início</a><a href="../trade/" data-nav="trade">Trading</a><a href="../learn/" data-nav="learn">Aprender</a><a href="../journal/" data-nav="journal">Diário</a><a href="../markets/" data-nav="markets">Mercados</a><a href="../news/" data-nav="news">Notícias</a><a href="../teacher/" data-nav="teacher">Para professores</a><a href="../kontakt/" data-nav="contact">Contato</a><div class="lw-more is-active"><button type="button" class="lw-more-btn" id="lwMoreBtn" aria-expanded="false" aria-controls="lwMoreMenu">Mais<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button><div class="lw-more-menu" id="lwMoreMenu"><a href="../knowledge/" data-nav="knowledge">Conhecimento</a><a href="../calculator/" data-nav="calc">Calculadora</a><a href="../brokers/" data-nav="brokers">Corretoras e exchanges</a><a href="../pro/" data-nav="pro">Dados Pro</a><a href="../about/" data-nav="about">Sobre o Lotwise</a><a href="../faq/" data-nav="faq">Perguntas frequentes</a><a href="../storage/" data-nav="storage" aria-current="page">Seus dados</a><a href="../legal/" data-nav="legal">Aviso legal</a><a href="../datenschutz/" data-nav="privacy">Privacidade</a></div></div></nav><div class="lw-settings"><span class="lw-settings-title">Idioma e moeda</span><div class="lang"><label class="lang-label"><span class="visually-hidden">Idioma</span><select id="langSelect" class="lang-select" aria-label="Idioma" data-i18n-aria="langAria" data-en-path="/staging/storage/"><option value="en" lang="en" hreflang="en">English</option><option value="de" lang="de" hreflang="de">Deutsch</option><option value="tr" lang="tr" hreflang="tr">Türkçe</option><option value="ar" lang="ar" hreflang="ar">العربية</option><option value="es" lang="es" hreflang="es">Español</option><option value="ru" lang="ru" hreflang="ru">Русский</option><option value="pt" lang="pt-BR" hreflang="pt-BR" selected>Português (Brasil)</option></select></label></div></div></div><div class="lw-tools" id="lwTools"></div><button type="button" class="lw-burger" id="lwBurger" aria-expanded="false" aria-controls="lwMenu" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+</header>
+<main class="wrap">
+  <h1 data-i18n="title">Seus dados</h1>
+  <p class="lead" data-i18n="lead">O Lotwise não tem servidor que receba seus dados. Tudo o que você digita fica neste navegador – no localStorage (permanente até você apagar) ou no sessionStorage (até fechar a aba).</p>
+  <nav class="toc" aria-label="Your data"><a href="#now" data-i18n="now_h">Agora neste navegador</a><a href="#keys" data-i18n="keys_h">O que é guardado por recurso</a><a href="#sources" data-i18n="sources_h">Fontes de dados</a></nav>
+  <section class="card" id="now" aria-labelledby="nowH">
+    <h2 id="nowH" data-i18n="now_h">Agora neste navegador</h2>
+    <p class="live" id="lwLiveCount" aria-live="polite"></p>
+    <div class="links"><button type="button" class="btn primary" id="lwOpenMyData"><span data-i18n="openMyData">Abrir «Meus dados» (exportar, importar, apagar)</span></button></div>
+    <p data-i18n="now_1">«Meus dados» (o ícone de cilindro no topo de cada página) exporta tudo num arquivo, importa um backup e apaga todos os dados do Lotwise deste navegador.</p>
+  </section>
+  <section class="card" id="keys" aria-labelledby="keysH">
+    <h2 id="keysH" data-i18n="keys_h">O que é guardado por recurso</h2>
+    <div class="tbl-wrap"><table class="keys"><thead><tr><th scope="col" data-i18n="thFeature">Recurso</th><th scope="col" data-i18n="thKeys">Chaves de armazenamento</th><th scope="col" data-i18n="thWhat">O que é guardado</th></tr></thead><tbody><tr data-keys="lw_journal, lw_journal_equity, lw_journal_draft"><th scope="row" data-i18n="keys_0_0_f">Diário</th><td class="k"><code dir="ltr">lw_journal, lw_journal_equity, lw_journal_draft</code></td><td data-i18n="keys_0_0_w">Seus trades com notas, setups, quebras de regra e tags; o tamanho da conta; um rascunho não salvo.</td></tr><tr data-keys="lw_acc_live, lw_acc_replay, lw_acc_cfd_live, lw_acc_cfd_replay, lw_cfd_spread"><th scope="row" data-i18n="keys_0_1_f">Trading de prática</th><td class="k"><code dir="ltr">lw_acc_live, lw_acc_replay, lw_acc_cfd_live, lw_acc_cfd_replay, lw_cfd_spread</code></td><td data-i18n="keys_0_1_w">Contas virtuais (saldo, ordens, posições, histórico) para ao vivo, Replay e CFD; spreads que você digitou.</td></tr><tr data-keys="lw_chart_ind, lw_chart_tf2, lw_chart_magnet, lw_drawings_…, lw_draw_…"><th scope="row" data-i18n="keys_0_2_f">Gráficos</th><td class="k"><code dir="ltr">lw_chart_ind, lw_chart_tf2, lw_chart_magnet, lw_drawings_…, lw_draw_…</code></td><td data-i18n="keys_0_2_w">Indicadores escolhidos, segundo tempo gráfico e seus desenhos por mercado.</td></tr><tr data-keys="lw_learn_progress, lw_learn_last, lw_learn_plan, lw_learn_overlay, lw_chart_read, lw_knowledge"><th scope="row" data-i18n="keys_0_3_f">Aprender</th><td class="k"><code dir="ltr">lw_learn_progress, lw_learn_last, lw_learn_plan, lw_learn_overlay, lw_chart_read, lw_knowledge</code></td><td data-i18n="keys_0_3_w">Lições e testes de etapa concluídos, a última lição aberta, o texto do seu plano de trading, chaves das camadas; progresso na central de conhecimento (lições concluídas, melhores resultados de quiz, verificações do exercício de desenho).</td></tr><tr data-keys="lw_pair, lw_risk_unit, lw_calc_input_cur, lw_markets_entry, lw_cfd_calc, lw_pro_calc"><th scope="row" data-i18n="keys_0_4_f">Calculadoras</th><td class="k"><code dir="ltr">lw_pair, lw_risk_unit, lw_calc_input_cur, lw_markets_entry, lw_cfd_calc, lw_pro_calc</code></td><td data-i18n="keys_0_4_w">Suas últimas entradas, para o formulário estar preenchido quando voltar.</td></tr><tr data-keys="lw_pro_market, lw_pro_journal, lw_teacher_last, lw_teacher_review, lw_task_…"><th scope="row" data-i18n="keys_0_5_f">Dados Pro e modo professor</th><td class="k"><code dir="ltr">lw_pro_market, lw_pro_journal, lw_teacher_last, lw_teacher_review, lw_task_…</code></td><td data-i18n="keys_0_5_w">Mercado escolhido e diário Pro; revisões do professor e progresso das tarefas.</td></tr><tr data-keys="tc_lang, tc_lang_chosen, lw_lang, lw_currency, lw_fx_markets, lw_experience, lw_first_seen, lw_backup_at, lw_backup_snooze, lw_tour_…, lw_checklist, lw_review_seen, lw_migrate_hint_seen, lw_install_dismiss_until, lw_fx_notice_seen, lw_stats_optout, lw_last_use"><th scope="row" data-i18n="keys_0_6_f">Configurações e dicas</th><td class="k"><code dir="ltr">tc_lang, tc_lang_chosen, lw_lang, lw_currency, lw_fx_markets, lw_experience, lw_first_seen, lw_backup_at, lw_backup_snooze, lw_tour_…, lw_checklist, lw_review_seen, lw_migrate_hint_seen, lw_install_dismiss_until, lw_fx_notice_seen, lw_stats_optout, lw_last_use</code></td><td data-i18n="keys_0_6_w">Idioma, moeda própria, nível de experiência, quais dicas e tours você viu, data do último backup.</td></tr><tr data-keys="lw_fx_cache, lw_fx_last_try, lw_binance_blocked, lw_ex_blocked_…, lw_sample_…"><th scope="row" data-i18n="keys_0_7_f">Temporário e técnico</th><td class="k"><code dir="ltr">lw_fx_cache, lw_fx_last_try, lw_binance_blocked, lw_ex_blocked_…, lw_sample_…</code></td><td data-i18n="keys_0_7_w">Câmbio por 10 minutos (sessionStorage), exchanges inacessíveis da sua rede e marcas de dados de exemplo para poder removê-los.</td></tr></tbody></table></div>
+    <p data-i18n="keys_1">Ao carregar preços, seu navegador contata a fonte de dados diretamente, e a fonte vê seu endereço IP como qualquer site. Detalhes na página de privacidade.</p>
+    <div class="links"><a class="btn" href="../datenschutz/"><span data-i18n="keys_2_0">Privacidade</span></a></div>
+  </section>
+  <section class="card" id="sources" aria-labelledby="sourcesH">
+    <h2 id="sourcesH" data-i18n="sources_h">Fontes de dados</h2>
+    <ul class="tl"><li data-i18n="sources_0_0">Preços cripto: interfaces públicas de Binance, OKX, Bybit, Bitget, Gate, MEXC, BingX e Hyperliquid, carregadas direto pelo navegador sem chaves de API.</li><li data-i18n="sources_0_1">Forex, metais, índices e ações para praticar CFD: preços de referência da Kraken (forex) e do mercado «xyz» da Hyperliquid (o resto). Não são a cotação de uma corretora nem a oficial do índice.</li><li data-i18n="sources_0_2">Moeda própria: preços spot da Binance e da OKX, com taxas de referência do BCE via Frankfurter como reserva.</li><li data-i18n="sources_0_3">Notícias: manchetes de feeds RSS públicos dos veículos listados, coletadas a cada 30 minutos num arquivo deste site. Cada manchete leva ao original; o Lotwise não verifica o conteúdo.</li><li data-i18n="sources_0_4">Calendário dos EUA: datas do Federal Reserve, BLS e BEA, conferidas à mão; a data da última conferência aparece na página de mercados.</li><li data-i18n="sources_0_5">Perfis de corretoras: valores publicados nas páginas das próprias corretoras, cada um com link da fonte e data de conferência; os não verificados são marcados.</li></ul>
+    <div class="links"><a class="btn" href="../brokers/"><span data-i18n="sources_1_0">Corretoras e exchanges</span></a><a class="btn" href="https://github.com/Lotwise-app/lotwise-app.github.io/blob/main/docs/data-sources.md" target="_blank" rel="noopener noreferrer"><span data-i18n="sources_1_1">Lista técnica de interfaces (GitHub)</span><svg class="lw-ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </section>
+  <nav class="lw-trustnav" aria-label="Sobre, ajuda e aviso legal"><h2>Sobre, ajuda e aviso legal</h2><div><a href="../about/" data-trust-link="about">Sobre o Lotwise</a><a href="../faq/" data-trust-link="faq">Perguntas frequentes</a><a href="../storage/" data-trust-link="storage" aria-current="page">Seus dados</a><a href="../legal/" data-trust-link="legal">Aviso legal</a><a href="../kontakt/" data-trust-link="contact">Contato</a><a href="../datenschutz/" data-trust-link="privacy">Privacidade</a></div></nav>
+</main>
+<footer>
+  <div class="wrap">
+    <div>Lotwise v3.8.0 · <a href="../calculator/" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Prática</a> · <a href="../journal/" data-i18n="navJournal">Diário</a> · <a href="../learn/" data-i18n="navLearn">Aprender</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoje</a> · <a href="../news/" data-i18n="navNews">Notícias</a> · <a href="../pro/" data-i18n="navPro">Dados Pro</a> · <a href="../knowledge/" data-foot="knowledge">Conhecimento</a> · <a href="../brokers/" data-foot="brokers">Corretoras e exchanges</a> · <a href="../about/" data-foot="about">Sobre o Lotwise</a> · <a href="../faq/" data-foot="faq">Perguntas frequentes</a> · <a href="../storage/" data-foot="storage">Seus dados</a> · <a href="../legal/" data-foot="legal">Aviso legal</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Para professores</a> · <a href="../kontakt/" data-i18n="navContact">Contato</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidade</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Reportar um bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Reportar problema de tradução</a></div>
+  </div>
+</footer>
+<script>
+const T = {
+  en: {
+    "navCalc": "Calculator",
+    "navTrade": "Practice",
+    "navJournal": "Journal",
+    "navLearn": "Learn",
+    "navMarkets": "Markets today",
+    "navContact": "Contact",
+    "navPrivacy": "Privacy",
+    "navTeacher": "For teachers",
+    "navNews": "News",
+    "navPro": "Pro data",
+    "langAria": "Language",
+    "bug": "Report a bug",
+    "reportTranslation": "Report a translation issue",
+    "title": "Your data",
+    "lead": "Lotwise has no server that receives your data. Everything you enter stays in this browser \u2013 in localStorage (permanent until you delete it) or sessionStorage (until you close the tab).",
+    "related": "More about Lotwise",
+    "op_address": "Address",
+    "op_email": "Email",
+    "op_phone": "Phone",
+    "phLabel": "Placeholder",
+    "thFeature": "Feature",
+    "thKeys": "Storage keys",
+    "thWhat": "What is stored",
+    "liveCount": "This browser currently stores {n} Lotwise entries.",
+    "openMyData": "Open \u201CMy data\u201D (export, import, delete)",
+    "openHelp": "Ask the help assistant",
+    "now_h": "In this browser right now",
+    "now_1": "\u201CMy data\u201D (the cylinder icon at the top of every page) exports everything into one file, imports a backup, and deletes all Lotwise data from this browser.",
+    "keys_h": "What is stored, per feature",
+    "keys_0_0_f": "Journal",
+    "keys_0_0_w": "Your trades with notes, setups, rule breaks and tags; your account size; an unsaved form draft.",
+    "keys_0_1_f": "Practice trading",
+    "keys_0_1_w": "Virtual accounts (balance, orders, positions, history) for live, Replay and CFD; spreads you entered yourself.",
+    "keys_0_2_f": "Charts",
+    "keys_0_2_w": "Indicator choice, second timeframe and your drawings per market.",
+    "keys_0_3_f": "Learn",
+    "keys_0_3_w": "Finished lessons and stage tests, the last lesson you opened, your trading plan text, learning overlay switches; knowledge centre progress (lessons done, best quiz results, drawing exercise checks).",
+    "keys_0_4_f": "Calculators",
+    "keys_0_4_w": "Your last inputs, so the form is filled when you come back.",
+    "keys_0_5_f": "Pro data and teacher mode",
+    "keys_0_5_w": "Chosen market and pro journal; teacher reviews and student task progress.",
+    "keys_0_6_f": "Settings and hints",
+    "keys_0_6_w": "Language, own currency, experience level, which hints and tours you have seen, date of your last backup.",
+    "keys_0_7_f": "Temporary and technical",
+    "keys_0_7_w": "Exchange rates for 10 minutes (sessionStorage), exchanges that were unreachable from your network, and markers for sample data so it can be removed again.",
+    "keys_1": "When you load prices, your browser contacts the data source directly, and the source sees your IP address like on any website. Details are on the privacy page.",
+    "keys_2_0": "Privacy",
+    "sources_h": "Data sources",
+    "sources_0_0": "Crypto prices: public interfaces of Binance, OKX, Bybit, Bitget, Gate, MEXC, BingX and Hyperliquid, loaded directly by your browser without API keys.",
+    "sources_0_1": "Forex, metals, indices and shares for CFD practice: reference prices from Kraken (forex) and Hyperliquid market \u201Cxyz\u201D (everything else). They are not a broker's feed and not an official index quote.",
+    "sources_0_2": "Own currency: spot prices from Binance and OKX, with ECB reference rates via Frankfurter as a fallback.",
+    "sources_0_3": "News: headlines from public RSS feeds of the listed publishers, collected every 30 minutes into a file on this site. Each headline links to the original; Lotwise does not check the content.",
+    "sources_0_4": "US calendar: release dates from the Federal Reserve, BLS and BEA, checked by hand; the date of the last check is shown on the markets page.",
+    "sources_0_5": "Broker profiles: values published on the brokers' own pages, each with source link and check date; unverified values are marked.",
+    "sources_1_0": "Brokers & exchanges",
+    "sources_1_1": "Technical list of endpoints (GitHub)"
+  },
+  de: {
+    "navCalc": "Rechner",
+    "navTrade": "\xDCben",
+    "navJournal": "Journal",
+    "navLearn": "Lernen",
+    "navMarkets": "Markt heute",
+    "navContact": "Kontakt",
+    "navPrivacy": "Datenschutz",
+    "navTeacher": "F\xFCr Lehrer",
+    "navNews": "News",
+    "navPro": "Pro-Daten",
+    "langAria": "Sprache",
+    "bug": "Fehler melden",
+    "reportTranslation": "\xDCbersetzungsfehler melden",
+    "title": "Deine Daten",
+    "lead": "Lotwise hat keinen Server, der deine Daten empf\xE4ngt. Alles, was du eingibst, bleibt in diesem Browser \u2013 in localStorage (dauerhaft, bis du es l\xF6schst) oder sessionStorage (bis du den Tab schlie\xDFt).",
+    "related": "Mehr \xFCber Lotwise",
+    "op_address": "Anschrift",
+    "op_email": "E-Mail",
+    "op_phone": "Telefon",
+    "phLabel": "Platzhalter",
+    "thFeature": "Funktion",
+    "thKeys": "Speicher-Schl\xFCssel",
+    "thWhat": "Was gespeichert wird",
+    "liveCount": "Dieser Browser speichert gerade {n} Lotwise-Eintr\xE4ge.",
+    "openMyData": "\u201EMeine Daten\u201C \xF6ffnen (Export, Import, L\xF6schen)",
+    "openHelp": "Den Hilfe-Assistenten fragen",
+    "now_h": "Gerade in diesem Browser",
+    "now_1": "\u201EMeine Daten\u201C (das Zylinder-Symbol oben auf jeder Seite) exportiert alles in eine Datei, importiert eine Sicherung und l\xF6scht alle Lotwise-Daten aus diesem Browser.",
+    "keys_h": "Was pro Funktion gespeichert wird",
+    "keys_0_0_f": "Journal",
+    "keys_0_0_w": "Deine Trades mit Notizen, Setups, Regelbr\xFCchen und Tags; deine Kontogr\xF6\xDFe; ein ungespeicherter Formular-Entwurf.",
+    "keys_0_1_f": "Trading \xFCben",
+    "keys_0_1_w": "Virtuelle Konten (Saldo, Orders, Positionen, Verlauf) f\xFCr Live, Replay und CFD; selbst eingegebene Spreads.",
+    "keys_0_2_f": "Charts",
+    "keys_0_2_w": "Indikator-Auswahl, zweiter Zeitrahmen und deine Zeichnungen pro Markt.",
+    "keys_0_3_f": "Lernen",
+    "keys_0_3_w": "Erledigte Lektionen und Stufentests, die zuletzt ge\xF6ffnete Lektion, dein Trading-Plan, Schalter der Lern-Overlays; Fortschritt im Wissenszentrum (erledigte Lektionen, beste Quiz-Ergebnisse, Pr\xFCfungen der Zeichen\xFCbung).",
+    "keys_0_4_f": "Rechner",
+    "keys_0_4_w": "Deine letzten Eingaben, damit das Formular beim n\xE4chsten Mal ausgef\xFCllt ist.",
+    "keys_0_5_f": "Pro-Daten und Lehrer-Modus",
+    "keys_0_5_w": "Gew\xE4hlter Markt und Pro-Journal; Lehrer-Auswertungen und Fortschritt bei Sch\xFCler-Aufgaben.",
+    "keys_0_6_f": "Einstellungen und Hinweise",
+    "keys_0_6_w": "Sprache, eigene W\xE4hrung, Erfahrungsstufe, welche Hinweise und Touren du gesehen hast, Datum deiner letzten Sicherung.",
+    "keys_0_7_f": "Vor\xFCbergehend und technisch",
+    "keys_0_7_w": "Wechselkurse f\xFCr 10 Minuten (sessionStorage), B\xF6rsen, die aus deinem Netz nicht erreichbar waren, und Markierungen f\xFCr Beispieldaten, damit sie wieder entfernt werden k\xF6nnen.",
+    "keys_1": "Wenn Kurse geladen werden, kontaktiert dein Browser die Datenquelle direkt, und die Quelle sieht deine IP-Adresse wie bei jeder Website. Details stehen auf der Datenschutzseite.",
+    "keys_2_0": "Datenschutz",
+    "sources_h": "Datenquellen",
+    "sources_0_0": "Krypto-Kurse: \xF6ffentliche Schnittstellen von Binance, OKX, Bybit, Bitget, Gate, MEXC, BingX und Hyperliquid, direkt von deinem Browser geladen, ohne API-Schl\xFCssel.",
+    "sources_0_1": "Forex, Metalle, Indizes und Aktien f\xFCr CFD-\xDCbung: Referenzpreise von Kraken (Forex) und dem Hyperliquid-Markt \u201Exyz\u201C (alles andere). Sie sind kein Broker-Kurs und kein offizieller Indexkurs.",
+    "sources_0_2": "Eigene W\xE4hrung: Spot-Kurse von Binance und OKX, als Ersatz EZB-Referenzkurse \xFCber Frankfurter.",
+    "sources_0_3": "News: Schlagzeilen aus \xF6ffentlichen RSS-Feeds der genannten Verlage, alle 30 Minuten in eine Datei auf dieser Seite gesammelt. Jede Schlagzeile verlinkt das Original; Lotwise pr\xFCft den Inhalt nicht.",
+    "sources_0_4": "US-Kalender: Termine von Federal Reserve, BLS und BEA, von Hand gepr\xFCft; das Datum der letzten Pr\xFCfung steht auf der M\xE4rkte-Seite.",
+    "sources_0_5": "Broker-Profile: Werte von den eigenen Seiten der Broker, jeweils mit Quell-Link und Pr\xFCfdatum; nicht gepr\xFCfte Werte sind markiert.",
+    "sources_1_0": "Broker & B\xF6rsen",
+    "sources_1_1": "Technische Liste der Schnittstellen (GitHub)"
+  },
+  tr: {
+    "navCalc": "Hesaplay\u0131c\u0131",
+    "navTrade": "Pratik",
+    "navJournal": "G\xFCnl\xFCk",
+    "navLearn": "\xD6\u011Fren",
+    "navMarkets": "Piyasa bug\xFCn",
+    "navContact": "\u0130leti\u015Fim",
+    "navPrivacy": "Gizlilik",
+    "navTeacher": "E\u011Fitmenler i\xE7in",
+    "navNews": "Haberler",
+    "navPro": "Pro veriler",
+    "langAria": "Dil",
+    "bug": "Hata bildir",
+    "reportTranslation": "\xC7eviri hatas\u0131 bildir",
+    "title": "Verilerin",
+    "lead": "Lotwise'\u0131n verilerini alan bir sunucusu yoktur. Girdi\u011Fin her \u015Fey bu taray\u0131c\u0131da kal\u0131r \u2013 localStorage'da (sen silene kadar kal\u0131c\u0131) veya sessionStorage'da (sekmeyi kapatana kadar).",
+    "related": "Lotwise hakk\u0131nda daha fazlas\u0131",
+    "op_address": "Adres",
+    "op_email": "E-posta",
+    "op_phone": "Telefon",
+    "phLabel": "Yer tutucu",
+    "thFeature": "\xD6zellik",
+    "thKeys": "Depolama anahtarlar\u0131",
+    "thWhat": "Ne saklan\u0131r",
+    "liveCount": "Bu taray\u0131c\u0131 \u015Fu anda {n} Lotwise kayd\u0131 sakl\u0131yor.",
+    "openMyData": "\u201CVerilerim\u201Di a\xE7 (d\u0131\u015Fa aktar, i\xE7e aktar, sil)",
+    "openHelp": "Yard\u0131m asistan\u0131na sor",
+    "now_h": "\u015Eu anda bu taray\u0131c\u0131da",
+    "now_1": "\u201CVerilerim\u201D (her sayfan\u0131n \xFCst\xFCndeki silindir simgesi) her \u015Feyi tek dosyaya aktar\u0131r, yede\u011Fi i\xE7e aktar\u0131r ve t\xFCm Lotwise verilerini bu taray\u0131c\u0131dan siler.",
+    "keys_h": "\xD6zelli\u011Fe g\xF6re ne saklan\u0131r",
+    "keys_0_0_f": "G\xFCnl\xFCk",
+    "keys_0_0_w": "Notlar, setup'lar, kural ihlalleri ve etiketlerle i\u015Flemlerin; hesap b\xFCy\xFCkl\xFC\u011F\xFCn; kaydedilmemi\u015F form tasla\u011F\u0131.",
+    "keys_0_1_f": "\u0130\u015Flem prati\u011Fi",
+    "keys_0_1_w": "Canl\u0131, Replay ve CFD i\xE7in sanal hesaplar (bakiye, emirler, pozisyonlar, ge\xE7mi\u015F); kendi girdi\u011Fin spread'ler.",
+    "keys_0_2_f": "Grafikler",
+    "keys_0_2_w": "G\xF6sterge se\xE7imi, ikinci zaman dilimi ve piyasa ba\u015F\u0131na \xE7izimlerin.",
+    "keys_0_3_f": "\xD6\u011Fren",
+    "keys_0_3_w": "Tamamlanan dersler ve a\u015Fama testleri, son a\xE7t\u0131\u011F\u0131n ders, trading plan\u0131 metnin, \xF6\u011Frenme katman\u0131 anahtarlar\u0131; Bilgi Merkezi ilerlemesi (tamamlanan dersler, en iyi test sonu\xE7lar\u0131, \xE7izim al\u0131\u015Ft\u0131rmas\u0131 kontrolleri).",
+    "keys_0_4_f": "Hesaplay\u0131c\u0131lar",
+    "keys_0_4_w": "Son girdilerin; geri d\xF6nd\xFC\u011F\xFCnde form dolu olur.",
+    "keys_0_5_f": "Pro veriler ve e\u011Fitmen modu",
+    "keys_0_5_w": "Se\xE7ilen piyasa ve pro g\xFCnl\xFCk; e\u011Fitmen de\u011Ferlendirmeleri ve \xF6\u011Frenci g\xF6rev ilerlemesi.",
+    "keys_0_6_f": "Ayarlar ve ipu\xE7lar\u0131",
+    "keys_0_6_w": "Dil, kendi para birimin, deneyim seviyen, g\xF6rd\xFC\u011F\xFCn ipu\xE7lar\u0131 ve turlar, son yede\u011Finin tarihi.",
+    "keys_0_7_f": "Ge\xE7ici ve teknik",
+    "keys_0_7_w": "10 dakikal\u0131k d\xF6viz kurlar\u0131 (sessionStorage), a\u011F\u0131ndan ula\u015F\u0131lamayan borsalar ve yeniden kald\u0131r\u0131labilmesi i\xE7in \xF6rnek veri i\u015Faretleri.",
+    "keys_1": "Fiyatlar y\xFCklenirken taray\u0131c\u0131n veri kayna\u011F\u0131na do\u011Frudan ba\u011Flan\u0131r ve kaynak, her web sitesinde oldu\u011Fu gibi IP adresini g\xF6r\xFCr. Ayr\u0131nt\u0131lar gizlilik sayfas\u0131nda.",
+    "keys_2_0": "Gizlilik",
+    "sources_h": "Veri kaynaklar\u0131",
+    "sources_0_0": "Kripto fiyatlar\u0131: Binance, OKX, Bybit, Bitget, Gate, MEXC, BingX ve Hyperliquid'in herkese a\xE7\u0131k aray\xFCzleri; API anahtar\u0131 olmadan do\u011Frudan taray\u0131c\u0131ndan y\xFCklenir.",
+    "sources_0_1": "CFD prati\u011Fi i\xE7in forex, metaller, endeksler ve hisseler: Kraken (forex) ve Hyperliquid \u201Cxyz\u201D piyasas\u0131ndan (di\u011Ferleri) referans fiyatlar. Broker fiyat\u0131 veya resmi endeks fiyat\u0131 de\u011Fildir.",
+    "sources_0_2": "Kendi para birimin: Binance ve OKX spot fiyatlar\u0131; yedek olarak Frankfurter \xFCzerinden ECB referans kurlar\u0131.",
+    "sources_0_3": "Haberler: listelenen yay\u0131nc\u0131lar\u0131n herkese a\xE7\u0131k RSS ak\u0131\u015Flar\u0131ndan ba\u015Fl\u0131klar; her 30 dakikada bu sitedeki bir dosyada toplan\u0131r. Her ba\u015Fl\u0131k orijinaline ba\u011Flan\u0131r; Lotwise i\xE7eri\u011Fi kontrol etmez.",
+    "sources_0_4": "ABD takvimi: Federal Reserve, BLS ve BEA'n\u0131n yay\u0131n tarihleri, elle kontrol edilir; son kontrol tarihi piyasalar sayfas\u0131nda g\xF6sterilir.",
+    "sources_0_5": "Broker profilleri: broker'lar\u0131n kendi sayfalar\u0131nda yay\u0131mlanan de\u011Ferler, her biri kaynak ba\u011Flant\u0131s\u0131 ve kontrol tarihiyle; do\u011Frulanmam\u0131\u015F de\u011Ferler i\u015Faretlidir.",
+    "sources_1_0": "Arac\u0131 kurumlar ve borsalar",
+    "sources_1_1": "Aray\xFCzlerin teknik listesi (GitHub)"
+  },
+  ar: {
+    "navCalc": "\u0627\u0644\u062D\u0627\u0633\u0628\u0629",
+    "navTrade": "\u0627\u0644\u062A\u062F\u0631\u064A\u0628",
+    "navJournal": "\u0627\u0644\u064A\u0648\u0645\u064A\u0629",
+    "navLearn": "\u062A\u0639\u0644\u0651\u0645",
+    "navMarkets": "\u0627\u0644\u0623\u0633\u0648\u0627\u0642 \u0627\u0644\u064A\u0648\u0645",
+    "navContact": "\u0627\u062A\u0635\u0644 \u0628\u0646\u0627",
+    "navPrivacy": "\u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629",
+    "navTeacher": "\u0644\u0644\u0645\u0639\u0644\u0651\u0645\u064A\u0646",
+    "navNews": "\u0627\u0644\u0623\u062E\u0628\u0627\u0631",
+    "navPro": "\u0628\u064A\u0627\u0646\u0627\u062A Pro",
+    "langAria": "\u0627\u0644\u0644\u063A\u0629",
+    "bug": "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u062E\u0644\u0644",
+    "reportTranslation": "\u0627\u0644\u0625\u0628\u0644\u0627\u063A \u0639\u0646 \u0645\u0634\u0643\u0644\u0629 \u0641\u064A \u0627\u0644\u062A\u0631\u062C\u0645\u0629",
+    "free": "\u0645\u062C\u0627\u0646\u064A \u0648\u0645\u0641\u062A\u0648\u062D \u0627\u0644\u0645\u0635\u062F\u0631",
+    "changes": "\u0633\u062C\u0644 \u0627\u0644\u062A\u063A\u064A\u064A\u0631\u0627\u062A",
+    "langSuggest": "\u062A\u0641\u0636\u0651\u0644 %s\u061F",
+    "langKeep": "\u0627\u0644\u0628\u0642\u0627\u0621 \u0639\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u0644\u063A\u0629",
+    "langSwitch": "\u062A\u0628\u062F\u064A\u0644",
+    "safetyNoSignals": "\u0644\u0627 \u0625\u0634\u0627\u0631\u0627\u062A \u0648\u0644\u0627 \u0646\u0635\u0627\u0626\u062D \u0627\u0633\u062A\u062B\u0645\u0627\u0631\u064A\u0629",
+    "safetyVirtual": "\u0623\u0645\u0648\u0627\u0644 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629",
+    "safetyNoOrders": "\u0644\u0627 \u0623\u0648\u0627\u0645\u0631 \u062D\u0642\u064A\u0642\u064A\u0629",
+    "install": "\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642",
+    "later": "\u0644\u0627\u062D\u0642\u064B\u0627",
+    "banner": "\u062B\u0628\u0651\u062A Lotwise \u0643\u062A\u0637\u0628\u064A\u0642 \u0644\u0644\u0648\u0635\u0648\u0644 \u0627\u0644\u0633\u0631\u064A\u0639.",
+    "update": "\u064A\u062A\u0648\u0641\u0631 \u062A\u062D\u062F\u064A\u062B \u2013 \u0623\u0639\u062F \u0627\u0644\u062A\u062D\u0645\u064A\u0644",
+    "iosTitle": "\u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0639\u0644\u0649 iPhone",
+    "iosBody": "\u0627\u0636\u063A\u0637 \u0645\u0634\u0627\u0631\u0643\u0629\u060C \u062B\u0645 \xAB\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\xBB.",
+    "close": "\u0625\u063A\u0644\u0627\u0642",
+    "ask": "\u0623\u0633\u0626\u0644\u0629\u061F",
+    "askShort": "\u061F",
+    "helpTitle": "\u0627\u0644\u0645\u0633\u0627\u0639\u062F\u0629",
+    "placeholder": "\u0627\u0633\u0623\u0644 \u0639\u0646 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0623\u0648 Replay \u0623\u0648 \u0627\u0644\u064A\u0648\u0645\u064A\u0629\u2026",
+    "send": "\u0627\u0633\u0623\u0644",
+    "empty": "\u0644\u064A\u0633 \u0644\u062F\u064A \u0625\u062C\u0627\u0628\u0629 \u0639\u0644\u0649 \u0630\u0644\u0643. \u0631\u0627\u0633\u0644\u0646\u0627 \u0645\u0646 \u0635\u0641\u062D\u0629 \u0627\u062A\u0635\u0644 \u0628\u0646\u0627.",
+    "refuse": "\u0644\u0627 \u064A\u0642\u062F\u0651\u0645 Lotwise \u062A\u0648\u0635\u064A\u0627\u062A \u062A\u062F\u0627\u0648\u0644 \u0623\u0648 \u0625\u0634\u0627\u0631\u0627\u062A. \u064A\u0645\u0643\u0646\u0646\u064A \u0623\u0646 \u0623\u0634\u0631\u062D \u0643\u064A\u0641 \u062A\u062D\u0633\u0628 \u0645\u062E\u0627\u0637\u0631\u062A\u0643 \u0628\u062F\u0644\u064B\u0627 \u0645\u0646 \u0630\u0644\u0643.",
+    "title": "\u0628\u064A\u0627\u0646\u0627\u062A\u0643",
+    "lead": "\u0644\u0627 \u064A\u0645\u0644\u0643 Lotwise \u062E\u0627\u062F\u0645\u064B\u0627 \u064A\u0633\u062A\u0642\u0628\u0644 \u0628\u064A\u0627\u0646\u0627\u062A\u0643. \u0643\u0644 \u0645\u0627 \u062A\u064F\u062F\u062E\u0644\u0647 \u064A\u0628\u0642\u0649 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u2013 \u0641\u064A localStorage (\u062F\u0627\u0626\u0645 \u062D\u062A\u0649 \u062A\u062D\u0630\u0641\u0647) \u0623\u0648 sessionStorage (\u062D\u062A\u0649 \u062A\u063A\u0644\u0642 \u0639\u0644\u0627\u0645\u0629 \u0627\u0644\u062A\u0628\u0648\u064A\u0628).",
+    "related": "\u0627\u0644\u0645\u0632\u064A\u062F \u0639\u0646 Lotwise",
+    "op_address": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646",
+    "op_email": "\u0627\u0644\u0628\u0631\u064A\u062F \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A",
+    "op_phone": "\u0627\u0644\u0647\u0627\u062A\u0641",
+    "phLabel": "\u0639\u0646\u0635\u0631 \u0646\u0627\u0626\u0628",
+    "thFeature": "\u0627\u0644\u0645\u064A\u0632\u0629",
+    "thKeys": "\u0645\u0641\u0627\u062A\u064A\u062D \u0627\u0644\u062A\u062E\u0632\u064A\u0646",
+    "thWhat": "\u0645\u0627 \u064A\u064F\u062E\u0632\u064E\u0651\u0646",
+    "liveCount": "\u064A\u062E\u0632\u0651\u0646 \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u062D\u0627\u0644\u064A\u064B\u0627 {n} \u0645\u0646 \u0625\u062F\u062E\u0627\u0644\u0627\u062A Lotwise.",
+    "openMyData": "\u0627\u0641\u062A\u062D \xAB\u0628\u064A\u0627\u0646\u0627\u062A\u064A\xBB (\u062A\u0635\u062F\u064A\u0631\u060C \u0627\u0633\u062A\u064A\u0631\u0627\u062F\u060C \u062D\u0630\u0641)",
+    "openHelp": "\u0627\u0633\u0623\u0644 \u0645\u0633\u0627\u0639\u062F \u0627\u0644\u0645\u0633\u0627\u0639\u062F\u0629",
+    "now_h": "\u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0627\u0644\u0622\u0646",
+    "now_1": "\xAB\u0628\u064A\u0627\u0646\u0627\u062A\u064A\xBB (\u0631\u0645\u0632 \u0627\u0644\u0623\u0633\u0637\u0648\u0627\u0646\u0629 \u0623\u0639\u0644\u0649 \u0643\u0644 \u0635\u0641\u062D\u0629) \u064A\u0635\u062F\u0651\u0631 \u0643\u0644 \u0634\u064A\u0621 \u0641\u064A \u0645\u0644\u0641 \u0648\u0627\u062D\u062F \u0648\u064A\u0633\u062A\u0648\u0631\u062F \u0646\u0633\u062E\u0629 \u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629 \u0648\u064A\u062D\u0630\u0641 \u0643\u0644 \u0628\u064A\u0627\u0646\u0627\u062A Lotwise \u0645\u0646 \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D.",
+    "keys_h": "\u0645\u0627 \u064A\u064F\u062E\u0632\u064E\u0651\u0646 \u0644\u0643\u0644 \u0645\u064A\u0632\u0629",
+    "keys_0_0_f": "\u0627\u0644\u064A\u0648\u0645\u064A\u0629",
+    "keys_0_0_w": "\u0635\u0641\u0642\u0627\u062A\u0643 \u0645\u0639 \u0627\u0644\u0645\u0644\u0627\u062D\u0638\u0627\u062A \u0648\u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0648\u0643\u0633\u0631 \u0627\u0644\u0642\u0648\u0627\u0639\u062F \u0648\u0627\u0644\u0648\u0633\u0648\u0645\u061B \u062D\u062C\u0645 \u062D\u0633\u0627\u0628\u0643\u061B \u0645\u0633\u0648\u062F\u0629 \u0646\u0645\u0648\u0630\u062C \u063A\u064A\u0631 \u0645\u062D\u0641\u0648\u0638\u0629.",
+    "keys_0_1_f": "\u0627\u0644\u062A\u062F\u0627\u0648\u0644 \u0627\u0644\u062A\u062F\u0631\u064A\u0628\u064A",
+    "keys_0_1_w": "\u062D\u0633\u0627\u0628\u0627\u062A \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629 (\u0627\u0644\u0631\u0635\u064A\u062F \u0648\u0627\u0644\u0623\u0648\u0627\u0645\u0631 \u0648\u0627\u0644\u0645\u0631\u0627\u0643\u0632 \u0648\u0627\u0644\u0633\u062C\u0644) \u0644\u0644\u0645\u0628\u0627\u0634\u0631 \u0648Replay \u0648CFD\u061B \u0627\u0644\u0633\u0628\u0631\u064A\u062F \u0627\u0644\u0630\u064A \u0623\u062F\u062E\u0644\u062A\u0647 \u0628\u0646\u0641\u0633\u0643.",
+    "keys_0_2_f": "\u0627\u0644\u0631\u0633\u0648\u0645",
+    "keys_0_2_w": "\u0627\u062E\u062A\u064A\u0627\u0631 \u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062A \u0648\u0627\u0644\u0625\u0637\u0627\u0631 \u0627\u0644\u0632\u0645\u0646\u064A \u0627\u0644\u062B\u0627\u0646\u064A \u0648\u0631\u0633\u0648\u0645\u0627\u062A\u0643 \u0644\u0643\u0644 \u0633\u0648\u0642.",
+    "keys_0_3_f": "\u0627\u0644\u062A\u0639\u0644\u0651\u0645",
+    "keys_0_3_w": "\u0627\u0644\u062F\u0631\u0648\u0633 \u0627\u0644\u0645\u0646\u062C\u0632\u0629 \u0648\u0627\u062E\u062A\u0628\u0627\u0631\u0627\u062A \u0627\u0644\u0645\u0631\u0627\u062D\u0644\u060C \u0648\u0622\u062E\u0631 \u062F\u0631\u0633 \u0641\u062A\u062D\u062A\u0647\u060C \u0648\u0646\u0635 \u062E\u0637\u0629 \u0627\u0644\u062A\u062F\u0627\u0648\u0644\u060C \u0648\u0645\u0641\u0627\u062A\u064A\u062D \u0637\u0628\u0642\u0627\u062A \u0627\u0644\u062A\u0639\u0644\u0651\u0645\u061B \u0648\u062A\u0642\u062F\u0651\u0645\u0643 \u0641\u064A \u0645\u0631\u0643\u0632 \u0627\u0644\u0645\u0639\u0631\u0641\u0629 (\u0627\u0644\u062F\u0631\u0648\u0633 \u0627\u0644\u0645\u0646\u062C\u0632\u0629 \u0648\u0623\u0641\u0636\u0644 \u0646\u062A\u0627\u0626\u062C \u0627\u0644\u0627\u062E\u062A\u0628\u0627\u0631\u0627\u062A \u0648\u0641\u062D\u0648\u0635 \u062A\u0645\u0631\u064A\u0646 \u0627\u0644\u0631\u0633\u0645).",
+    "keys_0_4_f": "\u0627\u0644\u062D\u0627\u0633\u0628\u0627\u062A",
+    "keys_0_4_w": "\u0622\u062E\u0631 \u0645\u062F\u062E\u0644\u0627\u062A\u0643\u060C \u0644\u0643\u064A \u064A\u0643\u0648\u0646 \u0627\u0644\u0646\u0645\u0648\u0630\u062C \u0645\u0639\u0628\u0623\u064B \u0639\u0646\u062F \u0639\u0648\u062F\u062A\u0643.",
+    "keys_0_5_f": "\u0628\u064A\u0627\u0646\u0627\u062A Pro \u0648\u0648\u0636\u0639 \u0627\u0644\u0645\u0639\u0644\u0651\u0645",
+    "keys_0_5_w": "\u0627\u0644\u0633\u0648\u0642 \u0627\u0644\u0645\u062E\u062A\u0627\u0631 \u0648\u064A\u0648\u0645\u064A\u0629 Pro\u061B \u0645\u0631\u0627\u062C\u0639\u0627\u062A \u0627\u0644\u0645\u0639\u0644\u0651\u0645 \u0648\u062A\u0642\u062F\u0651\u0645 \u0645\u0647\u0627\u0645 \u0627\u0644\u0637\u0644\u0627\u0628.",
+    "keys_0_6_f": "\u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0648\u0627\u0644\u062A\u0644\u0645\u064A\u062D\u0627\u062A",
+    "keys_0_6_w": "\u0627\u0644\u0644\u063A\u0629 \u0648\u0639\u0645\u0644\u062A\u0643 \u0648\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u062E\u0628\u0631\u0629 \u0648\u0623\u064A \u062A\u0644\u0645\u064A\u062D\u0627\u062A \u0648\u062C\u0648\u0644\u0627\u062A \u0631\u0623\u064A\u062A\u0647\u0627 \u0648\u062A\u0627\u0631\u064A\u062E \u0622\u062E\u0631 \u0646\u0633\u062E\u0629 \u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629.",
+    "keys_0_7_f": "\u0645\u0624\u0642\u062A \u0648\u062A\u0642\u0646\u064A",
+    "keys_0_7_w": "\u0623\u0633\u0639\u0627\u0631 \u0635\u0631\u0641 \u0644\u0645\u062F\u0629 10 \u062F\u0642\u0627\u0626\u0642 (sessionStorage)\u060C \u0648\u0645\u0646\u0635\u0627\u062A \u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u064A\u0647\u0627 \u0645\u0646 \u0634\u0628\u0643\u062A\u0643\u060C \u0648\u0639\u0644\u0627\u0645\u0627\u062A \u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u062B\u0627\u0644 \u0644\u0625\u0632\u0627\u0644\u062A\u0647\u0627 \u0644\u0627\u062D\u0642\u064B\u0627.",
+    "keys_1": "\u0639\u0646\u062F \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u064A\u062A\u0635\u0644 \u0645\u062A\u0635\u0641\u062D\u0643 \u0628\u0645\u0635\u062F\u0631 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u0645\u0628\u0627\u0634\u0631\u0629\u060C \u0648\u064A\u0631\u0649 \u0627\u0644\u0645\u0635\u062F\u0631 \u0639\u0646\u0648\u0627\u0646 IP \u0627\u0644\u062E\u0627\u0635 \u0628\u0643 \u0643\u0645\u0627 \u0641\u064A \u0623\u064A \u0645\u0648\u0642\u0639. \u0627\u0644\u062A\u0641\u0627\u0635\u064A\u0644 \u0641\u064A \u0635\u0641\u062D\u0629 \u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629.",
+    "keys_2_0": "\u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629",
+    "sources_h": "\u0645\u0635\u0627\u062F\u0631 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A",
+    "sources_0_0": "\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0639\u0645\u0644\u0627\u062A \u0627\u0644\u0645\u0634\u0641\u0631\u0629: \u0648\u0627\u062C\u0647\u0627\u062A \u0639\u0627\u0645\u0629 \u0644\u0640 Binance \u0648OKX \u0648Bybit \u0648Bitget \u0648Gate \u0648MEXC \u0648BingX \u0648Hyperliquid\u060C \u064A\u062D\u0645\u0651\u0644\u0647\u0627 \u0645\u062A\u0635\u0641\u062D\u0643 \u0645\u0628\u0627\u0634\u0631\u0629 \u0628\u0644\u0627 \u0645\u0641\u0627\u062A\u064A\u062D API.",
+    "sources_0_1": "\u0627\u0644\u0641\u0648\u0631\u0643\u0633 \u0648\u0627\u0644\u0645\u0639\u0627\u062F\u0646 \u0648\u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062A \u0648\u0627\u0644\u0623\u0633\u0647\u0645 \u0644\u0644\u062A\u062F\u0631\u0651\u0628 \u0639\u0644\u0649 CFD: \u0623\u0633\u0639\u0627\u0631 \u0645\u0631\u062C\u0639\u064A\u0629 \u0645\u0646 Kraken (\u0627\u0644\u0641\u0648\u0631\u0643\u0633) \u0648\u0645\u0646 \u0633\u0648\u0642 Hyperliquid \xABxyz\xBB (\u0627\u0644\u0628\u0627\u0642\u064A). \u0644\u064A\u0633\u062A \u0623\u0633\u0639\u0627\u0631 \u0648\u0633\u064A\u0637 \u0648\u0644\u0627 \u0633\u0639\u0631 \u0645\u0624\u0634\u0631 \u0631\u0633\u0645\u064A\u064B\u0627.",
+    "sources_0_2": "\u0639\u0645\u0644\u062A\u0643: \u0623\u0633\u0639\u0627\u0631 \u0641\u0648\u0631\u064A\u0629 \u0645\u0646 Binance \u0648OKX\u060C \u0648\u0645\u0639\u062F\u0644\u0627\u062A \u0627\u0644\u0628\u0646\u0643 \u0627\u0644\u0645\u0631\u0643\u0632\u064A \u0627\u0644\u0623\u0648\u0631\u0648\u0628\u064A \u0627\u0644\u0645\u0631\u062C\u0639\u064A\u0629 \u0639\u0628\u0631 Frankfurter \u0643\u0628\u062F\u064A\u0644.",
+    "sources_0_3": "\u0627\u0644\u0623\u062E\u0628\u0627\u0631: \u0639\u0646\u0627\u0648\u064A\u0646 \u0645\u0646 \u062E\u0644\u0627\u0635\u0627\u062A RSS \u0639\u0627\u0645\u0629 \u0644\u0644\u0646\u0627\u0634\u0631\u064A\u0646 \u0627\u0644\u0645\u0630\u0643\u0648\u0631\u064A\u0646\u060C \u062A\u064F\u062C\u0645\u0639 \u0643\u0644 30 \u062F\u0642\u064A\u0642\u0629 \u0641\u064A \u0645\u0644\u0641 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0645\u0648\u0642\u0639. \u0643\u0644 \u0639\u0646\u0648\u0627\u0646 \u064A\u0631\u0628\u0637 \u0628\u0627\u0644\u0623\u0635\u0644\u061B \u0644\u0627 \u064A\u062A\u062D\u0642\u0642 Lotwise \u0645\u0646 \u0627\u0644\u0645\u062D\u062A\u0648\u0649.",
+    "sources_0_4": "\u0627\u0644\u062A\u0642\u0648\u064A\u0645 \u0627\u0644\u0623\u0645\u0631\u064A\u0643\u064A: \u0645\u0648\u0627\u0639\u064A\u062F \u0645\u0646 \u0627\u0644\u0627\u062D\u062A\u064A\u0627\u0637\u064A \u0627\u0644\u0641\u064A\u062F\u0631\u0627\u0644\u064A \u0648BLS \u0648BEA\u060C \u062A\u064F\u0631\u0627\u062C\u0639 \u064A\u062F\u0648\u064A\u064B\u0627\u061B \u0648\u064A\u0638\u0647\u0631 \u062A\u0627\u0631\u064A\u062E \u0622\u062E\u0631 \u0645\u0631\u0627\u062C\u0639\u0629 \u0641\u064A \u0635\u0641\u062D\u0629 \u0627\u0644\u0623\u0633\u0648\u0627\u0642.",
+    "sources_0_5": "\u0645\u0644\u0641\u0627\u062A \u0627\u0644\u0648\u0633\u0637\u0627\u0621: \u0642\u064A\u0645 \u0645\u0646\u0634\u0648\u0631\u0629 \u0639\u0644\u0649 \u0635\u0641\u062D\u0627\u062A \u0627\u0644\u0648\u0633\u0637\u0627\u0621 \u0623\u0646\u0641\u0633\u0647\u0645\u060C \u0644\u0643\u0644 \u0645\u0646\u0647\u0627 \u0631\u0627\u0628\u0637 \u0627\u0644\u0645\u0635\u062F\u0631 \u0648\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0645\u0631\u0627\u062C\u0639\u0629\u061B \u0648\u0627\u0644\u0642\u064A\u0645 \u063A\u064A\u0631 \u0627\u0644\u0645\u0624\u0643\u062F\u0629 \u0645\u0639\u0644\u064E\u0651\u0645\u0629.",
+    "sources_1_0": "\u0627\u0644\u0648\u0633\u0637\u0627\u0621 \u0648\u0627\u0644\u0645\u0646\u0635\u0627\u062A",
+    "sources_1_1": "\u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u062A\u0642\u0646\u064A\u0629 \u0644\u0644\u0648\u0627\u062C\u0647\u0627\u062A (GitHub)"
+  },
+  es: {
+    "navCalc": "Calculadora",
+    "navTrade": "Pr\xE1ctica",
+    "navJournal": "Diario",
+    "navLearn": "Aprender",
+    "navMarkets": "Mercados hoy",
+    "navContact": "Contacto",
+    "navPrivacy": "Privacidad",
+    "navTeacher": "Para profesores",
+    "navNews": "Noticias",
+    "navPro": "Datos Pro",
+    "langAria": "Idioma",
+    "bug": "Reportar un error",
+    "reportTranslation": "Reportar un problema de traducci\xF3n",
+    "free": "gratis y de c\xF3digo abierto",
+    "changes": "Cambios",
+    "langSuggest": "\xBFPrefieres %s?",
+    "langKeep": "Quedarse en este idioma",
+    "langSwitch": "Cambiar",
+    "safetyNoSignals": "Sin se\xF1ales ni asesoramiento de inversi\xF3n",
+    "safetyVirtual": "dinero virtual",
+    "safetyNoOrders": "sin \xF3rdenes reales",
+    "install": "Instalar app",
+    "later": "M\xE1s tarde",
+    "banner": "Instala Lotwise como app para acceso r\xE1pido.",
+    "update": "Actualizaci\xF3n disponible \u2013 recargar",
+    "iosTitle": "Instalar en iPhone",
+    "iosBody": "Toca Compartir y luego \xABA\xF1adir a pantalla de inicio\xBB.",
+    "close": "Cerrar",
+    "ask": "\xBFPreguntas?",
+    "askShort": "?",
+    "helpTitle": "Ayuda",
+    "placeholder": "Pregunta sobre riesgo, Replay, diario\u2026",
+    "send": "Preguntar",
+    "empty": "No tengo respuesta para eso. Escr\xEDbenos en la p\xE1gina de Contacto.",
+    "refuse": "Lotwise no da recomendaciones ni se\xF1ales de trading. Puedo explicarte c\xF3mo calcular tu riesgo.",
+    "title": "Tus datos",
+    "lead": "Lotwise no tiene un servidor que reciba tus datos. Todo lo que introduces se queda en este navegador: en localStorage (permanente hasta que lo borres) o sessionStorage (hasta cerrar la pesta\xF1a).",
+    "related": "M\xE1s sobre Lotwise",
+    "op_address": "Direcci\xF3n",
+    "op_email": "Correo",
+    "op_phone": "Tel\xE9fono",
+    "phLabel": "Marcador de posici\xF3n",
+    "thFeature": "Funci\xF3n",
+    "thKeys": "Claves de almacenamiento",
+    "thWhat": "Qu\xE9 se guarda",
+    "liveCount": "Este navegador guarda ahora {n} entradas de Lotwise.",
+    "openMyData": "Abrir \xABMis datos\xBB (exportar, importar, borrar)",
+    "openHelp": "Preguntar al asistente de ayuda",
+    "now_h": "Ahora en este navegador",
+    "now_1": "\xABMis datos\xBB (el icono de cilindro arriba en cada p\xE1gina) exporta todo en un archivo, importa una copia y borra todos los datos de Lotwise de este navegador.",
+    "keys_h": "Qu\xE9 se guarda por funci\xF3n",
+    "keys_0_0_f": "Diario",
+    "keys_0_0_w": "Tus trades con notas, setups, reglas rotas y etiquetas; el tama\xF1o de tu cuenta; un borrador sin guardar.",
+    "keys_0_1_f": "Trading de pr\xE1ctica",
+    "keys_0_1_w": "Cuentas virtuales (saldo, \xF3rdenes, posiciones, historial) para en vivo, Replay y CFD; spreads que introdujiste t\xFA.",
+    "keys_0_2_f": "Gr\xE1ficos",
+    "keys_0_2_w": "Indicadores elegidos, segundo marco temporal y tus dibujos por mercado.",
+    "keys_0_3_f": "Aprender",
+    "keys_0_3_w": "Lecciones y tests de etapa hechos, la \xFAltima lecci\xF3n abierta, el texto de tu plan de trading, interruptores de capas; progreso del centro de conocimiento (lecciones hechas, mejores resultados de tests, comprobaciones del ejercicio de dibujo).",
+    "keys_0_4_f": "Calculadoras",
+    "keys_0_4_w": "Tus \xFAltimas entradas, para que el formulario est\xE9 lleno cuando vuelvas.",
+    "keys_0_5_f": "Datos Pro y modo profesor",
+    "keys_0_5_w": "Mercado elegido y diario Pro; revisiones del profesor y progreso de tareas.",
+    "keys_0_6_f": "Ajustes y avisos",
+    "keys_0_6_w": "Idioma, moneda propia, nivel de experiencia, qu\xE9 avisos y recorridos viste, fecha de tu \xFAltima copia.",
+    "keys_0_7_f": "Temporal y t\xE9cnico",
+    "keys_0_7_w": "Tipos de cambio durante 10 minutos (sessionStorage), exchanges inaccesibles desde tu red y marcas de datos de ejemplo para poder quitarlos.",
+    "keys_1": "Al cargar precios, tu navegador contacta directamente con la fuente de datos, que ve tu direcci\xF3n IP como cualquier web. Los detalles est\xE1n en la p\xE1gina de privacidad.",
+    "keys_2_0": "Privacidad",
+    "sources_h": "Fuentes de datos",
+    "sources_0_0": "Precios cripto: interfaces p\xFAblicas de Binance, OKX, Bybit, Bitget, Gate, MEXC, BingX e Hyperliquid, cargadas directamente por tu navegador sin claves API.",
+    "sources_0_1": "Forex, metales, \xEDndices y acciones para practicar CFD: precios de referencia de Kraken (forex) y del mercado \xABxyz\xBB de Hyperliquid (el resto). No son la cotizaci\xF3n de un br\xF3ker ni la oficial del \xEDndice.",
+    "sources_0_2": "Moneda propia: precios spot de Binance y OKX, con tipos de referencia del BCE v\xEDa Frankfurter como respaldo.",
+    "sources_0_3": "Noticias: titulares de feeds RSS p\xFAblicos de los medios indicados, recogidos cada 30 minutos en un archivo de este sitio. Cada titular enlaza al original; Lotwise no revisa el contenido.",
+    "sources_0_4": "Calendario de EE. UU.: fechas de la Reserva Federal, BLS y BEA, revisadas a mano; la fecha de la \xFAltima revisi\xF3n aparece en la p\xE1gina de mercados.",
+    "sources_0_5": "Perfiles de br\xF3kers: valores publicados en las p\xE1ginas de cada br\xF3ker, con enlace a la fuente y fecha de revisi\xF3n; los no verificados est\xE1n marcados.",
+    "sources_1_0": "Br\xF3kers y exchanges",
+    "sources_1_1": "Lista t\xE9cnica de interfaces (GitHub)"
+  },
+  ru: {
+    "navCalc": "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440",
+    "navTrade": "\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0430",
+    "navJournal": "\u0416\u0443\u0440\u043D\u0430\u043B",
+    "navLearn": "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435",
+    "navMarkets": "\u0420\u044B\u043D\u043A\u0438 \u0441\u0435\u0433\u043E\u0434\u043D\u044F",
+    "navContact": "\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B",
+    "navPrivacy": "\u041A\u043E\u043D\u0444\u0438\u0434\u0435\u043D\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C",
+    "navTeacher": "\u0414\u043B\u044F \u043F\u0440\u0435\u043F\u043E\u0434\u0430\u0432\u0430\u0442\u0435\u043B\u0435\u0439",
+    "navNews": "\u041D\u043E\u0432\u043E\u0441\u0442\u0438",
+    "navPro": "Pro-\u0434\u0430\u043D\u043D\u044B\u0435",
+    "langAria": "\u042F\u0437\u044B\u043A",
+    "bug": "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E\u0431 \u043E\u0448\u0438\u0431\u043A\u0435",
+    "reportTranslation": "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u044C \u043E \u043F\u0440\u043E\u0431\u043B\u0435\u043C\u0435 \u0441 \u043F\u0435\u0440\u0435\u0432\u043E\u0434\u043E\u043C",
+    "free": "\u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E \u0438 \u0441 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u043C \u0438\u0441\u0445\u043E\u0434\u043D\u044B\u043C \u043A\u043E\u0434\u043E\u043C",
+    "changes": "\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F",
+    "langSuggest": "\u041F\u0440\u0435\u0434\u043F\u043E\u0447\u0438\u0442\u0430\u0435\u0442\u0435 %s?",
+    "langKeep": "\u041E\u0441\u0442\u0430\u0442\u044C\u0441\u044F \u043D\u0430 \u044D\u0442\u043E\u043C \u044F\u0437\u044B\u043A\u0435",
+    "langSwitch": "\u041F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u044C",
+    "safetyNoSignals": "\u0411\u0435\u0437 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432 \u0438 \u0438\u043D\u0432\u0435\u0441\u0442\u0438\u0446\u0438\u043E\u043D\u043D\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439",
+    "safetyVirtual": "\u0432\u0438\u0440\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u0434\u0435\u043D\u044C\u0433\u0438",
+    "safetyNoOrders": "\u0431\u0435\u0437 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0445 \u043E\u0440\u0434\u0435\u0440\u043E\u0432",
+    "install": "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435",
+    "later": "\u041F\u043E\u0437\u0436\u0435",
+    "banner": "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0435 Lotwise \u043A\u0430\u043A \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0434\u043B\u044F \u0431\u044B\u0441\u0442\u0440\u043E\u0433\u043E \u0434\u043E\u0441\u0442\u0443\u043F\u0430.",
+    "update": "\u0414\u043E\u0441\u0442\u0443\u043F\u043D\u043E \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u2013 \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C",
+    "iosTitle": "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0430 \u043D\u0430 iPhone",
+    "iosBody": "\u041D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u041F\u043E\u0434\u0435\u043B\u0438\u0442\u044C\u0441\u044F\xBB, \u0437\u0430\u0442\u0435\u043C \xAB\u041D\u0430 \u044D\u043A\u0440\u0430\u043D \u201E\u0414\u043E\u043C\u043E\u0439\u201C\xBB.",
+    "close": "\u0417\u0430\u043A\u0440\u044B\u0442\u044C",
+    "ask": "\u0412\u043E\u043F\u0440\u043E\u0441\u044B?",
+    "askShort": "?",
+    "helpTitle": "\u0421\u043F\u0440\u0430\u0432\u043A\u0430",
+    "placeholder": "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u0435 \u043E \u0440\u0438\u0441\u043A\u0435, Replay, \u0436\u0443\u0440\u043D\u0430\u043B\u0435\u2026",
+    "send": "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u044C",
+    "empty": "\u0423 \u043C\u0435\u043D\u044F \u043D\u0435\u0442 \u043E\u0442\u0432\u0435\u0442\u0430 \u043D\u0430 \u044D\u0442\u043E. \u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043D\u0430\u043C \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \xAB\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B\xBB.",
+    "refuse": "Lotwise \u043D\u0435 \u0434\u0430\u0451\u0442 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439 \u0438 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432. \u041C\u043E\u0433\u0443 \u043E\u0431\u044A\u044F\u0441\u043D\u0438\u0442\u044C, \u043A\u0430\u043A \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0440\u0438\u0441\u043A.",
+    "title": "\u0412\u0430\u0448\u0438 \u0434\u0430\u043D\u043D\u044B\u0435",
+    "lead": "\u0423 Lotwise \u043D\u0435\u0442 \u0441\u0435\u0440\u0432\u0435\u0440\u0430, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u043F\u043E\u043B\u0443\u0447\u0430\u0435\u0442 \u0432\u0430\u0448\u0438 \u0434\u0430\u043D\u043D\u044B\u0435. \u0412\u0441\u0451, \u0447\u0442\u043E \u0432\u044B \u0432\u0432\u043E\u0434\u0438\u0442\u0435, \u043E\u0441\u0442\u0430\u0451\u0442\u0441\u044F \u0432 \u044D\u0442\u043E\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435 \u2013 \u0432 localStorage (\u043F\u043E\u043A\u0430 \u0432\u044B \u043D\u0435 \u0443\u0434\u0430\u043B\u0438\u0442\u0435) \u0438\u043B\u0438 sessionStorage (\u043F\u043E\u043A\u0430 \u043D\u0435 \u0437\u0430\u043A\u0440\u043E\u0435\u0442\u0435 \u0432\u043A\u043B\u0430\u0434\u043A\u0443).",
+    "related": "\u041F\u043E\u0434\u0440\u043E\u0431\u043D\u0435\u0435 \u043E Lotwise",
+    "op_address": "\u0410\u0434\u0440\u0435\u0441",
+    "op_email": "\u042D\u043B. \u043F\u043E\u0447\u0442\u0430",
+    "op_phone": "\u0422\u0435\u043B\u0435\u0444\u043E\u043D",
+    "phLabel": "\u0417\u0430\u0433\u043B\u0443\u0448\u043A\u0430",
+    "thFeature": "\u0424\u0443\u043D\u043A\u0446\u0438\u044F",
+    "thKeys": "\u041A\u043B\u044E\u0447\u0438 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430",
+    "thWhat": "\u0427\u0442\u043E \u0445\u0440\u0430\u043D\u0438\u0442\u0441\u044F",
+    "liveCount": "\u0421\u0435\u0439\u0447\u0430\u0441 \u0432 \u044D\u0442\u043E\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435 \u0445\u0440\u0430\u043D\u0438\u0442\u0441\u044F \u0437\u0430\u043F\u0438\u0441\u0435\u0439 Lotwise: {n}.",
+    "openMyData": "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \xAB\u041C\u043E\u0438 \u0434\u0430\u043D\u043D\u044B\u0435\xBB (\u044D\u043A\u0441\u043F\u043E\u0440\u0442, \u0438\u043C\u043F\u043E\u0440\u0442, \u0443\u0434\u0430\u043B\u0435\u043D\u0438\u0435)",
+    "openHelp": "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u044C \u043F\u043E\u043C\u043E\u0449\u043D\u0438\u043A\u0430",
+    "now_h": "\u0421\u0435\u0439\u0447\u0430\u0441 \u0432 \u044D\u0442\u043E\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435",
+    "now_1": "\xAB\u041C\u043E\u0438 \u0434\u0430\u043D\u043D\u044B\u0435\xBB (\u0437\u043D\u0430\u0447\u043E\u043A \u0446\u0438\u043B\u0438\u043D\u0434\u0440\u0430 \u0432\u0432\u0435\u0440\u0445\u0443 \u043A\u0430\u0436\u0434\u043E\u0439 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B) \u044D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u0443\u0435\u0442 \u0432\u0441\u0451 \u0432 \u043E\u0434\u0438\u043D \u0444\u0430\u0439\u043B, \u0438\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u0443\u0435\u0442 \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0443\u044E \u043A\u043E\u043F\u0438\u044E \u0438 \u0443\u0434\u0430\u043B\u044F\u0435\u0442 \u0432\u0441\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 Lotwise \u0438\u0437 \u044D\u0442\u043E\u0433\u043E \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0430.",
+    "keys_h": "\u0427\u0442\u043E \u0445\u0440\u0430\u043D\u0438\u0442\u0441\u044F \u043F\u043E \u0444\u0443\u043D\u043A\u0446\u0438\u044F\u043C",
+    "keys_0_0_f": "\u0416\u0443\u0440\u043D\u0430\u043B",
+    "keys_0_0_w": "\u0412\u0430\u0448\u0438 \u0441\u0434\u0435\u043B\u043A\u0438 \u0441 \u0437\u0430\u043C\u0435\u0442\u043A\u0430\u043C\u0438, \u0441\u0435\u0442\u0430\u043F\u0430\u043C\u0438, \u043D\u0430\u0440\u0443\u0448\u0435\u043D\u0438\u044F\u043C\u0438 \u0438 \u043C\u0435\u0442\u043A\u0430\u043C\u0438; \u0440\u0430\u0437\u043C\u0435\u0440 \u0441\u0447\u0451\u0442\u0430; \u043D\u0435\u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0439 \u0447\u0435\u0440\u043D\u043E\u0432\u0438\u043A \u0444\u043E\u0440\u043C\u044B.",
+    "keys_0_1_f": "\u0423\u0447\u0435\u0431\u043D\u0430\u044F \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u044F",
+    "keys_0_1_w": "\u0412\u0438\u0440\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u0435 \u0441\u0447\u0435\u0442\u0430 (\u0431\u0430\u043B\u0430\u043D\u0441, \u043E\u0440\u0434\u0435\u0440\u0430, \u043F\u043E\u0437\u0438\u0446\u0438\u0438, \u0438\u0441\u0442\u043E\u0440\u0438\u044F) \u0434\u043B\u044F Live, Replay \u0438 CFD; \u0432\u0432\u0435\u0434\u0451\u043D\u043D\u044B\u0435 \u0432\u0430\u043C\u0438 \u0441\u043F\u0440\u0435\u0434\u044B.",
+    "keys_0_2_f": "\u0413\u0440\u0430\u0444\u0438\u043A\u0438",
+    "keys_0_2_w": "\u0412\u044B\u0431\u043E\u0440 \u0438\u043D\u0434\u0438\u043A\u0430\u0442\u043E\u0440\u043E\u0432, \u0432\u0442\u043E\u0440\u043E\u0439 \u0442\u0430\u0439\u043C\u0444\u0440\u0435\u0439\u043C \u0438 \u0432\u0430\u0448\u0438 \u0440\u0438\u0441\u0443\u043D\u043A\u0438 \u043F\u043E \u0440\u044B\u043D\u043A\u0430\u043C.",
+    "keys_0_3_f": "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435",
+    "keys_0_3_w": "\u041F\u0440\u043E\u0439\u0434\u0435\u043D\u043D\u044B\u0435 \u0443\u0440\u043E\u043A\u0438 \u0438 \u0442\u0435\u0441\u0442\u044B, \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0439 \u0443\u0440\u043E\u043A, \u0442\u0435\u043A\u0441\u0442 \u0442\u043E\u0440\u0433\u043E\u0432\u043E\u0433\u043E \u043F\u043B\u0430\u043D\u0430, \u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0430\u0442\u0435\u043B\u0438 \u0443\u0447\u0435\u0431\u043D\u044B\u0445 \u0441\u043B\u043E\u0451\u0432; \u043F\u0440\u043E\u0433\u0440\u0435\u0441\u0441 \u0432 \u0431\u0430\u0437\u0435 \u0437\u043D\u0430\u043D\u0438\u0439 (\u043F\u0440\u043E\u0439\u0434\u0435\u043D\u043D\u044B\u0435 \u0443\u0440\u043E\u043A\u0438, \u043B\u0443\u0447\u0448\u0438\u0435 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u044B \u0442\u0435\u0441\u0442\u043E\u0432, \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438 \u0443\u043F\u0440\u0430\u0436\u043D\u0435\u043D\u0438\u044F \u043D\u0430 \u0440\u0430\u0437\u043C\u0435\u0442\u043A\u0443).",
+    "keys_0_4_f": "\u041A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440\u044B",
+    "keys_0_4_w": "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0435 \u0432\u0432\u0435\u0434\u0451\u043D\u043D\u044B\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F, \u0447\u0442\u043E\u0431\u044B \u0444\u043E\u0440\u043C\u0430 \u0431\u044B\u043B\u0430 \u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0430 \u043F\u0440\u0438 \u0432\u043E\u0437\u0432\u0440\u0430\u0442\u0435.",
+    "keys_0_5_f": "Pro-\u0434\u0430\u043D\u043D\u044B\u0435 \u0438 \u0440\u0435\u0436\u0438\u043C \u043F\u0440\u0435\u043F\u043E\u0434\u0430\u0432\u0430\u0442\u0435\u043B\u044F",
+    "keys_0_5_w": "\u0412\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0439 \u0440\u044B\u043D\u043E\u043A \u0438 Pro-\u0436\u0443\u0440\u043D\u0430\u043B; \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438 \u043F\u0440\u0435\u043F\u043E\u0434\u0430\u0432\u0430\u0442\u0435\u043B\u044F \u0438 \u043F\u0440\u043E\u0433\u0440\u0435\u0441\u0441 \u0443\u0447\u0435\u0431\u043D\u044B\u0445 \u0437\u0430\u0434\u0430\u043D\u0438\u0439.",
+    "keys_0_6_f": "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0438 \u043F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0438",
+    "keys_0_6_w": "\u042F\u0437\u044B\u043A, \u0441\u0432\u043E\u044F \u0432\u0430\u043B\u044E\u0442\u0430, \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u043E\u043F\u044B\u0442\u0430, \u043A\u0430\u043A\u0438\u0435 \u043F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0438 \u0438 \u0442\u0443\u0440\u044B \u0432\u044B \u0432\u0438\u0434\u0435\u043B\u0438, \u0434\u0430\u0442\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0439 \u0440\u0435\u0437\u0435\u0440\u0432\u043D\u043E\u0439 \u043A\u043E\u043F\u0438\u0438.",
+    "keys_0_7_f": "\u0412\u0440\u0435\u043C\u0435\u043D\u043D\u044B\u0435 \u0438 \u0442\u0435\u0445\u043D\u0438\u0447\u0435\u0441\u043A\u0438\u0435",
+    "keys_0_7_w": "\u041A\u0443\u0440\u0441\u044B \u0432\u0430\u043B\u044E\u0442 \u043D\u0430 10 \u043C\u0438\u043D\u0443\u0442 (sessionStorage), \u0431\u0438\u0440\u0436\u0438, \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0435 \u0438\u0437 \u0432\u0430\u0448\u0435\u0439 \u0441\u0435\u0442\u0438, \u0438 \u043F\u043E\u043C\u0435\u0442\u043A\u0438 \u043F\u0440\u0438\u043C\u0435\u0440\u043D\u044B\u0445 \u0434\u0430\u043D\u043D\u044B\u0445, \u0447\u0442\u043E\u0431\u044B \u0438\u0445 \u043C\u043E\u0436\u043D\u043E \u0431\u044B\u043B\u043E \u0443\u0434\u0430\u043B\u0438\u0442\u044C.",
+    "keys_1": "\u041F\u0440\u0438 \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0435 \u0446\u0435\u043D \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043E\u0431\u0440\u0430\u0449\u0430\u0435\u0442\u0441\u044F \u043A \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0443 \u043D\u0430\u043F\u0440\u044F\u043C\u0443\u044E, \u0438 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A \u0432\u0438\u0434\u0438\u0442 \u0432\u0430\u0448 IP-\u0430\u0434\u0440\u0435\u0441, \u043A\u0430\u043A \u043B\u044E\u0431\u043E\u0439 \u0441\u0430\u0439\u0442. \u041F\u043E\u0434\u0440\u043E\u0431\u043D\u0435\u0435 \u2013 \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u043A\u043E\u043D\u0444\u0438\u0434\u0435\u043D\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u0438.",
+    "keys_2_0": "\u041A\u043E\u043D\u0444\u0438\u0434\u0435\u043D\u0446\u0438\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C",
+    "sources_h": "\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0438 \u0434\u0430\u043D\u043D\u044B\u0445",
+    "sources_0_0": "\u0426\u0435\u043D\u044B \u043A\u0440\u0438\u043F\u0442\u043E\u0432\u0430\u043B\u044E\u0442: \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435 \u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u044B Binance, OKX, Bybit, Bitget, Gate, MEXC, BingX \u0438 Hyperliquid, \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442 \u0438\u0445 \u043D\u0430\u043F\u0440\u044F\u043C\u0443\u044E \u0431\u0435\u0437 API-\u043A\u043B\u044E\u0447\u0435\u0439.",
+    "sources_0_1": "\u0424\u043E\u0440\u0435\u043A\u0441, \u043C\u0435\u0442\u0430\u043B\u043B\u044B, \u0438\u043D\u0434\u0435\u043A\u0441\u044B \u0438 \u0430\u043A\u0446\u0438\u0438 \u0434\u043B\u044F \u043F\u0440\u0430\u043A\u0442\u0438\u043A\u0438 CFD: \u0441\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u044B\u0435 \u0446\u0435\u043D\u044B Kraken (\u0444\u043E\u0440\u0435\u043A\u0441) \u0438 \u0440\u044B\u043D\u043A\u0430 Hyperliquid \xABxyz\xBB (\u043E\u0441\u0442\u0430\u043B\u044C\u043D\u043E\u0435). \u042D\u0442\u043E \u043D\u0435 \u043A\u043E\u0442\u0438\u0440\u043E\u0432\u043A\u0438 \u0431\u0440\u043E\u043A\u0435\u0440\u0430 \u0438 \u043D\u0435 \u043E\u0444\u0438\u0446\u0438\u0430\u043B\u044C\u043D\u0430\u044F \u043A\u043E\u0442\u0438\u0440\u043E\u0432\u043A\u0430 \u0438\u043D\u0434\u0435\u043A\u0441\u0430.",
+    "sources_0_2": "\u0421\u0432\u043E\u044F \u0432\u0430\u043B\u044E\u0442\u0430: \u0441\u043F\u043E\u0442\u043E\u0432\u044B\u0435 \u0446\u0435\u043D\u044B Binance \u0438 OKX, \u0437\u0430\u043F\u0430\u0441\u043D\u043E\u0439 \u0432\u0430\u0440\u0438\u0430\u043D\u0442 \u2013 \u0441\u043F\u0440\u0430\u0432\u043E\u0447\u043D\u044B\u0435 \u043A\u0443\u0440\u0441\u044B \u0415\u0426\u0411 \u0447\u0435\u0440\u0435\u0437 Frankfurter.",
+    "sources_0_3": "\u041D\u043E\u0432\u043E\u0441\u0442\u0438: \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043A\u0438 \u0438\u0437 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0445 RSS-\u043B\u0435\u043D\u0442 \u0443\u043A\u0430\u0437\u0430\u043D\u043D\u044B\u0445 \u0438\u0437\u0434\u0430\u043D\u0438\u0439, \u0441\u043E\u0431\u0438\u0440\u0430\u044E\u0442\u0441\u044F \u043A\u0430\u0436\u0434\u044B\u0435 30 \u043C\u0438\u043D\u0443\u0442 \u0432 \u0444\u0430\u0439\u043B \u043D\u0430 \u044D\u0442\u043E\u043C \u0441\u0430\u0439\u0442\u0435. \u041A\u0430\u0436\u0434\u044B\u0439 \u0437\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A \u0432\u0435\u0434\u0451\u0442 \u043D\u0430 \u043E\u0440\u0438\u0433\u0438\u043D\u0430\u043B; Lotwise \u043D\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u044F\u0435\u0442 \u0441\u043E\u0434\u0435\u0440\u0436\u0430\u043D\u0438\u0435.",
+    "sources_0_4": "\u041A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u044C \u0421\u0428\u0410: \u0434\u0430\u0442\u044B \u043F\u0443\u0431\u043B\u0438\u043A\u0430\u0446\u0438\u0439 \u0424\u0420\u0421, BLS \u0438 BEA, \u043F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u044B \u0432\u0440\u0443\u0447\u043D\u0443\u044E; \u0434\u0430\u0442\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0435\u0439 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438 \u2013 \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u0440\u044B\u043D\u043A\u043E\u0432.",
+    "sources_0_5": "\u041F\u0440\u043E\u0444\u0438\u043B\u0438 \u0431\u0440\u043E\u043A\u0435\u0440\u043E\u0432: \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u0441 \u0441\u043E\u0431\u0441\u0442\u0432\u0435\u043D\u043D\u044B\u0445 \u0441\u0442\u0440\u0430\u043D\u0438\u0446 \u0431\u0440\u043E\u043A\u0435\u0440\u043E\u0432, \u0443 \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0441\u0441\u044B\u043B\u043A\u0430 \u043D\u0430 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A \u0438 \u0434\u0430\u0442\u0430 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438; \u043D\u0435\u043F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u043D\u044B\u0435 \u043E\u0442\u043C\u0435\u0447\u0435\u043D\u044B.",
+    "sources_1_0": "\u0411\u0440\u043E\u043A\u0435\u0440\u044B \u0438 \u0431\u0438\u0440\u0436\u0438",
+    "sources_1_1": "\u0422\u0435\u0445\u043D\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u0441\u043F\u0438\u0441\u043E\u043A \u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u043E\u0432 (GitHub)"
+  },
+  pt: {
+    "navCalc": "Calculadora",
+    "navTrade": "Pr\xE1tica",
+    "navJournal": "Di\xE1rio",
+    "navLearn": "Aprender",
+    "navMarkets": "Mercados hoje",
+    "navContact": "Contato",
+    "navPrivacy": "Privacidade",
+    "navTeacher": "Para professores",
+    "navNews": "Not\xEDcias",
+    "navPro": "Dados Pro",
+    "langAria": "Idioma",
+    "bug": "Reportar um bug",
+    "reportTranslation": "Reportar problema de tradu\xE7\xE3o",
+    "free": "gr\xE1tis e c\xF3digo aberto",
+    "changes": "Altera\xE7\xF5es",
+    "langSuggest": "Prefere %s?",
+    "langKeep": "Permanecer neste idioma",
+    "langSwitch": "Trocar",
+    "safetyNoSignals": "Sem sinais nem recomenda\xE7\xE3o de investimento",
+    "safetyVirtual": "dinheiro virtual",
+    "safetyNoOrders": "sem ordens reais",
+    "install": "Instalar app",
+    "later": "Depois",
+    "banner": "Instale o Lotwise como app para acesso r\xE1pido.",
+    "update": "Atualiza\xE7\xE3o dispon\xEDvel \u2013 recarregar",
+    "iosTitle": "Instalar no iPhone",
+    "iosBody": "Toque em Compartilhar e depois em \xABAdicionar \xE0 Tela de In\xEDcio\xBB.",
+    "close": "Fechar",
+    "ask": "D\xFAvidas?",
+    "askShort": "?",
+    "helpTitle": "Ajuda",
+    "placeholder": "Pergunte sobre risco, Replay, di\xE1rio\u2026",
+    "send": "Perguntar",
+    "empty": "N\xE3o tenho resposta para isso. Escreva na p\xE1gina de Contato.",
+    "refuse": "O Lotwise n\xE3o d\xE1 recomenda\xE7\xF5es nem sinais de trading. Posso explicar como calcular seu risco.",
+    "title": "Seus dados",
+    "lead": "O Lotwise n\xE3o tem servidor que receba seus dados. Tudo o que voc\xEA digita fica neste navegador \u2013 no localStorage (permanente at\xE9 voc\xEA apagar) ou no sessionStorage (at\xE9 fechar a aba).",
+    "related": "Mais sobre o Lotwise",
+    "op_address": "Endere\xE7o",
+    "op_email": "E-mail",
+    "op_phone": "Telefone",
+    "phLabel": "Espa\xE7o reservado",
+    "thFeature": "Recurso",
+    "thKeys": "Chaves de armazenamento",
+    "thWhat": "O que \xE9 guardado",
+    "liveCount": "Este navegador guarda agora {n} itens do Lotwise.",
+    "openMyData": "Abrir \xABMeus dados\xBB (exportar, importar, apagar)",
+    "openHelp": "Perguntar ao assistente de ajuda",
+    "now_h": "Agora neste navegador",
+    "now_1": "\xABMeus dados\xBB (o \xEDcone de cilindro no topo de cada p\xE1gina) exporta tudo num arquivo, importa um backup e apaga todos os dados do Lotwise deste navegador.",
+    "keys_h": "O que \xE9 guardado por recurso",
+    "keys_0_0_f": "Di\xE1rio",
+    "keys_0_0_w": "Seus trades com notas, setups, quebras de regra e tags; o tamanho da conta; um rascunho n\xE3o salvo.",
+    "keys_0_1_f": "Trading de pr\xE1tica",
+    "keys_0_1_w": "Contas virtuais (saldo, ordens, posi\xE7\xF5es, hist\xF3rico) para ao vivo, Replay e CFD; spreads que voc\xEA digitou.",
+    "keys_0_2_f": "Gr\xE1ficos",
+    "keys_0_2_w": "Indicadores escolhidos, segundo tempo gr\xE1fico e seus desenhos por mercado.",
+    "keys_0_3_f": "Aprender",
+    "keys_0_3_w": "Li\xE7\xF5es e testes de etapa conclu\xEDdos, a \xFAltima li\xE7\xE3o aberta, o texto do seu plano de trading, chaves das camadas; progresso na central de conhecimento (li\xE7\xF5es conclu\xEDdas, melhores resultados de quiz, verifica\xE7\xF5es do exerc\xEDcio de desenho).",
+    "keys_0_4_f": "Calculadoras",
+    "keys_0_4_w": "Suas \xFAltimas entradas, para o formul\xE1rio estar preenchido quando voltar.",
+    "keys_0_5_f": "Dados Pro e modo professor",
+    "keys_0_5_w": "Mercado escolhido e di\xE1rio Pro; revis\xF5es do professor e progresso das tarefas.",
+    "keys_0_6_f": "Configura\xE7\xF5es e dicas",
+    "keys_0_6_w": "Idioma, moeda pr\xF3pria, n\xEDvel de experi\xEAncia, quais dicas e tours voc\xEA viu, data do \xFAltimo backup.",
+    "keys_0_7_f": "Tempor\xE1rio e t\xE9cnico",
+    "keys_0_7_w": "C\xE2mbio por 10 minutos (sessionStorage), exchanges inacess\xEDveis da sua rede e marcas de dados de exemplo para poder remov\xEA-los.",
+    "keys_1": "Ao carregar pre\xE7os, seu navegador contata a fonte de dados diretamente, e a fonte v\xEA seu endere\xE7o IP como qualquer site. Detalhes na p\xE1gina de privacidade.",
+    "keys_2_0": "Privacidade",
+    "sources_h": "Fontes de dados",
+    "sources_0_0": "Pre\xE7os cripto: interfaces p\xFAblicas de Binance, OKX, Bybit, Bitget, Gate, MEXC, BingX e Hyperliquid, carregadas direto pelo navegador sem chaves de API.",
+    "sources_0_1": "Forex, metais, \xEDndices e a\xE7\xF5es para praticar CFD: pre\xE7os de refer\xEAncia da Kraken (forex) e do mercado \xABxyz\xBB da Hyperliquid (o resto). N\xE3o s\xE3o a cota\xE7\xE3o de uma corretora nem a oficial do \xEDndice.",
+    "sources_0_2": "Moeda pr\xF3pria: pre\xE7os spot da Binance e da OKX, com taxas de refer\xEAncia do BCE via Frankfurter como reserva.",
+    "sources_0_3": "Not\xEDcias: manchetes de feeds RSS p\xFAblicos dos ve\xEDculos listados, coletadas a cada 30 minutos num arquivo deste site. Cada manchete leva ao original; o Lotwise n\xE3o verifica o conte\xFAdo.",
+    "sources_0_4": "Calend\xE1rio dos EUA: datas do Federal Reserve, BLS e BEA, conferidas \xE0 m\xE3o; a data da \xFAltima confer\xEAncia aparece na p\xE1gina de mercados.",
+    "sources_0_5": "Perfis de corretoras: valores publicados nas p\xE1ginas das pr\xF3prias corretoras, cada um com link da fonte e data de confer\xEAncia; os n\xE3o verificados s\xE3o marcados.",
+    "sources_1_0": "Corretoras e exchanges",
+    "sources_1_1": "Lista t\xE9cnica de interfaces (GitHub)"
+  }
+};
+let pageLang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
+if (pageLang.indexOf("pt") === 0) pageLang = "pt";
+else pageLang = pageLang.slice(0, 2);
+let lang = T[pageLang] ? pageLang : "en";
+try {
+  localStorage.setItem("tc_lang", lang);
+} catch (e) {
+}
+const t = (k) => T[lang][k] || T.en[k] || k;
+document.querySelectorAll("[data-i18n]").forEach((el) => {
+  el.textContent = t(el.dataset.i18n);
+});
+(function() {
+  var live = document.getElementById("lwLiveCount");
+  function countKeys() {
+    var n = 0;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && /^(lw_|tc_)/.test(k)) n += 1;
+      }
+    } catch (e) {
+    }
+    return n;
+  }
+  if (live) live.textContent = t("liveCount").replace("{n}", String(countKeys()));
+  var md = document.getElementById("lwOpenMyData");
+  if (md) md.addEventListener("click", function() {
+    if (window.LotwiseGuide && LotwiseGuide.openMyData) LotwiseGuide.openMyData();
+    else {
+      var b = document.getElementById("lwgDataBtn");
+      if (b) b.click();
+    }
+  });
+  var hb = document.getElementById("lwOpenHelp");
+  if (hb) hb.addEventListener("click", function() {
+    var b = document.getElementById("lwHelpBtn");
+    if (b) b.click();
+  });
+  window.addEventListener("storage", function() {
+    if (live) live.textContent = t("liveCount").replace("{n}", String(countKeys()));
+  });
+})();
+</script>
+<script src="../../lotwise-lang.js?v=8ebaeadd"></script>
+<script src="../../lotwise-currency.js?v=35dbffb2"></script>
+<script src="../../migrate.js?v=76c3bda3"></script>
+<script src="../../lotwise-pwa.js?v=04b5ac53"></script>
+<script src="../../lotwise-native.js?v=2638d06c"></script>
+<script src="../../lotwise-config.js?v=f416a5ed"></script>
+<script src="../../help-data.js?v=486477a7"></script>
+<script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
+<script src="../../lotwise-help.js?v=b76e9cbc"></script>
+<script src="/staging/lotwise-guide-i18n.js?v=b5c23528"></script>
+<script src="/staging/lotwise-guide-core.js?v=d5e81e94"></script>
+<script src="/staging/search-data.js?v=4edd37d0"></script>
+<script src="/staging/lotwise-guide.js?v=daac0679"></script>
+<script src="/staging/lotwise-stats.js?v=098f29af" data-gc=""></script>
+<script src="/staging/lotwise-nav.js?v=36efdbb6"></script>
+</body>
+</html>

@@ -455,7 +455,7 @@
       }
     };
     if (exp) exp.onclick = function() {
-      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "3.7.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
+      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "3.8.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "lotwise-learn-plan.json";
