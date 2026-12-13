@@ -260,9 +260,11 @@ var LotwiseChartPatterns = (function () {
       // confirmed: target, stop, retest, fakeout (close back inside within 3 candles)
       var d = P.breakDir;
       var H = d > 0 ? hi : -lo, L = d > 0 ? lo : -hi, C = d * cl, T = d * P.target, S = d * P.stop, E = d * P.trigLv;
-      if (L <= S || C < S) { P.status = "invalid"; P.endedAt = i; P.reason = "stop"; return; }
-      if (H >= T) { P.status = "target"; P.endedAt = i; return; }
-      if (C < E && i - P.confirmedAt <= 3) { P.status = "invalid"; P.endedAt = i; P.reason = "fakeout"; if (P.retest === "none") P.retest = "failed"; return; }
+      var O = d * s * num(c.o);
+      // same candle touches stop and target: count the stop (conservative); a gap through the stop exits at the open
+      if (L <= S || C < S) { P.status = "invalid"; P.endedAt = i; P.reason = "stop"; P.exitB = d * Math.min(O, S); return; }
+      if (H >= T) { P.status = "target"; P.endedAt = i; P.exitB = O > T ? d * O : P.target; return; }
+      if (C < E && i - P.confirmedAt <= 3) { P.status = "invalid"; P.endedAt = i; P.reason = "fakeout"; P.exitB = d * C; if (P.retest === "none") P.retest = "failed"; return; }
       if (P.retest === "none" && i - P.confirmedAt <= 15 && L <= E + RETEST_ATR * a) P.retest = C >= E ? "held" : "failed";
     }
 
@@ -309,7 +311,8 @@ var LotwiseChartPatterns = (function () {
       entry: P.entry == null ? null : s * P.entry, stop: P.stop == null ? s * P.stopLv : s * P.stop, target: P.target == null ? null : s * P.target,
       height: P.height, base: P.base ? { i: P.base.i, top: s > 0 ? P.base.top : -P.base.bottom, bottom: s > 0 ? P.base.bottom : -P.base.top } : null,
       atr: P.atr, ctx: P.ctx, ctxSrc: P.ctxSrc, wicks: P.wicks, volRatio: P.volRatio,
-      vol: P.volRatio == null ? null : P.volRatio >= VOL_OK ? "yes" : "no", retest: P.retest
+      vol: P.volRatio == null ? null : P.volRatio >= VOL_OK ? "yes" : "no", retest: P.retest,
+      exit: P.exitB == null ? null : s * P.exitB
     };
   }
 
@@ -350,6 +353,40 @@ var LotwiseChartPatterns = (function () {
   }
   function lerp(ln, i) { var k = (ln.b.p - ln.a.p) / ((ln.b.i - ln.a.i) || 1); return ln.a.p + k * (i - ln.a.i); }
 
+
+  /**
+   * Honest statistics from Lotwise's own backtest of these rules on the loaded candles (no outside hit rates).
+   * Counts per pattern: found, confirmed (close beyond trigger), target before stop, stop, fakeout, still open,
+   * Ø R after costs (R = move / risk at the break; costs = fee round trip + 2 × slippage in % of the entry).
+   * Broken down by volume confirmation and retest. small = fewer than 30 closed trades: treat as anecdote.
+   */
+  function stats(list, costs) {
+    costs = costs || {};
+    var fee = (costs.feePct || 0) / 100, slip = (costs.slipPct || 0) / 100, MIN_N = 30;
+    function blank() { return { found: 0, confirmed: 0, target: 0, stop: 0, fakeout: 0, open: 0, closed: 0, sumR: 0, avgR: null, hit: null, small: true }; }
+    function addTo(b, p) {
+      b.found++;
+      if (p.confirmedAt == null) return;
+      b.confirmed++;
+      if (p.exit == null) { b.open++; return; }
+      var up = p.breakDir === "up", risk = up ? p.entry - p.stop : p.stop - p.entry;
+      if (!(risk > 0)) return;
+      var move = up ? p.exit - p.entry : p.entry - p.exit, cost = p.entry * (fee + 2 * slip);
+      b.closed++; b.sumR += (move - cost) / risk;
+      if (p.status === "target") b.target++; else if (p.reason === "fakeout") b.fakeout++; else b.stop++;
+    }
+    function fin(b) { b.avgR = b.closed ? b.sumR / b.closed : null; b.hit = b.closed ? b.target / b.closed : null; b.small = b.closed < MIN_N; delete b.sumR; return b; }
+    var by = {}, all = blank();
+    list.forEach(function (p) {
+      var e = by[p.id] || (by[p.id] = { all: blank(), volYes: blank(), volNo: blank(), retestHeld: blank(), retestNone: blank() });
+      addTo(e.all, p); addTo(all, p);
+      if (p.vol === "yes") addTo(e.volYes, p); else if (p.vol === "no") addTo(e.volNo, p);
+      if (p.retest === "held") addTo(e.retestHeld, p); else if (p.retest === "none") addTo(e.retestNone, p);
+    });
+    Object.keys(by).forEach(function (k) { Object.keys(by[k]).forEach(function (q) { fin(by[k][q]); }); });
+    return { by: by, all: fin(all), minN: MIN_N, costs: { feePct: costs.feePct || 0, slipPct: costs.slipPct || 0 } };
+  }
+
   /** Price mirror (Long ↔ Short test helper): o' = K − o, h' = K − l, l' = K − h, c' = K − c. */
   function mirror(cs, K) { return cs.map(function (c) { return { t: c.t, o: K - c.o, h: K - c.l, l: K - c.h, c: K - c.c, v: c.v }; }); }
 
@@ -366,7 +403,7 @@ var LotwiseChartPatterns = (function () {
     return out;
   }
 
-  var api = { DEF: DEF, MIRROR: MIRROR, PAIRS: PAIRS, PIV: PIV, TOL: TOL, VOL_OK: VOL_OK, analyze: analyze, plan: plan, mirror: mirror, pickActive: pickActive, atrSeries: atrSeries };
+  var api = { DEF: DEF, MIRROR: MIRROR, PAIRS: PAIRS, PIV: PIV, TOL: TOL, VOL_OK: VOL_OK, analyze: analyze, plan: plan, stats: stats, mirror: mirror, pickActive: pickActive, atrSeries: atrSeries };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   return api;
 })();

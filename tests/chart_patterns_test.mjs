@@ -147,5 +147,21 @@ for (const f of FIXTURES) {
 }
 ok(worst < 150, `all chart + candle patterns on 1,000 real candles in ${worst.toFixed(1)} ms (< 150)`);
 
+// —— 9. statistics: own backtest, R after costs, small-sample warning ——
+const mkP = (id, st, reason, entry, stop, exit, vol, retest) => ({ id, status: st, reason, confirmedAt: st === "candidate" ? null : 1, breakDir: "up", entry, stop, exit, vol, retest });
+const S = CP.stats([
+  mkP("doubleBottom", "target", null, 100, 95, 110, "yes", "held"),
+  mkP("doubleBottom", "invalid", "stop", 100, 95, 95, "no", "none"),
+  mkP("doubleBottom", "invalid", "fakeout", 100, 95, 98, "no", "failed"),
+  mkP("doubleBottom", "candidate", null, null, 95, null, null, "none")
+], { feePct: 0.2, slipPct: 0 });
+const sd = S.by.doubleBottom.all;
+ok(sd.found === 4 && sd.confirmed === 3 && sd.target === 1 && sd.stop === 1 && sd.fakeout === 1 && sd.closed === 3, "stats: found / confirmed / target / stop / fakeout counted");
+ok(near(sd.avgR, ((10 - 0.2) / 5 + (-5 - 0.2) / 5 + (-2 - 0.2) / 5) / 3, 1e-9), `stats: Ø R after fees (${sd.avgR.toFixed(3)})`);
+ok(near(sd.hit, 1 / 3) && sd.small === true && S.minN === 30, "stats: target-before-stop share, fewer than 30 closed → small sample");
+ok(S.by.doubleBottom.volYes.closed === 1 && S.by.doubleBottom.volNo.closed === 2 && S.by.doubleBottom.retestHeld.target === 1, "stats: split by volume confirmation and retest");
+const realS = CP.stats(CP.analyze(load("btcusdt-1d-2022-2024")), { feePct: 0.1 });
+ok(realS.all.closed > 0 && realS.all.closed === realS.all.target + realS.all.stop + realS.all.fakeout, `stats on real BTC 1d: ${realS.all.closed} closed, every one is target, stop or fakeout`);
+
 console.log(`chart_patterns_test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
