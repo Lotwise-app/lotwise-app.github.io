@@ -304,6 +304,7 @@ footer a{color:var(--ink)}
 
 <script src="../engine.js"></script>
 <script src="../paper.js"></script>
+<script src="../trade-card.js"></script>
 <script src="../migrate.js"></script>
 <script src="../journal.js"></script>
 <script src="../journal-dash.js"></script>
@@ -1857,9 +1858,16 @@ function renderList() {
       ${learn ? `<div class="lwg-learns">${learn}</div>` : ""}
       <div class="actions"><button class="btn" data-edit="${esc(String(tr.id))}" type="button">${esc(t("edit"))}</button>
       ${replayA}
+      ${window.LotwiseCard && tr.entry ? `<button class="btn lw-card-btn" data-card="${esc(String(tr.id))}" type="button">${esc(LotwiseCard.t("share"))}</button>` : ""}
       <button class="btn danger" data-del="${esc(String(tr.id))}" type="button">${esc(t("del"))}</button></div></article>`;
   }).join("");
   box.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => loadTrade(store.trades.filter(x=>String(x.id)===b.dataset.edit)[0]));
+  box.querySelectorAll("[data-card]").forEach(b => b.onclick = () => {
+    const tr = store.trades.filter(x => String(x.id) === b.dataset.card)[0];
+    if (!tr) return;
+    LotwiseCard.open({ kind: "journal", market: tr.market, exchange: tr.exchange, side: tr.side, entry: tr.entry, stop: tr.stop, tp: tr.tp,
+      exit: tr.exit, r: tr.resultR, pnl: tr.resultUsdt, ccy: "USDT" });
+  });
   box.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
     if (!confirm(t("confirmDel"))) return;
     store.trades = store.trades.filter(x => String(x.id) !== b.dataset.del);

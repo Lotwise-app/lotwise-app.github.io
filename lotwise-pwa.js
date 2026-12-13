@@ -245,7 +245,7 @@
     } catch (e) {
     }
     var host = (location.hostname || "").toLowerCase();
-    if (host && host !== "lotwise-app.github.io" && host !== "localhost" && host !== "127.0.0.1") {
+    if (host && host !== "https://lotwise-app.github.io".slice(8) && host !== "localhost" && host !== "127.0.0.1") {
       return false;
     }
     return journalEmpty() && paperEmpty();

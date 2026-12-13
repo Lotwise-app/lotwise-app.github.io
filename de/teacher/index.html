@@ -3,7 +3,7 @@
 <html lang="de" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-Jzr32LVBBcZfXfdC5pFWzLF9S2zturslP1OCCVDtRKA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-uuy+brSGM0xz5iPqTeqN+XAQ93EelXA5EWJUgLSjgTM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -107,6 +107,7 @@ footer a{color:var(--ink)}
   .stat{background:#fff;border:1px solid #999}.stat span,.muted{color:#333}.pos,.neg{color:#000}
   .chart{background:#fff}
 }
+.free-list{margin:6px 0 12px;padding-inline-start:22px;line-height:1.55}.free-list li{margin:6px 0}.free-actions{display:flex;flex-wrap:wrap;gap:10px}.free-actions .btn{min-height:44px;display:inline-flex;align-items:center}
 </style>
 
 <link rel="manifest" href="/manifest.webmanifest">
@@ -132,6 +133,7 @@ footer a{color:var(--ink)}
   <nav class="tabs" aria-label="Teacher">
     <a href="#create" data-i18n="tabCreate">Aufgabe erstellen</a>
     <a href="#review" data-i18n="tabReview">Ergebnisse auswerten</a>
+    <a href="#free" data-i18n="freeTab">Kostenlos für deine Schüler</a>
   </nav>
 
   <section class="card" id="create" aria-labelledby="hCreate">
@@ -224,6 +226,22 @@ footer a{color:var(--ink)}
       <div class="tablewrap"><table id="dTable"><thead></thead><tbody></tbody></table></div>
     </div>
   </section>
+  <section class="card free-card" id="free" aria-labelledby="hFree">
+    <h2 id="hFree" data-i18n="freeH">Kostenlos für deine Schüler</h2>
+    <p data-i18n="freeLead">Lotwise kostet nichts – für dich und für deine Schüler. Keine Anmeldung, kein App-Store, keine versteckte Bezahlversion.</p>
+    <ol class="free-list">
+      <li data-i18n="free1">Keine Konten: Schüler öffnen deinen Link und legen los. Keine E-Mail-Adressen, nichts zu verwalten.</li>
+      <li data-i18n="free2">Üben ohne Risiko: Replay auf echten vergangenen Charts mit virtuellem Geld – Stop-Loss-Pflicht und Risikogrenze legst du fest.</li>
+      <li data-i18n="free3">Ergebnisse als Datei: Schüler schicken dir ihre Ergebnisdatei oder ihren Code; du vergleichst die Klasse hier in deinem Browser.</li>
+    </ol>
+    <h3 data-i18n="freeExH">Beispielaufgabe</h3>
+    <p class="muted" data-i18n="freeEx">„Supply & Demand: 4 Zonen markieren“ – 150 Stundenkerzen im Replay, 1 % Risiko pro Trade, Stop-Loss Pflicht, kurzes Quiz aus Lernstufe 5.</p>
+    <p class="free-actions"><button type="button" class="btn" id="freeExBtn" data-i18n="freeExBtn">Beispielaufgabe laden</button>
+      <a class="btn ghost" href="../kontakt/" data-i18n="freeContactLink">Zur Kontaktseite</a></p>
+    <p class="muted" data-i18n="freeContact">Fragen, ein Wunsch für deinen Kurs oder ein Fehler? Schreib über die Kontaktseite.</p>
+    <p class="note" data-i18n="freeNote">Lotwise ist ein Lernwerkzeug. Es gibt keine Signale und keine Empfehlungen.</p>
+  </section>
+
 </main>
 <footer>
   <div class="wrap">
@@ -276,6 +294,18 @@ const T = {
     fChapter: "Learn chapter for a short quiz (optional)",
     chapterNone: "No chapter",
     fDue: "Due date (optional, display only)",
+    freeTab: "Free for your students",
+    freeH: "Free for your students",
+    freeLead: "Lotwise costs nothing \u2013 for you and for your students. No sign-up, no app store, no hidden paid version.",
+    free1: "No accounts: students open your link and start. No e-mail addresses, nothing to manage.",
+    free2: "Practice without risk: Replay on real past charts with virtual money, stop-loss rule and risk limit set by you.",
+    free3: "Results as a file: students send you their result file or code; you compare the class here in your browser.",
+    freeExH: "Example task",
+    freeEx: "\u201CSupply & demand: mark 4 zones\u201D \u2013 150 one-hour candles in Replay, 1 % risk per trade, stop-loss required, short quiz from Learn stage 5.",
+    freeExBtn: "Load example task",
+    freeContact: "Questions, a wish for your course or a bug? Write via the contact page.",
+    freeContactLink: "Go to contact",
+    freeNote: "Lotwise is a learning tool. It gives no signals and no recommendations.",
     tplLabel: "Template:",
     tplSd: "Mark 2 demand and 2 supply zones in Replay",
     tplSdTitle: "Supply & demand: mark 4 zones",
@@ -424,6 +454,18 @@ const T = {
     fChapter: "Lernkapitel f\xFCr ein kurzes Quiz (optional)",
     chapterNone: "Kein Kapitel",
     fDue: "Abgabedatum (optional, nur Anzeige)",
+    freeTab: "Kostenlos f\xFCr deine Sch\xFCler",
+    freeH: "Kostenlos f\xFCr deine Sch\xFCler",
+    freeLead: "Lotwise kostet nichts \u2013 f\xFCr dich und f\xFCr deine Sch\xFCler. Keine Anmeldung, kein App-Store, keine versteckte Bezahlversion.",
+    free1: "Keine Konten: Sch\xFCler \xF6ffnen deinen Link und legen los. Keine E-Mail-Adressen, nichts zu verwalten.",
+    free2: "\xDCben ohne Risiko: Replay auf echten vergangenen Charts mit virtuellem Geld \u2013 Stop-Loss-Pflicht und Risikogrenze legst du fest.",
+    free3: "Ergebnisse als Datei: Sch\xFCler schicken dir ihre Ergebnisdatei oder ihren Code; du vergleichst die Klasse hier in deinem Browser.",
+    freeExH: "Beispielaufgabe",
+    freeEx: "\u201ESupply & Demand: 4 Zonen markieren\u201C \u2013 150 Stundenkerzen im Replay, 1 % Risiko pro Trade, Stop-Loss Pflicht, kurzes Quiz aus Lernstufe 5.",
+    freeExBtn: "Beispielaufgabe laden",
+    freeContact: "Fragen, ein Wunsch f\xFCr deinen Kurs oder ein Fehler? Schreib \xFCber die Kontaktseite.",
+    freeContactLink: "Zur Kontaktseite",
+    freeNote: "Lotwise ist ein Lernwerkzeug. Es gibt keine Signale und keine Empfehlungen.",
     tplLabel: "Vorlage:",
     tplSd: "Markiere 2 Nachfrage- und 2 Angebotszonen im Replay",
     tplSdTitle: "Supply & Demand: 4 Zonen markieren",
@@ -572,6 +614,18 @@ const T = {
     fChapter: "K\u0131sa quiz i\xE7in ders b\xF6l\xFCm\xFC (iste\u011Fe ba\u011Fl\u0131)",
     chapterNone: "B\xF6l\xFCm yok",
     fDue: "Teslim tarihi (iste\u011Fe ba\u011Fl\u0131, yaln\u0131zca g\xF6sterim)",
+    freeTab: "\xD6\u011Frencilerin i\xE7in \xFCcretsiz",
+    freeH: "\xD6\u011Frencilerin i\xE7in \xFCcretsiz",
+    freeLead: "Lotwise \xFCcretsizdir \u2013 senin i\xE7in de \xF6\u011Frencilerin i\xE7in de. Kay\u0131t yok, uygulama ma\u011Fazas\u0131 yok, gizli \xFCcretli s\xFCr\xFCm yok.",
+    free1: "Hesap yok: \xF6\u011Frenciler linkini a\xE7ar ve ba\u015Flar. E-posta adresi yok, y\xF6netecek bir \u015Fey yok.",
+    free2: "Risksiz al\u0131\u015Ft\u0131rma: ger\xE7ek ge\xE7mi\u015F grafiklerde sanal parayla Replay \u2013 stop-loss zorunlulu\u011Funu ve risk s\u0131n\u0131r\u0131n\u0131 sen belirlersin.",
+    free3: "Sonu\xE7lar dosya olarak: \xF6\u011Frenciler sonu\xE7 dosyas\u0131n\u0131 veya kodunu sana g\xF6nderir; s\u0131n\u0131f\u0131 burada taray\u0131c\u0131nda kar\u015F\u0131la\u015Ft\u0131r\u0131rs\u0131n.",
+    freeExH: "\xD6rnek g\xF6rev",
+    freeEx: "\u201CArz ve talep: 4 b\xF6lge i\u015Faretle\u201D \u2013 Replay\u2019de 150 saatlik mum, i\u015Flem ba\u015F\u0131na %1 risk, stop-loss zorunlu, 5. \xF6\u011Frenme seviyesinden k\u0131sa test.",
+    freeExBtn: "\xD6rnek g\xF6revi y\xFCkle",
+    freeContact: "Sorun, kursun i\xE7in bir istek ya da bir hata m\u0131 var? \u0130leti\u015Fim sayfas\u0131ndan yaz.",
+    freeContactLink: "\u0130leti\u015Fim sayfas\u0131na git",
+    freeNote: "Lotwise bir \xF6\u011Frenme arac\u0131d\u0131r. Sinyal ve tavsiye vermez.",
     tplLabel: "\u015Eablon:",
     tplSd: "Replay\u2019de 2 talep ve 2 arz b\xF6lgesi i\u015Faretle",
     tplSdTitle: "Arz ve talep: 4 b\xF6lge i\u015Faretle",
@@ -720,6 +774,18 @@ const T = {
     fChapter: "\u0641\u0635\u0644 \u062A\u0639\u0644\u064A\u0645\u064A \u0644\u0627\u062E\u062A\u0628\u0627\u0631 \u0642\u0635\u064A\u0631 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A)",
     chapterNone: "\u0628\u062F\u0648\u0646 \u0641\u0635\u0644",
     fDue: "\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0633\u0644\u064A\u0645 (\u0627\u062E\u062A\u064A\u0627\u0631\u064A\u060C \u0644\u0644\u0639\u0631\u0636 \u0641\u0642\u0637)",
+    freeTab: "Free for your students",
+    freeH: "Free for your students",
+    freeLead: "Lotwise costs nothing \u2013 for you and for your students. No sign-up, no app store, no hidden paid version.",
+    free1: "No accounts: students open your link and start. No e-mail addresses, nothing to manage.",
+    free2: "Practice without risk: Replay on real past charts with virtual money, stop-loss rule and risk limit set by you.",
+    free3: "Results as a file: students send you their result file or code; you compare the class here in your browser.",
+    freeExH: "Example task",
+    freeEx: "\u201CSupply & demand: mark 4 zones\u201D \u2013 150 one-hour candles in Replay, 1 % risk per trade, stop-loss required, short quiz from Learn stage 5.",
+    freeExBtn: "Load example task",
+    freeContact: "Questions, a wish for your course or a bug? Write via the contact page.",
+    freeContactLink: "Go to contact",
+    freeNote: "Lotwise is a learning tool. It gives no signals and no recommendations.",
     tplLabel: "Template:",
     tplSd: "Mark 2 demand and 2 supply zones in Replay",
     tplSdTitle: "Supply & demand: mark 4 zones",
@@ -890,6 +956,18 @@ const T = {
     fChapter: "Cap\xEDtulo para un quiz corto (opcional)",
     chapterNone: "Sin cap\xEDtulo",
     fDue: "Fecha de entrega (opcional, solo se muestra)",
+    freeTab: "Free for your students",
+    freeH: "Free for your students",
+    freeLead: "Lotwise costs nothing \u2013 for you and for your students. No sign-up, no app store, no hidden paid version.",
+    free1: "No accounts: students open your link and start. No e-mail addresses, nothing to manage.",
+    free2: "Practice without risk: Replay on real past charts with virtual money, stop-loss rule and risk limit set by you.",
+    free3: "Results as a file: students send you their result file or code; you compare the class here in your browser.",
+    freeExH: "Example task",
+    freeEx: "\u201CSupply & demand: mark 4 zones\u201D \u2013 150 one-hour candles in Replay, 1 % risk per trade, stop-loss required, short quiz from Learn stage 5.",
+    freeExBtn: "Load example task",
+    freeContact: "Questions, a wish for your course or a bug? Write via the contact page.",
+    freeContactLink: "Go to contact",
+    freeNote: "Lotwise is a learning tool. It gives no signals and no recommendations.",
     tplLabel: "Template:",
     tplSd: "Mark 2 demand and 2 supply zones in Replay",
     tplSdTitle: "Supply & demand: mark 4 zones",
@@ -1060,6 +1138,18 @@ const T = {
     fChapter: "\u0413\u043B\u0430\u0432\u0430 \u043A\u0443\u0440\u0441\u0430 \u0434\u043B\u044F \u043A\u043E\u0440\u043E\u0442\u043A\u043E\u0433\u043E \u0442\u0435\u0441\u0442\u0430 (\u043D\u0435\u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E)",
     chapterNone: "\u0411\u0435\u0437 \u0433\u043B\u0430\u0432\u044B",
     fDue: "\u0421\u0440\u043E\u043A \u0441\u0434\u0430\u0447\u0438 (\u043D\u0435\u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E, \u0442\u043E\u043B\u044C\u043A\u043E \u0434\u043B\u044F \u043F\u043E\u043A\u0430\u0437\u0430)",
+    freeTab: "Free for your students",
+    freeH: "Free for your students",
+    freeLead: "Lotwise costs nothing \u2013 for you and for your students. No sign-up, no app store, no hidden paid version.",
+    free1: "No accounts: students open your link and start. No e-mail addresses, nothing to manage.",
+    free2: "Practice without risk: Replay on real past charts with virtual money, stop-loss rule and risk limit set by you.",
+    free3: "Results as a file: students send you their result file or code; you compare the class here in your browser.",
+    freeExH: "Example task",
+    freeEx: "\u201CSupply & demand: mark 4 zones\u201D \u2013 150 one-hour candles in Replay, 1 % risk per trade, stop-loss required, short quiz from Learn stage 5.",
+    freeExBtn: "Load example task",
+    freeContact: "Questions, a wish for your course or a bug? Write via the contact page.",
+    freeContactLink: "Go to contact",
+    freeNote: "Lotwise is a learning tool. It gives no signals and no recommendations.",
     tplLabel: "Template:",
     tplSd: "Mark 2 demand and 2 supply zones in Replay",
     tplSdTitle: "Supply & demand: mark 4 zones",
@@ -1230,6 +1320,18 @@ const T = {
     fChapter: "Cap\xEDtulo para um quiz curto (opcional)",
     chapterNone: "Sem cap\xEDtulo",
     fDue: "Prazo de entrega (opcional, s\xF3 exibi\xE7\xE3o)",
+    freeTab: "Free for your students",
+    freeH: "Free for your students",
+    freeLead: "Lotwise costs nothing \u2013 for you and for your students. No sign-up, no app store, no hidden paid version.",
+    free1: "No accounts: students open your link and start. No e-mail addresses, nothing to manage.",
+    free2: "Practice without risk: Replay on real past charts with virtual money, stop-loss rule and risk limit set by you.",
+    free3: "Results as a file: students send you their result file or code; you compare the class here in your browser.",
+    freeExH: "Example task",
+    freeEx: "\u201CSupply & demand: mark 4 zones\u201D \u2013 150 one-hour candles in Replay, 1 % risk per trade, stop-loss required, short quiz from Learn stage 5.",
+    freeExBtn: "Load example task",
+    freeContact: "Questions, a wish for your course or a bug? Write via the contact page.",
+    freeContactLink: "Go to contact",
+    freeNote: "Lotwise is a learning tool. It gives no signals and no recommendations.",
     tplLabel: "Template:",
     tplSd: "Mark 2 demand and 2 supply zones in Replay",
     tplSdTitle: "Supply & demand: mark 4 zones",
@@ -1374,7 +1476,7 @@ document.querySelectorAll("[data-i18n]").forEach((el) => {
 <script src="../../lotwise-lang.js?v=8ebaeadd"></script>
 <script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
-<script src="../../lotwise-pwa.js?v=8275d8f0"></script>
+<script src="../../lotwise-pwa.js?v=04b5ac53"></script>
 <script src="../../lotwise-native.js?v=2638d06c"></script>
 <script src="../../engine.js?v=c8d100cb"></script>
 <script src="../../paper.js?v=4fec24a9"></script>
@@ -1382,7 +1484,7 @@ document.querySelectorAll("[data-i18n]").forEach((el) => {
 <script src="/trade/draw-core.js?v=06822735"></script>
 <script src="../../vendor/qrcode.js?v=cdcb76bb"></script>
 <script src="../../chart-touch.js?v=347ea782"></script>
-<script src="/teacher/teacher-app.js?v=1016ec7e"></script>
+<script src="/teacher/teacher-app.js?v=4471bb04"></script>
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
 <script src="../../help-data.js?v=486477a7"></script>
 <script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
@@ -1391,6 +1493,7 @@ document.querySelectorAll("[data-i18n]").forEach((el) => {
 <script src="/lotwise-guide-core.js?v=d5e81e94"></script>
 <script src="/search-data.js?v=4edd37d0"></script>
 <script src="/lotwise-guide.js?v=4aa50bc6"></script>
+<script src="/lotwise-stats.js?v=098f29af" data-gc=""></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>
 </html>

@@ -589,8 +589,10 @@
     root.querySelectorAll(".mark-done").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var id = btn.getAttribute("data-ch");
+        var was = !!prog.completed[id];
         prog.completed[id] = true;
         saveProgress(prog);
+        try { if (!was) window.LotwiseStats && LotwiseStats.event("lesson-done"); } catch (e) {}
         btn.textContent = ui("done");
         updateProgressBar(prog);
         var art = root.querySelector('article[data-ch="' + id + '"] h2');

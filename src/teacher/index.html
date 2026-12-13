@@ -96,6 +96,7 @@ footer a{color:var(--ink)}
   .stat{background:#fff;border:1px solid #999}.stat span,.muted{color:#333}.pos,.neg{color:#000}
   .chart{background:#fff}
 }
+.free-list{margin:6px 0 12px;padding-inline-start:22px;line-height:1.55}.free-list li{margin:6px 0}.free-actions{display:flex;flex-wrap:wrap;gap:10px}.free-actions .btn{min-height:44px;display:inline-flex;align-items:center}
 </style>
 
 <link rel="manifest" href="/manifest.webmanifest">
@@ -121,6 +122,7 @@ footer a{color:var(--ink)}
   <nav class="tabs" aria-label="Teacher">
     <a href="#create" data-i18n="tabCreate">Create a task</a>
     <a href="#review" data-i18n="tabReview">Review results</a>
+    <a href="#free" data-i18n="freeTab">Free for your students</a>
   </nav>
 
   <section class="card" id="create" aria-labelledby="hCreate">
@@ -213,6 +215,22 @@ footer a{color:var(--ink)}
       <div class="tablewrap"><table id="dTable"><thead></thead><tbody></tbody></table></div>
     </div>
   </section>
+  <section class="card free-card" id="free" aria-labelledby="hFree">
+    <h2 id="hFree" data-i18n="freeH">Free for your students</h2>
+    <p data-i18n="freeLead">Lotwise costs nothing – for you and for your students. No sign-up, no app store, no hidden paid version.</p>
+    <ol class="free-list">
+      <li data-i18n="free1">No accounts: students open your link and start. No e-mail addresses, nothing to manage.</li>
+      <li data-i18n="free2">Practice without risk: Replay on real past charts with virtual money, stop-loss rule and risk limit set by you.</li>
+      <li data-i18n="free3">Results as a file: students send you their result file or code; you compare the class here in your browser.</li>
+    </ol>
+    <h3 data-i18n="freeExH">Example task</h3>
+    <p class="muted" data-i18n="freeEx">“Supply &amp; demand: mark 4 zones” – 150 one-hour candles in Replay, 1 % risk per trade, stop-loss required, short quiz from Learn stage 5.</p>
+    <p class="free-actions"><button type="button" class="btn" id="freeExBtn" data-i18n="freeExBtn">Load example task</button>
+      <a class="btn ghost" href="../kontakt/" data-i18n="freeContactLink">Go to contact</a></p>
+    <p class="muted" data-i18n="freeContact">Questions, a wish for your course or a bug? Write via the contact page.</p>
+    <p class="note" data-i18n="freeNote">Lotwise is a learning tool. It gives no signals and no recommendations.</p>
+  </section>
+
 </main>
 <footer>
   <div class="wrap">
@@ -265,6 +283,18 @@ const T = {
     fChapter: "Learn chapter for a short quiz (optional)",
     chapterNone: "No chapter",
     fDue: "Due date (optional, display only)",
+    freeTab: "Free for your students",
+    freeH: "Free for your students",
+    freeLead: "Lotwise costs nothing – for you and for your students. No sign-up, no app store, no hidden paid version.",
+    free1: "No accounts: students open your link and start. No e-mail addresses, nothing to manage.",
+    free2: "Practice without risk: Replay on real past charts with virtual money, stop-loss rule and risk limit set by you.",
+    free3: "Results as a file: students send you their result file or code; you compare the class here in your browser.",
+    freeExH: "Example task",
+    freeEx: "“Supply & demand: mark 4 zones” – 150 one-hour candles in Replay, 1 % risk per trade, stop-loss required, short quiz from Learn stage 5.",
+    freeExBtn: "Load example task",
+    freeContact: "Questions, a wish for your course or a bug? Write via the contact page.",
+    freeContactLink: "Go to contact",
+    freeNote: "Lotwise is a learning tool. It gives no signals and no recommendations.",
     tplLabel: "Template:",
     tplSd: "Mark 2 demand and 2 supply zones in Replay",
     tplSdTitle: "Supply & demand: mark 4 zones",
@@ -413,6 +443,18 @@ const T = {
     fChapter: "Lernkapitel für ein kurzes Quiz (optional)",
     chapterNone: "Kein Kapitel",
     fDue: "Abgabedatum (optional, nur Anzeige)",
+    freeTab: "Kostenlos für deine Schüler",
+    freeH: "Kostenlos für deine Schüler",
+    freeLead: "Lotwise kostet nichts – für dich und für deine Schüler. Keine Anmeldung, kein App-Store, keine versteckte Bezahlversion.",
+    free1: "Keine Konten: Schüler öffnen deinen Link und legen los. Keine E-Mail-Adressen, nichts zu verwalten.",
+    free2: "Üben ohne Risiko: Replay auf echten vergangenen Charts mit virtuellem Geld – Stop-Loss-Pflicht und Risikogrenze legst du fest.",
+    free3: "Ergebnisse als Datei: Schüler schicken dir ihre Ergebnisdatei oder ihren Code; du vergleichst die Klasse hier in deinem Browser.",
+    freeExH: "Beispielaufgabe",
+    freeEx: "„Supply & Demand: 4 Zonen markieren“ – 150 Stundenkerzen im Replay, 1 % Risiko pro Trade, Stop-Loss Pflicht, kurzes Quiz aus Lernstufe 5.",
+    freeExBtn: "Beispielaufgabe laden",
+    freeContact: "Fragen, ein Wunsch für deinen Kurs oder ein Fehler? Schreib über die Kontaktseite.",
+    freeContactLink: "Zur Kontaktseite",
+    freeNote: "Lotwise ist ein Lernwerkzeug. Es gibt keine Signale und keine Empfehlungen.",
     tplLabel: "Vorlage:",
     tplSd: "Markiere 2 Nachfrage- und 2 Angebotszonen im Replay",
     tplSdTitle: "Supply & Demand: 4 Zonen markieren",
@@ -561,6 +603,18 @@ const T = {
     fChapter: "Kısa quiz için ders bölümü (isteğe bağlı)",
     chapterNone: "Bölüm yok",
     fDue: "Teslim tarihi (isteğe bağlı, yalnızca gösterim)",
+    freeTab: "Öğrencilerin için ücretsiz",
+    freeH: "Öğrencilerin için ücretsiz",
+    freeLead: "Lotwise ücretsizdir – senin için de öğrencilerin için de. Kayıt yok, uygulama mağazası yok, gizli ücretli sürüm yok.",
+    free1: "Hesap yok: öğrenciler linkini açar ve başlar. E-posta adresi yok, yönetecek bir şey yok.",
+    free2: "Risksiz alıştırma: gerçek geçmiş grafiklerde sanal parayla Replay – stop-loss zorunluluğunu ve risk sınırını sen belirlersin.",
+    free3: "Sonuçlar dosya olarak: öğrenciler sonuç dosyasını veya kodunu sana gönderir; sınıfı burada tarayıcında karşılaştırırsın.",
+    freeExH: "Örnek görev",
+    freeEx: "“Arz ve talep: 4 bölge işaretle” – Replay’de 150 saatlik mum, işlem başına %1 risk, stop-loss zorunlu, 5. öğrenme seviyesinden kısa test.",
+    freeExBtn: "Örnek görevi yükle",
+    freeContact: "Sorun, kursun için bir istek ya da bir hata mı var? İletişim sayfasından yaz.",
+    freeContactLink: "İletişim sayfasına git",
+    freeNote: "Lotwise bir öğrenme aracıdır. Sinyal ve tavsiye vermez.",
     tplLabel: "Şablon:",
     tplSd: "Replay’de 2 talep ve 2 arz bölgesi işaretle",
     tplSdTitle: "Arz ve talep: 4 bölge işaretle",
@@ -709,6 +763,18 @@ const T = {
     fChapter: "فصل تعليمي لاختبار قصير (اختياري)",
     chapterNone: "بدون فصل",
     fDue: "تاريخ التسليم (اختياري، للعرض فقط)",
+    freeTab: "Free for your students",
+    freeH: "Free for your students",
+    freeLead: "Lotwise costs nothing – for you and for your students. No sign-up, no app store, no hidden paid version.",
+    free1: "No accounts: students open your link and start. No e-mail addresses, nothing to manage.",
+    free2: "Practice without risk: Replay on real past charts with virtual money, stop-loss rule and risk limit set by you.",
+    free3: "Results as a file: students send you their result file or code; you compare the class here in your browser.",
+    freeExH: "Example task",
+    freeEx: "“Supply & demand: mark 4 zones” – 150 one-hour candles in Replay, 1 % risk per trade, stop-loss required, short quiz from Learn stage 5.",
+    freeExBtn: "Load example task",
+    freeContact: "Questions, a wish for your course or a bug? Write via the contact page.",
+    freeContactLink: "Go to contact",
+    freeNote: "Lotwise is a learning tool. It gives no signals and no recommendations.",
     tplLabel: "Template:",
     tplSd: "Mark 2 demand and 2 supply zones in Replay",
     tplSdTitle: "Supply & demand: mark 4 zones",
@@ -879,6 +945,18 @@ const T = {
     fChapter: "Capítulo para un quiz corto (opcional)",
     chapterNone: "Sin capítulo",
     fDue: "Fecha de entrega (opcional, solo se muestra)",
+    freeTab: "Free for your students",
+    freeH: "Free for your students",
+    freeLead: "Lotwise costs nothing – for you and for your students. No sign-up, no app store, no hidden paid version.",
+    free1: "No accounts: students open your link and start. No e-mail addresses, nothing to manage.",
+    free2: "Practice without risk: Replay on real past charts with virtual money, stop-loss rule and risk limit set by you.",
+    free3: "Results as a file: students send you their result file or code; you compare the class here in your browser.",
+    freeExH: "Example task",
+    freeEx: "“Supply & demand: mark 4 zones” – 150 one-hour candles in Replay, 1 % risk per trade, stop-loss required, short quiz from Learn stage 5.",
+    freeExBtn: "Load example task",
+    freeContact: "Questions, a wish for your course or a bug? Write via the contact page.",
+    freeContactLink: "Go to contact",
+    freeNote: "Lotwise is a learning tool. It gives no signals and no recommendations.",
     tplLabel: "Template:",
     tplSd: "Mark 2 demand and 2 supply zones in Replay",
     tplSdTitle: "Supply & demand: mark 4 zones",
@@ -1049,6 +1127,18 @@ const T = {
     fChapter: "Глава курса для короткого теста (необязательно)",
     chapterNone: "Без главы",
     fDue: "Срок сдачи (необязательно, только для показа)",
+    freeTab: "Free for your students",
+    freeH: "Free for your students",
+    freeLead: "Lotwise costs nothing – for you and for your students. No sign-up, no app store, no hidden paid version.",
+    free1: "No accounts: students open your link and start. No e-mail addresses, nothing to manage.",
+    free2: "Practice without risk: Replay on real past charts with virtual money, stop-loss rule and risk limit set by you.",
+    free3: "Results as a file: students send you their result file or code; you compare the class here in your browser.",
+    freeExH: "Example task",
+    freeEx: "“Supply & demand: mark 4 zones” – 150 one-hour candles in Replay, 1 % risk per trade, stop-loss required, short quiz from Learn stage 5.",
+    freeExBtn: "Load example task",
+    freeContact: "Questions, a wish for your course or a bug? Write via the contact page.",
+    freeContactLink: "Go to contact",
+    freeNote: "Lotwise is a learning tool. It gives no signals and no recommendations.",
     tplLabel: "Template:",
     tplSd: "Mark 2 demand and 2 supply zones in Replay",
     tplSdTitle: "Supply & demand: mark 4 zones",
@@ -1219,6 +1309,18 @@ const T = {
     fChapter: "Capítulo para um quiz curto (opcional)",
     chapterNone: "Sem capítulo",
     fDue: "Prazo de entrega (opcional, só exibição)",
+    freeTab: "Free for your students",
+    freeH: "Free for your students",
+    freeLead: "Lotwise costs nothing – for you and for your students. No sign-up, no app store, no hidden paid version.",
+    free1: "No accounts: students open your link and start. No e-mail addresses, nothing to manage.",
+    free2: "Practice without risk: Replay on real past charts with virtual money, stop-loss rule and risk limit set by you.",
+    free3: "Results as a file: students send you their result file or code; you compare the class here in your browser.",
+    freeExH: "Example task",
+    freeEx: "“Supply & demand: mark 4 zones” – 150 one-hour candles in Replay, 1 % risk per trade, stop-loss required, short quiz from Learn stage 5.",
+    freeExBtn: "Load example task",
+    freeContact: "Questions, a wish for your course or a bug? Write via the contact page.",
+    freeContactLink: "Go to contact",
+    freeNote: "Lotwise is a learning tool. It gives no signals and no recommendations.",
     tplLabel: "Template:",
     tplSd: "Mark 2 demand and 2 supply zones in Replay",
     tplSdTitle: "Supply & demand: mark 4 zones",

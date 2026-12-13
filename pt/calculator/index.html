@@ -3,7 +3,7 @@
 <html lang="pt-BR" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-Shzny7LzOq+cHaq3lUiJnkrQWFPeACJGQ6dDtMTmAvY=' 'sha256-zV0C2tKWFq/cTd2N+oXFgY0cAFwMoLXyFItJaplOiNA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-AQNiyC/SBGOfVCqBdpwpV4XqUlKbPLMqZRUGZ52XOmQ=' 'sha256-zV0C2tKWFq/cTd2N+oXFgY0cAFwMoLXyFItJaplOiNA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -278,6 +278,7 @@ footer a{color:var(--ink)}
 </footer>
 <script src="../../engine.js?v=c8d100cb"></script>
 <script src="../../paper.js?v=4fec24a9"></script>
+<script src="../../trade-card.js?v=cbf428cb"></script>
 <script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script>
 var __defProp = Object.defineProperty;
@@ -832,7 +833,18 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
           warnings = warnings.concat(rr.warnings);
         }
         let html = (hi ? '<div class="hirisk" role="alert">'.concat(esc(t("hiRisk")), "</div>") : "") + '<div class="label">'.concat(esc(t("resQty")), '</div>\n        <div class="big num">').concat(esc(fmtQty2(r.quantity)), ' <span style="font-size:.45em;color:var(--muted)">').concat(esc(coin), '</span></div>\n        <p class="say">').concat(esc(say), '</p>\n        <div class="sub">').concat(esc(t("resNotional")), ' <span class="num">').concat(esc(fmt2(r.notional, 2)), " USDT</span>").concat(r.margin ? " \xB7 ".concat(esc(t("resMargin")), ' <span class="num">').concat(esc(fmt2(r.margin, 2)), " USDT</span>") : "", "</div>\n        ").concat(fxResultBox2(r, profitAtTp), "\n        ").concat(rrPreview, '\n        <details class="details"').concat(detailsOpen ? " open" : "", "><summary><span>").concat(esc(t("details")), '</span><span class="chev" aria-hidden="true"></span></summary><div class="rows">').concat(detail, "</div></details>");
-        out.innerHTML = html + warnList(warnings);
+        const cardBtn = window.LotwiseCard && tp ? '<div class="lwg-row"><button type="button" class="btn lw-card-btn" id="calcCard">'.concat(esc(LotwiseCard.t("share")), "</button></div>") : "";
+        out.innerHTML = html + cardBtn + warnList(warnings);
+        const cb = out.querySelector("#calcCard");
+        if (cb) cb.addEventListener("click", () => LotwiseCard.open({
+          kind: "calc",
+          market: values.ps.pair || pair,
+          exchange: "",
+          side,
+          entry: String(val2("entry", 1)),
+          stop: String(val2("stop", 1)),
+          tp: String(tp)
+        }));
         const det = out.querySelector("details.details");
         if (det) det.addEventListener("toggle", () => {
           detailsOpen = det.open;
@@ -853,6 +865,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
           feeIn: String(val2("feeIn") || ""),
           feeOut: String(val2("feeOut") || "")
         };
+        try {
+          if (userEditedPs) window.LotwiseStats && LotwiseStats.event("calc", true);
+        } catch (e) {
+        }
         showNetNote2();
       } else if (tab === "pnl") {
         const r = tradePnl({
@@ -3140,7 +3156,7 @@ if (location.hash === "#pro") {
 
 <script src="../../lotwise-lang.js?v=8ebaeadd"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
-<script src="../../lotwise-pwa.js?v=8275d8f0"></script>
+<script src="../../lotwise-pwa.js?v=04b5ac53"></script>
 <script src="../../lotwise-native.js?v=2638d06c"></script>
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
 <script src="../../knowledge-terms.js?v=06942f23"></script>
@@ -3152,5 +3168,6 @@ if (location.hash === "#pro") {
 <script src="/lotwise-guide-core.js?v=d5e81e94"></script>
 <script src="/search-data.js?v=4edd37d0"></script>
 <script src="/lotwise-guide.js?v=4aa50bc6"></script>
+<script src="/lotwise-stats.js?v=098f29af" data-gc=""></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body></html>

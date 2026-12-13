@@ -17,7 +17,9 @@ import { applyChrome } from "./chrome.mjs";
 import { writeSearchData } from "./gen-search-index.mjs";
 import { generateTrustPages } from "./gen-trust-pages.mjs";
 import { applyCsp } from "./csp.mjs";
+import { withOrigin, GOATCOUNTER, HOST as SITE_HOST } from "./site-config.mjs";
 import { generateKnowledge, knowledgePages } from "./gen-knowledge.mjs";
+import { generateLanding, landingPages } from "./gen-landing.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -57,7 +59,19 @@ function ensureDir(file) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
 }
 
+/** v3.8.0: anonymous statistics on every page (next to lotwise-nav.js), configured origin. */
+function finishHtml(html) {
+  html = withOrigin(html);
+  if (!/lotwise-stats\.js/.test(html)) {
+    const tag = `<script src="/lotwise-stats.js" data-gc="${GOATCOUNTER}"></script>`;
+    if (/<script src="[^"]*lotwise-nav\.js[^"]*"><\/script>/.test(html)) html = html.replace(/(<script src="[^"]*lotwise-nav\.js[^"]*"><\/script>)/, tag + "\n$1");
+    else if (/<\/body>/i.test(html) && /<script src=/.test(html)) html = html.replace(/<\/body>/i, tag + "\n</body>");
+  }
+  return html;
+}
+
 function bustLocalScripts(html) {
+  html = finishHtml(html);
   return html.replace(/<script\b([^>]*)>/gi, (tag, attrs) => {
     if (!/\bsrc\s*=/i.test(attrs)) return tag;
     const next = attrs.replace(/\bsrc\s*=\s*(["'])([^"']+)\1/i, (m, q, src) => {
@@ -89,7 +103,7 @@ function buildJs(srcFile) {
   const rel = path.relative(SRC, srcFile);
   const outFile = path.join(ROOT, rel);
   ensureDir(outFile);
-  const code = BANNER_JS + lower(fs.readFileSync(srcFile, "utf8"));
+  const code = BANNER_JS + lower(withOrigin(fs.readFileSync(srcFile, "utf8")));
   fs.writeFileSync(outFile, code);
   jsHashes.set(path.basename(rel), shortHash(code));
 }
@@ -122,7 +136,8 @@ function buildCopy(srcFile) {
     throw new Error(`Refusing to overwrite verification file: ${rel}`);
   }
   ensureDir(outFile);
-  fs.copyFileSync(srcFile, outFile);
+  if (/\.(xml|txt|webmanifest|json)$/i.test(srcFile)) fs.writeFileSync(outFile, withOrigin(fs.readFileSync(srcFile, "utf8")));
+  else fs.copyFileSync(srcFile, outFile);
 }
 
 if (!fs.existsSync(SRC)) {
@@ -147,6 +162,7 @@ if (!fs.existsSync(SRC)) {
 
 generateTrustPages();
 const knowledgeModel = await generateKnowledge();
+generateLanding();
 writeSearchData(knowledgeModel);
 
 const files = walk(SRC);
@@ -201,7 +217,7 @@ for (const spec of PAGE_SPECS) {
 }
 
 // Knowledge pages render every language directly from the content modules (no T dictionary to localize).
-for (const pg of knowledgePages(knowledgeModel)) {
+for (const pg of knowledgePages(knowledgeModel).concat(landingPages())) {
   for (const lang of LOCALES) {
     let html = pg.render(lang).replace(/<script>([\s\S]*?)<\/script>/g, (_m, code) => "<script>\n" + lower(code) + "</script>");
     html = applyCsp(bustLocalScripts(html));
@@ -210,6 +226,12 @@ for (const pg of knowledgePages(knowledgeModel)) {
     fs.writeFileSync(outFile, BANNER_HTML + html);
     localeCount += 1;
   }
+}
+
+// Own domain (config/site.json origin not on github.io) → CNAME for GitHub Pages; see docs/domain.md
+{
+  const cname = path.join(ROOT, "CNAME");
+  if (!/\.github\.io$/i.test(SITE_HOST)) fs.writeFileSync(cname, SITE_HOST + "\n");
 }
 
 console.log(`Built ${files.length} file(s) from src/ → repo root (+ ${localeCount} locale pages)`);

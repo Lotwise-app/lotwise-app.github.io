@@ -12,7 +12,7 @@ import { PAGES, UI, LANGS } from "./trust-content.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.resolve(__dirname, "..", "src");
-const SITE = "https://lotwise-app.github.io";
+import { ORIGIN as SITE } from "./site-config.mjs";
 const HREFLANG = [["en", ""], ["de", "de/"], ["tr", "tr/"], ["ar", "ar/"], ["es", "es/"], ["ru", "ru/"], ["pt-BR", "pt/"], ["x-default", ""]];
 const SHARED = ["navCalc", "navTrade", "navJournal", "navLearn", "navMarkets", "navContact", "navPrivacy", "navTeacher", "navNews", "navPro",
   "langAria", "bug", "reportTranslation", "free", "changes", "langSuggest", "langKeep", "langSwitch", "safetyNoSignals", "safetyVirtual",
