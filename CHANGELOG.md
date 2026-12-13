@@ -23,6 +23,21 @@ One SMC library for everything: `src/smc.js` (built on `learn-math.js`). Course 
   - `tests/smc_method_test.mjs`: the page, the markdown and the engine defaults agree, in 7 languages.
   - Playwright `tests/browser_v370_smc.py` (desktop + phone 390 × 844 touch): tap each zone type, no label overlap, panel numbers = candle values, layer switches, Live = Replay.
 
+## v3.7.0 – Practice: order types, exits, backup
+
+- **Order types in practice** (crypto and CFD, Long and Short)
+  - **Stop entry** (buy stop above / sell stop below the market): reserved like a limit order, filled as a taker with slippage; a gap fills at the open; refused with a clear message if the cash is not enough at the fill.
+  - **Trailing stop** in % or in price, when placing the order or later on the open position. The stop only moves toward the price. The candle that makes a new best price still counts with the old stop (no look-ahead), and a trail never moves on the fill candle.
+  - **OCO**: stop-loss and take-profit on one position; when one is hit the other is cancelled (now said in the position card).
+  - **Partial close** 25 / 50 / 75 % or any percentage, rounded to the exchange step. Every exit is stored; the trade's exit is the quantity-weighted average. Fees, slippage and funding stay exact (decimal maths).
+- **Journal**
+  - Field for several exits (“qty@price; …”); the exit is then the average. List shows “Ø … (n×)”.
+  - CSV export has a new column `exits`. **CSV import** (Lotwise CSV) adds trades; the JSON backup works as before.
+  - Bug fix: a numeric “last backup” time was dropped when the journal was saved.
+- **Backup reminder**: after more than 7 days without a backup a hint “Last backup X days ago” appears; it can be switched off in “My data” or directly on the hint.
+- **/brokers/**: new note that none of the links are advertising or affiliate links (a test checks all outbound links).
+- **Tests**: `tests/paper_orders_test.js` (hand-computed Long and Short cases), journal CSV round trip and averages, `tests/no_affiliate_test.mjs`, `tests/orders_i18n_test.mjs` (7 languages), Playwright `tests/browser_v370_orders.py` (desktop + phone 390 × 844 touch).
+
 ## v3.7.0 – Chart reading: clean zones + “Why?”
 
 The learning overlay in Practice (Live + Replay) is tidier and explains itself. It uses the same detectors as the course (`learn-math.js`); a unit test proves this.

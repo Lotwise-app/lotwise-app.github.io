@@ -405,3 +405,18 @@ Other items of the order:
 | Golden tests with **real** historical candles | **NOT TESTED** | The sandbox cannot reach any exchange, and fetching fixtures with a GitHub Actions job needs the owner's approval. All chart tests use generated BTC/ETH/XAU-like candles. |
 
 Before / after screenshots (`/de/trade/`, structure + FVG + OB on; the same generated candles; “before” = main at v3.6.0): BTC 1h, ETH 15m, XAU 4h, desktop and phone.
+
+## Addendum v3.7.0 – Practice: order types, journal exits, backup, brokers
+
+| Check | Result | Evidence |
+|---|---|---|
+| Stop entry Long and Short (pending → fill, gap, cash refused) | PASS | `tests/paper_orders_test.js` (hand-computed), Playwright `v3.7.0 orders` desktop + phone |
+| Trailing stop % and price, only toward the price, no look-ahead, not on the fill candle | PASS | `paper_orders_test.js`, Playwright desktop + phone |
+| OCO (SL + TP, one exit cancels the other) | PASS | `paper_engine_test.js`, `paper_orders_test.js`; note in the position card |
+| Partial close 25/50/75 % and free %, several exits, weighted average exit | PASS | `paper_orders_test.js` Long + Short, Playwright (3 exits → Ø in the journal) |
+| Exact decimals, fees, slippage, funding | PASS | `paper_engine_test.js` 112, `cfd_paper_test.js` 57, `paper_orders_test.js` 72 |
+| Journal: several exits, CSV export column `exits`, CSV import, JSON backup unchanged | PASS | `journal_test.js` 111, Playwright CSV round trip |
+| Backup reminder after more than 7 days, can be switched off | PASS | `guide_core_test.js`, browser test (8 days) |
+| /brokers/: no advertising or affiliate links (33 outbound links checked) | PASS | `tests/no_affiliate_test.mjs` 46 |
+| New labels in 7 languages, Arabic RTL | PASS | `tests/orders_i18n_test.mjs` 197, Playwright i18n |
+| Golden tests with real candles | NOT TESTED | Exchange hosts are blocked in the sandbox; the GitHub Actions job to fetch public Binance files was not approved in this session. Generated BTC/ETH/XAU-like data is used instead. |
