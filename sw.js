@@ -99,6 +99,7 @@ var PRECACHE = [
   "/trade-card.js?v=6d5979ad",
   "/lotwise-stats.js?v=098f29af",
   "/smc.js?v=86024c67",
+  "/orderflow.js?v=a5c8ef81",
   "/learn-figs.js?v=f9f1db41",
   "/learn-quiz-figs.js?v=4c455be0",
   "/markets-math.js?v=a016d97c",

@@ -60,6 +60,7 @@ const BUILT = [
   "trade-card.js",
   "lotwise-stats.js",
   "smc.js",
+  "orderflow.js",
   path.join("knowledge", "index.html"),
   path.join("knowledge", "supply-demand-zones", "index.html"),
   path.join("ar", "knowledge", "supply-demand-zones", "index.html"),
