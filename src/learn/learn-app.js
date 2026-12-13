@@ -306,12 +306,25 @@
     var LF = window.LearnFigs;
     var QF = window.LearnQuizFigs;
     var svg = null;
-    if (QF && QF[spec.fig]) svg = QF[spec.fig](spec, pageLang());
+    if (spec.fig === "patlib" && window.LotwisePatLibUI) { var pf = window.LotwisePatLibUI.figure(spec.kind, spec.id, spec.side || "long", { lang: pageLang(), bare: spec.bare !== false }); svg = pf && pf.svg; }
+    else if (QF && QF[spec.fig]) svg = QF[spec.fig](spec, pageLang());
     else if (LF) svg = LF.render(spec.fig, spec.side || "long", { bare: spec.bare !== false, letters: spec.letters, lang: pageLang(), labels: { noBos: figTxt("noBos") } });
     return svg ? '<div class="fig qfig">' + svg + "</div>" : "";
   }
 
+  /* v4.0.0: "patlib:<chart|candle>:<id>" = Long and Short picture from real candles (pattern library, same detectors) */
+  function patlibFig(fig, longL, shortL) {
+    var U = window.LotwisePatLibUI, m = /^patlib:(chart|candle):(\w+)$/.exec(fig || "");
+    if (!U || !m) return null;
+    var L = U.figure(m[1], m[2], "long", { lang: pageLang() }), S = U.figure(m[1], m[2], "short", { lang: pageLang() });
+    if (!L || !S) return null;
+    return '<div class="duo"><div class="fig" data-fig="' + esc(m[2]) + '-long">' + L.svg + '<p class="fig-cap">' + esc(longL) + "<br><small>" + esc(L.caption) + "</small></p></div>" +
+      '<div class="fig" data-fig="' + esc(m[2]) + '-short">' + S.svg + '<p class="fig-cap">' + esc(shortL) + "<br><small>" + esc(S.caption) + "</small></p></div></div>";
+  }
+
   function figFor(fig, longL, shortL) {
+    var pl = patlibFig(fig, longL, shortL);
+    if (pl) return pl;
     var dataHtml = dataFigHtml(fig, longL, shortL);
     if (dataHtml) return dataHtml;
     var QF = window.LearnQuizFigs;
@@ -465,6 +478,7 @@
     html += comprehensionHtml(ch);
     html += quizHtml(ch.id, ch.quiz);
     html += exerciseHtml(ch);
+    if (window.LotwisePatLibUI) html += window.LotwisePatLibUI.chapterHtml(ch.id, pageLang());
     html += '<div class="actions">';
     var exr = ACAD && ACAD.exercise(ch.id);
     if (ch.practice !== false && !(exr && !exr.journal)) {
@@ -803,11 +817,12 @@
     html += stageTestHtml(stageN, prog);
     html += '<div class="actions stage-nav">';
     if (stageN > 1) html += '<a class="btn" href="' + learnRoot() + (stageN - 1) + '/">' + esc(ui("prevStage")) + "</a>";
-    if (stageN < 7) html += '<a class="btn primary" href="' + learnRoot() + (stageN + 1) + '/">' + esc(ui("nextStage")) + "</a>";
+    if (stageN < COURSE.stages.length) html += '<a class="btn primary" href="' + learnRoot() + (stageN + 1) + '/">' + esc(ui("nextStage")) + "</a>";
     html += "</div>";
     root.innerHTML = html;
     wireQuizzes(root, map);
     wireComprehension(root);
+    if (window.LotwisePatLibUI) root.querySelectorAll(".pl-lib").forEach(function (el) { window.LotwisePatLibUI.mount(el, pageLang(), el.getAttribute("data-pl-ch")); });
     wireMarkDone(root, prog);
     wireLastSeen(root, st);
     wirePlan();

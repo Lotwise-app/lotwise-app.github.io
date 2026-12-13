@@ -47,7 +47,7 @@ ok(hm && hm.pick.id === "hangingMan", "hammer card: the Short picture is a real 
 // quiz: 2 questions, valid answer index, the right name among the options, all languages
 for (const l of LANGS) for (const [kind, ids] of [["chart", Object.keys(CP.DEF)], ["candle", CA.DEF.map(d => d.id)]]) for (const id of ids) {
   const q = U.quiz(kind, id, l);
-  ok(q.length === 2 && q.every(x => x.a.length === 3 && x.c >= 0 && x.c < 3 && new Set(x.a).size === 3), `${l} ${kind} ${id}: 2 quiz questions with 3 different options`);
+  ok(q.length === 2 && q.every(x => x.a.length === 3 && x.c >= 0 && x.c < 3 && new Set(x.a).size === 3 && x.a.every(a => typeof a === "string" && a.trim().length > 0)), `${l} ${kind} ${id}: 2 quiz questions with 3 different, non-empty options`);
 }
 // learning plan: Long AND Short, after-cost R:R, < 1 flagged
 const f = U.figure("chart", "doubleBottom", "long", { lang: "en" }), pl = CP.plan(f.pattern, { feePct: 0.1, slipPct: 0.05 });

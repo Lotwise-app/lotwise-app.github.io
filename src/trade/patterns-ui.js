@@ -22,7 +22,20 @@
   try { var raw = JSON.parse(localStorage.getItem("lw_pat") || "null"); if (raw && typeof raw === "object") Object.keys(cfg).forEach(function (k) { if (raw[k] != null && typeof raw[k] === typeof cfg[k]) cfg[k] = raw[k]; }); } catch (e) {}
   if (["zones", "reversal", "continuation", "all"].indexOf(cfg.cfilter) < 0) cfg.cfilter = "zones";
   if ([15, 30, 60].indexOf(cfg.orbM) < 0) cfg.orbM = 30;
-  function save() { try { localStorage.setItem("lw_pat", JSON.stringify(cfg)); } catch (e) {} }
+  var visitOnly = {};
+  // v4.0.0: ?from=learn&pat=chart|candle|day (pattern library card / course) turns that layer on for this visit only – the saved choice is not changed
+  try {
+    var qp = new URLSearchParams(location.search);
+    var pk = qp.get("pat");
+    if (qp.get("from") === "learn" && /^(chart|candle|day)$/.test(pk || "")) {
+      (pk === "day" ? ["day", "ses"] : [pk]).forEach(function (k) { visitOnly[k] = cfg[k]; cfg[k] = true; });
+      if (pk === "candle") { visitOnly.cfilter = cfg.cfilter; cfg.cfilter = "all"; }
+    }
+  } catch (e) {}
+  function save() {
+    var out = {}; Object.keys(cfg).forEach(function (k) { out[k] = Object.prototype.hasOwnProperty.call(visitOnly, k) ? visitOnly[k] : cfg[k]; });
+    try { localStorage.setItem("lw_pat", JSON.stringify(out)); } catch (e) {}
+  }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function L() { return LotwisePatUI18n.lang(); }
   function liveMode() { return typeof mode === "undefined" || mode === "live"; }
@@ -66,10 +79,10 @@
   KEYS.forEach(function (k) {
     var el = document.getElementById("pat_" + k);
     el.checked = !!cfg[k];
-    el.addEventListener("change", function () { cfg[k] = el.checked; save(); if (k === "news" && el.checked) loadNews(); if (!cfg.chart) closeWhy(); chart.draw(); });
+    el.addEventListener("change", function () { cfg[k] = el.checked; delete visitOnly[k]; save(); if (k === "news" && el.checked) loadNews(); if (!cfg.chart) closeWhy(); chart.draw(); });
   });
   var cf = document.getElementById("pat_cfilter"); cf.value = cfg.cfilter;
-  cf.addEventListener("change", function () { cfg.cfilter = cf.value; save(); chart.draw(); });
+  cf.addEventListener("change", function () { cfg.cfilter = cf.value; delete visitOnly.cfilter; save(); chart.draw(); });
   var om = document.getElementById("pat_orbM"); om.value = String(cfg.orbM);
   om.addEventListener("change", function () { cfg.orbM = +om.value; save(); chart.draw(); });
   [["pat_fee", "fee"], ["pat_slip", "slip"]].forEach(function (p) {

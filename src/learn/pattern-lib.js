@@ -216,19 +216,19 @@ var LotwisePatLibUI = (function (root) {
     var pool = kind === "chart" ? Object.keys(CP.DEF) : CA.DEF.map(function (d) { return d.id; });
     var mate = kind === "chart" ? GMATE[id] : CMATE[id];
     var others = pool.filter(function (k) { return k !== id && k !== mate; });
-    var h = hash(id), d1 = others[h % others.length], d2 = others[(h >> 5) % others.length];
+    var h = hash(id), d1 = others[h % others.length], d2 = others[(h >>> 5) % others.length];
     if (d2 === d1) d2 = others[(h % others.length + 1) % others.length];
     var opts = [id, d1, d2], rot = h % 3;
     opts = opts.slice(rot).concat(opts.slice(0, rot));
     var q1 = { q: t(l, "q1"), fig: true, a: opts.map(function (k) { return name(kind, k, l); }), c: opts.indexOf(id) };
     var q2;
     if (kind === "chart") {
-      var o2 = t(l, "q2c").slice(), r2 = (h >> 3) % 3; o2 = o2.slice(r2).concat(o2.slice(0, r2));
+      var o2 = t(l, "q2c").slice(), r2 = (h >>> 3) % 3; o2 = o2.slice(r2).concat(o2.slice(0, r2));
       q2 = { q: t(l, "q2chart"), a: o2, c: o2.indexOf(t(l, "q2c")[0]) };
     } else {
       var ctx = CA.BY_ID[id].ctx, co = t(l, "ctxOpt");
       var keys = ["down", "up", "any"]; if (keys.indexOf(ctx) < 0) keys = [ctx, ctx.indexOf("down") === 0 ? "up" : "down", "any"];
-      var r3 = (h >> 3) % 3; keys = keys.slice(r3).concat(keys.slice(0, r3));
+      var r3 = (h >>> 3) % 3; keys = keys.slice(r3).concat(keys.slice(0, r3));
       q2 = { q: t(l, "q2candle"), a: keys.map(function (k) { return co[k]; }), c: keys.indexOf(ctx) };
     }
     return [q1, q2];
@@ -236,7 +236,7 @@ var LotwisePatLibUI = (function (root) {
 
   function replayHref(pk, ch) {
     var w = pk.w, base = w.sym.replace("USDT", "");
-    var start = w.t0 + Math.max(0, w.from - 40) * w.tfMs;
+    var start = w.t0 + Math.max(0, w.from) * w.tfMs; // the trade page starts Replay 40 candles before this
     return "/trade/?from=learn&ch=" + encodeURIComponent(ch || "10") + "&ex=binance&sym=" + encodeURIComponent(base) + "&tf=" + encodeURIComponent(w.tf) +
       "&at=" + start + "&ov=none&pat=" + (pk.w.status != null ? "chart" : "candle") + "&mode=replay";
   }

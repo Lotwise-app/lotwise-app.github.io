@@ -19,9 +19,29 @@
   }
   if (["zones", "reversal", "continuation", "all"].indexOf(cfg.cfilter) < 0) cfg.cfilter = "zones";
   if ([15, 30, 60].indexOf(cfg.orbM) < 0) cfg.orbM = 30;
+  var visitOnly = {};
+  try {
+    var qp = new URLSearchParams(location.search);
+    var pk = qp.get("pat");
+    if (qp.get("from") === "learn" && /^(chart|candle|day)$/.test(pk || "")) {
+      (pk === "day" ? ["day", "ses"] : [pk]).forEach(function(k) {
+        visitOnly[k] = cfg[k];
+        cfg[k] = true;
+      });
+      if (pk === "candle") {
+        visitOnly.cfilter = cfg.cfilter;
+        cfg.cfilter = "all";
+      }
+    }
+  } catch (e) {
+  }
   function save() {
+    var out = {};
+    Object.keys(cfg).forEach(function(k) {
+      out[k] = Object.prototype.hasOwnProperty.call(visitOnly, k) ? visitOnly[k] : cfg[k];
+    });
     try {
-      localStorage.setItem("lw_pat", JSON.stringify(cfg));
+      localStorage.setItem("lw_pat", JSON.stringify(out));
     } catch (e) {
     }
   }
@@ -124,6 +144,7 @@
     el.checked = !!cfg[k];
     el.addEventListener("change", function() {
       cfg[k] = el.checked;
+      delete visitOnly[k];
       save();
       if (k === "news" && el.checked) loadNews();
       if (!cfg.chart) closeWhy();
@@ -134,6 +155,7 @@
   cf.value = cfg.cfilter;
   cf.addEventListener("change", function() {
     cfg.cfilter = cf.value;
+    delete visitOnly.cfilter;
     save();
     chart.draw();
   });

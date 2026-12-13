@@ -59,6 +59,10 @@ function clarity(p) {
   if (p.id === "symTriangle") sc += Math.min(dU, dL) - Math.abs(dU - dL);
   if (/Flag$|Pennant$/.test(p.id)) { const pole = Math.abs(p.points[1].p - p.points[0].p); const rest = p.points.slice(2).map(q => q.p); sc += 2 * pole / ((Math.max(...rest) - Math.min(...rest)) || A); }
   if (p.id === "rectangle") sc -= dU + dL;
+  // a learning picture should show the rule cleanly: a fakeout/expired case teaches the exception, not the pattern.
+  // The honest share of fakeouts, stops and targets is in the backtest table next to every picture.
+  if (p.status === "invalid" || p.status === "expired") sc -= 3;
+  else if (p.status === "target") sc += 1;
   return sc;
 }
 
