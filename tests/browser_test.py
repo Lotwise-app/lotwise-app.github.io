@@ -20,6 +20,7 @@ from browser_v360 import run_v360  # noqa: E402
 from browser_v350 import run_v350  # noqa: E402
 from browser_v370 import run_v370, run_v370_compare  # noqa: E402
 from browser_v380 import run_v380  # noqa: E402
+from browser_v390 import run_v390, run_v390_pro  # noqa: E402
 from browser_v370_smc import run_v370_smc  # noqa: E402
 from browser_v370_orders import run_v370_orders  # noqa: E402
 
@@ -1933,7 +1934,7 @@ def run_v180_learn():
             pg = ctx.new_page()
             pg.on("pageerror", lambda e: errors.append(str(e)))
             pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-            for stage in [""] + [f"{n}/" for n in range(1, 9)]:
+            for stage in [""] + [f"{n}/" for n in range(1, 10)]:
                 url = BASE + f"/{lang}learn/{stage}".replace("//", "/")
                 # BASE already has no trailing issues; normalize
                 url = BASE.rstrip("/") + f"/{lang}learn/{stage}"
@@ -1954,7 +1955,7 @@ def run_v180_learn():
         pg = ctx.new_page()
         pg.goto(BASE + "/learn/")
         pg.wait_for_selector(".stage-card", timeout=8000)
-        check(len(pg.query_selector_all(".stage-card")) == 8, "8 stage cards")
+        check(len(pg.query_selector_all(".stage-card")) == 9, "9 stage cards (v3.9.0: stage 9 order flow & volume)")
         check(pg.query_selector(".disclaimer") is not None, "learn disclaimer present")
         check(pg.query_selector("#lexList") is not None, "lexicon present")
 
@@ -2013,7 +2014,7 @@ def run_v181_learn():
             pg = ctx.new_page()
             pg.on("pageerror", lambda e: errors.append(str(e)))
             pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-            for n in range(1, 9):
+            for n in range(1, 10):
                 pg.goto(BASE + f"/{lang}learn/{n}/", wait_until="domcontentloaded", timeout=45000)
                 pg.wait_for_selector("#learnRoot .chapter, #learnRoot article", timeout=12000)
                 pg.wait_for_timeout(100)
@@ -2657,7 +2658,7 @@ def run_v200_pro():
 
 if _want("v2.0.0 pro"): print("=== v2.0.0 pro"); _safe(lambda: run_v200_pro())
 # ───────────── v2.1.0: onboarding, tours, connections, insights, weekly review, sample data, search, My data ─────────────
-V210_PAGES = ["", "calculator/", "trade/", "journal/", "learn/", "learn/1/", "learn/2/", "learn/3/", "learn/4/", "learn/5/", "learn/6/", "learn/7/", "learn/8/",
+V210_PAGES = ["", "calculator/", "trade/", "journal/", "learn/", "learn/1/", "learn/2/", "learn/3/", "learn/4/", "learn/5/", "learn/6/", "learn/7/", "learn/8/", "learn/9/",
               "markets/", "news/", "pro/", "teacher/", "kontakt/", "datenschutz/", "brokers/"]
 V210_LANGS = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
 V210_TOURS = {"calc": "calculator/", "practice": "trade/", "journal": "journal/", "markets": "markets/", "news": "news/", "pro": "pro/", "teacher": "teacher/", "learn": "learn/4/"}
@@ -3044,6 +3045,8 @@ with sync_playwright() as _pw:
     if _want("v3.6.0 drawing tools"): print("=== v3.6.0 drawing tools"); _safe(lambda: run_v360(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v3.7.0 chart reading"): print("=== v3.7.0 chart reading"); _safe(lambda: run_v370(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR, NOW))
     if _want("v3.8.0 growth sharing"): print("=== v3.8.0 growth sharing"); _safe(lambda: run_v380(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
+    if _want("v3.9.0 order flow"): print("=== v3.9.0 order flow"); _safe(lambda: run_v390(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
+    if _want("v3.9.0 pro options macro"): print("=== v3.9.0 pro options macro"); _safe(lambda: run_v390_pro(_pw, BASE, check, route_pro, ART_DIR))
     if _want("v3.7.0 SMC"): print("=== v3.7.0 SMC"); _safe(lambda: run_v370_smc(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR, NOW))
     if _want("v3.7.0 orders"): print("=== v3.7.0 orders"); _safe(lambda: run_v370_orders(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if os.environ.get("LW_BEFORE_DIR") and ART_DIR:  # report only: before/after zone counts + screenshots

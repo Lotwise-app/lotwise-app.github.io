@@ -1,4 +1,4 @@
-/* Lotwise v3.8.0 – one practical exercise per lesson (7 languages: en de tr ar es ru pt) + its Replay preset.
+/* Lotwise v3.9.0 – one practical exercise per lesson (7 languages: en de tr ar es ru pt) + its Replay preset.
    Lessons that share a template kind (academy-data.js T / ex_<kind>) are given their own text here, so that no two
    lessons show the same exercise. Preset: sym, tf, ov (overlays s = structure, f = FVG, o = order blocks, d = supply/demand, v3.7: b = breaker, l = liquidity, p = premium/discount, i = inducement).
    Loaded before academy-data.js; read by LotwiseAcademy.exercise(). No signals – exercises ask to observe and note. */
@@ -15,9 +15,28 @@ var LotwiseAcademyEx = {
     "4.4": { sym: "BTC", tf: "15m", ov: "sl" }, "4.6": { sym: "BTC", tf: "15m", ov: "f" }, "4.7b": { sym: "BTC", tf: "1h", ov: "sob" },
     "4.8": { sym: "BTC", tf: "1h", ov: "sp" }, "4.9": { sym: "BTC", tf: "15m", ov: "sfo" },
     "5.1": { sym: "BTC", tf: "1h", ov: "d" }, "5.2": { sym: "ETH", tf: "1h", ov: "d" }, "5.3": { sym: "BTC", tf: "4h", ov: "d" }, "5.4": { sym: "BTC", tf: "1h", ov: "d" }, "5.5": { sym: "ETH", tf: "15m", ov: "d" }, "5.6": { sym: "BTC", tf: "15m", ov: "fod" }, "5.7": { sym: "BTC", tf: "15m", ov: "d" },
-    "7.1": { sym: "BTC", tf: "15m", ov: "" }, "7.5": { sym: "BTC", tf: "15m", ov: "" }, "7.7": { sym: "BTC", tf: "15m", ov: "" }
+    "7.1": { sym: "BTC", tf: "15m", ov: "" }, "7.5": { sym: "BTC", tf: "15m", ov: "" }, "7.7": { sym: "BTC", tf: "15m", ov: "" },
+    "9.1": { sym: "BTC", tf: "15m", ov: "" }, "9.2": { sym: "ETH", tf: "15m", ov: "" }
   },
   T: {
+    "9.1": [
+      "Open the “Order flow & volume” menu above the chart and turn on Volume profile. Step through 40 candles. Note the POC price at the start and at the end, and how many candles closed above the value area and how many below. Do not say what comes next.",
+      "Öffne das Menü „Order Flow & Volumen“ über dem Chart und schalte Volumenprofil ein. Geh 40 Kerzen weiter. Notiere den POC-Preis am Anfang und am Ende und wie viele Kerzen über und wie viele unter der Value Area geschlossen haben. Sag nicht, was als Nächstes kommt.",
+      "Grafiğin üstündeki “Emir akışı ve hacim” menüsünü aç ve Hacim profilini etkinleştir. 40 mum ilerle. Başta ve sonda POC fiyatını, kaç mumun değer alanının üstünde ve kaçının altında kapandığını not et. Sonrasını tahmin etme.",
+      "افتح قائمة «تدفق الأوامر والحجم» فوق الرسم وشغّل ملف الحجم. تقدّم 40 شمعة. سجّل سعر POC في البداية والنهاية، وكم شمعة أغلقت فوق منطقة القيمة وكم تحتها. لا تقل ما سيأتي بعد ذلك.",
+      "Abre el menú «Flujo de órdenes y volumen» encima del gráfico y activa el perfil de volumen. Avanza 40 velas. Anota el precio del POC al inicio y al final, y cuántas velas cerraron por encima y cuántas por debajo del área de valor. No digas qué viene después.",
+      "Откройте меню «Поток ордеров и объём» над графиком и включите профиль объёма. Пройдите 40 свечей. Запишите цену POC в начале и в конце, а также сколько свечей закрылось выше и сколько ниже зоны стоимости. Не говорите, что будет дальше.",
+      "Abra o menu “Fluxo de ordens e volume” acima do gráfico e ligue o perfil de volume. Avance 40 candles. Anote o preço do POC no início e no fim, e quantos candles fecharam acima e quantos abaixo da área de valor. Não diga o que vem depois."
+    ],
+    "9.2": [
+      "Turn on VWAP in the “Order flow & volume” menu. Step through one full UTC day. Count how many candles closed above and below VWAP and mark the moment VWAP restarts at 00:00 UTC. Write one sentence for a Long and one for a Short reading.",
+      "Schalte VWAP im Menü „Order Flow & Volumen“ ein. Geh einen ganzen UTC-Tag durch. Zähle, wie viele Kerzen über und unter dem VWAP geschlossen haben, und markiere den Moment, in dem der VWAP um 00:00 UTC neu beginnt. Schreibe einen Satz für eine Long- und einen für eine Short-Lesart.",
+      "“Emir akışı ve hacim” menüsünde VWAP’ı aç. Bir tam UTC gününü ilerle. VWAP’ın üstünde ve altında kaç mumun kapandığını say ve VWAP’ın 00:00 UTC’de yeniden başladığı anı işaretle. Bir Long ve bir Short okuması için birer cümle yaz.",
+      "شغّل VWAP من قائمة «تدفق الأوامر والحجم». تقدّم يومًا كاملًا بتوقيت UTC. عدّ الشموع التي أغلقت فوق VWAP وتحته، وعلّم لحظة إعادة بدء VWAP عند 00:00 UTC. اكتب جملة لقراءة Long وجملة لقراءة Short.",
+      "Activa el VWAP en el menú «Flujo de órdenes y volumen». Avanza un día UTC completo. Cuenta cuántas velas cerraron por encima y por debajo del VWAP y marca el momento en que el VWAP se reinicia a las 00:00 UTC. Escribe una frase para una lectura long y otra para una short.",
+      "Включите VWAP в меню «Поток ордеров и объём». Пройдите целый день по UTC. Посчитайте, сколько свечей закрылось выше и ниже VWAP, и отметьте момент, когда VWAP начинается заново в 00:00 UTC. Напишите одно предложение для лонг- и одно для шорт-прочтения.",
+      "Ligue o VWAP no menu “Fluxo de ordens e volume”. Avance um dia UTC inteiro. Conte quantos candles fecharam acima e abaixo do VWAP e marque o momento em que o VWAP recomeça às 00:00 UTC. Escreva uma frase para uma leitura long e uma para uma short."
+    ],
     "1.1": [
       "Open a small practice long and close it, then a small practice short and close it. Write one sentence: why can a perpetual future gain when price falls, while with spot you can only sell coins you own?",
       "Öffne einen kleinen Übungs-Long und schließe ihn, dann einen kleinen Übungs-Short und schließe ihn. Schreibe einen Satz: Warum kann ein Perpetual Future bei fallendem Preis Gewinn bringen, während du bei Spot nur Coins verkaufen kannst, die du besitzt?",

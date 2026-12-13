@@ -46,7 +46,7 @@ export const HUB = {
     "Каждый тест проверяет одну тему. Некоторые вопросы показывают график. Лучший результат сохраняется в этом браузере.",
     "Cada quiz verifica uma área. Algumas perguntas mostram um gráfico. Seu melhor resultado fica salvo neste navegador."),
   lessons: L("lessons", "Lektionen", "ders", "دروس", "lecciones", "уроков", "lições"),
-  learnLink: L("Short course: Learn (8 stages) →", "Kurzkurs: Lernen (8 Stufen) →", "Kısa kurs: Öğren (8 aşama) →", "الدورة القصيرة: تعلّم (8 مراحل) →", "Curso corto: Aprender (8 etapas) →", "Короткий курс: Обучение (8 ступеней) →", "Curso curto: Aprender (8 etapas) →"),
+  learnLink: L("Short course: Learn (9 stages) →", "Kurzkurs: Lernen (9 Stufen) →", "Kısa kurs: Öğren (9 aşama) →", "الدورة القصيرة: تعلّم (9 مراحل) →", "Curso corto: Aprender (9 etapas) →", "Короткий курс: Обучение (9 ступеней) →", "Curso curto: Aprender (9 etapas) →"),
 };
 
 export const AREAS = {

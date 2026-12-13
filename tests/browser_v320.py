@@ -224,7 +224,7 @@ def run_v320(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
         cont = pg.evaluate("(() => { const a = document.getElementById('acContinue'); return [a.dataset.ch, a.getAttribute('href') || '']; })()")
         check(cont[0] == "2.2" and "2/#ch-2-2" in cont[1], f"academy {width}: 'Continue' points to the last opened chapter 2.2 ({cont})")
         st = pg.evaluate("() => Object.fromEntries([...document.querySelectorAll('.stage-card')].map(c => [c.dataset.stage, c.dataset.status]))")
-        check(st.get("1") == "test" and st.get("2") == "progress" and st.get("3") == "new" and len(st) == 8, f"academy {width}: stage status new / in progress / test passed ({st})")
+        check(st.get("1") == "test" and st.get("2") == "progress" and st.get("3") == "new" and len(st) == 9, f"academy {width}: stage status new / in progress / test passed ({st})")
         pct = pg.evaluate("Number((document.querySelector('.ac-overall .ac-ring') || {dataset: {}}).dataset.pct)")
         check(pct and 0 < pct < 100, f"academy {width}: overall progress ring ({pct} %)")
         check(pg.query_selector(".stage-card[data-stage='1'] .ac-ring") is not None, f"academy {width}: progress ring per stage card")

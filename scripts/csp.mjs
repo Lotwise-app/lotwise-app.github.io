@@ -23,6 +23,7 @@ export const CONNECT_HOSTS = [
   "https://api.hyperliquid.xyz", "wss://api.hyperliquid.xyz",
   "https://api.kraken.com", "wss://ws.kraken.com",
   "https://api.frankfurter.dev",
+  "https://www.deribit.com",
 ];
 
 const SITE_HOST = HOST;

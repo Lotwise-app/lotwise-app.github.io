@@ -41,7 +41,7 @@ for (const l of langs) {
   if (!have.has(`${l}/index.html`)) errors.push(`missing locale home: ${l}/index.html`);
 }
 for (const must of ["sw.js", "manifest.webmanifest", "robots.txt", "sitemap.xml", "google39e7b221d6f55c40.html", ".nojekyll",
-  ".well-known/assetlinks.json", "data/news.json"]) {
+  ".well-known/assetlinks.json", "data/news.json", "data/macro.json"]) {
   if (!have.has(must)) errors.push(`missing: ${must}`);
 }
 

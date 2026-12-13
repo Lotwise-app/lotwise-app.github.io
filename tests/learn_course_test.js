@@ -23,12 +23,15 @@ function allLangs(map, where, opts) {
 
 // Stages and chapters
 ok(C.version === "1.8.1", "course version 1.8.1");
-ok(C.stages.length === 8, "8 stages (v3.5.0: Supply & Demand is stage 5)");
+ok(C.stages.length === 9, "9 stages (v3.5.0: Supply & Demand is stage 5; v3.9.0: Order flow & volume is stage 9)");
+const s9 = C.stages.find(s => s.n === 9);
+ok(s9 && s9.title.de === "Order Flow & Volumen" && s9.chapters.join(",") === "9.1,9.2,9.3,9.4", "stage 9 = Order flow & volume, 9.1–9.4");
+["9.1", "9.2", "9.3", "9.4"].forEach(id => ok(C.chapters[id] && /^of9/.test(C.chapters[id].fig), id + ": own order-flow figure"));
 const s5 = C.stages.find(s => s.n === 5);
 ok(s5 && s5.title.en === "Supply & Demand" && s5.chapters.join(",") === "5.1,5.2,5.3,5.4,5.5,5.6,5.7", "stage 5 = Supply & Demand, 5.1–5.7");
 const s7 = C.stages.find(s => s.n === 7);
 ok(s7 && s7.chapters.length === 7 && s7.chapters[6] === "7.7", "stage 7 (risk, plan & psychology) has 7.1–7.7");
-ok(C.stages.map(s => s.n).join(",") === "1,2,3,4,5,6,7,8", "stages numbered 1–8");
+ok(C.stages.map(s => s.n).join(",") === "1,2,3,4,5,6,7,8,9", "stages numbered 1–9");
 ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7"].forEach(id => ok(C.chapters[id] && /^sd5/.test(C.chapters[id].fig), id + ": S&D figure from candle data"));
 let total = 0;
 C.stages.forEach(st => {
@@ -51,7 +54,7 @@ C.stages.forEach(st => {
     });
   });
 });
-ok(total === Object.keys(C.chapters).length && total === 52, "52 chapters in total – v3.7.0 adds 4.7b Breaker Block (got " + total + ")");
+ok(total === Object.keys(C.chapters).length && total === 56, "56 chapters in total – v3.7.0 adds 4.7b Breaker Block, v3.9.0 adds 9.1–9.4 (got " + total + ")");
 
 // Stage tests: own questions, 8–10, ≥3 image questions, figures render
 const chapterQs = new Set();

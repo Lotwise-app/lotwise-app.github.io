@@ -53,6 +53,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: node scripts/news/validate-news.mjs data/news.json
+      - run: node scripts/macro/validate-macro.mjs data/macro.json
       - name: Assemble site (allowlist)
         run: node scripts/assemble-site.mjs _site
       - name: Check site (pages, references, nothing extra)

@@ -15,7 +15,7 @@ const LANGS = ["en", "de", "tr", "ar", "es", "ru", "pt"];
 const UI = {
   en: {
     title: "Learn trading – beginner course",
-    lead: "Eight stages from exchange basics to market structure. Concepts for reading charts – not signals.",
+    lead: "Nine stages from exchange basics to market structure and order flow. Concepts for reading charts – not signals.",
     disclaimer:
       "These concepts help you read charts. They do not always work. They are not trading signals or buy/sell recommendations. Always practice with a stop and fixed risk.",
     progress: "{x} of {y} chapters",
@@ -59,7 +59,7 @@ const UI = {
   },
   de: {
     title: "Trading lernen – Kurs für Anfänger",
-    lead: "Acht Stufen von den Börsen-Grundlagen bis zur Marktstruktur. Konzepte zum Chartlesen – keine Signale.",
+    lead: "Neun Stufen von den Börsen-Grundlagen bis zu Marktstruktur und Order Flow. Konzepte zum Chartlesen – keine Signale.",
     disclaimer:
       "Diese Konzepte helfen beim Chartlesen. Sie funktionieren nicht immer. Sie sind keine Trading-Signale und keine Kauf-/Verkaufsempfehlungen. Übe immer mit Stop und festem Risiko.",
     progress: "{x} von {y} Kapiteln",
@@ -103,7 +103,7 @@ const UI = {
   },
   tr: {
     title: "Trading öğren – başlangıç kursu",
-    lead: "Borsa temellerinden piyasa yapısına sekiz aşama. Grafik okuma kavramları – sinyal değil.",
+    lead: "Borsa temellerinden piyasa yapısına ve emir akışına dokuz aşama. Grafik okuma kavramları – sinyal değil.",
     disclaimer:
       "Bu kavramlar grafik okumaya yardımcı olur. Her zaman işe yaramaz. Alım-satım sinyali veya tavsiye değildir. Her zaman stop ve sabit riskle pratik yapın.",
     progress: "{y} bölümden {x}",
@@ -147,7 +147,7 @@ const UI = {
   },
   ar: {
     title: "تعلّم التداول – دورة للمبتدئين",
-    lead: "ثماني مراحل من أساسيات المنصة إلى هيكل السوق. مفاهيم لقراءة الرسوم – ليست إشارات.",
+    lead: "تسع مراحل من أساسيات المنصة إلى هيكل السوق وتدفق الأوامر. مفاهيم لقراءة الرسوم – ليست إشارات.",
     disclaimer:
       "تساعد هذه المفاهيم على قراءة الرسوم. لا تنجح دائمًا. ليست إشارات تداول أو توصيات شراء/بيع. تدرب دائمًا بوقف وخاطرة ثابتة.",
     progress: "{x} من {y} فصلًا",
@@ -191,7 +191,7 @@ const UI = {
   },
   es: {
     title: "Aprender trading – curso para principiantes",
-    lead: "Ocho etapas desde lo básico del exchange hasta la estructura de mercado. Conceptos para leer gráficos – no señales.",
+    lead: "Nueve etapas desde lo básico del exchange hasta la estructura de mercado y el order flow. Conceptos para leer gráficos – no señales.",
     disclaimer:
       "Estos conceptos ayudan a leer gráficos. No siempre funcionan. No son señales de trading ni recomendaciones de compra/venta. Practica siempre con stop y riesgo fijo.",
     progress: "{x} de {y} capítulos",
@@ -235,7 +235,7 @@ const UI = {
   },
   ru: {
     title: "Обучение трейдингу – курс для начинающих",
-    lead: "Восемь ступеней от основ биржи до структуры рынка. Понятия для чтения графиков – не сигналы.",
+    lead: "Девять ступеней от основ биржи до структуры рынка и потока ордеров. Понятия для чтения графиков – не сигналы.",
     disclaimer:
       "Эти понятия помогают читать графики. Они работают не всегда. Это не торговые сигналы и не рекомендации купить/продать. Всегда практикуйтесь со стопом и фиксированным риском.",
     progress: "{x} из {y} глав",
@@ -279,7 +279,7 @@ const UI = {
   },
   pt: {
     title: "Aprender trading – curso para iniciantes",
-    lead: "Oito etapas do básico da exchange à estrutura de mercado. Conceitos para ler gráficos – sem sinais.",
+    lead: "Nove etapas do básico da exchange à estrutura de mercado e ao order flow. Conceitos para ler gráficos – sem sinais.",
     disclaimer:
       "Estes conceitos ajudam a ler gráficos. Nem sempre funcionam. Não são sinais de trading nem recomendações de compra/venda. Pratique sempre com stop e risco fixo.",
     progress: "{x} de {y} capítulos",
@@ -538,6 +538,28 @@ const STAGES = [
     },
     ["8.1", "8.2", "8.3", "8.4"]
   ),
+  stageMeta(
+    9,
+    {
+      en: "Order flow & volume",
+      de: "Order Flow & Volumen",
+      tr: "Emir akışı ve hacim",
+      ar: "تدفق الأوامر والحجم",
+      es: "Order flow y volumen",
+      ru: "Поток ордеров и объём",
+      pt: "Order flow e volume",
+    },
+    {
+      en: "Volume profile, VWAP, footprint and delta, order book and options data – what they show and where they stop.",
+      de: "Volumenprofil, VWAP, Footprint und Delta, Orderbuch und Optionsdaten – was sie zeigen und wo ihre Grenzen liegen.",
+      tr: "Hacim profili, VWAP, footprint ve delta, emir defteri ve opsiyon verileri – ne gösterirler, sınırları nerede.",
+      ar: "ملف الحجم وVWAP وFootprint والدلتا ودفتر الأوامر وبيانات الخيارات – ماذا تُظهر وأين تنتهي حدودها.",
+      es: "Perfil de volumen, VWAP, footprint y delta, libro de órdenes y datos de opciones: qué muestran y dónde están sus límites.",
+      ru: "Профиль объёма, VWAP, футпринт и дельта, стакан и данные опционов – что они показывают и где их пределы.",
+      pt: "Perfil de volume, VWAP, footprint e delta, livro de ofertas e dados de opções – o que mostram e onde param.",
+    },
+    ["9.1", "9.2", "9.3", "9.4"]
+  ),
 ];
 
 // —— Chapter content, stage tests and lexicon live in scripts/learn-content/*.mjs ——
@@ -600,7 +622,7 @@ function buildTest(stage, list) {
 }
 
 const CHAPTERS = {};
-for (let n = 1; n <= 8; n++) {
+for (let n = 1; n <= 9; n++) {
   for (const raw of await load("stage" + n + ".mjs")) CHAPTERS[raw.id] = buildChapter(raw);
 }
 for (const st of STAGES) {
@@ -608,7 +630,7 @@ for (const st of STAGES) {
 }
 if (Object.keys(CHAPTERS).length !== STAGES.reduce((a, s) => a + s.chapters.length, 0)) throw new Error("Chapter count does not match stage lists");
 
-const T = { ...(await load("tests1-4.mjs")), ...(await load("tests5.mjs")), ...(await load("tests6-8.mjs")) };
+const T = { ...(await load("tests1-4.mjs")), ...(await load("tests5.mjs")), ...(await load("tests6-8.mjs")), ...(await load("tests9.mjs")) };
 const stageTests = {};
 for (const st of STAGES) {
   const list = T[st.n] || [];

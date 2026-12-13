@@ -1,0 +1,51 @@
+name: Fetch macro data
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macro-data
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "20"
+      # Keyless public sources (FRED CSV download, ECB Data Portal). No API key in code or browser.
+      # Every step fails closed: on any error nothing is committed.
+      - name: Fetch macro series
+        run: node scripts/macro/fetch-macro.mjs
+      - name: Validate macro.json (strict schema)
+        run: node scripts/macro/validate-macro.mjs data/macro.json
+      - name: Macro regression tests
+        run: node tests/macro_test.mjs
+      - name: Only data/macro.json may change
+        run: |
+          changed="$(git status --porcelain | awk '{print $2}' | sort -u)"
+          if [ -n "$changed" ] && [ "$changed" != "data/macro.json" ]; then
+            echo "Unexpected changes:"; echo "$changed"; exit 1
+          fi
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data/macro.json; then
+            echo "No macro.json changes"
+            exit 0
+          fi
+          git add data/macro.json
+          git commit -m "chore(macro): refresh data/macro.json"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

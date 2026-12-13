@@ -31,6 +31,7 @@ const BUILT = [
   path.join("journal", "index.html"),
   path.join("pro", "index.html"),
   path.join("pro", "pro-app.js"),
+  path.join("pro", "pro-extra.js"),
   "pro-i18n.js",
   "pro-math.js",
   "pro-data.js",
@@ -60,6 +61,9 @@ const BUILT = [
   "trade-card.js",
   "lotwise-stats.js",
   "smc.js",
+  "orderflow.js",
+  path.join("trade", "orderflow-i18n.js"),
+  path.join("trade", "orderflow-ui.js"),
   path.join("knowledge", "index.html"),
   path.join("knowledge", "supply-demand-zones", "index.html"),
   path.join("ar", "knowledge", "supply-demand-zones", "index.html"),
@@ -405,7 +409,7 @@ if (help.stderr) process.stderr.write(help.stderr);
 if (!/\b0 failed\b/.test(help.stdout)) fail('help_test.js did not report "0 failed"');
 console.log('OK: help_test.js reported "0 failed"');
 
-for (const name of ["pro_math_test.js", "pro_calc_test.js", "pro_journal_test.js", "pro_i18n_test.js", "guide_core_test.js", "guide_i18n_test.js", "brokers_data_test.js", "cfd_math_test.js", "cfd_paper_test.js", "refdata_test.js", "timeframe_test.js", "academy_ex_test.mjs", "sd_zones_test.mjs", "draw_core_test.mjs", "chart_read_test.mjs", "smc_test.mjs", "smc_method_test.mjs", "no_affiliate_test.mjs", "orders_i18n_test.mjs", "trade_card_test.mjs", "stats_test.mjs", "landing_test.mjs"]) {
+for (const name of ["pro_math_test.js", "pro_calc_test.js", "pro_journal_test.js", "pro_i18n_test.js", "guide_core_test.js", "guide_i18n_test.js", "brokers_data_test.js", "cfd_math_test.js", "cfd_paper_test.js", "refdata_test.js", "timeframe_test.js", "academy_ex_test.mjs", "sd_zones_test.mjs", "draw_core_test.mjs", "chart_read_test.mjs", "smc_test.mjs", "smc_method_test.mjs", "no_affiliate_test.mjs", "orders_i18n_test.mjs", "trade_card_test.mjs", "stats_test.mjs", "landing_test.mjs", "macro_test.mjs", "orderflow_test.mjs"]) {
   console.log("→ " + name);
   const r = run(process.execPath, [path.join("tests", name), "."]);
   process.stdout.write(r.stdout.split("\n").slice(-2).join("\n"));

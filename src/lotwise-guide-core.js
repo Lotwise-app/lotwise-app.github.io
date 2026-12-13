@@ -553,12 +553,13 @@ var LotwiseGuideCore = (function () {
     "5.1": "sdOverlay", "5.2": "sdOverlay", "5.3": "chartTools", "5.4": "sdOverlay", "5.5": "sdOverlay", "5.6": "overlay", "5.7": "sdOverlay",
     "6.1": "markets", "6.2": "markets", "6.3": "proCorr", "6.4": "markets",
     "7.1": "calc", "7.2": "review", "7.3": "journal", "7.4": "journal", "7.5": "replay", "7.6": "journalGuide", "7.7": "calc",
-    "8.1": "privacy", "8.2": "privacy", "8.3": "privacy", "8.4": "calc"
+    "8.1": "privacy", "8.2": "privacy", "8.3": "privacy", "8.4": "calc",
+    "9.1": "practice", "9.2": "practice", "9.3": "practice", "9.4": "proOptions"
   };
   var FEATURE_PATH = {
     calc: "calculator/", practice: "trade/", replay: "trade/#replay", chartTools: "trade/", overlay: "trade/?mode=replay&learn=1",
     sdOverlay: "trade/?from=learn&ex=okx&sym=BTC&tf=1h&ov=d&mode=replay", atr: "calculator/#pro",
-    markets: "markets/", proFunding: "pro/#funding", proCorr: "pro/#corr", review: "journal/#review", journal: "journal/",
+    markets: "markets/", proFunding: "pro/#funding", proCorr: "pro/#corr", proOptions: "pro/#options", review: "journal/#review", journal: "journal/",
     journalGuide: "journal/#guide", privacy: "datenschutz/", stats: "journal/#stats", teacher: "teacher/", news: "news/", pro: "pro/", learn: "learn/",
     proCalc: "calculator/#pro", proJournal: "journal/#pro", myData: "#my-data"
   };

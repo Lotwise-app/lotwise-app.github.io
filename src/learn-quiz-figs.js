@@ -321,6 +321,104 @@
     return frame(out, "API permissions");
   }
 
+
+  /* ───────────── stage 9: order flow & volume (v3.9.0) ───────────── */
+
+  /** Volume profile next to candles. side long = price closes above the value area, short = below.
+      spec.letters → A = POC, B = VAH, C = VAL (no names). Bins are counted from the drawn candles. */
+  function ofVp(spec) {
+    var long = (spec && spec.side) !== "short";
+    var base = [K(100, 101, 99, 100.5), K(100.5, 101.5, 100, 101), K(101, 101.2, 99.8, 100.2), K(100.2, 100.8, 99.6, 100.6),
+      K(100.6, 101, 100, 100.4), K(100.4, 100.9, 99.9, 100.7)];
+    var cs = base.concat(long ? [K(100.7, 102.4, 100.6, 102.2), K(102.2, 102.8, 101.9, 102.6)] : [K(100.7, 100.8, 98.6, 98.8), K(98.8, 99.1, 98.2, 98.4)]);
+    var vols = [3, 3, 3, 3, 3, 3, 2, 1];
+    var sc = LF.scale(cs);
+    var out = '<g transform="translate(10 0) scale(0.7 1)">' + LF.drawCandles(cs, sc) + "</g>";
+    // 10 bins over the visible range; each candle's volume spread evenly across its high–low.
+    var lo = Infinity, hi = -Infinity;
+    cs.forEach(function (c) { lo = Math.min(lo, c.l); hi = Math.max(hi, c.h); });
+    var nb = 10, step = (hi - lo) / nb, bins = [];
+    for (var i = 0; i < nb; i++) bins.push(0);
+    cs.forEach(function (c, k) {
+      for (var b = 0; b < nb; b++) {
+        var a = lo + b * step, z = a + step, ov = Math.max(0, Math.min(z, c.h) - Math.max(a, c.l));
+        bins[b] += vols[k] * ov / ((c.h - c.l) || 1);
+      }
+    });
+    var poc = 0; bins.forEach(function (v, b) { if (v > bins[poc]) poc = b; });
+    var tot = bins.reduce(function (a, b) { return a + b; }, 0), inc = bins[poc], up = poc, dn = poc;
+    while (inc < tot * 0.7 && (up < nb - 1 || dn > 0)) {
+      var nu = up < nb - 1 ? bins[up + 1] : -1, nd = dn > 0 ? bins[dn - 1] : -1;
+      if (nu >= nd) { up++; inc += nu; } else { dn--; inc += nd; }
+    }
+    var mx = bins[poc] || 1;
+    bins.forEach(function (v, b) {
+      var y0 = sc.y(lo + (b + 1) * step), y1 = sc.y(lo + b * step), w = v / mx * 50;
+      out += rect(186, y0 + 0.5, w, Math.max(1, y1 - y0 - 1), b === poc ? "rgba(253,230,138,.75)" : (b >= dn && b <= up ? "rgba(147,197,253,.45)" : "rgba(147,162,192,.25)"));
+    });
+    var yP = sc.y(lo + (poc + 0.5) * step), yH = sc.y(lo + (up + 1) * step), yL = sc.y(lo + dn * step);
+    out += line(24, yP, 240, yP, YEL, 1, true) + line(24, yH, 240, yH, "#93C5FD", 1, true) + line(24, yL, 240, yL, "#93C5FD", 1, true);
+    if (spec && spec.letters) out += letter(262, yP, "A") + letter(262, yH - 2, "B") + letter(262, yL + 2, "C");
+    else out += text(244, yP + 3, "POC", YEL, 9) + text(244, yH - 1, "VAH", "#93C5FD", 9) + text(244, yL + 8, "VAL", "#93C5FD", 9);
+    return frame(out, "volume profile");
+  }
+
+  /** Price with VWAP and ±1σ band. side long = price above VWAP, short = below. */
+  function ofVwap(spec) {
+    var long = (spec && spec.side) !== "short";
+    var px = long ? [100, 100.4, 100.2, 100.9, 101.3, 101.1, 101.8, 102.2, 102, 102.6] : [100, 99.7, 99.9, 99.2, 98.8, 99.1, 98.5, 98.1, 98.4, 97.8];
+    var vw = [], s = 0;
+    px.forEach(function (p, i) { s += p; vw.push(s / (i + 1)); });
+    var all = px.concat(vw.map(function (v) { return v + 1; }), vw.map(function (v) { return v - 1; }));
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    var P = series(px, 24, 116, 28, 230, lo, hi), V = series(vw, 24, 116, 28, 230, lo, hi);
+    var U = series(vw.map(function (v) { return v + 1; }), 24, 116, 28, 230, lo, hi), D = series(vw.map(function (v) { return v - 1; }), 24, 116, 28, 230, lo, hi);
+    var band = U.concat(D.slice().reverse());
+    var out = path(band, "none", 0, "rgba(147,197,253,.12)") + path(U, "#93C5FD", 1) + path(D, "#93C5FD", 1) + path(V, YEL, 2) + path(P, long ? C.GREEN : C.RED, 2);
+    out += text(236, V[V.length - 1][1] + 4, "VWAP", YEL, 9) + text(236, U[U.length - 1][1] + 4, "+1σ", "#93C5FD", 9) + text(236, D[D.length - 1][1] + 4, "−1σ", "#93C5FD", 9);
+    return frame(out, "VWAP");
+  }
+
+  /** Footprint of two candles: sell × buy per price, delta below. side long = buyers more aggressive, short = sellers. */
+  function ofFp(spec) {
+    var long = (spec && spec.side) !== "short";
+    var rows = long ? [[[4, 12], [3, 15], [6, 9], [5, 7]], [[2, 18], [5, 16], [4, 11], [3, 6]]] : [[[12, 4], [15, 3], [9, 6], [7, 5]], [[18, 2], [16, 5], [11, 4], [6, 3]]];
+    var prices = ["100.3", "100.2", "100.1", "100.0"], out = "";
+    rows.forEach(function (col, ci) {
+      var x = 70 + ci * 100, d = 0;
+      out += rect(x - 4, 22, 84, 76, "rgba(255,255,255,.03)", GRID, 4);
+      col.forEach(function (r, ri) {
+        var y = 36 + ri * 18;
+        d += r[1] - r[0];
+        var strong = r[1] >= 3 * r[0] || r[0] >= 3 * r[1];
+        out += text(x + 30, y, String(r[0]), r[0] > r[1] && strong ? "#FCA5A5" : MUTED, 10, "end") + text(x + 38, y, "×", MUTED, 9, "middle") + text(x + 46, y, String(r[1]), r[1] > r[0] && strong ? "#86EFAC" : MUTED, 10);
+      });
+      out += text(x + 38, 114, (d > 0 ? "Δ +" : "Δ ") + d, d > 0 ? C.GREEN : C.RED, 11, "middle");
+    });
+    prices.forEach(function (p, i) { out += text(24, 36 + i * 18, p, MUTED, 9); });
+    out += text(24, 114, spec && spec.letters ? "" : "Delta", MUTED, 9);
+    return frame(out, "footprint");
+  }
+
+  /** Order book with one large wall. side short = the same book a moment later: the wall is gone (orders can be cancelled). */
+  function ofBook(spec) {
+    var gone = spec && spec.side === "short";
+    var asks = [[100.4, 30], [100.3, gone ? 8 : 70], [100.2, 20], [100.1, 26]];
+    var bids = [[100.0, 28], [99.9, 22], [99.8, 34], [99.7, 18]];
+    var out = text(30, 18, "Price", MUTED, 9) + text(130, 18, "Size", MUTED, 9);
+    asks.forEach(function (r, i) {
+      var yy = 30 + i * 12;
+      out += rect(130, yy - 8, r[1] * 1.6, 9, "rgba(239,68,68,.35)") + text(30, yy, r[0].toFixed(1), "#FCA5A5", 10) + text(76, yy, "Ask", "#FCA5A5", 9);
+    });
+    out += line(24, 80, 260, 80, GRID, 1);
+    bids.forEach(function (r, i) {
+      var yy = 94 + i * 12;
+      out += rect(130, yy - 8, r[1] * 1.6, 9, "rgba(34,197,94,.35)") + text(30, yy, r[0].toFixed(1), "#86EFAC", 10) + text(76, yy, "Bid", "#86EFAC", 9);
+    });
+    out += text(256, 18, gone ? "t + 2 s" : "t", YEL, 10, "end");
+    return frame(out, "order book");
+  }
+
   /* ───────────── chapter figures (non-candle) ───────────── */
 
   function chapterFig(fig, side, lang) {
@@ -343,6 +441,10 @@
       case "limits": case "psych": return equity({}, lang);
       case "scams": return long ? url({ u: "www.binance.com" }) : chat({}, lang);
       case "api": return apiPerms({ on: long ? ["read"] : ["read", "trade", "withdraw"] }, lang);
+      case "of9vp": return ofVp({ side: side });
+      case "of9vwap": return ofVwap({ side: side });
+      case "of9fp": return ofFp({ side: side });
+      case "of9book": return ofBook({ side: side });
       default: return null;
     }
   }
@@ -354,6 +456,7 @@
     sessions: sessions, news: news, corr: corr,
     equity: equity, stopMoved: stopMoved,
     url: url, chat: chat, apiPerms: apiPerms,
+    ofVp: ofVp, ofVwap: ofVwap, ofFp: ofFp, ofBook: ofBook,
     chapterFig: chapterFig
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
