@@ -219,6 +219,74 @@
       K(4043.8, 4049.5, 4042.5, 4049),
       K(4049, 4054, 4048.5, 4053.5)
     ],
+    // v3.5.0 course stage 5 (Supply & Demand) – zones come from LearnMath.findSDZones, the same rule as the chart overlay.
+    // DBR: drop #0–#2, base #3–#4, displacement #5 (body ≥ 1.5 × ATR14), first return #10 → tested. Mirror = RBD supply.
+    sd5Dbr: [
+      K(106, 106.3, 105.1, 105.3),
+      K(105.3, 105.5, 104.3, 104.5),
+      K(104.5, 104.7, 103.4, 103.6),
+      K(103.6, 104, 103.1, 103.8),
+      K(103.8, 104.1, 103.2, 103.5),
+      K(103.5, 106.6, 103.4, 106.4),
+      K(106.4, 107.9, 106.2, 107.7),
+      K(107.7, 108, 106.9, 107.1),
+      K(107.1, 107.3, 105.9, 106.1),
+      K(106.1, 106.3, 104.9, 105.1),
+      K(105.1, 105.2, 103.9, 104.2),
+      K(104.2, 105.6, 104, 105.4),
+      K(105.4, 106.6, 105.2, 106.4)
+    ],
+    // RBR: rally #0–#2, base #3–#4, displacement #5, no return yet → fresh. Mirror = DBD supply.
+    sd5Rbr: [
+      K(100, 100.9, 99.8, 100.7),
+      K(100.7, 101.7, 100.5, 101.5),
+      K(101.5, 102.6, 101.3, 102.4),
+      K(102.4, 102.8, 101.9, 102.2),
+      K(102.2, 102.7, 101.8, 102.5),
+      K(102.5, 105.6, 102.4, 105.4),
+      K(105.4, 106.8, 105.2, 106.6),
+      K(106.6, 106.9, 105.8, 106),
+      K(106, 106.2, 104.9, 105.1),
+      K(105.1, 105.4, 104, 104.3),
+      K(104.3, 105.5, 104.1, 105.3)
+    ],
+    // Same DBR, but #11 closes below the distal edge → the zone is invalid.
+    sd5Bad: [
+      K(106, 106.3, 105.1, 105.3),
+      K(105.3, 105.5, 104.3, 104.5),
+      K(104.5, 104.7, 103.4, 103.6),
+      K(103.6, 104, 103.1, 103.8),
+      K(103.8, 104.1, 103.2, 103.5),
+      K(103.5, 106.6, 103.4, 106.4),
+      K(106.4, 107.9, 106.2, 107.7),
+      K(107.7, 108, 106.9, 107.1),
+      K(107.1, 107.3, 105.9, 106.1),
+      K(106.1, 106.3, 104.9, 105.1),
+      K(105.1, 105.2, 103.9, 104.2),
+      K(104.2, 104.3, 102.4, 102.6),
+      K(102.6, 102.9, 101.7, 101.9)
+    ],
+    // Plan: RBD supply 107.75–108.75 (#3–#4), DBR demand 103–104 (#8–#9), return to 104 at #14, rally back to the supply.
+    sd5Plan: [
+      K(105, 105.9, 104.8, 105.7),
+      K(105.7, 106.8, 105.5, 106.6),
+      K(106.6, 107.9, 106.4, 107.8),
+      K(107.8, 108.75, 107.75, 108),
+      K(108, 108.6, 107.8, 108.2),
+      K(108.2, 108.3, 105.3, 105.5),
+      K(105.5, 105.7, 104.3, 104.5),
+      K(104.5, 104.7, 103.4, 103.6),
+      K(103.6, 104, 103, 103.8),
+      K(103.8, 103.95, 103.2, 103.5),
+      K(103.5, 106.4, 103.4, 106.2),
+      K(106.2, 107.2, 106, 107),
+      K(107, 107.2, 106, 106.2),
+      K(106.2, 106.4, 105.1, 105.3),
+      K(105.3, 105.5, 103.9, 104.3),
+      K(104.3, 105.9, 104.1, 105.7),
+      K(105.7, 107.1, 105.5, 106.9),
+      K(106.9, 107.9, 106.7, 107.6)
+    ],
     // Stop-loss / take-profit / R:R: entry = last close, stop below the lowest wick, target 2R
     levels: [
       K(100, 101.2, 99.6, 100.9),
@@ -233,6 +301,13 @@
     sdConfirm: { entryClose: 4, zoneTop: 4046, zoneBottom: 4040, buffer: 1.5, target: 4070 }
   };
   DATA.disp = DATA.ob;
+  DATA.sd5Draw = DATA.sd5Dbr;
+  DATA.sd5Quality = DATA.sd5Plan;
+  DATA.sd5All = DATA.sdDbr;
+  var SD5_BUFFER = 0.25;
+  function isSd5(name) {
+    return /^sd5/.test(name);
+  }
   function mirror(arr) {
     var hi = -Infinity, lo = Infinity;
     arr.forEach(function(c) {
@@ -265,7 +340,8 @@
     out.orderBlocks = LM.findOrderBlocks(cs, last, 3);
     out.sweeps = LM.findSweeps(cs, last);
     out.patterns = LM.candlePatternsAt(cs, last);
-    if (/^sd/.test(name) || name === "levels") sdAnalyze(out, name, side);
+    if (isSd5(name)) sd5Analyze(out, name);
+    else if (/^sd/.test(name) || name === "levels") sdAnalyze(out, name, side);
     if (name === "noBos") {
       var sw = out.swings.filter(function(s) {
         return s.type === (side === "short" ? "low" : "high");
@@ -362,6 +438,37 @@
       });
       var st = r6(up ? lo - 0.4 : hi + 0.4), rk = r6(Math.abs(e - st));
       out.plan = { entry: e, stop: st, risk: rk, tp: r6(up ? e + 2 * rk : e - 2 * rk), rr: 2 };
+    }
+  }
+  function sd5Analyze(out, name) {
+    var cs = out.candles, last = cs.length - 1;
+    out.sdz = LM.findSDZones(cs, last);
+    if (name === "sd5Plan") {
+      var z = out.sdz[out.sdz.length - 1];
+      var opp = z ? out.sdz.filter(function(q) {
+        return q.kind !== z.kind && q.baseStart < z.baseStart;
+      }).pop() : null;
+      out.plan = z ? LM.sdPlan(z, SD5_BUFFER, opp ? opp.proximal : null) : null;
+      if (out.plan) {
+        out.plan.zone = z;
+        out.plan.target = opp;
+      }
+    }
+    if (name === "sd5Quality" && out.sdz.length >= 2) {
+      var a = out.sdz[out.sdz.length - 1], b = out.sdz[0];
+      out.room = { from: a.proximal, to: b.proximal, dist: r6(Math.abs(b.proximal - a.proximal)) };
+    }
+    if (name === "sd5All") {
+      out.ob = LM.findOrderBlocks(cs, last, 5);
+      var z0 = out.sdz[0];
+      out.fvgIn = null;
+      if (z0) for (var f = z0.legOutStart - 1; f <= z0.legOutEnd; f++) {
+        var g = LM.fvgAt(cs, f);
+        if (g && g.kind === (z0.kind === "demand" ? "bull" : "bear")) {
+          out.fvgIn = g;
+          break;
+        }
+      }
     }
   }
   function esc(s) {
@@ -526,6 +633,121 @@
     }
     return { under, over };
   }
+  var SD5L = {
+    en: { testedN: "tested {n}\xD7", demand: "Demand", supply: "Supply", base: "Base", out: "Leg-out \u2265 1.5\xD7ATR", prox: "proximal", dist: "distal", fresh: "fresh", tested: "tested", invalid: "invalid", body: "body", wick: "wick", room: "room", entry: "Entry", close: "close beyond distal" },
+    de: { testedN: "getestet {n}\xD7", demand: "Nachfrage", supply: "Angebot", base: "Basis", out: "Ausbruch \u2265 1,5\xD7ATR", prox: "proximal", dist: "distal", fresh: "frisch", tested: "getestet", invalid: "ung\xFCltig", body: "K\xF6rper", wick: "Docht", room: "Platz", entry: "Einstieg", close: "Schluss hinter distal" },
+    tr: { testedN: "test edildi {n}\xD7", demand: "Talep", supply: "Arz", base: "Taban", out: "\xC7\u0131k\u0131\u015F \u2265 1,5\xD7ATR", prox: "proksimal", dist: "distal", fresh: "taze", tested: "test edildi", invalid: "ge\xE7ersiz", body: "g\xF6vde", wick: "fitil", room: "alan", entry: "Giri\u015F", close: "distal \xF6tesinde kapan\u0131\u015F" },
+    ar: { testedN: "\u0645\u064F\u062E\u062A\u0628\u0631\u0629 {n} \u0645\u0631\u0629", demand: "\u0637\u0644\u0628", supply: "\u0639\u0631\u0636", base: "\u0642\u0627\u0639\u062F\u0629", out: "\u062E\u0631\u0648\u062C \u0642\u0648\u064A 1.5\xD7ATR", prox: "\u0642\u0631\u064A\u0628\u0629", dist: "\u0628\u0639\u064A\u062F\u0629", fresh: "\u062C\u062F\u064A\u062F\u0629", tested: "\u0645\u064F\u062E\u062A\u0628\u0631\u0629", invalid: "\u0645\u0644\u063A\u0627\u0629", body: "\u062C\u0633\u0645", wick: "\u0630\u064A\u0644", room: "\u0645\u0633\u0627\u0641\u0629", entry: "\u062F\u062E\u0648\u0644", close: "\u0625\u063A\u0644\u0627\u0642 \u062E\u0644\u0641 \u0627\u0644\u0628\u0639\u064A\u062F\u0629" },
+    es: { testedN: "probada {n}\xD7", demand: "Demanda", supply: "Oferta", base: "Base", out: "Salida \u2265 1,5\xD7ATR", prox: "proximal", dist: "distal", fresh: "fresca", tested: "probada", invalid: "inv\xE1lida", body: "cuerpo", wick: "mecha", room: "espacio", entry: "Entrada", close: "cierre tras distal" },
+    ru: { testedN: "\u0442\u0435\u0441\u0442 {n}\xD7", demand: "\u0421\u043F\u0440\u043E\u0441", supply: "\u041F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435", base: "\u0411\u0430\u0437\u0430", out: "\u0412\u044B\u0445\u043E\u0434 \u2265 1,5\xD7ATR", prox: "\u0431\u043B\u0438\u0436\u043D\u044F\u044F", dist: "\u0434\u0430\u043B\u044C\u043D\u044F\u044F", fresh: "\u0441\u0432\u0435\u0436\u0430\u044F", tested: "\u0442\u0435\u0441\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0430", invalid: "\u043D\u0435\u0434\u0435\u0439\u0441\u0442\u0432.", body: "\u0442\u0435\u043B\u043E", wick: "\u0442\u0435\u043D\u044C", room: "\u043C\u0435\u0441\u0442\u043E", entry: "\u0412\u0445\u043E\u0434", close: "\u0437\u0430\u043A\u0440\u044B\u0442\u0438\u0435 \u0437\u0430 \u0434\u0430\u043B\u044C\u043D\u0435\u0439" },
+    pt: { testedN: "testada {n}\xD7", demand: "Demanda", supply: "Oferta", base: "Base", out: "Sa\xEDda \u2265 1,5\xD7ATR", prox: "proximal", dist: "distal", fresh: "fresca", tested: "testada", invalid: "inv\xE1lida", body: "corpo", wick: "pavio", room: "espa\xE7o", entry: "Entrada", close: "fecho al\xE9m da distal" }
+  };
+  function sd5Label(lang, k) {
+    var t = SD5L[lang] || SD5L.en;
+    return t[k] || SD5L.en[k] || k;
+  }
+  function zoneColors(z) {
+    var dem = z.kind === "demand";
+    var a = z.status === "fresh" ? ".26" : ".12";
+    return { fill: dem ? "rgba(34,197,94," + a + ")" : "rgba(239,68,68," + a + ")", line: dem ? GREEN : RED, txt: dem ? "#86EFAC" : "#FCA5A5" };
+  }
+  function drawSd5(an, sc, name, lang, bare) {
+    var cs = an.candles, under = "", over = "";
+    var T = function(k) {
+      return sd5Label(lang, k);
+    };
+    (an.sdz || []).forEach(function(z) {
+      var dem = z.kind === "demand", col = zoneColors(z);
+      var x1 = sc.x(z.baseStart) - sc.w / 2 - 2;
+      var x2 = z.status === "invalid" ? sc.x(z.invalidAt) + sc.w / 2 + 2 : sc.right - 4;
+      var yT = sc.y(z.top), yB = sc.y(z.bottom), yP = sc.y(z.proximal), yD = sc.y(z.distal);
+      if (z.status === "invalid") {
+        under += '<rect x="' + n1(x1) + '" y="' + n1(Math.min(yT, yB)) + '" width="' + n1(x2 - x1) + '" height="' + n1(Math.abs(yB - yT)) + '" fill="rgba(148,163,184,.10)" stroke="#94A3B8" stroke-dasharray="3 3"/>';
+      } else {
+        under += box(x1, x2, yT, yB, col.fill, "none");
+        under += '<line x1="' + n1(x1) + '" y1="' + yP + '" x2="' + n1(x2) + '" y2="' + yP + '" stroke="' + col.line + '" stroke-width="2"/>';
+      }
+      if (bare) return;
+      var head = (dem ? T("demand") : T("supply")) + " \xB7 " + z.type;
+      var stat = z.status === "tested" ? T("testedN").replace("{n}", z.touches) : T(z.status);
+      if (name === "sd5Quality" || name === "sd5Plan") {
+        over += text(x1 + 2, dem ? yB + 10 : yT - 3, head + " \xB7 " + stat, col.txt, 8);
+      } else if (name === "sd5Bad") {
+        var cy = dem ? 24 : H - 22, tc = "#CBD5E1";
+        over += text(sc.x(0) - sc.w / 2, cy, head, tc, 9) + text(sc.x(0) - sc.w / 2, cy + 10, stat, tc, 8);
+      } else if (name === "sd5Draw") {
+        var ly = dem ? 22 : H - 24;
+        over += '<rect x="' + (sc.right - 108) + '" y="' + (ly - 7) + '" width="10" height="7" fill="none" stroke="#FDE68A" stroke-dasharray="3 2"/>' + text(sc.right - 94, ly, T("body"), "#FDE68A", 8);
+        over += '<rect x="' + (sc.right - 108) + '" y="' + (ly + 4) + '" width="10" height="7" fill="' + col.fill + '" stroke="' + col.line + '"/>' + text(sc.right - 94, ly + 11, T("wick") + " = " + (dem ? T("demand") : T("supply")), col.txt, 8);
+      } else if (name !== "sd5All") {
+        over += text(sc.right - 6, dem ? yD + 11 : yD - 4, head, z.status === "invalid" ? "#CBD5E1" : col.txt, 9, "end");
+        over += text(sc.right - 6, dem ? yD + 21 : yD - 14, stat, z.status === "invalid" ? "#CBD5E1" : col.txt, 8, "end");
+      }
+      if (name === "sd5Dbr" || name === "sd5Rbr" || name === "sd5Bad") {
+        var bx = sc.x(z.baseStart) - sc.w / 2, bx2 = sc.x(z.baseEnd) + sc.w / 2;
+        var yb = dem ? yD + 6 : yD - 6;
+        over += hline(bx, bx2, yb, "#FDE68A", false) + text((bx + bx2) / 2, dem ? yb + 10 : yb - 3, T("base"), "#FDE68A", 9, "middle");
+        var dc = cs[z.dispI];
+        over += text(sc.x(z.dispI) + sc.w / 2 + 3, sc.y((dc.o + dc.c) / 2) + 3, T("out"), "#E6ECF7", 8);
+      }
+      if (name === "sd5Draw") {
+        over += text(sc.right - 6, dem ? yP - 3 : yP + 10, T("prox"), col.txt, 8, "end");
+        over += text(sc.right - 6, dem ? yD + 10 : yD - 3, T("dist"), col.txt, 8, "end");
+        var bt = -Infinity, bb = Infinity;
+        for (var i = z.baseStart; i <= z.baseEnd; i++) {
+          bt = Math.max(bt, cs[i].o, cs[i].c);
+          bb = Math.min(bb, cs[i].o, cs[i].c);
+        }
+        over += '<rect x="' + n1(sc.x(z.baseStart) - sc.w / 2 - 6) + '" y="' + sc.y(bt) + '" width="' + n1(sc.x(z.baseEnd) - sc.x(z.baseStart) + sc.w + 12) + '" height="' + n1(Math.max(2, sc.y(bb) - sc.y(bt))) + '" fill="none" stroke="#FDE68A" stroke-dasharray="3 2"/>';
+      }
+      if (z.firstTouch != null && name !== "sd5Plan" && name !== "sd5All") {
+        var ft = cs[z.firstTouch];
+        over += '<circle cx="' + sc.x(z.firstTouch) + '" cy="' + sc.y(dem ? ft.l : ft.h) + '" r="5" fill="none" stroke="#E6ECF7"/>';
+      }
+      if (z.status === "invalid") {
+        var ic = cs[z.invalidAt];
+        over += '<circle cx="' + sc.x(z.invalidAt) + '" cy="' + sc.y(ic.c) + '" r="5" fill="none" stroke="#FCA5A5"/>';
+        over += text(sc.x(z.invalidAt) - 8, sc.y(ic.c) + (dem ? 12 : -6), T("close"), "#FCA5A5", 8, "end");
+      }
+    });
+    if (bare) return { under, over };
+    if (name === "sd5Quality" && an.room) {
+      var xr = sc.right - 16, ya = sc.y(an.room.from), yb2 = sc.y(an.room.to);
+      over += '<line x1="' + xr + '" y1="' + ya + '" x2="' + xr + '" y2="' + yb2 + '" stroke="#FDE68A" stroke-width="1.3" marker-start="none"/>';
+      over += '<path d="M' + (xr - 3) + " " + n1(yb2 + (yb2 < ya ? 5 : -5)) + " L" + xr + " " + yb2 + " L" + (xr + 3) + " " + n1(yb2 + (yb2 < ya ? 5 : -5)) + '" fill="none" stroke="#FDE68A"/>';
+      over += text(xr - 4, (ya + yb2) / 2 + 3, T("room") + " " + an.room.dist, "#FDE68A", 8, "end");
+    }
+    if (name === "sd5All") {
+      var z0 = (an.sdz || [])[0];
+      if (z0) {
+        var c0 = zoneColors(z0);
+        over += text(sc.x(z0.baseStart) - sc.w / 2 - 4, sc.y(z0.distal) + (z0.kind === "demand" ? 10 : -3), "S&D " + z0.type, c0.txt, 9, "end");
+      }
+      (an.ob || []).forEach(function(b) {
+        var bull = b.kind === "bull";
+        over += '<rect x="' + n1(sc.x(b.i) - sc.w / 2 - 3) + '" y="' + sc.y(b.top) + '" width="' + n1(sc.right - 8 - sc.x(b.i) + sc.w / 2) + '" height="' + n1(Math.max(2, sc.y(b.bottom) - sc.y(b.top))) + '" fill="none" stroke="' + (bull ? BLUE : ORANGE) + '" stroke-dasharray="4 2"/>';
+        over += text(sc.right - 10, bull ? sc.y(b.bottom) - 3 : sc.y(b.top) + 10, "OB", bull ? "#93C5FD" : "#FDBA74", 9, "end");
+      });
+      var g = an.fvgIn;
+      if (g) {
+        under += box(sc.x(g.c1) - sc.w / 2, sc.right - 4, sc.y(g.top), sc.y(g.bottom), "rgba(167,139,250,.20)", VIOLET);
+        over += text(sc.right - 10, sc.y((g.top + g.bottom) / 2) + 3, "FVG", "#C4B5FD", 9, "end");
+      }
+    }
+    var P = an.plan;
+    if (name === "sd5Plan" && P) {
+      var xs = sc.x(P.zone.legOutEnd + 1) - sc.w, lx = sc.right - 6;
+      var yE = sc.y(P.entry), yS = sc.y(P.stop);
+      over += hline(xs, sc.right - 4, yE, "#E4E8E5", true) + text(lx, yE + (P.side === "LONG" ? -3 : 10), T("entry") + " " + P.entry, "#E4E8E5", 8, "end");
+      over += hline(xs, sc.right - 4, yS, RED, false) + text(lx, yS + (P.side === "LONG" ? 10 : -3), "SL " + r6(P.stop), "#FCA5A5", 8, "end");
+      if (P.tp != null) {
+        var yT2 = sc.y(P.tp);
+        over += hline(xs, sc.right - 4, yT2, GREEN, false) + text(lx, yT2 + (P.side === "LONG" ? 10 : -3), "TP " + P.tp, "#86EFAC", 8, "end");
+        over += text(xs + 2, (yE + yT2) / 2 + 3, "CRV 1:" + Math.round(P.rr * 100) / 100, "#FDE68A", 9);
+      }
+    }
+    return { under, over };
+  }
   function render(name, side, opts) {
     var o = opts || {};
     var an = analyzeFig(name, side);
@@ -625,7 +847,12 @@
           over += text(sc.right - 22, upF ? ystop + 11 : ystop - 4, "SL", "#FCA5A5", 9, "end");
         }
       }
-      if (/^sd/.test(name) || name === "levels") {
+      if (isSd5(name)) {
+        var s5 = drawSd5(an, sc, name, o.lang || "en", false);
+        under += s5.under;
+        over += s5.over;
+      }
+      if (/^sd/.test(name) && !isSd5(name) || name === "levels") {
         var sd = drawSd(an, sc, lab, name);
         under += sd.under;
         over += sd.over;
@@ -638,6 +865,11 @@
         over += text(xL + 14, sc.y(hiBody) + 3, c0.c > c0.o ? "C" : "O", "#C5D0E6", 10);
         over += text(xL + 14, sc.y(loBody) + 3, c0.c > c0.o ? "O" : "C", "#C5D0E6", 10);
       }
+    }
+    if (bare && isSd5(name)) {
+      var b5 = drawSd5(an, sc, name, o.lang || "en", true);
+      under += b5.under;
+      over += b5.over;
     }
     if (o.letters) {
       o.letters.forEach(function(L) {
@@ -654,6 +886,8 @@
     mirror,
     analyzeFig,
     candleColor,
+    sd5Label,
+    SD5_BUFFER,
     drawCandles,
     scale,
     render,

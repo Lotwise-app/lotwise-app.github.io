@@ -233,9 +233,9 @@ var JournalDash = (function () {
 
   /* Where each number is explained: lexicon entry or Learn chapter (paths relative to the site root). */
   var LEARN = {
-    total: "learn/6/#ch-6-4", winRate: "learn/6/#ch-6-1", pf: "learn/6/#ch-6-1", avgR: "learn/#lex-r-r", maxDd: "learn/#lex-drawdown",
-    trades: "learn/6/#ch-6-4", ruleBreaks: "learn/6/#ch-6-2", expectancy: "learn/#lex-expectancy", equity: "learn/#lex-drawdown",
-    strategy: "learn/6/#ch-6-4", psych: "learn/6/#ch-6-6"
+    total: "learn/7/#ch-7-4", winRate: "learn/7/#ch-7-1", pf: "learn/7/#ch-7-1", avgR: "learn/#lex-r-r", maxDd: "learn/#lex-drawdown",
+    trades: "learn/7/#ch-7-4", ruleBreaks: "learn/7/#ch-7-2", expectancy: "learn/#lex-expectancy", equity: "learn/#lex-drawdown",
+    strategy: "learn/7/#ch-7-4", psych: "learn/7/#ch-7-6"
   };
 
   function t(lang, key, vars) {

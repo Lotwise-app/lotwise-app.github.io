@@ -318,3 +318,15 @@ Also checked by reading the code, with no findings:
 | 87 | The overlay in the exercise link fits the topic | – | FAIL (4.5 Structure instead of FVG; 4.8 FVG instead of Structure) | PASS | `unit: academy_ex_test.mjs` (topic → overlay, text → overlay) |
 | 88 | Phone menu: never two items marked as active | P | FAIL (tapped item kept its hover look, for example “Ana sayfa” + “Hesaplayıcı”) | PASS | `v3.4.2: phone menu (390 px, touch): exactly one item marked on 126 pages` |
 | 89 | Desktop menu: never two items marked (More open) | D | FAIL (“More” + current item) | PASS | `v3.4.2: desktop menu: never two items marked` |
+
+## Addendum v3.5.0 – Supply & Demand
+
+| # | Function | View | Before | After | Reason / test |
+|---|---|---|---|---|---|
+| 90 | Course stage 5 “Supply & Demand”: 7 lessons, Long + Short pictures, quiz, Replay exercise with the S&D overlay, 7 languages, Arabic RTL | D P | NOT PRESENT | PASS | `v3.5.0: … learn/5` (7 languages × desktop + phone); `unit: learn_course_test.js` |
+| 91 | Stage test with ≥ 3 picture questions | D P | NOT PRESENT | PASS | `v3.5.0: … stage test with ≥3 image questions` |
+| 92 | Progress migration old stages 5–7 → 6–8, nothing lost, only once | D | NOT PRESENT | PASS | `v3.5.0: migration: …`; `unit: academy_ex_test.mjs` |
+| 93 | S&D overlay: detection, colours, invalid hidden, same detector as the course | D P | NOT PRESENT | PASS | `unit: sd_zones_test.mjs` (RBR, DBR, RBD, DBD, tested, invalid); `v3.5.0: trade: overlay = LearnMath.findSDZones` |
+| 94 | Tooltip (hover / tap) with pattern, time, edges, status, “kein Signal” | D P | NOT PRESENT | PASS | `v3.5.0: trade: tooltip …` |
+| 95 | “Plan” fills entry / stop exactly, places no order, Long + Short | D P | NOT PRESENT | PASS | `v3.5.0: trade: Plan fills LONG …`, `supply zone plans a SHORT`, `Plan places no order` |
+| 96 | Lexicon (8 terms), knowledge ↔ stage 5 links, teacher template | D | NOT PRESENT | PASS | `v3.5.0: lexicon …`, `knowledge … links to Learn stage 5`, `teacher: template …` |

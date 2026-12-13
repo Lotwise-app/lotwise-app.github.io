@@ -202,7 +202,7 @@ def run_v220_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_d
     with pg.expect_download() as dl:
         pg.click("#lwgExport")
     bk = json.loads(open(dl.value.path(), encoding="utf-8").read())
-    check(bk.get("lotwise") == "lotwise-backup" and bk.get("app") == "3.4.2", f"backup: header app 3.4.2 ({bk.get('app')})")
+    check(bk.get("lotwise") == "lotwise-backup" and bk.get("app") == "3.5.0", f"backup: header app 3.5.0 ({bk.get('app')})")
     check(bk.get("keys", {}).get("lw_currency") == "BRL", "backup: export contains lw_currency")
     pg.evaluate("(() => { const s = document.getElementById('curSelectMyData'); s.size = 13; s.style.height = 'auto'; })()")
     shot(pg, "v220-currency-picker-mydata-390", pg.locator("#lwgMyData"))

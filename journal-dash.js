@@ -417,17 +417,17 @@ var JournalDash = (function() {
     }
   };
   var LEARN = {
-    total: "learn/6/#ch-6-4",
-    winRate: "learn/6/#ch-6-1",
-    pf: "learn/6/#ch-6-1",
+    total: "learn/7/#ch-7-4",
+    winRate: "learn/7/#ch-7-1",
+    pf: "learn/7/#ch-7-1",
     avgR: "learn/#lex-r-r",
     maxDd: "learn/#lex-drawdown",
-    trades: "learn/6/#ch-6-4",
-    ruleBreaks: "learn/6/#ch-6-2",
+    trades: "learn/7/#ch-7-4",
+    ruleBreaks: "learn/7/#ch-7-2",
     expectancy: "learn/#lex-expectancy",
     equity: "learn/#lex-drawdown",
-    strategy: "learn/6/#ch-6-4",
-    psych: "learn/6/#ch-6-6"
+    strategy: "learn/7/#ch-7-4",
+    psych: "learn/7/#ch-7-6"
   };
   function t(lang, key, vars) {
     var s = I18N[lang] && I18N[lang][key] != null ? I18N[lang][key] : I18N.en[key] != null ? I18N.en[key] : key;

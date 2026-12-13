@@ -16,7 +16,7 @@ import urllib.parse as up
 P = "\"'><img src=x data-xss=1 onerror=\"window.__xss=1\"><svg data-xss=1 onload=\"window.__xss=1\"></svg>"
 P_URL = up.quote(P, safe="")
 
-PAGES = ["", "calculator/", "trade/", "journal/", "learn/", "learn/1/", "learn/7/", "knowledge/", "knowledge/leverage/",
+PAGES = ["", "calculator/", "trade/", "journal/", "learn/", "learn/1/", "learn/5/", "learn/8/", "knowledge/", "knowledge/leverage/",
          "knowledge/supply-demand-zones/", "markets/", "news/", "pro/", "brokers/", "teacher/", "about/", "faq/", "storage/",
          "legal/", "kontakt/", "datenschutz/"]
 LANGS = ["", "de/", "ar/"]

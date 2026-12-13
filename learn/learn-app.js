@@ -29,6 +29,11 @@
   function loadLast() {
     try {
       var j = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
+      if (j && ACAD && ACAD.migrateLast) {
+        var ml = ACAD.migrateLast(j);
+        j = ml.last;
+        if (ml.changed && j) localStorage.setItem(LAST_KEY, JSON.stringify(j));
+      }
       return j && typeof j.ch === "string" && COURSE && COURSE.chapters[j.ch] ? j : null;
     } catch (e) {
       return null;
@@ -36,7 +41,7 @@
   }
   function saveLast(id) {
     try {
-      localStorage.setItem(LAST_KEY, JSON.stringify({ ch: id, at: (/* @__PURE__ */ new Date()).toISOString() }));
+      localStorage.setItem(LAST_KEY, JSON.stringify({ ch: id, at: (/* @__PURE__ */ new Date()).toISOString(), cv: 2 }));
     } catch (e) {
     }
   }
@@ -96,6 +101,7 @@
       if (e.ov.indexOf("s") >= 0) ov.push(A("ovS"));
       if (e.ov.indexOf("f") >= 0) ov.push(A("ovF"));
       if (e.ov.indexOf("o") >= 0) ov.push(A("ovO"));
+      if (e.ov.indexOf("d") >= 0) ov.push(A("ovD"));
       html += '<p class="ac-preset"><span>' + esc(A("exPreset", { sym: e.sym, tf: e.tf })) + "</span>" + (ov.length ? '<span class="ac-preset-ov">' + esc(A("exOv", { list: ov.join(", ") })) + "</span>" : "") + "</p>";
       html += '<div class="actions"><a class="btn primary ac-ex-btn" data-ex-ch="' + esc(ch.id) + '" href="' + basePrefix() + "trade/?" + ACAD.replayQuery(e) + '">' + esc(A("exBtn")) + "</a></div>";
     }
@@ -135,19 +141,26 @@
   function loadProgress() {
     try {
       var raw = localStorage.getItem(PROGRESS_KEY);
-      if (!raw) return { completed: {}, stageTests: {} };
+      if (!raw) return { cv: 2, completed: {}, stageTests: {} };
       var j = JSON.parse(raw);
-      if (!j || typeof j !== "object") return { completed: {}, stageTests: {} };
+      if (!j || typeof j !== "object") return { cv: 2, completed: {}, stageTests: {} };
+      if (ACAD && ACAD.migrateProgress) {
+        var mp = ACAD.migrateProgress(j);
+        j = mp.progress;
+        if (mp.changed) localStorage.setItem(PROGRESS_KEY, JSON.stringify({ cv: j.cv, completed: plainFlags(j.completed), stageTests: plainFlags(j.stageTests) }));
+      }
       return {
+        cv: 2,
         completed: plainFlags(j.completed),
         stageTests: plainFlags(j.stageTests)
       };
     } catch (e) {
-      return { completed: {}, stageTests: {} };
+      return { cv: 2, completed: {}, stageTests: {} };
     }
   }
   function saveProgress(p) {
     try {
+      p.cv = 2;
       localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
     } catch (e) {
     }
@@ -186,18 +199,27 @@
     "Mark vs Last": "market-price-order-types",
     "Pip": "pip-tick",
     "R:R": "risk-reward",
+    "Supply Zone": "supply-demand-zones",
+    "Demand Zone": "supply-demand-zones",
+    "RBR": "supply-demand-zones",
+    "DBR": "supply-demand-zones",
+    "RBD": "supply-demand-zones",
+    "DBD": "supply-demand-zones",
+    "Proximal": "supply-demand-zones",
+    "Distal": "supply-demand-zones",
     "Spread": "spread",
     "Swap": "swap-overnight"
   };
   var KN_UI = {
-    en: { t: "Knowledge centre", p: "24 full lessons: trading basics, risk, costs and supply & demand zones \u2013 with charts, calculators and quizzes.", go: "Open the knowledge centre", lesson: "Full lesson \u2192" },
-    de: { t: "Wissenszentrum", p: "24 ausf\xFChrliche Lektionen: Trading-Grundlagen, Risiko, Kosten und Angebots-/Nachfragezonen \u2013 mit Charts, Rechnern und Quiz.", go: "Wissenszentrum \xF6ffnen", lesson: "Ganze Lektion \u2192" },
-    tr: { t: "Bilgi Merkezi", p: "24 kapsaml\u0131 ders: trading temelleri, risk, maliyetler ve arz/talep b\xF6lgeleri \u2013 grafikler, hesaplay\u0131c\u0131lar ve testlerle.", go: "Bilgi Merkezini a\xE7", lesson: "Dersin tamam\u0131 \u2192" },
-    ar: { t: "\u0645\u0631\u0643\u0632 \u0627\u0644\u0645\u0639\u0631\u0641\u0629", p: "24 \u062F\u0631\u0633\u064B\u0627 \u0643\u0627\u0645\u0644\u064B\u0627: \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062A\u062F\u0627\u0648\u0644 \u0648\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0648\u0627\u0644\u062A\u0643\u0627\u0644\u064A\u0641 \u0648\u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0639\u0631\u0636 \u0648\u0627\u0644\u0637\u0644\u0628 \u2013 \u0645\u0639 \u0631\u0633\u0648\u0645 \u0648\u062D\u0627\u0633\u0628\u0627\u062A \u0648\u0627\u062E\u062A\u0628\u0627\u0631\u0627\u062A.", go: "\u0627\u0641\u062A\u062D \u0645\u0631\u0643\u0632 \u0627\u0644\u0645\u0639\u0631\u0641\u0629", lesson: "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190" },
-    es: { t: "Centro de conocimiento", p: "24 lecciones completas: bases del trading, riesgo, costes y zonas de oferta y demanda, con gr\xE1ficos, calculadoras y tests.", go: "Abrir el centro de conocimiento", lesson: "Lecci\xF3n completa \u2192" },
-    ru: { t: "\u0411\u0430\u0437\u0430 \u0437\u043D\u0430\u043D\u0438\u0439", p: "24 \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u044B\u0445 \u0443\u0440\u043E\u043A\u0430: \u043E\u0441\u043D\u043E\u0432\u044B \u0442\u0440\u0435\u0439\u0434\u0438\u043D\u0433\u0430, \u0440\u0438\u0441\u043A, \u0438\u0437\u0434\u0435\u0440\u0436\u043A\u0438 \u0438 \u0437\u043E\u043D\u044B \u0441\u043F\u0440\u043E\u0441\u0430 \u0438 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u2013 \u0441 \u0433\u0440\u0430\u0444\u0438\u043A\u0430\u043C\u0438, \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440\u0430\u043C\u0438 \u0438 \u0442\u0435\u0441\u0442\u0430\u043C\u0438.", go: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0431\u0430\u0437\u0443 \u0437\u043D\u0430\u043D\u0438\u0439", lesson: "\u0412\u0435\u0441\u044C \u0443\u0440\u043E\u043A \u2192" },
-    pt: { t: "Central de conhecimento", p: "24 li\xE7\xF5es completas: bases do trading, risco, custos e zonas de oferta e demanda \u2013 com gr\xE1ficos, calculadoras e quizzes.", go: "Abrir a central de conhecimento", lesson: "Li\xE7\xE3o completa \u2192" }
+    en: { t: "Knowledge centre", p: "24 full lessons: trading basics, risk, costs and supply & demand zones \u2013 with charts, calculators and quizzes.", go: "Open the knowledge centre", deep: "Go deeper in the knowledge centre:", sdT: "Supply and demand zones", lesson: "Full lesson \u2192" },
+    de: { t: "Wissenszentrum", p: "24 ausf\xFChrliche Lektionen: Trading-Grundlagen, Risiko, Kosten und Angebots-/Nachfragezonen \u2013 mit Charts, Rechnern und Quiz.", go: "Wissenszentrum \xF6ffnen", deep: "Mehr im Wissenszentrum:", sdT: "Angebots- und Nachfragezonen", lesson: "Ganze Lektion \u2192" },
+    tr: { t: "Bilgi Merkezi", p: "24 kapsaml\u0131 ders: trading temelleri, risk, maliyetler ve arz/talep b\xF6lgeleri \u2013 grafikler, hesaplay\u0131c\u0131lar ve testlerle.", go: "Bilgi Merkezini a\xE7", deep: "Bilgi Merkezinde daha fazlas\u0131:", sdT: "Arz ve talep b\xF6lgeleri", lesson: "Dersin tamam\u0131 \u2192" },
+    ar: { t: "\u0645\u0631\u0643\u0632 \u0627\u0644\u0645\u0639\u0631\u0641\u0629", p: "24 \u062F\u0631\u0633\u064B\u0627 \u0643\u0627\u0645\u0644\u064B\u0627: \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062A\u062F\u0627\u0648\u0644 \u0648\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0648\u0627\u0644\u062A\u0643\u0627\u0644\u064A\u0641 \u0648\u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0639\u0631\u0636 \u0648\u0627\u0644\u0637\u0644\u0628 \u2013 \u0645\u0639 \u0631\u0633\u0648\u0645 \u0648\u062D\u0627\u0633\u0628\u0627\u062A \u0648\u0627\u062E\u062A\u0628\u0627\u0631\u0627\u062A.", go: "\u0627\u0641\u062A\u062D \u0645\u0631\u0643\u0632 \u0627\u0644\u0645\u0639\u0631\u0641\u0629", deep: "\u0627\u0644\u0645\u0632\u064A\u062F \u0641\u064A \u0645\u0631\u0643\u0632 \u0627\u0644\u0645\u0639\u0631\u0641\u0629:", sdT: "\u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0639\u0631\u0636 \u0648\u0627\u0644\u0637\u0644\u0628", lesson: "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190" },
+    es: { t: "Centro de conocimiento", p: "24 lecciones completas: bases del trading, riesgo, costes y zonas de oferta y demanda, con gr\xE1ficos, calculadoras y tests.", go: "Abrir el centro de conocimiento", deep: "M\xE1s en el centro de conocimiento:", sdT: "Zonas de oferta y demanda", lesson: "Lecci\xF3n completa \u2192" },
+    ru: { t: "\u0411\u0430\u0437\u0430 \u0437\u043D\u0430\u043D\u0438\u0439", p: "24 \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u044B\u0445 \u0443\u0440\u043E\u043A\u0430: \u043E\u0441\u043D\u043E\u0432\u044B \u0442\u0440\u0435\u0439\u0434\u0438\u043D\u0433\u0430, \u0440\u0438\u0441\u043A, \u0438\u0437\u0434\u0435\u0440\u0436\u043A\u0438 \u0438 \u0437\u043E\u043D\u044B \u0441\u043F\u0440\u043E\u0441\u0430 \u0438 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u2013 \u0441 \u0433\u0440\u0430\u0444\u0438\u043A\u0430\u043C\u0438, \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440\u0430\u043C\u0438 \u0438 \u0442\u0435\u0441\u0442\u0430\u043C\u0438.", go: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0431\u0430\u0437\u0443 \u0437\u043D\u0430\u043D\u0438\u0439", deep: "\u041F\u043E\u0434\u0440\u043E\u0431\u043D\u0435\u0435 \u0432 \u0431\u0430\u0437\u0435 \u0437\u043D\u0430\u043D\u0438\u0439:", sdT: "\u0417\u043E\u043D\u044B \u0441\u043F\u0440\u043E\u0441\u0430 \u0438 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F", lesson: "\u0412\u0435\u0441\u044C \u0443\u0440\u043E\u043A \u2192" },
+    pt: { t: "Central de conhecimento", p: "24 li\xE7\xF5es completas: bases do trading, risco, custos e zonas de oferta e demanda \u2013 com gr\xE1ficos, calculadoras e quizzes.", go: "Abrir a central de conhecimento", deep: "Mais na central de conhecimento:", sdT: "Zonas de oferta e demanda", lesson: "Li\xE7\xE3o completa \u2192" }
   };
+  var STAGE_LESSON = { 5: { slug: "supply-demand-zones", key: "sdT" } };
   function kn(key) {
     var p = KN_UI[pageLang()] || KN_UI.en;
     return p[key];
@@ -235,16 +257,37 @@
     var t = FIGTXT[pageLang()] || FIGTXT.en;
     return t[k] || FIGTXT.en[k] || "";
   }
-  var DATA_FIGS = { bos: "bos", choch: "choch", swings: "swings", liq: "liq", fvg: "fvg", disp: "disp", ob: "ob", flow: "flow", candles: "candle" };
+  var DATA_FIGS = {
+    bos: "bos",
+    choch: "choch",
+    swings: "swings",
+    liq: "liq",
+    fvg: "fvg",
+    disp: "disp",
+    ob: "ob",
+    flow: "flow",
+    candles: "candle",
+    sd5Dbr: "sd5Dbr",
+    sd5Draw: "sd5Draw",
+    sd5Quality: "sd5Quality",
+    sd5Plan: "sd5Plan",
+    sd5All: "sd5All",
+    sd5Bad: "sd5Bad",
+    sd5Patterns: "sd5Dbr"
+  };
   function dataFigHtml(fig, longL, shortL) {
     var LF = window.LearnFigs;
     if (!LF) return null;
     function one(name2, side, cap, extra) {
-      var svg = LF.render(name2, side, { aria: cap, labels: { noBos: figTxt("noBos") } });
+      var svg = LF.render(name2, side, { aria: cap, lang: pageLang(), labels: { noBos: figTxt("noBos") } });
       return '<div class="fig" data-fig="' + esc(name2 + "-" + side) + '"' + (extra || "") + ">" + svg + '<p class="fig-cap">' + esc(cap) + "</p></div>";
     }
     if (fig === "patterns") {
       return '<div class="quad">' + one("bullEngulfing", "long", figTxt("engulf")) + one("bullPin", "long", figTxt("pin")) + one("doji", "long", figTxt("doji")) + one("insideBar", "long", figTxt("inside")) + "</div>";
+    }
+    if (fig === "sd5Patterns" && LF.sd5Label) {
+      var lg = pageLang(), D = LF.sd5Label(lg, "demand"), S = LF.sd5Label(lg, "supply");
+      return '<div class="quad">' + one("sd5Dbr", "long", "DBR \xB7 " + D) + one("sd5Rbr", "long", "RBR \xB7 " + D) + one("sd5Dbr", "short", "RBD \xB7 " + S) + one("sd5Rbr", "short", "DBD \xB7 " + S) + "</div>";
     }
     var name = DATA_FIGS[fig];
     if (!name) return null;
@@ -259,7 +302,7 @@
     var QF = window.LearnQuizFigs;
     var svg = null;
     if (QF && QF[spec.fig]) svg = QF[spec.fig](spec, pageLang());
-    else if (LF) svg = LF.render(spec.fig, spec.side || "long", { bare: spec.bare !== false, letters: spec.letters, labels: { noBos: figTxt("noBos") } });
+    else if (LF) svg = LF.render(spec.fig, spec.side || "long", { bare: spec.bare !== false, letters: spec.letters, lang: pageLang(), labels: { noBos: figTxt("noBos") } });
     return svg ? '<div class="fig qfig">' + svg + "</div>" : "";
   }
   function figFor(fig, longL, shortL) {
@@ -384,7 +427,7 @@
     html += '<button type="button" class="btn mark-done" data-ch="' + esc(ch.id) + '">' + esc(done ? ui("done") : ui("markDone")) + "</button>";
     html += "</div>";
     html += '<p class="ch-lead" style="font-size:13px">' + esc(ui("overlayHint")) + "</p>";
-    if (ch.id === "6.3") {
+    if (ch.id === "7.3") {
       html += planWidget();
     }
     html += "</article>";
@@ -412,7 +455,7 @@
       }
     };
     if (exp) exp.onclick = function() {
-      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "3.4.2", plan: ta.value || "" }, null, 2)], { type: "application/json" });
+      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "3.5.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "lotwise-learn-plan.json";
@@ -673,6 +716,8 @@
     var c = progressCounts(prog);
     var html = '<div class="progress-wrap"><div class="progress-label" id="learnProgress">' + esc(fmt(ui("progress"), c)) + '</div><div class="progress-track"><div class="progress-bar" id="learnProgressBar" style="width:' + (c.y ? Math.round(c.x / c.y * 100) : 0) + '%"></div></div></div>';
     html += '<p><a class="btn" href="' + learnRoot() + '">' + esc(ui("overview")) + "</a></p>";
+    var deep = STAGE_LESSON[stageN];
+    if (deep) html += '<p class="kn-stage-link" id="stageLesson">' + esc(kn("deep")) + ' <a href="' + learnRoot() + "../knowledge/" + deep.slug + '/">' + esc(kn(deep.key)) + " \u2192</a></p>";
     var sc = stageCounts(st, prog);
     var last = loadLast();
     if (ACAD) html += '<div class="ac-stagehead">' + ringHtml(sc.y ? sc.x / sc.y * 100 : 0, "ac-ring-lg") + "<div>";

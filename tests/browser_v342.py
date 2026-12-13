@@ -78,7 +78,7 @@ def run_v342(pw, BASE, check, art_dir=None):
     dup = []
     for lang in LANGS:
         seen = {}
-        for st in range(1, 8):
+        for st in range(1, 9):
             pg.goto(f"{BASE}/{lang}learn/{st}/", wait_until="load")
             try:
                 pg.wait_for_selector(".ac-ex .ac-ex-task", timeout=4000)
@@ -89,7 +89,7 @@ def run_v342(pw, BASE, check, art_dir=None):
                     dup.append((lang or "en/", cid, seen[txt]))
                 seen[txt] = cid
     ctx.close()
-    check(dup == [], f"learn: no two lessons share an exercise text, 7 languages × 7 stages ({dup[:4]})")
+    check(dup == [], f"learn: no two lessons share an exercise text, 7 languages × 8 stages ({dup[:4]})")
 
     # ——— navigation: exactly one item marked ———
     bad_phone, bad_desk = [], []

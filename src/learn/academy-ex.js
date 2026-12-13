@@ -1,6 +1,6 @@
-/* Lotwise v3.4.2 – one practical exercise per lesson (7 languages: en de tr ar es ru pt) + its Replay preset.
+/* Lotwise v3.5.0 – one practical exercise per lesson (7 languages: en de tr ar es ru pt) + its Replay preset.
    Lessons that share a template kind (academy-data.js T / ex_<kind>) are given their own text here, so that no two
-   lessons show the same exercise. Preset: sym, tf, ov (overlays s = structure, f = FVG, o = order blocks).
+   lessons show the same exercise. Preset: sym, tf, ov (overlays s = structure, f = FVG, o = order blocks, d = supply/demand).
    Loaded before academy-data.js; read by LotwiseAcademy.exercise(). No signals – exercises ask to observe and note. */
 var LotwiseAcademyEx = {
   LANGS: ["en", "de", "tr", "ar", "es", "ru", "pt"],
@@ -13,7 +13,8 @@ var LotwiseAcademyEx = {
     "3.4": { sym: "BTC", tf: "15m", ov: "" }, "3.5": { sym: "BTC", tf: "1h", ov: "" }, "3.6": { sym: "BTC", tf: "1h", ov: "" },
     "4.2": { sym: "BTC", tf: "15m", ov: "s" }, "4.3": { sym: "BTC", tf: "15m", ov: "s" }, "4.5": { sym: "BTC", tf: "15m", ov: "f" },
     "4.6": { sym: "BTC", tf: "15m", ov: "f" }, "4.8": { sym: "BTC", tf: "1h", ov: "s" }, "4.9": { sym: "BTC", tf: "15m", ov: "sfo" },
-    "6.1": { sym: "BTC", tf: "15m", ov: "" }, "6.5": { sym: "BTC", tf: "15m", ov: "" }, "6.7": { sym: "BTC", tf: "15m", ov: "" }
+    "5.1": { sym: "BTC", tf: "1h", ov: "d" }, "5.2": { sym: "ETH", tf: "1h", ov: "d" }, "5.3": { sym: "BTC", tf: "4h", ov: "d" }, "5.4": { sym: "BTC", tf: "1h", ov: "d" }, "5.5": { sym: "ETH", tf: "15m", ov: "d" }, "5.6": { sym: "BTC", tf: "15m", ov: "fod" }, "5.7": { sym: "BTC", tf: "15m", ov: "d" },
+    "7.1": { sym: "BTC", tf: "15m", ov: "" }, "7.5": { sym: "BTC", tf: "15m", ov: "" }, "7.7": { sym: "BTC", tf: "15m", ov: "" }
   },
   T: {
     "1.1": [
@@ -223,7 +224,70 @@ var LotwiseAcademyEx = {
       "Включите все три слоя. Пройдите учебный порядок действий один раз для лонга и один раз для шорта: структура, зона, вход, стоп, цель, размер. Запишите каждый шаг до того, как поставите учебный ордер.",
       "Ative as três camadas. Percorra o fluxo de prática uma vez para um long e uma vez para um short: estrutura, zona, entrada, stop, alvo, tamanho. Escreva cada passo antes de colocar a ordem de prática."
     ],
-    "6.1": [
+    "5.1": [
+      "Turn on the Supply/Demand overlay. Step through 30 candles. For one green and one red zone, write: how many candles were in the base, and how many candles did the move away take? Do not say whether the zone will hold.",
+      "Schalte das Supply/Demand-Overlay ein. Geh 30 Kerzen weiter. Schreibe für eine grüne und eine rote Zone auf: Wie viele Kerzen hatte die Basis, und wie viele Kerzen brauchte die Bewegung weg? Sag nicht, ob die Zone halten wird.",
+      "Supply/Demand overlay’ini aç. 30 mum ilerle. Bir yeşil ve bir kırmızı bölge için yaz: tabanda kaç mum vardı, uzaklaşma hareketi kaç mum sürdü? Bölgenin tutup tutmayacağını söyleme.",
+      "شغّل طبقة Supply/Demand. تقدّم 30 شمعة. اكتب لمنطقة خضراء وأخرى حمراء: كم شمعة كانت في القاعدة، وكم شمعة استغرقت الحركة بعيدًا؟ لا تقل هل ستصمد المنطقة.",
+      "Activa el overlay Supply/Demand. Avanza 30 velas. Para una zona verde y una roja, anota: ¿cuántas velas tenía la base y cuántas velas duró el movimiento de salida? No digas si la zona aguantará.",
+      "Включите overlay Supply/Demand. Пройдите 30 свечей. Для одной зелёной и одной красной зоны запишите: сколько свечей было в базе и за сколько свечей цена ушла? Не говорите, удержится ли зона.",
+      "Ligue o overlay Supply/Demand. Avance 30 velas. Para uma zona verde e uma vermelha, anote: quantas velas tinha a base e quantas velas levou o movimento de saída? Não diga se a zona vai segurar."
+    ],
+    "5.2": [
+      "Turn on the Supply/Demand overlay and hover or tap three zones. Before you read the tooltip, name the pattern yourself (RBR, DBR, RBD or DBD) from the move into and out of the base. Then compare with the tooltip and note any difference.",
+      "Schalte das Supply/Demand-Overlay ein und fahre über drei Zonen oder tippe sie an. Benenne das Muster (RBR, DBR, RBD oder DBD) selbst aus der Bewegung in die Basis und aus ihr heraus, bevor du den Tooltip liest. Vergleiche dann mit dem Tooltip und notiere Unterschiede.",
+      "Supply/Demand overlay’ini aç, üç bölgenin üstüne gel veya dokun. İpucunu okumadan önce tabana giriş ve çıkış hareketine bakarak formasyonu (RBR, DBR, RBD veya DBD) kendin adlandır. Sonra ipucuyla karşılaştır ve farkları not et.",
+      "شغّل طبقة Supply/Demand ومرّر المؤشر فوق ثلاث مناطق أو المسها. قبل قراءة التلميح سمِّ النمط بنفسك (RBR أو DBR أو RBD أو DBD) من الحركة الداخلة إلى القاعدة والخارجة منها. ثم قارن بالتلميح ودوّن أي اختلاف.",
+      "Activa el overlay Supply/Demand y pasa el ratón o toca tres zonas. Antes de leer el tooltip, nombra tú el patrón (RBR, DBR, RBD o DBD) por el movimiento hacia la base y la salida. Luego compara con el tooltip y anota las diferencias.",
+      "Включите overlay Supply/Demand и наведите курсор или нажмите на три зоны. Прежде чем читать подсказку, сами назовите паттерн (RBR, DBR, RBD или DBD) по движению в базу и из неё. Затем сравните с подсказкой и запишите расхождения.",
+      "Ligue o overlay Supply/Demand e passe o mouse ou toque em três zonas. Antes de ler a dica, nomeie você o padrão (RBR, DBR, RBD ou DBD) pelo movimento para dentro e para fora da base. Depois compare com a dica e anote as diferenças."
+    ],
+    "5.3": [
+      "Leave the overlay off at first. On the 4h chart draw one demand zone yourself with the rectangle tool: base candles wick to wick. Write down the proximal and distal edge. Then turn on the Supply/Demand overlay and compare both edges with yours.",
+      "Lass das Overlay zuerst aus. Zeichne im 4h-Chart mit dem Rechteck-Werkzeug selbst eine Nachfragezone: Basiskerzen von Docht zu Docht. Schreibe die proximale und die distale Kante auf. Schalte dann das Supply/Demand-Overlay ein und vergleiche beide Kanten mit deinen.",
+      "Overlay’i önce kapalı bırak. 4h grafikte dikdörtgen aracıyla kendin bir talep bölgesi çiz: taban mumları fitilden fitile. Proksimal ve distal kenarı yaz. Sonra Supply/Demand overlay’ini aç ve iki kenarı seninkilerle karşılaştır.",
+      "اترك الطبقة مطفأة أولًا. ارسم بنفسك منطقة طلب على رسم 4h بأداة المستطيل: شموع القاعدة من الذيل إلى الذيل. اكتب الحافة القريبة والبعيدة. ثم شغّل طبقة Supply/Demand وقارن الحافتين بما رسمت.",
+      "Deja el overlay apagado al principio. En el gráfico de 4h dibuja tú una zona de demanda con el rectángulo: velas de base de mecha a mecha. Anota el borde proximal y el distal. Luego activa el overlay Supply/Demand y compara ambos bordes con los tuyos.",
+      "Сначала оставьте overlay выключенным. На графике 4h сами нарисуйте зону спроса прямоугольником: свечи базы от тени до тени. Запишите ближнюю и дальнюю границы. Затем включите overlay Supply/Demand и сравните обе границы со своими.",
+      "Deixe o overlay desligado no início. No gráfico de 4h desenhe você uma zona de demanda com o retângulo: velas da base de pavio a pavio. Anote a borda proximal e a distal. Depois ligue o overlay Supply/Demand e compare as duas bordas com as suas."
+    ],
+    "5.4": [
+      "Turn on the Supply/Demand overlay. Pick two zones and fill in the four checks for each: strong departure (yes/no), fresh or tested, number of tests, room to the next opposite zone in price. Only describe – do not rank them as buy or sell.",
+      "Schalte das Supply/Demand-Overlay ein. Wähle zwei Zonen und fülle für jede die vier Prüfungen aus: starker Ausbruch (ja/nein), frisch oder getestet, Anzahl der Tests, Platz bis zur nächsten Gegenzone im Preis. Nur beschreiben – nicht als Kauf oder Verkauf einstufen.",
+      "Supply/Demand overlay’ini aç. İki bölge seç ve her biri için dört kontrolü doldur: güçlü çıkış (evet/hayır), taze mi test edilmiş mi, test sayısı, sonraki karşı bölgeye fiyat olarak alan. Sadece tarif et – al ya da sat diye sınıflandırma.",
+      "شغّل طبقة Supply/Demand. اختر منطقتين واملأ لكل منهما الفحوص الأربعة: خروج قوي (نعم/لا)، جديدة أم مُختبرة، عدد الاختبارات، المسافة السعرية حتى المنطقة المعاكسة التالية. صِف فقط – لا تصنّفها شراءً أو بيعًا.",
+      "Activa el overlay Supply/Demand. Elige dos zonas y rellena para cada una las cuatro comprobaciones: salida fuerte (sí/no), fresca o probada, número de pruebas, espacio en precio hasta la siguiente zona contraria. Solo describe; no las clasifiques como compra o venta.",
+      "Включите overlay Supply/Demand. Выберите две зоны и для каждой заполните четыре проверки: сильный выход (да/нет), свежая или протестирована, число тестов, место в цене до следующей противоположной зоны. Только опишите – не оценивайте как покупку или продажу.",
+      "Ligue o overlay Supply/Demand. Escolha duas zonas e preencha para cada uma as quatro verificações: saída forte (sim/não), fresca ou testada, número de testes, espaço em preço até a próxima zona contrária. Só descreva – não classifique como compra ou venda."
+    ],
+    "5.5": [
+      "Turn on the Supply/Demand overlay and tap a fresh zone, then “Plan”. Check the entry (proximal) and the stop (distal + buffer) in the order form, set the risk to 1 % and confirm a practice order yourself. After it closes, compare the loss or gain with your plan.",
+      "Schalte das Supply/Demand-Overlay ein, tippe eine frische Zone an und dann „Planen“. Prüfe Einstieg (proximal) und Stop (distal + Puffer) im Orderformular, setze das Risiko auf 1 % und bestätige selbst eine Übungsorder. Vergleiche nach dem Schließen Verlust oder Gewinn mit deinem Plan.",
+      "Supply/Demand overlay’ini aç, taze bir bölgeye dokun, sonra “Planla”. Emir formunda girişi (proksimal) ve stopu (distal + tampon) kontrol et, riski %1 yap ve pratik emri kendin onayla. Kapandıktan sonra kâr veya zararı planınla karşılaştır.",
+      "شغّل طبقة Supply/Demand والمس منطقة جديدة ثم «خطّط». تحقق في نموذج الأمر من الدخول (القريبة) والوقف (البعيدة + هامش)، اجعل المخاطرة 1 % وأكّد أمرًا تدريبيًا بنفسك. بعد الإغلاق قارن الخسارة أو الربح بخطتك.",
+      "Activa el overlay Supply/Demand, toca una zona fresca y luego “Planificar”. Revisa la entrada (proximal) y el stop (distal + margen) en el formulario, pon el riesgo en 1 % y confirma tú una orden de práctica. Al cerrarse, compara la pérdida o ganancia con tu plan.",
+      "Включите overlay Supply/Demand, нажмите на свежую зону, затем «План». Проверьте в форме ордера вход (ближняя граница) и стоп (дальняя + запас), поставьте риск 1 % и сами подтвердите учебный ордер. После закрытия сравните убыток или прибыль со своим планом.",
+      "Ligue o overlay Supply/Demand, toque numa zona fresca e depois em “Planejar”. Confira a entrada (proximal) e o stop (distal + folga) no formulário, coloque o risco em 1 % e confirme você uma ordem de prática. Depois de fechar, compare perda ou ganho com o seu plano."
+    ],
+    "5.6": [
+      "Turn on the Supply/Demand, FVG and Order Block overlays one after the other. Find one move where all three appear. Write the price range of each and where they overlap – one move, three measurements, not three reasons.",
+      "Schalte die Overlays Supply/Demand, FVG und Order Blocks nacheinander ein. Finde eine Bewegung, bei der alle drei erscheinen. Schreibe die Preisspanne jedes Bereichs auf und wo sie sich überlappen – eine Bewegung, drei Messungen, keine drei Gründe.",
+      "Supply/Demand, FVG ve Order Block overlay’lerini sırayla aç. Üçünün de göründüğü bir hareket bul. Her birinin fiyat aralığını ve nerede örtüştüklerini yaz – tek hareket, üç ölçüm, üç sebep değil.",
+      "شغّل طبقات Supply/Demand وFVG وOrder Blocks واحدة بعد الأخرى. ابحث عن حركة تظهر فيها الثلاثة. اكتب النطاق السعري لكل منها وأين تتداخل – حركة واحدة وثلاثة قياسات، لا ثلاثة أسباب.",
+      "Activa uno tras otro los overlays Supply/Demand, FVG y Order Blocks. Busca un movimiento donde aparezcan los tres. Anota el rango de precio de cada uno y dónde se solapan: un movimiento, tres medidas, no tres razones.",
+      "Включайте по очереди overlay Supply/Demand, FVG и Order Blocks. Найдите движение, где видны все три. Запишите ценовой диапазон каждого и где они перекрываются – одно движение, три измерения, а не три причины.",
+      "Ligue um após o outro os overlays Supply/Demand, FVG e Order Blocks. Ache um movimento em que os três aparecem. Anote o range de preço de cada um e onde se sobrepõem – um movimento, três medidas, não três motivos."
+    ],
+    "5.7": [
+      "Turn on the Supply/Demand overlay and step forward candle by candle. When a zone disappears, go one candle back and note the close that ended it and the distal edge it closed beyond. Then find a wick that went through a zone without ending it.",
+      "Schalte das Supply/Demand-Overlay ein und geh Kerze für Kerze weiter. Wenn eine Zone verschwindet, geh eine Kerze zurück und notiere den Schlusskurs, der sie beendet hat, und die distale Kante, hinter der er lag. Suche dann einen Docht, der durch eine Zone ging, ohne sie zu beenden.",
+      "Supply/Demand overlay’ini aç ve mum mum ilerle. Bir bölge kaybolunca bir mum geri git; onu bitiren kapanışı ve ötesinde kapandığı distal kenarı not et. Sonra bir bölgeyi bitirmeden içinden geçen bir fitil bul.",
+      "شغّل طبقة Supply/Demand وتقدّم شمعة شمعة. عندما تختفي منطقة ارجع شمعة واحدة ودوّن الإغلاق الذي أنهاها والحافة البعيدة التي أُغلق خلفها. ثم ابحث عن ذيل اخترق منطقة دون أن يُنهيها.",
+      "Activa el overlay Supply/Demand y avanza vela a vela. Cuando desaparezca una zona, retrocede una vela y anota el cierre que la terminó y el borde distal que superó. Después busca una mecha que atravesó una zona sin terminarla.",
+      "Включите overlay Supply/Demand и идите свеча за свечой. Когда зона исчезнет, вернитесь на одну свечу и запишите закрытие, которое её завершило, и дальнюю границу, за которой оно было. Затем найдите тень, которая прошла сквозь зону, не завершив её.",
+      "Ligue o overlay Supply/Demand e avance vela a vela. Quando uma zona sumir, volte uma vela e anote o fechamento que a encerrou e a borda distal além da qual fechou. Depois ache um pavio que atravessou uma zona sem encerrá-la."
+    ],
+    "7.1": [
       "Plan three practice trades, each with 1 % risk and a planned R:R of at least 2. After closing them, work out the average R and note how much the fees changed it.",
       "Plane drei Übungs-Trades, jeweils mit 1 % Risiko und einem geplanten CRV von mindestens 2. Rechne nach dem Schließen das durchschnittliche R aus und notiere, wie stark die Gebühren es verändert haben.",
       "Her biri %1 riskli ve planlanan R:R’si en az 2 olan üç pratik işlem planla. Kapattıktan sonra ortalama R’yi hesapla ve ücretlerin onu ne kadar değiştirdiğini not et.",
@@ -232,7 +296,7 @@ var LotwiseAcademyEx = {
       "Спланируйте три учебные сделки, каждую с риском 1 % и запланированным R:R не меньше 2. После закрытия посчитайте средний R и запишите, насколько его изменили комиссии.",
       "Planeje três trades de prática, cada um com 1 % de risco e um R:R planejado de pelo menos 2. Depois de fechá-los, calcule o R médio e anote quanto as taxas o mudaram."
     ],
-    "6.5": [
+    "7.5": [
       "Pick a start date you do not remember and play 50 candles only forward, without looking ahead. Write down one rule from your plan that you kept and one that you broke.",
       "Wähle ein Startdatum, an das du dich nicht erinnerst, und spiele 50 Kerzen nur vorwärts, ohne vorauszuschauen. Schreibe eine Regel aus deinem Plan auf, die du eingehalten hast, und eine, die du gebrochen hast.",
       "Hatırlamadığın bir başlangıç tarihi seç ve ileriye bakmadan 50 mumu yalnızca ileri oynat. Planından uyduğun bir kuralı ve çiğnediğin bir kuralı yaz.",
@@ -241,7 +305,7 @@ var LotwiseAcademyEx = {
       "Выберите дату начала, которую вы не помните, и проиграйте 50 свечей только вперёд, не заглядывая дальше. Запишите одно правило из своего плана, которое вы соблюли, и одно, которое нарушили.",
       "Escolha uma data inicial de que você não se lembra e avance 50 candles só para frente, sem olhar adiante. Escreva uma regra do seu plano que você cumpriu e uma que quebrou."
     ],
-    "6.7": [
+    "7.7": [
       "Open the calculator with account 10,000 and risk 1 %, take entry and stop from the chart and enter the size it gives you into a practice order. If the stop is hit, check that the loss was about 100 plus fees.",
       "Öffne den Rechner mit Konto 10.000 und Risiko 1 %, übernimm Einstieg und Stop aus dem Chart und trage die berechnete Größe in eine Übungsorder ein. Wird der Stop erreicht, prüfe, dass der Verlust etwa 100 plus Gebühren war.",
       "Hesaplayıcıyı 10.000 hesap ve %1 riskle aç, girişi ve stopu grafikten al ve verdiği büyüklüğü bir pratik emre gir. Stop gelirse zararın yaklaşık 100 artı ücret olduğunu kontrol et.",

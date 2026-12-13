@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 PAGES = ["", "calculator/", "trade/", "journal/", "learn/", "learn/1/", "learn/2/", "learn/3/", "learn/4/", "learn/5/",
-         "learn/6/", "learn/7/", "markets/", "news/", "pro/", "teacher/", "kontakt/", "datenschutz/", "brokers/"]
+         "learn/6/", "learn/7/", "learn/8/", "markets/", "news/", "pro/", "teacher/", "kontakt/", "datenschutz/", "brokers/"]
 LANGS = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
 PALETTE = {"--lw-black": "#101412", "--lw-emerald": "#153D2B", "--lw-green": "#35C982", "--lw-grey": "#A1AAA3", "--lw-white": "#F2F4F2"}
 MAIN_NAV = ["home", "trade", "learn", "journal", "markets", "news", "teacher", "contact"]
@@ -304,8 +304,12 @@ def run_v300(pw, BASE, check, route_apis, route_pro, FAKE_WS, art_dir=None):
         pg.goto(BASE + "/" + path, wait_until="load")
         pg.wait_for_timeout(500)
     now = pg.evaluate("(ks) => { const o = {}; ks.forEach(k => o[k] = localStorage.getItem(k)); return o; }", keys)
-    for k in ("lw_journal", "lw_learn_progress", "lw_learn_plan", "lw_experience"):
+    for k in ("lw_journal", "lw_learn_plan", "lw_experience"):
         check(now[k] == seed[k], f"v2.2.0 data: {k} unchanged after visiting all pages")
+    # v3.5.0: learn progress gets the course version (cv: 2); lessons of stages 1–4 keep their ids, nothing is lost
+    lp_old, lp_new = json.loads(seed["lw_learn_progress"]), json.loads(now["lw_learn_progress"] or "{}")
+    check(lp_new.get("completed") == lp_old["completed"] and lp_new.get("stageTests") == lp_old["stageTests"] and lp_new.get("cv") in (None, 2),
+          f"v2.2.0 data: lw_learn_progress kept after visiting all pages ({lp_new})")
     acc_old, acc_new = json.loads(seed["lw_acc_live"]), json.loads(now["lw_acc_live"] or "{}")
     check(acc_new.get("trades") == acc_old["trades"] and acc_new.get("cash") == acc_old["cash"] and acc_new.get("start") == acc_old["start"],
           "v2.2.0 data: practice account (trades, cash, start) unchanged")

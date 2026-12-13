@@ -3,7 +3,7 @@
 <html lang="es" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-ua6K69xOPXnWeeWys4du6dPrqlVF7+fcXL0w2HZECdE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-ylWcuRCSbtMoLui4ETnHxFc17ITrlIXBpHAsLBSnnN4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -92,6 +92,11 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .learn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:13px}
 .learn-toggles{display:inline-flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .learn-toggle{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);cursor:pointer}
+.sd-tip{position:absolute;z-index:6;min-width:190px;max-width:260px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:12.5px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.sd-tip b{font-size:13px}.sd-tip .sd-k{color:var(--mute,#94A3B8)}.sd-tip .sd-demand{color:var(--long)}.sd-tip .sd-supply{color:var(--short)}
+.sd-tip .sd-row{display:flex;justify-content:space-between;gap:10px}.sd-tip .sd-note{margin:6px 0 0;font-size:11.5px;color:var(--mute,#94A3B8)}
+.sd-tip .sd-actions{display:flex;gap:8px;margin-top:8px}.sd-tip .btn{min-height:36px;padding:6px 12px}
+@media (pointer:coarse){.sd-tip .btn{min-height:44px}}
 .learn-note{color:var(--muted);flex:1 1 180px}
 .learn-link{color:#7FE0B0;font-weight:600;text-decoration:none;white-space:nowrap}
 @media(max-width:600px){#chart{height:52vh}}
@@ -214,6 +219,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
           <label class="learn-toggle"><input type="checkbox" id="learnStruct"> <span data-i18n="learnAidStruct">Estructura</span></label>
           <label class="learn-toggle"><input type="checkbox" id="learnFvg"> <span data-i18n="learnAidFvg">FVG</span></label>
           <label class="learn-toggle"><input type="checkbox" id="learnOb"> <span data-i18n="learnAidOb">Order Blocks</span></label>
+          <label class="learn-toggle"><input type="checkbox" id="learnSd"> <span data-i18n="learnAidSd">Supply/Demand</span></label>
         </span>
         <span class="learn-note" data-i18n="learnAidNote">Detectado automáticamente – ayuda de aprendizaje, no una señal.</span>
         <a class="learn-link" href="../learn/" data-i18n="learnMore">Aprender →</a>
@@ -300,7 +306,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulación para aprender. Sin señales ni asesoramiento de inversión. Las ejecuciones, comisiones y reglas de liquidación reales varían por exchange. Datos de mercado públicos de Binance, OKX, Bybit y otros exchanges.</p>
-    <p>Lotwise v3.4.2 · <a href="../calculator/" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Práctica</a> · <a href="../journal/" data-i18n="navJournal">Diario</a> · <a href="../learn/" data-i18n="navLearn">Aprender</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="../news/" data-i18n="navNews">Noticias</a> · <a href="../pro/" data-i18n="navPro">Datos Pro</a> · <a href="../knowledge/" data-foot="knowledge">Conocimiento</a> · <a href="../brokers/" data-foot="brokers">Brókers y exchanges</a> · <a href="../about/" data-foot="about">Sobre Lotwise</a> · <a href="../faq/" data-foot="faq">Preguntas frecuentes</a> · <a href="../storage/" data-foot="storage">Tus datos</a> · <a href="../legal/" data-foot="legal">Aviso legal</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Para profesores</a> · <a href="../kontakt/" data-i18n="navContact">Contacto</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Reportar un problema de traducción</a></p>
+    <p>Lotwise v3.5.0 · <a href="../calculator/" data-i18n="navCalc">Calculadora</a> · <a href="../trade/" data-i18n="navTrade">Práctica</a> · <a href="../journal/" data-i18n="navJournal">Diario</a> · <a href="../learn/" data-i18n="navLearn">Aprender</a> · <a href="../markets/" data-i18n="navMarkets">Mercados hoy</a> · <a href="../news/" data-i18n="navNews">Noticias</a> · <a href="../pro/" data-i18n="navPro">Datos Pro</a> · <a href="../knowledge/" data-foot="knowledge">Conocimiento</a> · <a href="../brokers/" data-foot="brokers">Brókers y exchanges</a> · <a href="../about/" data-foot="about">Sobre Lotwise</a> · <a href="../faq/" data-foot="faq">Preguntas frecuentes</a> · <a href="../storage/" data-foot="storage">Tus datos</a> · <a href="../legal/" data-foot="legal">Aviso legal</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Para profesores</a> · <a href="../kontakt/" data-i18n="navContact">Contacto</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacidad</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Reportar un error</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Reportar un problema de traducción</a></p>
   </div>
 </footer>
 
@@ -313,7 +319,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <script src="../../cfd-i18n.js?v=1acdd5b1"></script>
 <script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
-<script src="../../learn-math.js?v=301a9cc1"></script>
+<script src="../../learn-math.js?v=a88f5948"></script>
 <script src="../../chart-touch.js?v=347ea782"></script>
 <script>
 const T = {
@@ -333,6 +339,7 @@ const T = {
     learnAidStruct: "Structure",
     learnAidFvg: "FVG",
     learnAidOb: "Order Blocks",
+    learnAidSd: "Supply/Demand",
     learnAidNote: "Detected automatically \u2013 learning aid, not a signal.",
     learnMore: "Learn \u2192",
     title: "Practice trading with virtual money",
@@ -511,6 +518,7 @@ const T = {
     learnAidStruct: "Struktur",
     learnAidFvg: "FVG",
     learnAidOb: "Order Blocks",
+    learnAidSd: "Angebot/Nachfrage",
     learnAidNote: "Automatisch erkannt \u2013 Lernhilfe, kein Signal.",
     learnMore: "Lernen \u2192",
     title: "Trading \xFCben mit virtuellem Geld",
@@ -689,6 +697,7 @@ const T = {
     learnAidStruct: "Yap\u0131",
     learnAidFvg: "FVG",
     learnAidOb: "Order Blocks",
+    learnAidSd: "Arz/Talep",
     learnAidNote: "Otomatik tespit \u2013 \xF6\u011Frenme yard\u0131m\u0131, sinyal de\u011Fil.",
     learnMore: "\xD6\u011Fren \u2192",
     title: "Sanal parayla trading prati\u011Fi",
@@ -867,6 +876,7 @@ const T = {
     learnAidStruct: "\u0627\u0644\u0647\u064A\u0643\u0644",
     learnAidFvg: "FVG",
     learnAidOb: "Order Blocks",
+    learnAidSd: "Supply/Demand",
     learnAidNote: "\u064A\u064F\u0643\u062A\u0634\u0641 \u062A\u0644\u0642\u0627\u0626\u064A\u064B\u0627 \u2013 \u0645\u0633\u0627\u0639\u062F\u0629 \u062A\u0639\u0644\u0651\u0645 \u0648\u0644\u064A\u0633\u062A \u0625\u0634\u0627\u0631\u0629.",
     learnMore: "\u062A\u0639\u0644\u0651\u0645 \u2192",
     title: "\u062A\u062F\u0631\u0651\u0628 \u0639\u0644\u0649 \u0627\u0644\u062A\u062F\u0627\u0648\u0644 \u0628\u0623\u0645\u0648\u0627\u0644 \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u0629",
@@ -1067,6 +1077,7 @@ const T = {
     learnAidStruct: "Estructura",
     learnAidFvg: "FVG",
     learnAidOb: "Order Blocks",
+    learnAidSd: "Supply/Demand",
     learnAidNote: "Detectado autom\xE1ticamente \u2013 ayuda de aprendizaje, no una se\xF1al.",
     learnMore: "Aprender \u2192",
     title: "Practica trading con dinero virtual",
@@ -1267,6 +1278,7 @@ const T = {
     learnAidStruct: "\u0421\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u0430",
     learnAidFvg: "FVG",
     learnAidOb: "Order Blocks",
+    learnAidSd: "Supply/Demand",
     learnAidNote: "\u041E\u043F\u0440\u0435\u0434\u0435\u043B\u044F\u0435\u0442\u0441\u044F \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438 \u2013 \u043F\u043E\u0434\u0441\u043A\u0430\u0437\u043A\u0430 \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u044F, \u043D\u0435 \u0441\u0438\u0433\u043D\u0430\u043B.",
     learnMore: "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435 \u2192",
     title: "\u041F\u0440\u0430\u043A\u0442\u0438\u043A\u0443\u0439\u0442\u0435\u0441\u044C \u0441 \u0432\u0438\u0440\u0442\u0443\u0430\u043B\u044C\u043D\u044B\u043C\u0438 \u0434\u0435\u043D\u044C\u0433\u0430\u043C\u0438",
@@ -1467,6 +1479,7 @@ const T = {
     learnAidStruct: "Estrutura",
     learnAidFvg: "FVG",
     learnAidOb: "Order Blocks",
+    learnAidSd: "Supply/Demand",
     learnAidNote: "Detectado automaticamente \u2013 ajuda de aprendizado, n\xE3o um sinal.",
     learnMore: "Aprender \u2192",
     title: "Pratique trading com dinheiro virtual",
@@ -1951,7 +1964,8 @@ Chart.prototype.draw = function() {
     const yo = y(c.o), yc = y(c.c);
     g.fillRect(xx - bwid / 2, Math.min(yo, yc), bwid, Math.max(1, Math.abs(yc - yo)));
   }
-  const learnAny = !!(this.learnStruct || this.learnFvg || this.learnOb);
+  const learnAny = !!(this.learnStruct || this.learnFvg || this.learnOb || this.learnSd);
+  if (!learnAny) this._sdRects = [];
   if (learnAny && typeof LearnMath !== "undefined" && n > 4) {
     const asOf = typeof mode !== "undefined" && mode === "live" ? n - 2 : n - 1;
     if (asOf >= 4) {
@@ -1982,6 +1996,36 @@ Chart.prototype.draw = function() {
         }
         return false;
       };
+      this._sdRects = [];
+      if (this.learnSd && LearnMath.findSDZones) {
+        const sdKey = asOf + ":" + n + ":" + this.data[asOf].t;
+        if (this._sdKey !== sdKey) {
+          this._sdZones = LearnMath.findSDZones(this.data, asOf);
+          this._sdKey = sdKey;
+        }
+        const live = (this._sdZones || []).filter((z) => z.status !== "invalid");
+        ["demand", "supply"].forEach((kind) => live.filter((z) => z.kind === kind).slice(-3).forEach((z) => {
+          const x0 = xOf(z.baseStart) - bwid / 2, xEnd = xOf(lastI) + bwid / 2;
+          if (xEnd < 0) return;
+          const topY = y(z.top), botY = y(z.bottom), proxY = Math.round(y(z.proximal)) + 0.5;
+          const fresh = z.status === "fresh", rgb = kind === "demand" ? "53,201,130" : "239,68,68";
+          const w = Math.max(this.bw, xEnd - x0), yy0 = Math.min(topY, botY), hh = Math.max(2, Math.abs(botY - topY));
+          g.fillStyle = "rgba(" + rgb + "," + (fresh ? ".22" : ".09") + ")";
+          g.fillRect(x0, yy0, w, hh);
+          g.strokeStyle = "rgba(" + rgb + "," + (fresh ? ".95" : ".45") + ")";
+          g.lineWidth = 2;
+          g.beginPath();
+          g.moveTo(x0, proxY);
+          g.lineTo(x0 + w, proxY);
+          g.stroke();
+          g.lineWidth = 1;
+          if (z.baseStart >= first && z.baseStart <= last) {
+            if (kind === "demand") label(z.type, x0 + 2, Math.max(topY, botY) + 11, g.strokeStyle, z.baseStart, 1);
+            else label(z.type, x0 + 2, yy0 - 3, g.strokeStyle, z.baseStart, -1);
+          }
+          this._sdRects.push({ z, x: x0, y: yy0, w, h: hh });
+        }));
+      }
       if (this.learnFvg) (an.openFvgs || []).slice(0, 5).forEach((f) => {
         const x1 = xOf(f.c1), xEnd = xOf(lastI);
         const topY = y(f.top), botY = y(f.bottom);
@@ -4037,9 +4081,10 @@ else setMode("live");
   const boxS = $("#learnStruct");
   const boxF = $("#learnFvg");
   const boxO = $("#learnOb");
-  if (!boxS || !boxF || !boxO) return;
+  const boxD = $("#learnSd");
+  if (!boxS || !boxF || !boxO || !boxD) return;
   function loadFlags() {
-    let s = false, f = false, o = false;
+    let s = false, f = false, o = false, d = false;
     try {
       const raw = localStorage.getItem("lw_learn_overlay");
       if (raw === "1") {
@@ -4049,13 +4094,14 @@ else setMode("live");
         s = !!j.struct;
         f = !!j.fvg;
         o = !!j.ob;
+        d = !!j.sd;
       }
     } catch (e) {
     }
-    return { s, f, o };
+    return { s, f, o, d };
   }
   function saveFlags() {
-    const j = { struct: !!boxS.checked, fvg: !!boxF.checked, ob: !!boxO.checked };
+    const j = { struct: !!boxS.checked, fvg: !!boxF.checked, ob: !!boxO.checked, sd: !!boxD.checked };
     try {
       localStorage.setItem("lw_learn_overlay", JSON.stringify(j));
     } catch (e) {
@@ -4065,7 +4111,9 @@ else setMode("live");
     chart.learnStruct = !!boxS.checked;
     chart.learnFvg = !!boxF.checked;
     chart.learnOb = !!boxO.checked;
-    chart.learnOn = !!(chart.learnStruct || chart.learnFvg || chart.learnOb);
+    chart.learnSd = !!boxD.checked;
+    chart.learnOn = !!(chart.learnStruct || chart.learnFvg || chart.learnOb || chart.learnSd);
+    chart._sdKey = null;
     chart._learnCache = null;
     chart._learnAsOf = -1;
     chart.draw();
@@ -4076,8 +4124,8 @@ else setMode("live");
     qs = Object.fromEntries(new URLSearchParams(location.search));
   } catch (e) {
   }
-  if (qs.from === "learn" && typeof qs.ov === "string" && /^(none|[sfo]{1,3})$/.test(qs.ov)) {
-    flags = { s: qs.ov.indexOf("s") >= 0, f: qs.ov.indexOf("f") >= 0, o: qs.ov.indexOf("o") >= 0 };
+  if (qs.from === "learn" && typeof qs.ov === "string" && /^(none|[sfod]{1,4})$/.test(qs.ov)) {
+    flags = { s: qs.ov.indexOf("s") >= 0, f: qs.ov.indexOf("f") >= 0, o: qs.ov.indexOf("o") >= 0, d: qs.ov.indexOf("d") >= 0 };
   } else if (qs.learn === "1" || qs.learn === "true") {
     flags = { s: true, f: true, o: true };
     try {
@@ -4091,8 +4139,9 @@ else setMode("live");
   boxS.checked = !!flags.s;
   boxF.checked = !!flags.f;
   boxO.checked = !!flags.o;
+  boxD.checked = !!flags.d;
   applyToChart();
-  [boxS, boxF, boxO].forEach((b) => b.addEventListener("change", () => {
+  [boxS, boxF, boxO, boxD].forEach((b) => b.addEventListener("change", () => {
     saveFlags();
     applyToChart();
   }));
@@ -4122,23 +4171,24 @@ else setMode("live");
 <script src="/trade/chart-tools.js?v=154a03cf"></script>
 <script src="/trade/chart-mobile.js?v=b817b50d"></script>
 <script src="/trade/sd-exercise.js?v=ca518c7f"></script>
-<script src="../../teacher-core.js?v=f63b52aa"></script>
-<script src="/trade/task-mode.js?v=04a06948"></script>
+<script src="/trade/sd-overlay.js?v=d36deabb"></script>
+<script src="../../teacher-core.js?v=d2f99f21"></script>
+<script src="/trade/task-mode.js?v=530f85ac"></script>
 
 <script src="../../lotwise-lang.js?v=8ebaeadd"></script>
 <script src="../../lotwise-pwa.js?v=8275d8f0"></script>
 <script src="../../lotwise-native.js?v=2638d06c"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
-<script src="../../knowledge-terms.js?v=9df90faa"></script>
+<script src="../../knowledge-terms.js?v=db40d2a8"></script>
 <script src="../../lotwise-terms.js?v=d0491609"></script>
-<script src="../../help-data.js?v=882b3406"></script>
+<script src="../../help-data.js?v=486477a7"></script>
 <script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
 <script src="../../lotwise-help.js?v=b76e9cbc"></script>
-<script src="/lotwise-guide-i18n.js?v=bfc7adaf"></script>
-<script src="/lotwise-guide-core.js?v=e00cbb3c"></script>
-<script src="/search-data.js?v=a8baaf54"></script>
-<script src="/lotwise-guide.js?v=045814ff"></script>
+<script src="/lotwise-guide-i18n.js?v=b5c23528"></script>
+<script src="/lotwise-guide-core.js?v=f00a2f19"></script>
+<script src="/search-data.js?v=4edd37d0"></script>
+<script src="/lotwise-guide.js?v=09ffb3bd"></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>
 </html>

@@ -16,6 +16,7 @@ from browser_v330 import run_v330  # noqa: E402
 from browser_v340 import run_v340  # noqa: E402
 from browser_xss_fuzz import run_xss_fuzz  # noqa: E402
 from browser_v342 import run_v342  # noqa: E402
+from browser_v350 import run_v350  # noqa: E402
 
 # Repo root = parent of tests/; serve built pages via a tiny local server
 ROOT = Path(__file__).resolve().parents[1]
@@ -1905,7 +1906,7 @@ def run_v180_learn():
     check((ROOT / "learn-math.js").is_file(), "learn-math.js built")
     sw = (ROOT / "sw.js").read_text()
     check("/learn/" in sw and "learn-math.js" in sw and "course-data.js" in sw, "SW precaches learn")
-    check("lotwise-v3.4.2" in sw, "SW cache lotwise-v3.4.2")
+    check("lotwise-v3.5.0" in sw, "SW cache lotwise-v3.5.0")
     langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
     with sync_playwright() as pw:
         b = pw.chromium.launch()
@@ -1916,7 +1917,7 @@ def run_v180_learn():
             pg = ctx.new_page()
             pg.on("pageerror", lambda e: errors.append(str(e)))
             pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-            for stage in [""] + [f"{n}/" for n in range(1, 8)]:
+            for stage in [""] + [f"{n}/" for n in range(1, 9)]:
                 url = BASE + f"/{lang}learn/{stage}".replace("//", "/")
                 # BASE already has no trailing issues; normalize
                 url = BASE.rstrip("/") + f"/{lang}learn/{stage}"
@@ -1937,7 +1938,7 @@ def run_v180_learn():
         pg = ctx.new_page()
         pg.goto(BASE + "/learn/")
         pg.wait_for_selector(".stage-card", timeout=8000)
-        check(len(pg.query_selector_all(".stage-card")) == 7, "7 stage cards")
+        check(len(pg.query_selector_all(".stage-card")) == 8, "8 stage cards")
         check(pg.query_selector(".disclaimer") is not None, "learn disclaimer present")
         check(pg.query_selector("#lexList") is not None, "lexicon present")
 
@@ -1995,7 +1996,7 @@ def run_v181_learn():
             pg = ctx.new_page()
             pg.on("pageerror", lambda e: errors.append(str(e)))
             pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
-            for n in range(1, 8):
+            for n in range(1, 9):
                 pg.goto(BASE + f"/{lang}learn/{n}/", wait_until="domcontentloaded", timeout=45000)
                 pg.wait_for_selector("#learnRoot .chapter, #learnRoot article", timeout=12000)
                 pg.wait_for_timeout(100)
@@ -2019,11 +2020,13 @@ def run_v181_learn():
                 check(info["svgDir"], f"{tag}: SVGs stay LTR")
                 if lang == "ar/":
                     check(info["dir"] == "rtl", f"{tag}: page is RTL")
-                if n == 6:
-                    check(info["arts"] >= 7 and pg.query_selector("#ch-6-7") is not None, f"{tag}: stage 6 has 6.1–6.7")
-                if SHOT_DIR and lang in ("de/", "ar/") and n in (2, 4, 6):
+                if n == 7:
+                    check(info["arts"] >= 7 and pg.query_selector("#ch-7-7") is not None, f"{tag}: stage 7 has 7.1–7.7")
+                if n == 5:
+                    check(info["arts"] >= 7 and pg.query_selector("#ch-5-7") is not None and pg.query_selector("#ch-5-2 .quad") is not None, f"{tag}: stage 5 (S&D) has 5.1–5.7 and the 4-pattern figure")
+                if SHOT_DIR and lang in ("de/", "ar/") and n in (2, 4, 5, 7):
                     pg.screenshot(path=f"{SHOT_DIR}/learn-{lang.strip('/')}-{n}.png", full_page=False)
-                    el = pg.query_selector("#ch-4-2 .trio, #ch-2-3 .quad, #ch-6-7 .duo")
+                    el = pg.query_selector("#ch-4-2 .trio, #ch-2-3 .quad, #ch-5-2 .quad, #ch-7-7 .duo")
                     if el:
                         el.scroll_into_view_if_needed()
                         el.screenshot(path=f"{SHOT_DIR}/learn-{lang.strip('/')}-{n}-fig.png")
@@ -2637,7 +2640,7 @@ def run_v200_pro():
 
 if _want("v2.0.0 pro"): print("=== v2.0.0 pro"); _safe(lambda: run_v200_pro())
 # ───────────── v2.1.0: onboarding, tours, connections, insights, weekly review, sample data, search, My data ─────────────
-V210_PAGES = ["", "calculator/", "trade/", "journal/", "learn/", "learn/1/", "learn/2/", "learn/3/", "learn/4/", "learn/5/", "learn/6/", "learn/7/",
+V210_PAGES = ["", "calculator/", "trade/", "journal/", "learn/", "learn/1/", "learn/2/", "learn/3/", "learn/4/", "learn/5/", "learn/6/", "learn/7/", "learn/8/",
               "markets/", "news/", "pro/", "teacher/", "kontakt/", "datenschutz/", "brokers/"]
 V210_LANGS = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
 V210_TOURS = {"calc": "calculator/", "practice": "trade/", "journal": "journal/", "markets": "markets/", "news": "news/", "pro": "pro/", "teacher": "teacher/", "learn": "learn/4/"}
@@ -2871,7 +2874,7 @@ def run_v210():
             line = li.inner_text()
             exp_a = pg.evaluate(f"signR({round(sum(w)/len(w), 2)})"); exp_b = pg.evaluate(f"signR({round(sum(wo)/len(wo), 2)})")
             check(exp_a in line and f"({len(w)} " in line and exp_b in line and f"({len(wo)} " in line, f"insights: averages and counts correct ({line[:110]!r} expects {exp_a}/{len(w)} vs {exp_b}/{len(wo)})")
-            check(li.query_selector("a[href*='learn/6/#ch-6-1']") is not None, "insights: rule break links to the matching Learn chapter")
+            check(li.query_selector("a[href*='learn/7/#ch-7-1']") is not None, "insights: rule break links to the matching Learn chapter")
         low = pg.inner_text("#lwgInsights").lower()
         check(not any(w_ in low for w_ in ["bullish", "bearish", "buy ", "sell ", "guarantee"]), "insights: descriptive only, no advice wording")
         if art:
@@ -3021,5 +3024,6 @@ with sync_playwright() as _pw:
     if _want("v3.4.0 audit"): print("=== v3.4.0 audit"); _safe(lambda: run_v340(_pw, BASE, check, route_apis, candle, NOW, FAKE_WS, ART_DIR, hyperliquid))
     if _want("xss fuzz"): print("=== xss fuzz"); _safe(lambda: run_xss_fuzz(_pw, BASE, check))
     if _want("v3.4.2 learn fix"): print("=== v3.4.2 learn fix"); _safe(lambda: run_v342(_pw, BASE, check, ART_DIR))
+    if _want("v3.5.0 supply demand"): print("=== v3.5.0 supply demand"); _safe(lambda: run_v350(_pw, BASE, check, ART_DIR))
 check(csp_harness.report() == 0, "no Content-Security-Policy violations during the whole suite")
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

@@ -48,7 +48,7 @@
   // chapter list: ids first, titles once the course data is there (it is cached by the app)
   var chSel = $("#fChapter");
   var CH = ["1.1","1.2","1.3","1.4","1.5","1.6","1.7","2.1","2.2","2.3","2.4","2.5","2.6","3.1","3.2","3.3","3.4","3.5","3.6","3.7",
-    "4.1","4.2","4.3","4.4","4.5","4.6","4.7","4.8","4.9","5.1","5.2","5.3","5.4","6.1","6.2","6.3","6.4","6.5","6.6","6.7","7.1","7.2","7.3","7.4"];
+    "4.1","4.2","4.3","4.4","4.5","4.6","4.7","4.8","4.9","5.1","5.2","5.3","5.4","5.5","5.6","5.7","6.1","6.2","6.3","6.4","7.1","7.2","7.3","7.4","7.5","7.6","7.7","8.1","8.2","8.3","8.4"];
   CH.forEach(function (id) { chSel.appendChild(el("option", { value: id }, id)); });
   function loadCourse(cb) {
     if (window.LotwiseLearnCourse) return cb(window.LotwiseLearnCourse);
@@ -67,6 +67,16 @@
     var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(v || "");
     return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : NaN;
   }
+  /* v3.5.0 template: supply & demand practice (Learn stage 5). Fills the form – the teacher can change everything. */
+  $("#tplSd").addEventListener("click", function () {
+    $("#fTitle").value = t("tplSdTitle");
+    instr.value = t("tplSdInstr").slice(0, 500); count();
+    if (Array.prototype.some.call(tfSel.options, function (o) { return o.value === "1h"; })) tfSel.value = "1h";
+    $("#fN").value = "150";
+    $("#fOverlay").checked = false; // students mark the zones themselves
+    chSel.value = "5.3";
+    $("#fTitle").focus();
+  });
   function readForm() {
     var color = (document.querySelector("input[name=color]:checked") || {}).value;
     var task = {
@@ -75,7 +85,7 @@
       n: Number($("#fN").value), cap: Number($("#fCap").value), risk: Number($("#fRisk").value), lev: Number($("#fLev").value),
       slReq: $("#fSlReq").checked, overlay: $("#fOverlay").checked
     };
-    if (chSel.value) task.chapter = chSel.value;
+    if (chSel.value) { task.chapter = chSel.value; task.cv = 2; }
     if ($("#fDue").value) task.due = $("#fDue").value;
     if (isFinite(task.start)) task.start = P.tfFloor ? P.tfFloor(task.start, task.tf) : Math.floor(task.start / LT.TFS[task.tf]) * LT.TFS[task.tf];
     return task;

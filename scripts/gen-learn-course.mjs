@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Generates src/learn/course-data.js – 7-stage beginner Learn course (7 langs).
+ * Generates src/learn/course-data.js – 8-stage beginner Learn course (7 langs).
  * Technical terms stay English; explanations in page language.
  */
 import fs from "node:fs";
@@ -15,7 +15,7 @@ const LANGS = ["en", "de", "tr", "ar", "es", "ru", "pt"];
 const UI = {
   en: {
     title: "Learn trading – beginner course",
-    lead: "Seven stages from exchange basics to market structure. Concepts for reading charts – not signals.",
+    lead: "Eight stages from exchange basics to market structure. Concepts for reading charts – not signals.",
     disclaimer:
       "These concepts help you read charts. They do not always work. They are not trading signals or buy/sell recommendations. Always practice with a stop and fixed risk.",
     progress: "{x} of {y} chapters",
@@ -59,7 +59,7 @@ const UI = {
   },
   de: {
     title: "Trading lernen – Kurs für Anfänger",
-    lead: "Sieben Stufen von den Börsen-Grundlagen bis zur Marktstruktur. Konzepte zum Chartlesen – keine Signale.",
+    lead: "Acht Stufen von den Börsen-Grundlagen bis zur Marktstruktur. Konzepte zum Chartlesen – keine Signale.",
     disclaimer:
       "Diese Konzepte helfen beim Chartlesen. Sie funktionieren nicht immer. Sie sind keine Trading-Signale und keine Kauf-/Verkaufsempfehlungen. Übe immer mit Stop und festem Risiko.",
     progress: "{x} von {y} Kapiteln",
@@ -103,7 +103,7 @@ const UI = {
   },
   tr: {
     title: "Trading öğren – başlangıç kursu",
-    lead: "Borsa temellerinden piyasa yapısına yedi aşama. Grafik okuma kavramları – sinyal değil.",
+    lead: "Borsa temellerinden piyasa yapısına sekiz aşama. Grafik okuma kavramları – sinyal değil.",
     disclaimer:
       "Bu kavramlar grafik okumaya yardımcı olur. Her zaman işe yaramaz. Alım-satım sinyali veya tavsiye değildir. Her zaman stop ve sabit riskle pratik yapın.",
     progress: "{y} bölümden {x}",
@@ -147,7 +147,7 @@ const UI = {
   },
   ar: {
     title: "تعلّم التداول – دورة للمبتدئين",
-    lead: "سبع مراحل من أساسيات المنصة إلى هيكل السوق. مفاهيم لقراءة الرسوم – ليست إشارات.",
+    lead: "ثماني مراحل من أساسيات المنصة إلى هيكل السوق. مفاهيم لقراءة الرسوم – ليست إشارات.",
     disclaimer:
       "تساعد هذه المفاهيم على قراءة الرسوم. لا تنجح دائمًا. ليست إشارات تداول أو توصيات شراء/بيع. تدرب دائمًا بوقف وخاطرة ثابتة.",
     progress: "{x} من {y} فصلًا",
@@ -191,7 +191,7 @@ const UI = {
   },
   es: {
     title: "Aprender trading – curso para principiantes",
-    lead: "Siete etapas desde lo básico del exchange hasta la estructura de mercado. Conceptos para leer gráficos – no señales.",
+    lead: "Ocho etapas desde lo básico del exchange hasta la estructura de mercado. Conceptos para leer gráficos – no señales.",
     disclaimer:
       "Estos conceptos ayudan a leer gráficos. No siempre funcionan. No son señales de trading ni recomendaciones de compra/venta. Practica siempre con stop y riesgo fijo.",
     progress: "{x} de {y} capítulos",
@@ -235,7 +235,7 @@ const UI = {
   },
   ru: {
     title: "Обучение трейдингу – курс для начинающих",
-    lead: "Семь ступеней от основ биржи до структуры рынка. Понятия для чтения графиков – не сигналы.",
+    lead: "Восемь ступеней от основ биржи до структуры рынка. Понятия для чтения графиков – не сигналы.",
     disclaimer:
       "Эти понятия помогают читать графики. Они работают не всегда. Это не торговые сигналы и не рекомендации купить/продать. Всегда практикуйтесь со стопом и фиксированным риском.",
     progress: "{x} из {y} глав",
@@ -279,7 +279,7 @@ const UI = {
   },
   pt: {
     title: "Aprender trading – curso para iniciantes",
-    lead: "Sete etapas do básico da exchange à estrutura de mercado. Conceitos para ler gráficos – sem sinais.",
+    lead: "Oito etapas do básico da exchange à estrutura de mercado. Conceitos para ler gráficos – sem sinais.",
     disclaimer:
       "Estes conceitos ajudam a ler gráficos. Nem sempre funcionam. Não são sinais de trading nem recomendações de compra/venda. Pratique sempre com stop e risco fixo.",
     progress: "{x} de {y} capítulos",
@@ -453,6 +453,28 @@ const STAGES = [
   stageMeta(
     5,
     {
+      en: "Supply & Demand",
+      de: "Supply & Demand",
+      tr: "Arz & Talep",
+      ar: "العرض والطلب",
+      es: "Oferta y demanda",
+      ru: "Спрос и предложение",
+      pt: "Oferta e demanda",
+    },
+    {
+      en: "Supply and demand zones: the 4 patterns, drawing a zone, good vs weak zones, trade plan, S&D vs OB vs FVG, invalid zones.",
+      de: "Angebots- und Nachfragezonen: die 4 Muster, Zone zeichnen, gute vs schwache Zone, Trade-Plan, S&D vs OB vs FVG, ungültige Zonen.",
+      tr: "Arz ve talep bölgeleri: 4 formasyon, bölge çizmek, iyi ve zayıf bölge, işlem planı, S&D vs OB vs FVG, geçersiz bölgeler.",
+      ar: "مناطق العرض والطلب: الأنماط الأربعة، رسم المنطقة، المنطقة الجيدة والضعيفة، خطة الصفقة، S&D مقابل OB وFVG، المناطق الملغاة.",
+      es: "Zonas de oferta y demanda: los 4 patrones, dibujar una zona, zona buena vs débil, plan de trade, S&D vs OB vs FVG, zonas inválidas.",
+      ru: "Зоны спроса и предложения: 4 паттерна, как рисовать зону, сильная и слабая зона, план сделки, S&D vs OB vs FVG, недействительные зоны.",
+      pt: "Zonas de oferta e demanda: os 4 padrões, desenhar uma zona, zona boa vs fraca, plano de trade, S&D vs OB vs FVG, zonas inválidas.",
+    },
+    ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7"]
+  ),
+  stageMeta(
+    6,
+    {
       en: "Sessions & context",
       de: "Sessions & Kontext",
       tr: "Seanslar & bağlam",
@@ -470,10 +492,10 @@ const STAGES = [
       ru: "Сессии, экономкалендарь, корреляция BTC, золото и серебро.",
       pt: "Sessões, eventos econômicos, correlação BTC, ouro e prata.",
     },
-    ["5.1", "5.2", "5.3", "5.4"]
+    ["6.1", "6.2", "6.3", "6.4"]
   ),
   stageMeta(
-    6,
+    7,
     {
       en: "Risk, plan & psychology",
       de: "Risiko, Plan & Psychologie",
@@ -492,10 +514,10 @@ const STAGES = [
       ru: "R:R, матожидание, лимиты, план, журнал, replay, психология, размер позиции.",
       pt: "R:R, expectativa, limites, plano, diário, replay, psicologia, tamanho da posição.",
     },
-    ["6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7"]
+    ["7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7"]
   ),
   stageMeta(
-    7,
+    8,
     {
       en: "Safety",
       de: "Sicherheit",
@@ -514,7 +536,7 @@ const STAGES = [
       ru: "Мошенничество, 2FA, API-ключи; рискуйте только посильными деньгами.",
       pt: "Golpes, 2FA, chaves API; arrisque só o que pode perder.",
     },
-    ["7.1", "7.2", "7.3", "7.4"]
+    ["8.1", "8.2", "8.3", "8.4"]
   ),
 ];
 
@@ -578,7 +600,7 @@ function buildTest(stage, list) {
 }
 
 const CHAPTERS = {};
-for (let n = 1; n <= 7; n++) {
+for (let n = 1; n <= 8; n++) {
   for (const raw of await load("stage" + n + ".mjs")) CHAPTERS[raw.id] = buildChapter(raw);
 }
 for (const st of STAGES) {
@@ -586,7 +608,7 @@ for (const st of STAGES) {
 }
 if (Object.keys(CHAPTERS).length !== STAGES.reduce((a, s) => a + s.chapters.length, 0)) throw new Error("Chapter count does not match stage lists");
 
-const T = { ...(await load("tests1-4.mjs")), ...(await load("tests5-7.mjs")) };
+const T = { ...(await load("tests1-4.mjs")), ...(await load("tests5.mjs")), ...(await load("tests6-8.mjs")) };
 const stageTests = {};
 for (const st of STAGES) {
   const list = T[st.n] || [];

@@ -7,7 +7,7 @@
   if (typeof LOTWISE_GUIDE_I18N === "undefined" || typeof LotwiseGuideCore === "undefined") return;
 
   var C = LotwiseGuideCore;
-  var VERSION = "3.4.2";
+  var VERSION = "3.5.0";
   var lang = lwgLang();
   var RTL = lang === "ar";
   var ROOT = lang === "en" ? "/" : "/" + lang + "/";
@@ -188,7 +188,7 @@
   var FEATURES = [["posSize", "calculator/"], ["proCalc", "calculator/#pro"], ["cfdCalc", "calculator/#cfd"], ["cfdPractice", "trade/?ex=icmarkets&sym=EURUSD"], ["replay", "trade/#replay"], ["chartTools", "trade/"], ["overlay", "trade/?mode=replay&learn=1"],
     ["stats", "journal/#stats"], ["insights", "journal/#stats"], ["weekly", "journal/#review"], ["ruleBreaks", "journal/#stats"], ["csvImport", "journal/#pro"],
     ["funding", "pro/#funding"], ["oi", "pro/#oi"], ["corr", "pro/#corr"], ["calendar", "markets/#calHeading"], ["sessions", "markets/"],
-    ["teacherTask", "teacher/#create"], ["teacherReview", "teacher/#review"], ["plan", "learn/6/#ch-6-3"], ["lexicon", "learn/#lexSearch"],
+    ["teacherTask", "teacher/#create"], ["teacherReview", "teacher/#review"], ["plan", "learn/7/#ch-7-3"], ["lexicon", "learn/#lexSearch"],
     ["tours", "calculator/?tour=1"], ["myData", "#my-data"], ["currency", "#my-data"], ["sample", "journal/#stats"], ["checklist", "?steps=1"]];
   var searchIndex = null;
   function searchEntries() {
@@ -396,7 +396,7 @@
   }
 
   /* ───────────── home: experience, checklist, cards ───────────── */
-  var STEP_LINK = { calc: "calculator/", practice: "trade/", journal: "journal/", stats: "journal/#stats", learn: "learn/", plan: "learn/6/#ch-6-3", backup: "#my-data" };
+  var STEP_LINK = { calc: "calculator/", practice: "trade/", journal: "journal/", stats: "journal/#stats", learn: "learn/", plan: "learn/7/#ch-7-3", backup: "#my-data" };
   var CARD = { learn: ["cLearn", "learn/"], practice: ["cPractice", "trade/"], journal: ["cJournal", "journal/"], markets: ["cMarkets", "markets/"], pro: ["cPro", "pro/"], teacher: ["cTeacher", "teacher/"] };
   var ORDER = {
     beginner: ["learn", "practice", "journal", "markets", "teacher", "pro"],

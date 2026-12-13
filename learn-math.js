@@ -651,6 +651,139 @@
     }
     return out;
   }
+  function atrAt(candles, j, n) {
+    var len = n || 14, sum = 0, cnt = 0;
+    for (var i = Math.max(0, j - len + 1); i <= j; i++) {
+      var c = candles[i], h = Number(c.h), l = Number(c.l), tr = h - l;
+      if (i > 0) {
+        var pc = Number(candles[i - 1].c);
+        tr = Math.max(tr, Math.abs(h - pc), Math.abs(l - pc));
+      }
+      if (isFinite(tr)) {
+        sum += tr;
+        cnt += 1;
+      }
+    }
+    return cnt ? sum / cnt : 0;
+  }
+  function findSDZones(candles, lastInclusive, opts) {
+    var o = opts || {};
+    var maxBase = o.maxBase == null ? 3 : o.maxBase;
+    var mult = o.atrMult == null ? 1.5 : o.atrMult;
+    var atrLen = o.atrLen == null ? 14 : o.atrLen;
+    var maxLeg = o.maxLegOut == null ? 3 : o.maxLegOut;
+    var end = clampAsOf(candles, lastInclusive);
+    var out = [];
+    if (end < 2) return out;
+    var kinds = [];
+    for (var k = 0; k <= end; k++) kinds.push(sdKind(candles[k]));
+    for (var s = 1; s <= end; s++) {
+      if (kinds[s] !== "base" || kinds[s - 1] === "base") continue;
+      var n = 0;
+      while (s + n <= end && kinds[s + n] === "base") n += 1;
+      var lo = s + n;
+      if (lo > end || n > maxBase) {
+        s = lo;
+        continue;
+      }
+      var top = -Infinity, bottom = Infinity, i;
+      for (i = s; i < lo; i++) {
+        top = Math.max(top, Number(candles[i].h));
+        bottom = Math.min(bottom, Number(candles[i].l));
+      }
+      if (!(top > bottom)) continue;
+      var atr = atrAt(candles, lo - 1, atrLen);
+      var dir = null, dispI = null, dispBody = 0, le = lo - 1;
+      for (i = lo; i <= Math.min(end, lo + maxLeg - 1); i++) {
+        var kd = kinds[i];
+        if (kd === "base") break;
+        if (dir && kd !== dir) break;
+        dir = kd;
+        le = i;
+        var p = parts(candles[i]);
+        var beyond = dir === "up" ? p.c > top : p.c < bottom;
+        if (p.body >= mult * atr && beyond) {
+          dispI = i;
+          dispBody = p.body;
+          break;
+        }
+      }
+      if (dispI === null || !(atr > 0)) continue;
+      while (le + 1 <= end && kinds[le + 1] === dir && le + 1 - lo < 5) le += 1;
+      var demand = dir === "up";
+      var legInUp = kinds[s - 1] === "up";
+      var type = demand ? legInUp ? "RBR" : "DBR" : legInUp ? "RBD" : "DBD";
+      var touches = 0, firstTouch = null, inside = false, invalidAt = null;
+      for (i = le + 1; i <= end; i++) {
+        var c = candles[i];
+        var hit = demand ? Number(c.l) <= top : Number(c.h) >= bottom;
+        if (demand ? Number(c.c) < bottom : Number(c.c) > top) {
+          invalidAt = i;
+          break;
+        }
+        if (hit && !inside) {
+          touches += 1;
+          if (firstTouch === null) firstTouch = i;
+        }
+        inside = hit;
+      }
+      out.push({
+        kind: demand ? "demand" : "supply",
+        type,
+        legIn: s - 1,
+        baseStart: s,
+        baseEnd: lo - 1,
+        legOutStart: lo,
+        legOutEnd: le,
+        dispI,
+        top,
+        bottom,
+        proximal: demand ? top : bottom,
+        distal: demand ? bottom : top,
+        atr,
+        dispBody,
+        touches,
+        firstTouch,
+        status: invalidAt !== null ? "invalid" : touches === 0 ? "fresh" : "tested",
+        invalidAt,
+        t: candles[s].t != null ? candles[s].t : null
+      });
+      s = lo - 1;
+    }
+    return out;
+  }
+  function sdPlan(zone, buffer, target) {
+    if (!zone) return null;
+    var dem = zone.kind === "demand", b = Number(buffer) || 0;
+    var q = function(x) {
+      return Math.round(x * 1e10) / 1e10;
+    };
+    var entry = zone.proximal, stop = q(dem ? zone.distal - b : zone.distal + b);
+    var risk = q(Math.abs(entry - stop));
+    var plan = { side: dem ? "LONG" : "SHORT", entry, stop, risk, tp: null, rr: null };
+    if (target != null && isFinite(Number(target))) {
+      plan.tp = Number(target);
+      plan.reward = q(Math.abs(plan.tp - entry));
+      plan.rr = risk > 0 ? q(plan.reward / risk) : null;
+    }
+    return plan;
+  }
+  function sdPlanOrder(zone, decimals, bufAtr) {
+    if (!zone || !isFinite(zone.proximal) || !isFinite(zone.distal)) return null;
+    var dec = Math.max(0, Math.min(8, Math.floor(Number(decimals)) || 0)), scale = Math.pow(10, dec);
+    var k = bufAtr == null ? 0.1 : Number(bufAtr);
+    var toInt = function(x) {
+      return Math.round(Number(x) * scale);
+    };
+    var bufTicks = Math.max(1, Math.ceil(Math.round(k * Number(zone.atr || 0) * scale * 1e6) / 1e6));
+    var dem = zone.kind === "demand";
+    var stopInt = dem ? toInt(zone.distal) - bufTicks : toInt(zone.distal) + bufTicks;
+    var str = function(i) {
+      var neg = i < 0, a = Math.abs(i), w = Math.floor(a / scale), f = a - w * scale;
+      return (neg ? "-" : "") + w + (dec ? "." + String(f + scale).slice(1) : "");
+    };
+    return { side: dem ? "LONG" : "SHORT", entry: str(toInt(zone.proximal)), stop: str(stopInt), buffer: str(bufTicks) };
+  }
   function rangeIou(aTop, aBottom, bTop, bBottom) {
     var t1 = Math.max(aTop, aBottom), b1 = Math.min(aTop, aBottom);
     var t2 = Math.max(bTop, bBottom), b2 = Math.min(bTop, bBottom);
@@ -734,6 +867,10 @@
     fvgFillIndex,
     sdKind,
     findSupplyDemandZones,
+    atrAt,
+    findSDZones,
+    sdPlan,
+    sdPlanOrder,
     rangeIou,
     compareZone
   };
