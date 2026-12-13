@@ -259,6 +259,15 @@ window.__ws = [];
 window.WebSocket = function (url) { throw new Error("WS fail"); };
 """
 
+def ct_pick(pg, tool):
+    """Choose a drawing tool like a user: a top-level button, or open its group (Lines / Shapes / Fib / Text) and pick it there."""
+    if pg.is_visible(f"#ctBar > [data-tool='{tool}']"):
+        pg.click(f"#ctBar > [data-tool='{tool}']")
+        return
+    grp = pg.evaluate("(t) => { const b = document.querySelector(`#ctBar .ct-pop [data-tool='${t}']`); return b ? b.closest('.ct-pop').id.replace('ctPop_', '') : null; }", tool)
+    pg.click(f"#ctMenu_{grp}")
+    pg.click(f"#ctPop_{grp} [data-tool='{tool}']")
+
 def check(cond, msg):
     print(("OK   " if cond else "FAIL ") + msg)
     if not cond: check.failed += 1
@@ -1911,7 +1920,9 @@ def run_v180_learn():
     check((ROOT / "learn-math.js").is_file(), "learn-math.js built")
     sw = (ROOT / "sw.js").read_text()
     check("/learn/" in sw and "learn-math.js" in sw and "course-data.js" in sw, "SW precaches learn")
-    check("lotwise-v3.8.0" in sw, "SW cache lotwise-v3.8.0")
+    # the service-worker cache name follows the app version (lotwise-guide.js VERSION), so a release always refreshes the cache
+    _ver = re.search(r'var VERSION = "([0-9.]+)"', (ROOT / "src" / "lotwise-guide.js").read_text()).group(1)
+    check(f'var CACHE = "lotwise-v{_ver}"' in sw, f"SW cache lotwise-v{_ver} = app version")
     langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
     with sync_playwright() as pw:
         b = pw.chromium.launch()
@@ -2514,8 +2525,8 @@ def run_v200_pro():
         check(pg.evaluate("Object.values(LotwiseChartTools.state.ind).every(v => !v)"), "chart tools: indicators default OFF")
         def cbox():
             pg.query_selector("#chart").scroll_into_view_if_needed(); return pg.query_selector("#chart").bounding_box()
-        pg.click("[data-tool='hline']"); box = cbox(); pg.mouse.click(box["x"] + box["width"]*0.5, box["y"] + box["height"]*0.4)
-        pg.click("[data-tool='fib']"); box = cbox()
+        ct_pick(pg, "hline"); box = cbox(); pg.mouse.click(box["x"] + box["width"]*0.5, box["y"] + box["height"]*0.4)
+        ct_pick(pg, "fib"); box = cbox()
         pg.mouse.click(box["x"] + box["width"]*0.3, box["y"] + box["height"]*0.25)
         pg.mouse.click(box["x"] + box["width"]*0.7, box["y"] + box["height"]*0.6)
         kinds = pg.evaluate("LotwiseChartTools.state.drawings.map(d => d.type)")
@@ -2558,10 +2569,10 @@ def run_v200_pro():
         edge = pg.evaluate("() => { const cur = replay.current(); const l = chart2.data[chart2.data.length-1]; return { done: l.t + 3600000 === cur.t + 300000, num: typeof l.c === 'number', after: chart2.data.some(c => c.t > cur.t) }; }")
         check(edge["done"] and edge["num"] and not edge["after"], f"replay 2nd chart: at the hour boundary the completed candle is shown, numeric, nothing later ({edge})")
         check(overflow(pg) <= 1, "trade chart tools: 390px no overflow")
-        pg.click("[data-tool='trend']"); box = cbox()
+        ct_pick(pg, "trend"); box = cbox()
         pg.mouse.click(box["x"] + box["width"]*0.15, box["y"] + box["height"]*0.75)
         pg.mouse.click(box["x"] + box["width"]*0.75, box["y"] + box["height"]*0.3)
-        pg.click("[data-tool='fib']"); box = cbox()
+        ct_pick(pg, "fib"); box = cbox()
         pg.mouse.click(box["x"] + box["width"]*0.25, box["y"] + box["height"]*0.2)
         pg.mouse.click(box["x"] + box["width"]*0.6, box["y"] + box["height"]*0.8)
         rk = pg.evaluate("LotwiseChartTools.state.drawings.map(d => d.type)")
