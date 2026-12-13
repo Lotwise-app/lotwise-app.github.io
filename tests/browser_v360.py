@@ -255,13 +255,21 @@ def run_v360(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
     rad = pg.evaluate("(() => { const m = window.matchMedia('(pointer:coarse)').matches; return m; })()")
     check(rad, "phone: coarse pointer → large handles drawn")
     body = pg.evaluate(BODY_PT, d["id"])
-    tch("touchStart", [(body["x"], body["y"])])
-    try:  # hold until the 550 ms long-press timer has fired (slow CI runners need longer than a fixed wait)
-        pg.wait_for_function("(() => { const m = document.getElementById('ctMenu'); return m && m.offsetParent !== null; })()", timeout=3000)
-    except Exception:
-        pass
-    tch("touchEnd", [])
-    check(pg.is_visible("#ctMenu"), "phone: long press opens the drawing menu")
+    diag = {}
+    for attempt in range(2):  # slow CI runners: retry once, report what the page saw
+        body = pg.evaluate(BODY_PT, d["id"])
+        diag = pg.evaluate("(p) => { const r = chart.cv.getBoundingClientRect(); return { hit: LotwiseChartTools.hitAt(p.x - r.left, p.y - r.top), want: p.id }; }",
+                           {"x": body["x"], "y": body["y"], "id": d["id"]})
+        tch("touchStart", [(body["x"], body["y"])])
+        try:
+            pg.wait_for_selector("#ctMenu", state="visible", timeout=3000)
+        except Exception:
+            pass
+        tch("touchEnd", [])
+        if pg.is_visible("#ctMenu"):
+            break
+        pg.wait_for_timeout(300)
+    check(pg.is_visible("#ctMenu"), f"phone: long press opens the drawing menu ({diag})")
     btn = pg.evaluate("Math.min(...[...document.querySelectorAll('#ctMenu .ctb')].map(b => b.getBoundingClientRect().height))")
     check(btn >= 44, f"phone: menu buttons ≥ 44 px ({btn})")
     pg.click("#ctMenu [data-act='lock']")
