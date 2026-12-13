@@ -323,6 +323,18 @@ const UI = {
   },
 };
 
+/* v4.0.0: 4-step learning plan for chart & candle patterns on the course start page */
+const PLAN4 = {
+  en: { planTitle: "Your pattern plan in 4 steps", plan1: "Learn: read stage 10 – every pattern with a Long and a Short picture from real candles.", plan2: "Recognise: cheat sheet and “Recognise patterns”, until you know the rule cards.", plan3: "Practise: Replay with the “Patterns” layer, then the “50 patterns” round.", plan4: "Plan: entry, stop and target only as a learning plan in the calculator – then months of paper trading before real money.", planSheet: "Cheat sheet & practice" },
+  de: { planTitle: "Dein Muster-Lernplan in 4 Schritten", plan1: "Lernen: Stufe 10 lesen – jedes Muster mit Long- und Short-Bild aus echten Kerzen.", plan2: "Erkennen: Spickzettel und „Muster erkennen“, bis du die Regelkarten kennst.", plan3: "Üben: Replay mit dem Overlay „Muster“, danach die Runde „50 Muster“.", plan4: "Planen: Einstieg, Stopp und Ziel nur als Lernplan im Rechner – danach monatelang Papertrading, bevor echtes Geld ins Spiel kommt.", planSheet: "Spickzettel & Übung" },
+  tr: { planTitle: "4 adımda formasyon öğrenme planın", plan1: "Öğren: 10. aşamayı oku – her formasyon gerçek mumlardan Long ve Short resmiyle.", plan2: "Tanı: kural kartlarını bilene kadar kopya kâğıdı ve “Formasyon tanı”.", plan3: "Alıştır: “Formasyonlar” katmanıyla Replay, sonra “50 formasyon” turu.", plan4: "Planla: giriş, stop ve hedef yalnızca hesaplayıcıda öğrenme planı olarak – gerçek paradan önce aylarca kâğıt üzerinde işlem.", planSheet: "Kopya kâğıdı ve alıştırma" },
+  ar: { planTitle: "خطة تعلّم الأنماط في 4 خطوات", plan1: "تعلّم: اقرأ المرحلة 10 – كل نمط بصورة شراء وصورة بيع من شموع حقيقية.", plan2: "تعرّف: ورقة المراجعة و«تعرّف على الأنماط» حتى تعرف بطاقات القواعد.", plan3: "تمرّن: Replay مع طبقة «الأنماط»، ثم جولة «50 نمطًا».", plan4: "خطّط: الدخول والوقف والهدف كخطة تعلّم في الحاسبة فقط – ثم أشهر من التداول الورقي قبل المال الحقيقي.", planSheet: "ورقة المراجعة والتمرين" },
+  es: { planTitle: "Tu plan de patrones en 4 pasos", plan1: "Aprender: lee la etapa 10 – cada patrón con imagen Long y Short de velas reales.", plan2: "Reconocer: chuleta y “Reconocer patrones” hasta que conozcas las fichas de reglas.", plan3: "Practicar: Replay con la capa “Patrones” y luego la ronda “50 patrones”.", plan4: "Planificar: entrada, stop y objetivo solo como plan de aprendizaje en la calculadora – luego meses de paper trading antes de dinero real.", planSheet: "Chuleta y práctica" },
+  ru: { planTitle: "План изучения паттернов в 4 шага", plan1: "Учить: прочитай ступень 10 – каждый паттерн с картинкой Long и Short из реальных свечей.", plan2: "Узнавать: шпаргалка и «Узнай паттерн», пока не выучишь карточки правил.", plan3: "Тренировать: Replay со слоем «Паттерны», затем раунд «50 паттернов».", plan4: "Планировать: вход, стоп и цель только как учебный план в калькуляторе – затем месяцы бумажной торговли до реальных денег.", planSheet: "Шпаргалка и практика" },
+  pt: { planTitle: "Seu plano de padrões em 4 passos", plan1: "Aprender: leia a etapa 10 – cada padrão com imagem Long e Short de velas reais.", plan2: "Reconhecer: cola e “Reconhecer padrões” até conhecer os cartões de regras.", plan3: "Praticar: Replay com a camada “Padrões” e depois a rodada “50 padrões”.", plan4: "Planejar: entrada, stop e alvo só como plano de aprendizagem na calculadora – depois meses de paper trading antes de dinheiro real.", planSheet: "Cola e prática" },
+};
+for (const l of LANGS) Object.assign(UI[l], PLAN4[l]);
+
 function L(map) {
   const o = {};
   for (const lang of LANGS) o[lang] = map[lang] != null ? map[lang] : map.en;

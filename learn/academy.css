@@ -45,3 +45,8 @@ h3.ac-sec{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spac
 .ac-ex .actions,.ac-comp .actions{margin:0}
 
 .qopts label input[type=radio] { flex: 0 0 auto; }
+/* v4.0.0: 4-step pattern plan on the course start page */
+.ac-plan4{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0;background:var(--panel)}
+.ac-plan4 h2{margin:0 0 8px;font-size:18px}
+.ac-plan4 ol{margin:0 0 8px;padding-inline-start:22px;display:grid;gap:6px}
+.ac-plan4 a{color:inherit}

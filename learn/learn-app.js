@@ -226,7 +226,7 @@
   }
   function learnRoot() {
     var page = document.body.getAttribute("data-learn-page");
-    return page === "stage" ? "../" : "./";
+    return page === "stage" || page === "patterns" ? "../" : "./";
   }
   function tradeHref() {
     return basePrefix() + "trade/?mode=replay&learn=1";
@@ -660,6 +660,10 @@
       html += "</div>";
       html += '<p class="ac-path">' + esc(A("beginnerPath")) + "</p></section>";
     }
+    if (ui("planTitle") && ui("planTitle") !== "planTitle") {
+      var rootP = learnRoot();
+      html += '<section class="ac-plan4" id="plan4"><h2>' + esc(ui("planTitle")) + '</h2><ol><li><a href="' + rootP + '10/">' + esc(ui("plan1")) + '</a></li><li><a href="' + rootP + 'patterns/#recog">' + esc(ui("plan2")) + '</a></li><li><a href="' + rootP + 'patterns/#fifty">' + esc(ui("plan3")) + "</a></li><li>" + esc(ui("plan4")) + '</li></ol><p><a class="btn" href="' + rootP + 'patterns/">' + esc(ui("planSheet")) + "</a></p></section>";
+    }
     html += '<div class="progress-wrap"><div class="progress-label" id="learnProgress">' + esc(fmt(ui("progress"), c)) + '</div><div class="progress-track"><div class="progress-bar" id="learnProgressBar" style="width:' + (c.y ? Math.round(c.x / c.y * 100) : 0) + '%"></div></div>';
     html += '<div class="actions"><button type="button" class="btn" id="exportProg">' + esc(ui("exportProg")) + '</button><button type="button" class="btn" id="importProg">' + esc(ui("importProg")) + '</button><input id="importProgFile" type="file" accept="application/json,.json" hidden></div></div>';
     html += "<h2>" + esc(ui("stages")) + '</h2><div class="stage-grid">';
@@ -743,6 +747,7 @@
     html += "<h1>" + esc(fmt(ui("stageOf"), { n: st.n }) + " \xB7 " + tt(st.title)) + "</h1>";
     if (ACAD) html += '<p class="ac-stage-count" id="acStageCount">' + esc(A("stageLessons", sc)) + "</p></div></div>";
     html += '<p class="lead">' + esc(tt(st.lead)) + "</p>";
+    if (stageN === 10 && ui("planSheet") !== "planSheet") html += '<p><a class="btn" id="plSheetLink" href="' + learnRoot() + 'patterns/">' + esc(ui("planSheet")) + "</a></p>";
     if (ACAD) html += '<h2 class="ac-toc-h">' + esc(A("chapterList")) + "</h2>";
     html += '<nav class="toc' + (ACAD ? " ac-toc" : "") + '">';
     st.chapters.forEach(function(id) {
@@ -830,7 +835,7 @@
     var page = document.body.getAttribute("data-learn-page");
     document.querySelectorAll("[data-learn-ui]").forEach(function(el) {
       var k = el.getAttribute("data-learn-ui");
-      if (page === "stage" && (k === "title" || k === "lead")) {
+      if ((page === "stage" || page === "patterns") && (k === "title" || k === "lead")) {
         el.hidden = true;
         return;
       }

@@ -311,6 +311,20 @@ export const PAGE_SPECS = [
       },
     },
   },
+  {
+    src: path.join("learn", "patterns", "index.html"),
+    key: "learn",
+    enPath: "/learn/patterns/",
+    meta: {
+      en: { title: "Lotwise – Pattern cheat sheet & practice", description: "Every chart and candle pattern from real candles on one printable page, plus two practice modes graded against the rule card. Concepts for reading charts – not trading signals." },
+      de: { title: "Lotwise – Muster-Spickzettel & Übung", description: "Alle Chart- und Kerzenmuster aus echten Kerzen auf einer druckbaren Seite, dazu zwei Übungsmodi mit Bewertung nach der Regelkarte. Konzepte zum Chartlesen – keine Trading-Signale." },
+      tr: { title: "Lotwise – Formasyon kopya kâğıdı ve alıştırma", description: "Gerçek mumlardan tüm grafik ve mum formasyonları yazdırılabilir tek sayfada; kural kartına göre puanlanan iki alıştırma modu. Grafik okuma kavramları – alım-satım sinyali yok." },
+      ar: { title: "Lotwise – ورقة مراجعة الأنماط والتمرين", description: "كل أنماط الرسم والشموع من شموع حقيقية في صفحة قابلة للطباعة، مع وضعي تمرين يُقيَّمان حسب بطاقة القاعدة. مفاهيم لقراءة الرسوم – بلا إشارات تداول." },
+      es: { title: "Lotwise – Chuleta de patrones y práctica", description: "Todos los patrones de gráfico y de velas de velas reales en una página imprimible, con dos modos de práctica evaluados según la ficha de reglas. Conceptos para leer gráficos – sin señales de trading." },
+      ru: { title: "Lotwise – Шпаргалка по паттернам и практика", description: "Все графические и свечные паттерны из реальных свечей на одной странице для печати и два режима практики с оценкой по карточке правила. Понятия для чтения графиков – без торговых сигналов." },
+      pt: { title: "Lotwise – Cola de padrões e prática", description: "Todos os padrões de gráfico e de velas de velas reais numa página imprimível, com dois modos de prática avaliados pelo cartão de regras. Conceitos para ler gráficos – sem sinais de trading." },
+    },
+  },
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({
     src: path.join("learn", String(n), "index.html"),
     key: "learn",
