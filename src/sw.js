@@ -107,6 +107,7 @@ var PRECACHE = [
   "/candle-patterns.js",
   "/chart-patterns.js",
   "/daytrade.js",
+  "/candle-rules-i18n.js",
   "/pattern-i18n.js",
   "/trade/patterns-i18n.js",
   "/trade/patterns-ui.js",

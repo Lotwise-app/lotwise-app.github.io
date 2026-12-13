@@ -124,8 +124,10 @@ var LotwisePatI18n = (function () {
   function chartName(id, l) { var e = CHART[id]; return e ? e[0][lang(l)] : id; }
   function chartRule(id, l) { var e = CHART[id]; return e ? e[1][lang(l)] : ""; }
   function candleName(id, l) { var e = CANDLE[id]; return e ? e[lang(l)] : id; }
+  /* full rule text lives in src/candle-rules-i18n.js (loaded before this file where rules are shown) */
+  function candleRule(id, l) { return typeof LotwiseCandleRules !== "undefined" ? LotwiseCandleRules.rule(id, lang(l)) : ""; }
 
-  var api = { LANGS: LANGS, CHART: CHART, CANDLE: CANDLE, chartName: chartName, chartRule: chartRule, candleName: candleName, lang: lang };
+  var api = { LANGS: LANGS, CHART: CHART, CANDLE: CANDLE, chartName: chartName, chartRule: chartRule, candleName: candleName, candleRule: candleRule, lang: lang };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   return api;
 })();

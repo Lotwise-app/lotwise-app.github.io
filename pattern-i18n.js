@@ -177,7 +177,10 @@ var LotwisePatI18n = (function() {
     var e = CANDLE[id];
     return e ? e[lang(l)] : id;
   }
-  var api = { LANGS, CHART, CANDLE, chartName, chartRule, candleName, lang };
+  function candleRule(id, l) {
+    return typeof LotwiseCandleRules !== "undefined" ? LotwiseCandleRules.rule(id, lang(l)) : "";
+  }
+  var api = { LANGS, CHART, CANDLE, chartName, chartRule, candleName, candleRule, lang };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   return api;
 })();

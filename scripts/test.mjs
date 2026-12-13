@@ -67,6 +67,7 @@ const BUILT = [
   "candle-patterns.js",
   "chart-patterns.js",
   "daytrade.js",
+  "candle-rules-i18n.js",
   "pattern-i18n.js",
   path.join("trade", "patterns-i18n.js"),
   path.join("trade", "patterns-ui.js"),
