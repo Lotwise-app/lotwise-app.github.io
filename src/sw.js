@@ -95,6 +95,7 @@ var PRECACHE = [
   "/journal-dash.js",
   "/learn-math.js",
   "/chart-read.js",
+  "/smc.js",
   "/learn-figs.js",
   "/learn-quiz-figs.js",
   "/markets-math.js",

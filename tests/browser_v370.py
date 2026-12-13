@@ -259,7 +259,7 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
     pg.click("#lrReadBtn")
     check(pg.is_visible("#lrRead") and pg.is_visible("#lrLong") and pg.is_visible("#lrShort"), "v3.7 read: box shows a long AND a short reading")
     rt = pg.inner_text("#lrRead")
-    check("Lesart eines Modells – kein Signal." in rt, "v3.7 read: note 'Lesart eines Modells – kein Signal.'")
+    check("Lernhilfe – Lesart eines Modells, kein Signal." in rt, "v3.7 read: note 'Lernhilfe – Lesart eines Modells, kein Signal.'")
     check(all(w in rt for w in ["Struktur", "Letzte Hochs", "Letzte Tiefs", "Letzter Bruch", "Nächste Zone darüber", "Nächste Zone darunter", "Ungültig bei Schluss"]),
           "v3.7 read: structure, highs, lows, last break, nearest zones, invalidation")
     check(not any(w.lower() in rt.lower() for w in FORBIDDEN), "v3.7 read: no signal / rating words")
@@ -283,12 +283,12 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
     pg.evaluate("chart.cv.scrollIntoView({ block: 'center' })")
     pg.click("#lrStepBtn")
     seen = []
-    for i in range(5):
+    for i in range(7):
         seen.append(pg.evaluate("LotwiseChartReadUI.step()"))
         if i == 1:
             shot(pg, "v370_steps_struct", ".chartbox")
         pg.click("#lrNext"); pg.wait_for_timeout(120)
-    check(seen == ["swings", "struct", "fvg", "ob", "sd"], f"v3.7 steps: swings → structure/BOS → FVG → OB → zones ({seen})")
+    check(seen == ["swings", "struct", "liq", "fvg", "ob", "pd", "sd"], f"v3.7 steps: swings → structure → liquidity → FVG → OB/breaker → P/D → zones ({seen})")
     check(not pg.is_visible("#lrSteps") and pg.evaluate("LotwiseChartReadUI.step()") is None, "v3.7 steps: 'Fertig' ends the explain mode")
     pg.click("#lrStepBtn"); pg.click("#lrNext"); pg.click("#lrPrev")
     check(pg.evaluate("LotwiseChartReadUI.step()") == "swings", "v3.7 steps: 'Zurück' goes back")

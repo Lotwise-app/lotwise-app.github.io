@@ -3,7 +3,7 @@
 <html lang="pt-BR" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-pCrrouZdNMsqZ1JejctOv4pcuHGU4t8DomCuhvtL/hQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-jgw71mLgfUFvZSytQyQyAH3XGGxbot+aE6tTysYT35w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -92,6 +92,11 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .learn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:13px}
 .learn-toggles{display:inline-flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .learn-toggle{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);cursor:pointer}
+.learn-more-ov{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.learn-more-ov>summary{cursor:pointer;font-weight:600;color:var(--accent,#7FE0B0);list-style:none;padding:2px 8px;border:1px solid var(--line);border-radius:999px;min-height:28px;display:inline-flex;align-items:center}
+.learn-more-ov>summary::-webkit-details-marker{display:none}
+.learn-more-ov[open]>summary{background:var(--panel)}
+.learn-more-list{display:inline-flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-inline-start:8px}
 .lr-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 2px;font-size:13px}
 .lr-bar[hidden],.lr-legend[hidden]{display:none}
 .lr-dens{display:inline-flex;align-items:center;gap:6px;font-weight:600}
@@ -185,6 +190,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 @media (pointer:coarse){
   .seg button,.side button,.rbar .btn,.rbar select,.place,#osize{min-height:44px}
   .learn-toggle{min-height:44px}
+  .learn-more-ov>summary{min-height:44px;padding:0 14px}
   .learn-toggle input{width:22px;height:22px}
   details summary{min-height:44px;display:flex;align-items:center}
 }
@@ -242,6 +248,12 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
           <label class="learn-toggle"><input type="checkbox" id="learnFvg"> <span data-i18n="learnAidFvg">FVG</span></label>
           <label class="learn-toggle"><input type="checkbox" id="learnOb"> <span data-i18n="learnAidOb">Order Blocks</span></label>
           <label class="learn-toggle"><input type="checkbox" id="learnSd"> <span data-i18n="learnAidSd">Supply/Demand</span></label>
+          <details class="learn-more-ov" id="learnMoreOv"><summary id="learnMoreOvL">＋</summary><span class="learn-more-list">
+            <label class="learn-toggle"><input type="checkbox" id="learnBrk"> <span id="learnBrkL">Breaker</span></label>
+            <label class="learn-toggle"><input type="checkbox" id="learnLiq"> <span id="learnLiqL">Liquidity</span></label>
+            <label class="learn-toggle"><input type="checkbox" id="learnPd"> <span id="learnPdL">Premium/Discount</span></label>
+            <label class="learn-toggle"><input type="checkbox" id="learnIdm"> <span id="learnIdmL">Inducement</span></label>
+          </span></details>
         </span>
         <span class="learn-note" data-i18n="learnAidNote">Detectado automaticamente – ajuda de aprendizado, não um sinal.</span>
         <a class="learn-link" href="../learn/" data-i18n="learnMore">Aprender →</a>
@@ -341,8 +353,9 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <script src="../../cfd-i18n.js?v=1acdd5b1"></script>
 <script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
-<script src="../../learn-math.js?v=a88f5948"></script>
-<script src="../../chart-read.js?v=e38eb246"></script>
+<script src="../../learn-math.js?v=9f8d3fe2"></script>
+<script src="../../smc.js?v=86024c67"></script>
+<script src="../../chart-read.js?v=ead7c2ed"></script>
 <script src="../../chart-touch.js?v=347ea782"></script>
 <script>
 const T = {
@@ -1987,7 +2000,7 @@ Chart.prototype.draw = function() {
     const yo = y(c.o), yc = y(c.c);
     g.fillRect(xx - bwid / 2, Math.min(yo, yc), bwid, Math.max(1, Math.abs(yc - yo)));
   }
-  const learnAny = !!(this.learnStruct || this.learnFvg || this.learnOb || this.learnSd || this.lrStep);
+  const learnAny = !!(this.learnStruct || this.learnFvg || this.learnOb || this.learnSd || this.learnBrk || this.learnLiq || this.learnPd || this.learnIdm || this.lrStep);
   if (!learnAny) {
     this._sdRects = [];
     this._lrHits = [];
@@ -1996,15 +2009,36 @@ Chart.prototype.draw = function() {
   if (learnAny && typeof LearnMath !== "undefined" && n > 4) {
     const asOf = typeof mode !== "undefined" && mode === "live" ? n - 2 : n - 1;
     if (asOf >= 4) {
-      if (!this._learnCache || this._learnAsOf !== asOf) {
-        this._learnCache = LearnMath.analyze(this.data, asOf);
+      if (!this._learnCache || this._learnAsOf !== asOf || this._learnT !== this.data[asOf].t) {
+        this._learnCache = typeof LotwiseChartRead !== "undefined" && LotwiseChartRead.structure ? LotwiseChartRead.structure(this.data, asOf) : LearnMath.analyze(this.data, asOf);
         this._learnAsOf = asOf;
+        this._learnT = this.data[asOf].t;
       }
       const an = this._learnCache;
       const lastI = Math.min(asOf, n - 1);
       const CR = typeof LotwiseChartRead !== "undefined" ? LotwiseChartRead : null;
       const step2 = this.lrStep || null;
-      const on = step2 ? { swings: step2 === "swings" || step2 === "struct", breaks: step2 === "struct", fvg: step2 === "fvg", ob: step2 === "ob", sd: step2 === "sd" } : { swings: !!this.learnStruct, breaks: !!this.learnStruct, fvg: !!this.learnFvg, ob: !!this.learnOb, sd: !!this.learnSd };
+      const on = step2 ? {
+        swings: step2 === "swings" || step2 === "struct" || step2 === "liq" || step2 === "pd",
+        breaks: step2 === "struct",
+        fvg: step2 === "fvg",
+        ob: step2 === "ob",
+        brk: step2 === "ob",
+        liq: step2 === "liq",
+        pd: step2 === "pd",
+        idm: false,
+        sd: step2 === "sd"
+      } : {
+        swings: !!this.learnStruct,
+        breaks: !!this.learnStruct,
+        fvg: !!this.learnFvg,
+        ob: !!this.learnOb,
+        brk: !!this.learnBrk,
+        liq: !!this.learnLiq,
+        pd: !!this.learnPd,
+        idm: !!this.learnIdm,
+        sd: !!this.learnSd
+      };
       const small = pw < 560;
       const fs = small ? 12 : 11, lh = fs + 5;
       g.font = "600 " + fs + "px ui-monospace,Menlo,monospace";
@@ -2027,10 +2061,40 @@ Chart.prototype.draw = function() {
         });
         g.lineWidth = 1;
       }
-      if (CR && (on.fvg || on.ob || on.sd)) {
-        const zk = [asOf, n, this.data[asOf].t, on.fvg, on.ob, on.sd, this.lrDensity || "normal", !!this.lrHistory].join(":");
+      const dens = this.lrDensity || "normal";
+      if (CR && on.pd && CR.premiumDiscount) {
+        const p = CR.premiumDiscount(this.data, asOf);
+        this._lrPd = p;
+        if (p) {
+          const x0 = Math.max(0, xOf(Math.min(p.hiI, p.loI)) - bwid / 2), x1 = xOf(lastI) + bwid / 2;
+          const yH = y(p.hi), yE = y(p.eq), yL = y(p.lo);
+          g.fillStyle = "rgba(239,68,68,.07)";
+          g.fillRect(x0, yH, x1 - x0, yE - yH);
+          g.fillStyle = "rgba(53,201,130,.07)";
+          g.fillRect(x0, yE, x1 - x0, yL - yE);
+          g.strokeStyle = "rgba(201,207,203,.75)";
+          g.setLineDash([6, 4]);
+          g.beginPath();
+          g.moveTo(x0, Math.round(yE) + 0.5);
+          g.lineTo(x1, Math.round(yE) + 0.5);
+          g.stroke();
+          const o0 = y(p.ote[0]), o1 = y(p.ote[1]);
+          g.strokeStyle = "rgba(253,230,138,.7)";
+          g.setLineDash([2, 3]);
+          g.strokeRect(x0, Math.min(o0, o1), x1 - x0, Math.abs(o1 - o0));
+          g.setLineDash([]);
+          const hit = { kind: "pd", id: p.id, z: { type: "pd", dir: p.dir, src: p }, x: x0, y: Math.min(yH, yL), w: x1 - x0, h: Math.abs(yL - yH), pd: true };
+          hits.push(hit);
+          const tw = g.measureText("50 %").width + 8;
+          label("50 %", Math.max(4, x1 - tw - 4), yE - lh - 2, CR.COLORS.eq, 3, -1, hit);
+          label("P", Math.max(4, x1 - 20), yH + 2, CR.COLORS.premium, 2, 1, hit);
+          label("D", Math.max(4, x1 - 20), yL - lh - 2, CR.COLORS.discount, 2, -1, hit);
+        }
+      } else this._lrPd = null;
+      if (CR && (on.fvg || on.ob || on.brk || on.sd)) {
+        const zk = [asOf, n, this.data[asOf].t, on.fvg, on.ob, on.brk, on.sd, dens, !!this.lrHistory].join(":");
         if (this._lrKey !== zk) {
-          this._lrZones = CR.zones(this.data, asOf, { fvg: on.fvg, ob: on.ob, sd: on.sd, density: this.lrDensity || "normal", history: !!this.lrHistory });
+          this._lrZones = CR.zones(this.data, asOf, { fvg: on.fvg, ob: on.ob, brk: on.brk, sd: on.sd, density: dens, history: !!this.lrHistory });
           this._lrKey = zk;
         }
         (this._lrZones || []).forEach((z) => {
@@ -2039,9 +2103,10 @@ Chart.prototype.draw = function() {
           if (x1 < 0 || x0 > pw) return;
           const topY = y(z.top), botY = y(z.bottom), yy0 = Math.min(topY, botY), hh = Math.max(2, Math.abs(botY - topY));
           const w = Math.max(this.bw, x1 - x0), col = CR.colorOf(z);
-          const rgb = col === "#60A5FA" ? "96,165,250" : col === "#C084FC" ? "192,132,252" : col === "#35C982" ? "53,201,130" : "239,68,68";
+          const rgb = CR.rgbOf ? CR.rgbOf(col) : "201,207,203";
           const sel = this.lrSel && this.lrSel === z.id;
-          g.fillStyle = "rgba(" + rgb + "," + (z.active ? sel ? ".30" : ".17" : ".06") + ")";
+          const fa = !z.active ? ".06" : sel ? ".30" : z.status === "partial" ? ".09" : ".17";
+          g.fillStyle = "rgba(" + rgb + "," + fa + ")";
           g.fillRect(x0, yy0, w, hh);
           g.strokeStyle = "rgba(" + rgb + "," + (z.active ? ".8" : ".4") + ")";
           g.lineWidth = sel ? 2 : 1;
@@ -2053,9 +2118,77 @@ Chart.prototype.draw = function() {
           hits.push(hit);
           if (z.type === "sd") this._sdRects.push({ z: z.src, x: x0, y: yy0, w, h: hh });
           const lx = Math.max(4, x0 + 2), txt = CR.shortLabel(z) + (z.members && z.members.length > 1 ? " \xD7" + z.members.length : "");
-          const pr = z.active ? z.type === "sd" ? 6 : z.type === "ob" ? 5 : 4 : 1;
+          const pr = z.active ? z.type === "sd" ? 6 : z.type === "ob" || z.type === "brk" ? 5 : 4 : 1;
           if (z.dir === "up") label(txt, lx, Math.max(topY, botY) + 2, col, pr, 1, hit);
           else label(txt, lx, yy0 - lh - 2, col, pr, -1, hit);
+        });
+      }
+      if (CR && on.liq && CR.liquidity) {
+        CR.liquidity(this.data, asOf, { density: dens, history: !!this.lrHistory }).forEach((z) => {
+          const col = CR.COLORS.liq, yy = Math.round(y(z.level)) + 0.5;
+          if (z.sub === "SWP") {
+            const xx = xOf(z.end), wy = y(z.src.wick);
+            if (xx < -10 || xx > pw + 10) return;
+            g.strokeStyle = col;
+            g.lineWidth = 1.5;
+            g.beginPath();
+            g.moveTo(xx - 4, wy - 4);
+            g.lineTo(xx + 4, wy + 4);
+            g.moveTo(xx + 4, wy - 4);
+            g.lineTo(xx - 4, wy + 4);
+            g.stroke();
+            g.setLineDash([2, 3]);
+            g.lineWidth = 1;
+            g.beginPath();
+            g.moveTo(xOf(z.start), yy);
+            g.lineTo(xx, yy);
+            g.stroke();
+            g.setLineDash([]);
+            const hit2 = { kind: "liq", id: z.id, z, x: xx - 8, y: Math.min(wy, yy) - 8, w: 16, h: Math.abs(wy - yy) + 16 };
+            hits.push(hit2);
+            const tw2 = g.measureText("SWP").width + 8;
+            label("SWP", xx - tw2 / 2, z.dir === "down" ? wy - lh - 6 : wy + 6, col, 6, z.dir === "down" ? -1 : 1, hit2);
+            return;
+          }
+          const x0 = xOf(z.start), x1 = z.end >= asOf ? xOf(lastI) + bwid / 2 : xOf(z.end);
+          if (x1 < 0 || x0 > pw) return;
+          g.strokeStyle = "rgba(34,211,238," + (z.active ? ".9" : ".4") + ")";
+          g.setLineDash([4, 3]);
+          g.lineWidth = 1.5;
+          g.beginPath();
+          g.moveTo(x0, yy);
+          g.lineTo(x1, yy);
+          g.stroke();
+          g.setLineDash([]);
+          g.lineWidth = 1;
+          const hit = { kind: "liq", id: z.id, z, x: Math.min(x0, x1), y: yy - 7, w: Math.abs(x1 - x0) + 4, h: 14 };
+          hits.push(hit);
+          const tw = g.measureText(z.sub).width + 8;
+          label(z.sub, Math.min(pw - tw - 4, Math.max(4, x1 - tw - 2)), z.sub === "EQH" ? yy - lh - 2 : yy + 2, col, z.active ? 7 : 1, z.sub === "EQH" ? -1 : 1, hit);
+        });
+      }
+      if (CR && on.idm && CR.inducements) {
+        CR.inducements(this.data, asOf, { density: dens }).forEach((d) => {
+          const xx = xOf(d.end), yy = Math.round(y(d.level)) + 0.5, x0 = xOf(d.start);
+          if (xx < -10 || x0 > pw + 10) return;
+          const col = CR.COLORS.idm;
+          g.strokeStyle = col;
+          g.setLineDash([1, 3]);
+          g.lineWidth = 1.5;
+          g.beginPath();
+          g.moveTo(x0, yy);
+          g.lineTo(xx, yy);
+          g.stroke();
+          g.setLineDash([]);
+          g.lineWidth = 1;
+          g.fillStyle = col;
+          g.beginPath();
+          g.arc(xx, yy, 3, 0, 6.3);
+          g.fill();
+          const hit = { kind: "idm", id: d.id, z: d, x: Math.min(x0, xx), y: yy - 7, w: Math.abs(xx - x0) + 4, h: 14 };
+          hits.push(hit);
+          const tw = g.measureText("IDM").width + 8;
+          label("IDM", Math.max(4, xx - tw / 2), d.dir === "up" ? yy + 3 : yy - lh - 3, col, 5, d.dir === "up" ? 1 : -1, hit);
         });
       }
       if (on.breaks) {
@@ -4129,8 +4262,10 @@ else setMode("live");
   const boxO = $("#learnOb");
   const boxD = $("#learnSd");
   if (!boxS || !boxF || !boxO || !boxD) return;
+  const more = { b: $("#learnBrk"), l: $("#learnLiq"), p: $("#learnPd"), i: $("#learnIdm") };
+  const MORE_KEYS = { b: "brk", l: "liq", p: "pd", i: "idm" };
   function loadFlags() {
-    let s = false, f = false, o = false, d = false;
+    let s = true, f = true, o = true, d = false, b = false, l = false, p = false, i = false;
     try {
       const raw = localStorage.getItem("lw_learn_overlay");
       if (raw === "1") {
@@ -4141,13 +4276,20 @@ else setMode("live");
         f = !!j.fvg;
         o = !!j.ob;
         d = !!j.sd;
+        b = !!j.brk;
+        l = !!j.liq;
+        p = !!j.pd;
+        i = !!j.idm;
       }
     } catch (e) {
     }
-    return { s, f, o, d };
+    return { s, f, o, d, b, l, p, i };
   }
   function saveFlags() {
     const j = { struct: !!boxS.checked, fvg: !!boxF.checked, ob: !!boxO.checked, sd: !!boxD.checked };
+    Object.keys(more).forEach((k) => {
+      if (more[k]) j[MORE_KEYS[k]] = !!more[k].checked;
+    });
     try {
       localStorage.setItem("lw_learn_overlay", JSON.stringify(j));
     } catch (e) {
@@ -4158,8 +4300,13 @@ else setMode("live");
     chart.learnFvg = !!boxF.checked;
     chart.learnOb = !!boxO.checked;
     chart.learnSd = !!boxD.checked;
-    chart.learnOn = !!(chart.learnStruct || chart.learnFvg || chart.learnOb || chart.learnSd);
+    chart.learnBrk = !!(more.b && more.b.checked);
+    chart.learnLiq = !!(more.l && more.l.checked);
+    chart.learnPd = !!(more.p && more.p.checked);
+    chart.learnIdm = !!(more.i && more.i.checked);
+    chart.learnOn = !!(chart.learnStruct || chart.learnFvg || chart.learnOb || chart.learnSd || chart.learnBrk || chart.learnLiq || chart.learnPd || chart.learnIdm);
     chart._sdKey = null;
+    chart._lrKey = null;
     chart._learnCache = null;
     chart._learnAsOf = -1;
     chart.draw();
@@ -4170,8 +4317,9 @@ else setMode("live");
     qs = Object.fromEntries(new URLSearchParams(location.search));
   } catch (e) {
   }
-  if (qs.from === "learn" && typeof qs.ov === "string" && /^(none|[sfod]{1,4})$/.test(qs.ov)) {
-    flags = { s: qs.ov.indexOf("s") >= 0, f: qs.ov.indexOf("f") >= 0, o: qs.ov.indexOf("o") >= 0, d: qs.ov.indexOf("d") >= 0 };
+  if (qs.from === "learn" && typeof qs.ov === "string" && /^(none|[sfodblpi]{1,8})$/.test(qs.ov)) {
+    const has = (c) => qs.ov.indexOf(c) >= 0;
+    flags = { s: has("s"), f: has("f"), o: has("o"), d: has("d"), b: has("b"), l: has("l"), p: has("p"), i: has("i") };
   } else if (qs.learn === "1" || qs.learn === "true") {
     flags = { s: true, f: true, o: true };
     try {
@@ -4186,8 +4334,13 @@ else setMode("live");
   boxF.checked = !!flags.f;
   boxO.checked = !!flags.o;
   boxD.checked = !!flags.d;
+  Object.keys(more).forEach((k) => {
+    if (more[k]) more[k].checked = !!flags[k];
+  });
+  const mo = $("#learnMoreOv");
+  if (mo && (flags.b || flags.l || flags.p || flags.i)) mo.open = true;
   applyToChart();
-  [boxS, boxF, boxO, boxD].forEach((b) => b.addEventListener("change", () => {
+  [boxS, boxF, boxO, boxD].concat(Object.values(more).filter(Boolean)).forEach((b) => b.addEventListener("change", () => {
     saveFlags();
     applyToChart();
   }));
@@ -4220,8 +4373,8 @@ else setMode("live");
 <script src="/trade/chart-mobile.js?v=b817b50d"></script>
 <script src="/trade/sd-exercise.js?v=ca518c7f"></script>
 <script src="/trade/sd-overlay.js?v=d36deabb"></script>
-<script src="/trade/chart-read-i18n.js?v=f63c0234"></script>
-<script src="/trade/chart-read-ui.js?v=38f4fb3a"></script>
+<script src="/trade/chart-read-i18n.js?v=6a26ef48"></script>
+<script src="/trade/chart-read-ui.js?v=e88a11f5"></script>
 <script src="../../teacher-core.js?v=8a7bb90a"></script>
 <script src="/trade/task-mode.js?v=160ac5af"></script>
 

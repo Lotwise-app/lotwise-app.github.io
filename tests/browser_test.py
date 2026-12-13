@@ -19,6 +19,7 @@ from browser_v342 import run_v342  # noqa: E402
 from browser_v360 import run_v360  # noqa: E402
 from browser_v350 import run_v350  # noqa: E402
 from browser_v370 import run_v370, run_v370_compare  # noqa: E402
+from browser_v370_smc import run_v370_smc  # noqa: E402
 
 # Repo root = parent of tests/; serve built pages via a tiny local server
 ROOT = Path(__file__).resolve().parents[1]
@@ -3028,6 +3029,7 @@ with sync_playwright() as _pw:
     if _want("v3.4.2 learn fix"): print("=== v3.4.2 learn fix"); _safe(lambda: run_v342(_pw, BASE, check, ART_DIR))
     if _want("v3.6.0 drawing tools"): print("=== v3.6.0 drawing tools"); _safe(lambda: run_v360(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v3.7.0 chart reading"): print("=== v3.7.0 chart reading"); _safe(lambda: run_v370(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR, NOW))
+    if _want("v3.7.0 SMC"): print("=== v3.7.0 SMC"); _safe(lambda: run_v370_smc(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR, NOW))
     if os.environ.get("LW_BEFORE_DIR") and ART_DIR:  # report only: before/after zone counts + screenshots
         print("=== v3.7.0 before/after"); _safe(lambda: print("BA_JSON " + json.dumps({f"{k[0]}|{k[1]}|{k[2]}": v for k, v in run_v370_compare(_pw, BASE, os.environ["LW_BEFORE_DIR"], route_apis, FAKE_WS, ART_DIR, NOW).items()})))
     if _want("v3.5.0 supply demand"): print("=== v3.5.0 supply demand"); _safe(lambda: run_v350(_pw, BASE, check, ART_DIR))

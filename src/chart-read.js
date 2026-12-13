@@ -406,7 +406,7 @@
       rows.push(rowPx("eqLevel2", v.level));
       if (stq === "swept") rows.push({ k: "stSwept", v: candles[v.sweptAt].t, f: "time", i: v.sweptAt });
       else if (stq === "taken") rows.push({ k: "stTaken", v: candles[v.takenAt].t, f: "time", i: v.takenAt });
-      else rows.push({ k: "stOpenLiq", v: null, f: "none" });
+      else rows.push({ k: "stOpen", v: null, f: "none" });
       hl = [v.a, v.b];
       notes = [v.kind === "EQH" ? "eqhRule" : "eqlRule"];
       return withConf({ kind: v.kind.toLowerCase(), dir: v.kind === "EQH" ? "up" : "down", rows: rows, hl: hl, lesson: LESSON.liq, notes: notes,
@@ -419,7 +419,7 @@
       rows.push(rowPx(d.dir === "up" ? "wickLow" : "wickHigh", d.wick));
       rows.push({ k: "idmZone", v: d.zoneKind + " " + (d.dir === "up" ? "↑" : "↓"), f: "txt" });
       rows.push(rowPx("zoneHigh", d.zoneTop)); rows.push(rowPx("zoneLow", d.zoneBottom));
-      rows.push({ k: d.reachedZone ? "idmReached" : "idmNotReached", v: null, f: "none" });
+      rows.push({ k: "idmReach", v: !!d.reachedZone, f: "yesno" });
       hl = [d.swingI, d.i];
       notes = ["idmRule"];
       return withConf({ kind: "idm", dir: d.dir, rows: rows, hl: hl, lesson: LESSON.idm, notes: notes,
@@ -431,7 +431,7 @@
       rows.push(rowPx("pdHigh", p.hi)); rows.push(rowPx("pdLow", p.lo)); rows.push(rowPx("pdEq", p.eq));
       rows.push(rowPx("pdClose", p.close));
       rows.push({ k: "pdPos", v: Math.round(p.pos * 10) / 10, f: "pct" });
-      rows.push({ k: p.zone === "premium" ? "pdPremium" : p.zone === "discount" ? "pdDiscount" : "pdAtEq", v: null, f: "none" });
+      rows.push({ k: "pdZone", v: p.zone, f: "zone" });
       rows.push({ k: "pdOte", v: p.ote[0], f: "range", v2: p.ote[1] });
       hl = [p.hiI, p.loI].sort(function (x, y) { return x - y; });
       notes = ["pdRule", "pdOteNote"];

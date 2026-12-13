@@ -56,6 +56,7 @@ const BUILT = [
   path.join("trade", "chart-read-i18n.js"),
   path.join("trade", "chart-read-ui.js"),
   "chart-read.js",
+  "smc.js",
   path.join("knowledge", "index.html"),
   path.join("knowledge", "supply-demand-zones", "index.html"),
   path.join("ar", "knowledge", "supply-demand-zones", "index.html"),
