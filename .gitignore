@@ -31,3 +31,6 @@ apps/ios/ios/DerivedData/
 **/.DS_Store
 .venv/
 tests/_results/providers.latest.json
+
+# test copy, published separately (scripts/build-staging.mjs)
+/staging/
