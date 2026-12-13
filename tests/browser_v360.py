@@ -19,10 +19,13 @@ QUIET = ("try{localStorage.setItem('lw_tour_calc','no');localStorage.setItem('lw
 BODY_PT = """(id) => {
   const S = LotwiseChartTools.state, d = S.drawings.find(x => x.id === id), g = chart.geo, r = chart.cv.getBoundingClientRect();
   const hs = LotwiseChartTools.handles(id);
+  // Mouse events report whole-pixel client coordinates: test on the pixel the click will really land on, and keep
+  // a 3 px margin inside the hit area (the first hit of a scan is its very edge).
   for (let y = 8; y < g.ph - 8; y += 5) for (let x = 8; x < g.pw - 8; x += 5) {
-    if (LotwiseChartTools.hitAt(x, y) !== id) continue;
-    if (hs.some(h => Math.hypot(h.x - x, h.y - y) < 30)) continue;
-    return { x: r.left + x, y: r.top + y };
+    const cx = Math.round(r.left + x), cy = Math.round(r.top + y), lx = cx - r.left, ly = cy - r.top;
+    if ([[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3]].some(o => LotwiseChartTools.hitAt(lx + o[0], ly + o[1]) !== id)) continue;
+    if (hs.some(h => Math.hypot(h.x - lx, h.y - ly) < 30)) continue;
+    return { x: cx, y: cy };
   }
   return null;
 }"""

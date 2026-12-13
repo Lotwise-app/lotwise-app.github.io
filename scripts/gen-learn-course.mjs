@@ -448,7 +448,7 @@ const STAGES = [
       ru: "Swings, BOS, CHoCH, ликвидность, FVG, Order Blocks, premium/discount, учебный поток.",
       pt: "Swings, BOS, CHoCH, liquidez, FVG, Order Blocks, premium/discount, fluxo de estudo.",
     },
-    ["4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9"]
+    ["4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.7b", "4.8", "4.9"]
   ),
   stageMeta(
     5,

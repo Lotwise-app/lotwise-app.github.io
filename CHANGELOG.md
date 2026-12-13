@@ -1,3 +1,63 @@
+## v3.7.0 – SMC upgrade: detect correctly, draw cleanly, explain
+
+One SMC library for everything: `src/smc.js` (built on `learn-math.js`). Course pictures, chart overlay, “Why?” panel, “Read the chart”, Replay, lessons, lexicon and the new methodology page use the same engine, and a unit test checks this. Learning aid – a model's reading, not a signal.
+- **Methodology**
+  - New page **“How Lotwise detects”** (`/learn/smc/`, 7 languages) and `docs/smc_methodik.md`.
+  - 13 concepts, each with its rule, default values and convention differences: swings (2/2, settable 2–5), BOS on the close, CHoCH, displacement (body ≥ 1.5 × ATR 14, small wick), FVG (open / partly filled % / filled at), order block (with displacement; fresh / mitigated / invalid), breaker, sweep, EQH/EQL (tolerance 0.1 % or 0.1 × ATR), inducement, premium/discount (50 % line, OTE 0.62–0.79), retest.
+- **No look-ahead**
+  - The engine works candle by candle (`push`). Live and Replay use the same incremental path.
+  - Every mark carries “confirmed at candle X”, and a status is always shown as of the candle being looked at.
+- **Overlay menu**
+  - Layers: structure, FVG, OB, breaker, liquidity (EQH/EQL, sweeps), premium/discount, inducement.
+  - On the first visit only structure + FVG + OB are on. Saved choices are kept.
+  - Legend with fixed colours; labels “BRK ↑”, “EQH”, “SWP”, “IDM”. A partly filled FVG is drawn paler.
+- **“Why?”** for every type: breaker, sweep, EQH/EQL, inducement and premium/discount, with real candle values, “Confirmed at candle …” and “Learn more” (to the lesson and to the methodology page).
+- **“Read the chart”** now also shows premium/discount and open liquidity above and below. The explain mode goes swings → structure → liquidity → FVG → OB/breaker → P/D.
+- **Learning**
+  - New lesson **4.7b Breaker Block** after the order block lesson: 2 pictures drawn by the engine, rule to remember, common mistake, 2 quiz questions and a Replay exercise with the breaker layer.
+  - Lexicon: Breaker Block, Mitigation; Equal Highs/Lows now gives the tolerance; Retest is linked.
+  - Lesson 4.4 opens Replay with the liquidity layer, 4.8 with premium/discount.
+  - Existing chapter IDs stay the same, so saved progress is kept.
+- **Tests**
+  - `tests/smc_test.mjs`: hand-built Long and Short cases with edge cases, no look-ahead (incremental = full, also for BTC/ETH/XAU-like data on 5m/15m/1h/4h), the same detectors as the course, and 1,000 candles in about 7 ms.
+  - `tests/smc_method_test.mjs`: the page, the markdown and the engine defaults agree, in 7 languages.
+  - Playwright `tests/browser_v370_smc.py` (desktop + phone 390 × 844 touch): tap each zone type, no label overlap, panel numbers = candle values, layer switches, Live = Replay.
+
+## v3.7.0 – Practice: order types, exits, backup
+
+- **Order types in practice** (crypto and CFD, Long and Short)
+  - **Stop entry** (buy stop above / sell stop below the market): reserved like a limit order, filled as a taker with slippage; a gap fills at the open; refused with a clear message if the cash is not enough at the fill.
+  - **Trailing stop** in % or in price, when placing the order or later on the open position. The stop only moves toward the price. The candle that makes a new best price still counts with the old stop (no look-ahead), and a trail never moves on the fill candle.
+  - **OCO**: stop-loss and take-profit on one position; when one is hit the other is cancelled (now said in the position card).
+  - **Partial close** 25 / 50 / 75 % or any percentage, rounded to the exchange step. Every exit is stored; the trade's exit is the quantity-weighted average. Fees, slippage and funding stay exact (decimal maths).
+- **Journal**
+  - Field for several exits (“qty@price; …”); the exit is then the average. List shows “Ø … (n×)”.
+  - CSV export has a new column `exits`. **CSV import** (Lotwise CSV) adds trades; the JSON backup works as before.
+  - Bug fix: a numeric “last backup” time was dropped when the journal was saved.
+- **Backup reminder**: after more than 7 days without a backup a hint “Last backup X days ago” appears; it can be switched off in “My data” or directly on the hint.
+- **/brokers/**: new note that none of the links are advertising or affiliate links (a test checks all outbound links).
+- **Tests**: `tests/paper_orders_test.js` (hand-computed Long and Short cases), journal CSV round trip and averages, `tests/no_affiliate_test.mjs`, `tests/orders_i18n_test.mjs` (7 languages), Playwright `tests/browser_v370_orders.py` (desktop + phone 390 × 844 touch).
+
+## v3.7.0 – Chart reading: clean zones + “Why?”
+
+The learning overlay in Practice (Live + Replay) is tidier and explains itself. It uses the same detectors as the course (`learn-math.js`); a unit test proves this.
+- **Clean-up**
+  - Setting **Few / Normal / All**: at most 1 / 2 / any zones per type above and below the price (the nearest ones).
+  - Overlapping zones of the same type and direction are merged (label “×2”).
+  - Filled FVGs and touched or invalid order blocks / S&D zones are hidden. **“Show history”** shows them dashed; boxes end where they were filled or became invalid.
+  - Fixed colours per type (FVG blue, OB violet, demand green, supply red, BOS amber, CHoCH light) plus a **legend**. Labels like “FVG ↑”, “OB ↓”, “RBR ↑”.
+  - Labels never overlap (and never cover the price legend), have a dark background and are at least 11 px (12 px on the phone). On a small chart only the newest 2 BOS/CHoCH are drawn (4 on a wide one); swing labels only for the newest highs and lows, and only for confirmed swings (2 candles on each side).
+  - BOS/CHoCH lines run from the broken swing to the break candle.
+- **“Why?” panel** on click / tap of a zone or line; the candles involved are marked yellow.
+  - FVG: candle 1 and 3 values, gap, impulse body as n × ATR, status open / partly filled % / filled date.
+  - BOS: broken level, close of the break candle – “a wick alone does not count”. CHoCH: the swings involved.
+  - OB: the last opposite candle (O/H/L/C), the broken level, where it becomes invalid.
+  - S&D: pattern, base candles, leg-out strength, number of tests.
+  - “Learn more” opens the matching lesson.
+- **“Read the chart”**: structure (up / down / sideways) with the last 2 highs and lows, last BOS/CHoCH, nearest zone above and below with range and % distance, and always both a **long reading and a short reading** (what would have to happen, where it would no longer hold). Note “A model's reading – not a signal.” Buttons fill entry / stop of the order form only; the learner confirms.
+- **Explain mode “Step by step”**: swings → structure/BOS → FVG → OB → zones with Back / Next (large buttons on the phone), in Live and Replay.
+- Settings stored locally in `lw_chart_read`.
+- New files: `src/chart-read.js` (pure logic, `tests/chart_read_test.mjs`), `src/trade/chart-read-ui.js`, `src/trade/chart-read-i18n.js` (7 languages), Playwright section `tests/browser_v370.py`.
 ## v3.6.1 – Toolbar tidy-up, CI green again
 
 - **Drawing toolbar: one button per group.** Before, “Fib” and “Fib▾”, “T” and “T▾”, a trend line button and “Lines▾” stood side by side. Now there is one button each for Lines, Shapes, Fibonacci and Text. It opens a submenu with every tool of the group and shows the tool you chose last there (stored locally in `lw_chart_grp`, listed on “Your data”). Select, Measure, Long and Short stay single buttons. Keyboard shortcuts, drawings and settings are unchanged.

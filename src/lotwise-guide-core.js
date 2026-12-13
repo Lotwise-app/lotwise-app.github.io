@@ -301,15 +301,19 @@ var LotwiseGuideCore = (function () {
     var p = parseJSON(storage.getItem("lw_pro_journal"));
     return !!(p && Array.isArray(p.trades) && p.trades.length);
   }
-  /** Backup reminder: data exists and the last backup (or first use) is 14+ days ago. */
+  /** Backup reminder (v3.7.0): data exists and the last backup (or first use) is more than 7 days ago.
+      The learner can switch it off on "My data" (lw_backup_remind = "off"). */
+  var REMIND_DAYS = 7;
+  function backupReminderOff(storage) { return !!storage && storage.getItem("lw_backup_remind") === "off"; }
   function backupReminderDue(storage, nowMs) {
     if (!hasUserData(storage)) return false;
+    if (backupReminderOff(storage)) return false;
     var snooze = num(storage.getItem("lw_backup_snooze"));
     if (snooze !== null && snooze > nowMs) return false;
     var base = lastBackupAt(storage);
     if (base === null) base = num(storage.getItem("lw_first_seen"));
     if (base === null) return false;
-    return nowMs - base >= 14 * DAY;
+    return nowMs - base > REMIND_DAYS * DAY;
   }
   function daysSince(ms, nowMs) { return ms === null ? null : Math.floor((nowMs - ms) / DAY); }
 
@@ -545,7 +549,7 @@ var LotwiseGuideCore = (function () {
     "1.1": "calc", "1.2": "calc", "1.3": "practice", "1.4": "calc", "1.5": "practice", "1.6": "calc", "1.7": "proFunding",
     "2.1": "replay", "2.2": "practice", "2.3": "replay", "2.4": "chartTools", "2.5": "chartTools", "2.6": "practice",
     "3.1": "chartTools", "3.2": "chartTools", "3.3": "practice", "3.4": "chartTools", "3.5": "atr", "3.6": "practice", "3.7": "practice",
-    "4.1": "overlay", "4.2": "overlay", "4.3": "overlay", "4.4": "overlay", "4.5": "overlay", "4.6": "overlay", "4.7": "overlay", "4.8": "chartTools", "4.9": "overlay",
+    "4.1": "overlay", "4.2": "overlay", "4.3": "overlay", "4.4": "overlay", "4.5": "overlay", "4.6": "overlay", "4.7": "overlay", "4.7b": "overlay", "4.8": "chartTools", "4.9": "overlay",
     "5.1": "sdOverlay", "5.2": "sdOverlay", "5.3": "chartTools", "5.4": "sdOverlay", "5.5": "sdOverlay", "5.6": "overlay", "5.7": "sdOverlay",
     "6.1": "markets", "6.2": "markets", "6.3": "proCorr", "6.4": "markets",
     "7.1": "calc", "7.2": "review", "7.3": "journal", "7.4": "journal", "7.5": "replay", "7.6": "journalGuide", "7.7": "calc",
@@ -564,7 +568,7 @@ var LotwiseGuideCore = (function () {
     insights: insights, closedTrades: closedTrades, filterSource: filterSource, sourceOf: sourceOf,
     weekStart: weekStart, weekly: weekly, weekKey: weekKey, addDays: addDays, reviewNoticeDue: reviewNoticeDue,
     isDataKey: isDataKey, category: category, collect: collect, wipeAll: wipeAll, summarize: summarize, restore: restore, detectKind: detectKind,
-    lastBackupAt: lastBackupAt, hasUserData: hasUserData, backupReminderDue: backupReminderDue, daysSince: daysSince,
+    lastBackupAt: lastBackupAt, hasUserData: hasUserData, backupReminderDue: backupReminderDue, backupReminderOff: backupReminderOff, REMIND_DAYS: REMIND_DAYS, daysSince: daysSince,
     fold: fold, buildIndex: buildIndex, search: search,
     checklist: checklist, tick: tick, setHidden: setHidden,
     sampleJournal: sampleJournal, samplePractice: samplePractice, samplePro: samplePro,

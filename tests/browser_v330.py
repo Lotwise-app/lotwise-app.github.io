@@ -337,8 +337,8 @@ def run_v330(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
     pg.goto(BASE + "/learn/", wait_until="load")
     pg.wait_for_function("!!document.querySelector('#lex-pip')", timeout=5000)
     lex = pg.evaluate("({ pip: (document.querySelector('#lex-pip .lex-lesson') || {}).getAttribute ? document.querySelector('#lex-pip .lex-lesson').getAttribute('href') : null, card: !!document.querySelector('#knowledgeCard a'), n: document.querySelectorAll('#lexList li').length, links: document.querySelectorAll('#lexList .lex-lesson').length })")
-    check(lex["pip"] and lex["pip"].endswith("knowledge/pip-tick/") and lex["card"] and lex["n"] == 55 and lex["links"] == 20,
-          f"learn: 55-term lexicon (47 + 8 S&D terms), 20 terms link to their lesson, knowledge card ({lex})")
+    check(lex["pip"] and lex["pip"].endswith("knowledge/pip-tick/") and lex["card"] and lex["n"] == 57 and lex["links"] == 20,
+          f"learn: 57-term lexicon (47 + 8 S&D terms + Breaker Block, Mitigation from v3.7.0), 20 terms link to their lesson, knowledge card ({lex})")
     check(page_errs(errs) == [], f"search/learn: no page errors {page_errs(errs)[:1]}")
     ctx.close()
     b.close()

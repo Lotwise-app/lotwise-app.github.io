@@ -22,7 +22,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "src");
 const SITE = "https://lotwise-app.github.io";
-const VERSION = "3.6.0";
+const VERSION = "3.7.0";
 const SITEMAP_DATE = "2026-12-11";
 
 globalThis.LearnMath = require("../src/learn-math.js");
@@ -283,7 +283,7 @@ function chromeT() {
   return CHROME;
 }
 
-function pageShell({ lang, enPath, srcRel, title, desc, body, bodyAttrs, scripts }) {
+export function pageShell({ lang, enPath, srcRel, title, desc, body, bodyAttrs, scripts }) {
   const L = NAV_I18N[lang];
   const C = chromeT()[lang] || chromeT().en;
   const url = SITE + "/" + localePrefix(lang) + enPath.replace(/^\//, "");

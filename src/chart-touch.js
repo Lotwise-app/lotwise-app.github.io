@@ -1,4 +1,4 @@
-/* Lotwise v3.6.0 – shared chart touch controls for every chart page (Practice, Replay, teacher, Markets today).
+/* Lotwise v3.7.0 – shared chart touch controls for every chart page (Practice, Replay, teacher, Markets today).
    Pinch = zoom, one-finger swipe = pan, double tap = reset, a full-screen button (≥ 44 px) that also uses the
    whole width in landscape. No library, no network. All visible text is set with textContent. */
 var LotwiseChartTouch = (function () {

@@ -51,7 +51,7 @@ C.stages.forEach(st => {
     });
   });
 });
-ok(total === Object.keys(C.chapters).length && total === 51, "51 chapters in total (got " + total + ")");
+ok(total === Object.keys(C.chapters).length && total === 52, "52 chapters in total – v3.7.0 adds 4.7b Breaker Block (got " + total + ")");
 
 // Stage tests: own questions, 8–10, ≥3 image questions, figures render
 const chapterQs = new Set();

@@ -274,7 +274,7 @@
   }
 
   /** Candle-data figures (LearnFigs) – null when this fig is schematic only. */
-  var DATA_FIGS = { bos: "bos", choch: "choch", swings: "swings", liq: "liq", fvg: "fvg", disp: "disp", ob: "ob", flow: "flow", candles: "candle",
+  var DATA_FIGS = { bos: "bos", choch: "choch", swings: "swings", liq: "liq", fvg: "fvg", disp: "disp", ob: "ob", brk: "brk", flow: "flow", candles: "candle",
     sd5Dbr: "sd5Dbr", sd5Draw: "sd5Draw", sd5Quality: "sd5Quality", sd5Plan: "sd5Plan", sd5All: "sd5All", sd5Bad: "sd5Bad", sd5Patterns: "sd5Dbr" };
   function dataFigHtml(fig, longL, shortL) {
     var LF = window.LearnFigs;
@@ -501,7 +501,7 @@
       try { localStorage.setItem(PLAN_KEY, ta.value || ""); } catch (e) {}
     };
     if (exp) exp.onclick = function () {
-      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "3.6.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
+      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "3.7.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "lotwise-learn-plan.json";

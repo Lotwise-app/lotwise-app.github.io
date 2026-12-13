@@ -1,5 +1,5 @@
 /* Lotwise service worker – cache app shell; never cache market-data APIs. */
-var CACHE = "lotwise-v3.6.1";
+var CACHE = "lotwise-v3.7.0";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -69,6 +69,9 @@ var PRECACHE = [
   "/trade/chart-tools.js",
   "/trade/sd-exercise.js",
   "/trade/sd-overlay.js",
+  "/trade/chart-read-i18n.js",
+  "/trade/orders-i18n.js",
+  "/trade/chart-read-ui.js",
   "/lotwise-guide-i18n.js",
   "/lotwise-guide-core.js",
   "/lotwise-guide.js",
@@ -92,6 +95,8 @@ var PRECACHE = [
   "/journal.js",
   "/journal-dash.js",
   "/learn-math.js",
+  "/chart-read.js",
+  "/smc.js",
   "/learn-figs.js",
   "/learn-quiz-figs.js",
   "/markets-math.js",

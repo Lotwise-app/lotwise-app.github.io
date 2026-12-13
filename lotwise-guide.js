@@ -4,7 +4,7 @@
   if (typeof document === "undefined" || typeof window === "undefined") return;
   if (typeof LOTWISE_GUIDE_I18N === "undefined" || typeof LotwiseGuideCore === "undefined") return;
   var C = LotwiseGuideCore;
-  var VERSION = "3.6.1";
+  var VERSION = "3.7.0";
   var lang = lwgLang();
   var RTL = lang === "ar";
   var ROOT = lang === "en" ? "/" : "/" + lang + "/";
@@ -437,9 +437,17 @@
     }).join("");
     var lvl = get("lw_experience");
     var cl = LS ? C.checklist(LS) : { hidden: false };
-    var body = '<p class="lwg-md-lead">' + esc(T("mdLead")) + "</p><p><b>" + esc(T("mdCount", { n: total })) + "</b></p>" + (cats ? '<ul class="lwg-md-list">' + cats + "</ul>" : "") + '<p class="lwg-muted" id="lwgMdLast">' + esc(last ? T("mdLast", { date: fmtDate(last) }) : T("mdNever")) + "</p>" + (typeof LotwiseCurrency !== "undefined" ? '<div class="lwg-md-cur" id="lwgMdCurrency"></div>' : "") + '<div class="lwg-row"><button type="button" class="lwg-btn primary" id="lwgExport">' + esc(T("mdExport")) + '</button><button type="button" class="lwg-btn" id="lwgImport">' + esc(T("mdImport")) + '</button><input type="file" id="lwgImportFile" accept="application/json,.json" hidden></div><p class="lwg-muted">' + esc(T("mdImportHint")) + '</p><p id="lwgMdMsg" aria-live="polite" style="margin:6px 0 0;font-weight:600"></p><div class="lwg-row">' + (lvl ? '<span class="lwg-muted">' + esc(T("mdLevel", { level: levelName(lvl) })) + "</span>" : "") + '<a class="lwg-btn" href="' + esc(href("?level=1")) + '">' + esc(T("expChange")) + "</a>" + (cl.hidden ? '<a class="lwg-btn" id="lwgMdSteps" href="' + esc(href("?steps=1")) + '">' + esc(T("mdShowChecklist")) + "</a>" : "") + '</div><div class="lwg-row lwg-md-del"><button type="button" class="lwg-btn danger" id="lwgMdDelete">' + esc(T("mdDelete")) + '</button><span class="lwg-muted">' + esc(T("mdDeleteHint")) + "</span></div>" + (LS && C.hasSample(LS) ? '<div class="lwg-sample-banner"><span>' + esc(T("mdSample")) + '</span><button type="button" class="btn" id="lwgMdRmSample">' + esc(T("sampleRemove")) + "</button></div>" : "");
+    var body = '<p class="lwg-md-lead">' + esc(T("mdLead")) + "</p><p><b>" + esc(T("mdCount", { n: total })) + "</b></p>" + (cats ? '<ul class="lwg-md-list">' + cats + "</ul>" : "") + '<p class="lwg-muted" id="lwgMdLast">' + esc(last ? T("mdLast", { date: fmtDate(last) }) : T("mdNever")) + '</p><label class="lwg-row" style="gap:8px;align-items:center"><input type="checkbox" id="lwgMdRemind"' + (LS && C.backupReminderOff(LS) ? "" : " checked") + "> " + esc(T("mdRemindOpt")) + "</label>" + (typeof LotwiseCurrency !== "undefined" ? '<div class="lwg-md-cur" id="lwgMdCurrency"></div>' : "") + '<div class="lwg-row"><button type="button" class="lwg-btn primary" id="lwgExport">' + esc(T("mdExport")) + '</button><button type="button" class="lwg-btn" id="lwgImport">' + esc(T("mdImport")) + '</button><input type="file" id="lwgImportFile" accept="application/json,.json" hidden></div><p class="lwg-muted">' + esc(T("mdImportHint")) + '</p><p id="lwgMdMsg" aria-live="polite" style="margin:6px 0 0;font-weight:600"></p><div class="lwg-row">' + (lvl ? '<span class="lwg-muted">' + esc(T("mdLevel", { level: levelName(lvl) })) + "</span>" : "") + '<a class="lwg-btn" href="' + esc(href("?level=1")) + '">' + esc(T("expChange")) + "</a>" + (cl.hidden ? '<a class="lwg-btn" id="lwgMdSteps" href="' + esc(href("?steps=1")) + '">' + esc(T("mdShowChecklist")) + "</a>" : "") + '</div><div class="lwg-row lwg-md-del"><button type="button" class="lwg-btn danger" id="lwgMdDelete">' + esc(T("mdDelete")) + '</button><span class="lwg-muted">' + esc(T("mdDeleteHint")) + "</span></div>" + (LS && C.hasSample(LS) ? '<div class="lwg-sample-banner"><span>' + esc(T("mdSample")) + '</span><button type="button" class="btn" id="lwgMdRmSample">' + esc(T("sampleRemove")) + "</button></div>" : "");
     var m = modal("lwgMyData", T("mdTitle"), body);
     var msg = $("#lwgMdMsg", m.box);
+    $("#lwgMdRemind", m.box).addEventListener("change", function() {
+      if (this.checked) {
+        try {
+          LS.removeItem("lw_backup_remind");
+        } catch (e) {
+        }
+      } else set("lw_backup_remind", "off");
+    });
     var curHost = $("#lwgMdCurrency", m.box);
     if (curHost) LotwiseCurrency.mountPicker(curHost, "curSelectMyData");
     $("#lwgExport", m.box).addEventListener("click", function() {
@@ -524,7 +532,7 @@
     var n = el(
       "div",
       { class: "lwg-notice", id: "lwgBackupNotice", role: "status" },
-      "<p>" + esc(text) + '</p><span class="lwg-row" style="margin:0"><button type="button" class="btn primary" id="lwgBkNow">' + esc(T("mdRemindBtn")) + '</button><button type="button" class="btn" id="lwgBkLater">' + esc(T("mdLater")) + "</button></span>"
+      "<p>" + esc(text) + '</p><span class="lwg-row" style="margin:0"><button type="button" class="btn primary" id="lwgBkNow">' + esc(T("mdRemindBtn")) + '</button><button type="button" class="btn" id="lwgBkLater">' + esc(T("mdLater")) + '</button><button type="button" class="btn" id="lwgBkOff">' + esc(T("mdRemindOff")) + "</button></span>"
     );
     var host = noticeHost();
     host.insertBefore(n, host.firstChild);
@@ -533,6 +541,10 @@
     });
     $("#lwgBkLater").addEventListener("click", function() {
       set("lw_backup_snooze", String(now() + 3 * 864e5));
+      n.remove();
+    });
+    $("#lwgBkOff").addEventListener("click", function() {
+      set("lw_backup_remind", "off");
       n.remove();
     });
   }
@@ -763,6 +775,9 @@
         stop: tr.sl,
         tp: tr.tp,
         exit: tr.exit,
+        exits: tr.exits ? tr.exits.map(function(x) {
+          return { qty: x.qty, price: x.price };
+        }) : null,
         qty: tr.qty,
         lev: tr.lev,
         openedAt: tr.openTime ? new Date(Number(tr.openTime)).toISOString() : null,

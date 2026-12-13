@@ -18,6 +18,9 @@ from browser_xss_fuzz import run_xss_fuzz  # noqa: E402
 from browser_v342 import run_v342  # noqa: E402
 from browser_v360 import run_v360  # noqa: E402
 from browser_v350 import run_v350  # noqa: E402
+from browser_v370 import run_v370, run_v370_compare  # noqa: E402
+from browser_v370_smc import run_v370_smc  # noqa: E402
+from browser_v370_orders import run_v370_orders  # noqa: E402
 
 # Repo root = parent of tests/; serve built pages via a tiny local server
 ROOT = Path(__file__).resolve().parents[1]
@@ -1968,9 +1971,10 @@ def run_v180_learn():
         pg.evaluate("() => { try { localStorage.removeItem('lw_learn_overlay'); } catch(e){} }")
         pg.reload()
         pg.wait_for_selector("#learnStruct", timeout=8000)
-        check(pg.evaluate("() => !document.getElementById('learnStruct').checked && !document.getElementById('learnFvg').checked && !document.getElementById('learnOb').checked"),
-              "overlay toggles off by default")
-        check(pg.evaluate("() => typeof chart === 'undefined' || !chart.learnOn"), "chart.learnOn false by default")
+        # v3.7.0 order: "Standard nur Struktur+FVG+OB" – first visit shows exactly these three, everything else off
+        check(pg.evaluate("() => ['learnStruct','learnFvg','learnOb'].every(id => document.getElementById(id).checked) && ['learnSd','learnBrk','learnLiq','learnPd','learnIdm'].every(id => !document.getElementById(id).checked)"),
+              "overlay default: only structure + FVG + OB")
+        check(pg.evaluate("() => typeof chart === 'undefined' || (chart.learnOn && !chart.learnSd && !chart.learnBrk && !chart.learnLiq && !chart.learnPd && !chart.learnIdm)"), "chart default layers = structure + FVG + OB")
         pg.goto(SITE + "?learn=1")
         pg.wait_for_selector("#learnStruct", timeout=8000)
         check(pg.evaluate("() => !!document.getElementById('learnStruct').checked && !!document.getElementById('learnFvg').checked && !!document.getElementById('learnOb').checked"),
@@ -2848,11 +2852,11 @@ def run_v210():
         pg.wait_for_timeout(1500)
         check(json.loads(ls(pg, "lw_learn_progress") or "{}").get("completed", {}).get("1.1") is True and ls(pg, "lw_journal") is not None, "my data: old journal export (with learn progress) still imports")
         check(page_errs(errs) == [], f"my data import: no page errors {page_errs(errs)[:3]}")
-        # backup reminder after 14 days
-        pg.evaluate("localStorage.setItem('lw_first_seen', String(Date.now() - 15 * 86400000)); localStorage.removeItem('lw_backup_at'); localStorage.setItem('lw_learn_plan', 'My plan')")
+        # backup reminder after more than 7 days (v3.7.0)
+        pg.evaluate("localStorage.setItem('lw_first_seen', String(Date.now() - 8 * 86400000)); localStorage.removeItem('lw_backup_at'); localStorage.setItem('lw_learn_plan', 'My plan')")
         pg.goto(BASE + "/learn/", wait_until="domcontentloaded")
         pg.wait_for_selector("#lwgBackupNotice", timeout=5000)
-        check(True, "my data: reminder after 14 days without a backup")
+        check(True, "my data: reminder after more than 7 days without a backup")
         pg.click("#lwgBkLater")
         check(pg.query_selector("#lwgBackupNotice") is None and int(ls(pg, "lw_backup_snooze")) > time.time() * 1000, "my data: reminder can be snoozed")
         ctx.close()
@@ -3037,6 +3041,11 @@ with sync_playwright() as _pw:
     if _want("xss fuzz"): print("=== xss fuzz"); _safe(lambda: run_xss_fuzz(_pw, BASE, check))
     if _want("v3.4.2 learn fix"): print("=== v3.4.2 learn fix"); _safe(lambda: run_v342(_pw, BASE, check, ART_DIR))
     if _want("v3.6.0 drawing tools"): print("=== v3.6.0 drawing tools"); _safe(lambda: run_v360(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
+    if _want("v3.7.0 chart reading"): print("=== v3.7.0 chart reading"); _safe(lambda: run_v370(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR, NOW))
+    if _want("v3.7.0 SMC"): print("=== v3.7.0 SMC"); _safe(lambda: run_v370_smc(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR, NOW))
+    if _want("v3.7.0 orders"): print("=== v3.7.0 orders"); _safe(lambda: run_v370_orders(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
+    if os.environ.get("LW_BEFORE_DIR") and ART_DIR:  # report only: before/after zone counts + screenshots
+        print("=== v3.7.0 before/after"); _safe(lambda: print("BA_JSON " + json.dumps({f"{k[0]}|{k[1]}|{k[2]}": v for k, v in run_v370_compare(_pw, BASE, os.environ["LW_BEFORE_DIR"], route_apis, FAKE_WS, ART_DIR, NOW).items()})))
     if _want("v3.5.0 supply demand"): print("=== v3.5.0 supply demand"); _safe(lambda: run_v350(_pw, BASE, check, ART_DIR))
 check(csp_harness.report() == 0, "no Content-Security-Policy violations during the whole suite")
 print("FAILED:", check.failed); sys.exit(1 if check.failed else 0)

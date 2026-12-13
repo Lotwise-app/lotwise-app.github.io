@@ -345,4 +345,92 @@ Also checked by reading the code, with no findings:
 | 104 | Storage per market, JSON export / import, migration of old `lw_draw_*` without loss | D | per timeframe, no export | PASS | `unit: migrateOld / load / importJson (hostile input)`; `v3.6.0: migration …`, `export / import …` |
 | 105 | Teacher attaches drawings to a task, student sees them locked | D | NOT PRESENT | PASS | `unit: teacher packDrawings / unpackDrawings`; `v3.6.0: teacher → student drawings` |
 | 106 | 7 languages, Arabic RTL | D | – | PASS | `v3.6.0: <lang>: toolbar translated` |
+## Addendum v3.7.0 – Chart reading
 
+| # | Function | View | Before | After | Reason / test |
+|---|---|---|---|---|---|
+| 107 | Max 1 / 2 / all zones per type above and below the price (Few / Normal / All) | D P | up to 5 FVG + 3+3 OB + 3+3 S&D, newest, not nearest | PASS | `unit: chart_read_test.mjs` (density caps); `v3.7 desktop: Normal → max 2 …`, `Wenig → max 1 …` |
+| 108 | Overlapping zones merged, filled / invalid hidden, “show history” | D | NOT PRESENT | PASS | `unit: merge, hiding filled FVG / invalid OB`; `v3.7 desktop: 'Historie zeigen' …` |
+| 109 | Fixed colours + legend, labels “FVG ↑” / “OB ↓”, no label overlap, ≥ 11 px (12 px phone) | D P | labels 10 px, could cover the price legend, no legend | PASS | `unit: layoutLabels`; `v3.7 desktop/phone: … labels, no overlap …` (bounding boxes) |
+| 110 | Only the last 2 BOS/CHoCH on a small chart; confirmed swings only; line swing → break candle | D P | last 8 | PASS | `v3.7 phone: only the last 2 BOS/CHoCH` |
+| 111 | “Why?” panel per type with candle values, highlight, lesson link | D P | S&D tooltip only | PASS | `unit: panel numbers = candle values` (Long + Short); `v3.7 desktop: click on FVG/OB/SD/BOS/CHoCH opens the right reason`, `phone: tap …` |
+| 112 | “Chart lesen”: structure, last break, nearest zones, long AND short reading, no signal; scenario fills form only | D P | NOT PRESENT | PASS | `v3.7 read: …` |
+| 113 | Explain mode step by step, Live + Replay, large buttons on the phone | D P | NOT PRESENT | PASS | `v3.7 steps: …`, `v3.7 replay: …`, `v3.7 phone: Weiter / Zurück ≥ 48 px` |
+| 114 | Same detector library as the course | – | – | PASS | `unit: chart-read uses the learn-math.js detectors (same object)` |
+
+Before / after, same BTC-like test candles (the sandbox has no exchange access), all four overlays on, zones drawn / BOS-CHoCH lines:
+
+| Timeframe | Desktop before | Desktop after (Normal) | Phone before | Phone after (Normal) |
+|---|---|---|---|---|
+| 15m | 15 zones / 8 lines | 11 / 4 | 15 / 8 | 11 / 2 |
+| 1h | 13 / 8 | 11 / 4 | 13 / 8 | 11 / 2 |
+| 4h | 16 / 8 | 12 / 4 | 16 / 8 | 12 / 2 |
+
+With “Few” at most 6 zones are drawn. Before, labels could overlap each other and the price legend; after, the bounding-box test finds 0 overlaps.
+
+
+## Addendum v3.7.0 – SMC upgrade
+
+One library (`src/smc.js` on top of `src/learn-math.js`) for course pictures, chart overlay, “Why?”, “Read the chart”, Replay, lessons, lexicon and `/learn/smc/`. Views: D = desktop 1440 px, P = phone 390 × 844 with touch.
+
+| Concept | Lesson | Lexicon | Chart (D P) | Why? (D P) | Tests |
+|---|---|---|---|---|---|
+| Swing high / low (2/2, settable 2–5) | PASS (1.x, 4.1) | PASS | PASS | PASS (“confirmed at candle i + n”) | PASS `unit: smc_test A, E, H`; `v3.7.0 SMC: steps` |
+| BOS (on the close) | PASS 4.2 | PASS | PASS | PASS | PASS `unit: smc_test A, G`; `v3.7.0 SMC: tap bos` |
+| CHoCH | PASS 4.3 | PASS | PASS | PASS | PASS `unit: smc_test B, G`; `v3.7.0 SMC: tap choch` |
+| Displacement (body ≥ 1.5 × ATR 14, wick ≤ 35 %) | PASS 4.5 | PASS | PASS (OB only with displacement) | PASS (n × ATR row) | PASS `unit: smc_test B` |
+| FVG (open / partial % / filled at) | PASS 4.5–4.6 | PASS | PASS (partial drawn paler, box ends at fill) | PASS | PASS `unit: smc_test F`, `chart_read_test`; `v3.7.0 SMC: tap fvg` |
+| Order block (fresh / mitigated / invalid) | PASS 4.7 | PASS (+ Mitigation) | PASS | PASS | PASS `unit: smc_test B, B2`; `v3.7.0 SMC: tap ob` |
+| Breaker | PASS 4.7b (new) | PASS (new) | PASS (“BRK ↑/↓”) | PASS | PASS `unit: smc_test B, L`; `v3.7.0 SMC: tap brk` |
+| Liquidity sweep | PASS 4.4 (opens the liquidity layer) | PASS | PASS (“SWP”) | PASS | PASS `unit: smc_test A, D`; `v3.7.0 SMC: tap swp` |
+| EQH / EQL (0.1 % or 0.1 × ATR) | PASS 4.4 | PASS (tolerance named) | PASS (“EQH/EQL”) | PASS | PASS `unit: smc_test D` (tolerance edge cases) |
+| Inducement | PASS 4.5 | PASS | PASS (“IDM”) | PASS | PASS `unit: smc_test C`; `v3.7.0 SMC: tap idm` |
+| Premium / discount, 50 %, OTE 0.62–0.79 | PASS 4.8 (opens the P/D layer) | PASS | PASS | PASS | PASS `unit: smc_test B, K`; `v3.7.0 SMC: pd` |
+| Retest | PASS 4.7b | PASS | PASS (in the Why? rows) | PASS | PASS `unit: smc_test B` |
+| No look-ahead, Live = Replay | PASS (method page) | – | PASS | PASS (“confirmed at candle …”) | PASS `unit: smc_test I, I2` (BTC/ETH/XAU-like data, 5m/15m/1h/4h); `v3.7.0 SMC: Live = Replay` |
+
+Other items of the order:
+
+| Item | Result | Test |
+|---|---|---|
+| Methodology page `/learn/smc/` + `docs/smc_methodik.md`, 7 languages | PASS | `unit: smc_method_test.mjs` (page = markdown = engine defaults) |
+| One library everywhere | PASS | `unit: smc_test L` (course figure = engine = overlay, script order on every page) |
+| Overlay default: only structure + FVG + OB; switches saved | PASS | `bt: v1.8.1 learn`, `v3.7.0 SMC: first visit` |
+| Density, merge, history, legend, no label overlap, max 2 BOS/CHoCH on small charts | PASS | `v3.7.0 chart reading`, `v3.7.0 SMC: labels do not overlap` |
+| Panel numbers = candle values | PASS | `unit: chart_read_test`; `v3.7.0 SMC: times = candle times` |
+| “Read the chart”: Long AND Short reading, P/D, open liquidity, no signal | PASS | `v3.7.0 SMC: read box`, forbidden-words check |
+| Explain mode in Live, Replay and on the phone | PASS | `v3.7.0 SMC: steps (phone)` |
+| Performance: 1,000 candles < 100 ms | PASS (about 7 ms in Node, about 8 ms in the browser) | `unit: smc_test J`; `v3.7.0 SMC: perf` |
+| Existing user data: progress, overlay choice, drawings | PASS (chapter IDs unchanged, new lesson as 4.7b, saved choices kept) | `unit: learn_course_test`, `guide_core_test`; `bt: v3.6.0` |
+| Golden tests with **real** historical candles | **NOT TESTED** | The sandbox cannot reach any exchange, and fetching fixtures with a GitHub Actions job needs the owner's approval. All chart tests use generated BTC/ETH/XAU-like candles. |
+
+Before / after screenshots (`/de/trade/`, structure + FVG + OB on; the same generated candles; “before” = main at v3.6.0): BTC 1h, ETH 15m, XAU 4h, desktop and phone.
+
+## Addendum v3.7.0 – Practice: order types, journal exits, backup, brokers
+
+| Check | Result | Evidence |
+|---|---|---|
+| Stop entry Long and Short (pending → fill, gap, cash refused) | PASS | `tests/paper_orders_test.js` (hand-computed), Playwright `v3.7.0 orders` desktop + phone |
+| Trailing stop % and price, only toward the price, no look-ahead, not on the fill candle | PASS | `paper_orders_test.js`, Playwright desktop + phone |
+| OCO (SL + TP, one exit cancels the other) | PASS | `paper_engine_test.js`, `paper_orders_test.js`; note in the position card |
+| Partial close 25/50/75 % and free %, several exits, weighted average exit | PASS | `paper_orders_test.js` Long + Short, Playwright (3 exits → Ø in the journal) |
+| Exact decimals, fees, slippage, funding | PASS | `paper_engine_test.js` 112, `cfd_paper_test.js` 57, `paper_orders_test.js` 72 |
+| Journal: several exits, CSV export column `exits`, CSV import, JSON backup unchanged | PASS | `journal_test.js` 111, Playwright CSV round trip |
+| Backup reminder after more than 7 days, can be switched off | PASS | `guide_core_test.js`, browser test (8 days) |
+| /brokers/: no advertising or affiliate links (33 outbound links checked) | PASS | `tests/no_affiliate_test.mjs` 46 |
+| New labels in 7 languages, Arabic RTL | PASS | `tests/orders_i18n_test.mjs` 197, Playwright i18n |
+| Golden tests with real candles | NOT TESTED | Exchange hosts are blocked in the sandbox; the GitHub Actions job to fetch public Binance files was not approved in this session. Generated BTC/ETH/XAU-like data is used instead. |
+
+### Lighthouse v3.7.0 vs main v3.6.1 (performance not worse)
+
+Lighthouse 12 (mobile preset, simulated throttling), both trees served locally **with gzip** like GitHub Pages; exchange hosts are blocked in the sandbox for both. Median of the runs (Performance / Accessibility / Best practices / SEO):
+
+| Page | main v3.6.1 | v3.7.0 | Runs |
+|---|---|---|---|
+| `/` | 99 / 100 / 96 / 100, LCP 1.2 s | 99 / 100 / 96 / 100, LCP 1.2 s | 3 |
+| `/de/trade/` | 76, LCP 1.50 s, CLS 0.72 | **78**, LCP 1.38 s, CLS 0.31–0.51 | 7 |
+| `/de/learn/`, `/de/calculator/` | 75 / 75 | 75 / 75 (same LCP, TBT, CLS) | 1 (no gzip) |
+| `/de/journal/` | 65 | 81 | 1 (no gzip) |
+| `/de/learn/4/` | 72.5 | 73.5 (CLS equal 1.116) | 4 (no gzip) |
+
+Without gzip the practice page carries +237 KB of uncompressed script (SMC engine, order texts); with gzip `smc.js` is 5.9 KB on the wire. Accessibility, best practices and SEO are unchanged everywhere.

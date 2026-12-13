@@ -17,6 +17,16 @@
      entry × (1 + 1/leverage − maintenance margin) for Short. At liquidation the whole margin is lost.
      Orders whose stop-loss lies behind the liquidation price are refused.
    - Funding at each funding time: position value at that price × rate. Long pays a positive rate, Short receives it.
+   v3.7.0 order types:
+   - Stop entry (stop-market): triggers when a candle reaches the stop price (Long: high ≥ stop, Short: low ≤ stop).
+     If the candle OPENS beyond the stop (gap), it fills at the open. Worse by the slippage, taker fee.
+     If the account cannot pay margin + fee at the fill price, the order is rejected (event REJECT), nothing opens.
+   - Trailing stop: distance in % or in price. After each candle the stop moves to (best price since the trail
+     started) − distance for Long, (+ distance) for Short, and only ever towards the price. The candle that makes a
+     new best price is first checked against the OLD stop; the moved stop counts from the next candle (no look-ahead).
+   - OCO: stop-loss and take-profit of a position are one OCO pair – when one fills, the other is gone.
+   - Partial close: closes part of the quantity at market (slippage + taker fee). Margin is released pro rata.
+     The trade in the journal keeps every exit (exits[]) and shows the average exit price weighted by quantity.
 */
 var Paper = (function () {
   "use strict";
@@ -676,6 +686,7 @@ var Paper = (function () {
   function checkOrder(st, o, refPrice) {
     if (st.position) err("POSITION_OPEN");
     if (st.orders.length) err("ORDER_PENDING");
+    if (o.trail) checkTrail(o.trail);
     var q = Dd(o.qty), lev = Dd(o.lev || "1"), p = Dd(refPrice);
     if (q.le(ZERO)) err("QTY");
     if (o.cfd) return checkCfdOrder(st, o, q, lev, p);
@@ -720,7 +731,15 @@ var Paper = (function () {
       entryFee: fee.toPlain(), entryRate: (maker ? st.settings.makerFee : st.settings.takerFee), funding: "0",
       openTime: time, symbol: o.symbol || "", exchange: o.exchange || "", mode: o.mode || "",
       plannedRisk: o.sl ? plannedRisk(o.side, q, fp, Dd(o.sl), st.settings).toPlain() : null, uncertain: false };
+    initTrail(st, o, fp);
     return st.position;
+  }
+  function initTrail(st, o, fp) {
+    if (!o.trail) return;
+    var p = st.position, sl = trailStop(p.side, fp, o.trail);
+    p.trail = { mode: o.trail.mode, dist: Dd(o.trail.dist).toPlain(), best: Dd(fp).toPlain() };
+    if (!p.sl || (isLong(p.side) ? sl.gt(p.sl) : sl.lt(p.sl))) p.sl = sl.toPlain();
+    if (!p.plannedRisk) p.plannedRisk = (p.cfd ? cfdPlannedRisk(p.side, Dd(p.qty), fp, Dd(p.sl), p.cfd) : plannedRisk(p.side, Dd(p.qty), fp, Dd(p.sl), st.settings)).toPlain();
   }
   function openCfdPosition(st, o, fillPrice, time) {
     var cfd = o.cfd, q = Dd(o.qty), lev = Dd(o.lev || "1"), fp = Dd(fillPrice);
@@ -733,6 +752,7 @@ var Paper = (function () {
       entryFee: fee.toPlain(), entryRate: "cfd", funding: "0",
       openTime: time, symbol: o.symbol || "", exchange: o.exchange || "", mode: o.mode || "",
       plannedRisk: o.sl ? cfdPlannedRisk(o.side, q, fp, Dd(o.sl), cfd).toPlain() : null, uncertain: false, cfd: cfd };
+    initTrail(st, o, fp);
     return st.position;
   }
   function cfdPlannedRisk(side, q, entry, sl, cfd) {
@@ -763,6 +783,82 @@ var Paper = (function () {
     var ord = Object.assign({ id: st.seq, type: "limit", created: time, reserved: reserved.toPlain() }, o);
     st.orders.push(ord);
     return ord;
+  }
+  /* v3.7.0: stop entry (stop-market). price = trigger; ref = current price (the stop must lie beyond it). */
+  function stopOrder(st, o, ref, time) {
+    var L = isLong(o.side), sp = Dd(o.price), r = Dd(ref);
+    if (L ? !sp.gt(r) : !sp.lt(r)) err(L ? "STOP_LONG" : "STOP_SHORT");
+    var chk = checkOrder(st, Object.assign({}, o, { type: "stop" }), o.price);
+    var fee = o.cfd ? chk.fee : Dd(o.qty).mul(o.price).mul(pct(st.settings.takerFee));
+    var reserved = chk.margin.add(fee);
+    st.cash = Dd(st.cash).sub(reserved).toPlain();
+    st.seq += 1;
+    var ord = Object.assign({}, o, { id: st.seq, type: "stop", created: time, reserved: reserved.toPlain() });
+    st.orders.push(ord);
+    return ord;
+  }
+  /* v3.7.0: trailing stop. trail = { mode: "pct" | "price", dist }. Sets the first stop from the current price. */
+  function trailStop(side, best, trail) {
+    var d = Dd(trail.dist), b = Dd(best);
+    if (trail.mode === "pct") return isLong(side) ? b.mul(ONE.sub(pct(d))) : b.mul(ONE.add(pct(d)));
+    return isLong(side) ? b.sub(d) : b.add(d);
+  }
+  function checkTrail(trail) {
+    if (!trail || (trail.mode !== "pct" && trail.mode !== "price")) err("TRAIL");
+    var d = Dd(trail.dist);
+    if (!d.gt(ZERO) || (trail.mode === "pct" && !d.lt(HUNDRED))) err("TRAIL");
+  }
+  function setTrail(st, trail, price) {
+    var p = st.position; if (!p) err("NO_POSITION");
+    if (!trail) { p.trail = null; return p; }
+    checkTrail(trail);
+    var L = isLong(p.side), sl = trailStop(p.side, price, trail);
+    if (L ? !sl.lt(price) : !sl.gt(price)) err("TRAIL");
+    if (L ? sl.le(p.liq) : sl.ge(p.liq)) err("SL_BEYOND_LIQ");
+    p.trail = { mode: trail.mode, dist: Dd(trail.dist).toPlain(), best: Dd(price).toPlain() };
+    if (!p.sl || (L ? sl.gt(p.sl) : sl.lt(p.sl))) p.sl = sl.toPlain();
+    return p;
+  }
+  /* after a candle: best price + stop move (only towards the price) */
+  function moveTrail(st, c) {
+    var p = st.position; if (!p || !p.trail) return null;
+    var L = isLong(p.side), best = Dd(p.trail.best), x = L ? Dd(c.h) : Dd(c.l);
+    if (p.cfd) x = L ? x.sub(p.cfd.half) : x.add(p.cfd.half);     // the side the position closes on
+    if (L ? x.gt(best) : x.lt(best)) { best = x; p.trail.best = best.toPlain(); }
+    var sl = trailStop(p.side, best, p.trail);
+    if (!p.sl || (L ? sl.gt(p.sl) : sl.lt(p.sl))) { p.sl = sl.toPlain(); return p.sl; }
+    return null;
+  }
+  /* v3.7.0: close part of the position at market. part = quantity (string). */
+  function closePart(st, part, rawPrice, time) {
+    var p = st.position; if (!p) err("NO_POSITION");
+    var q = Dd(p.qty), k = Dd(part);
+    if (!k.gt(ZERO) || !k.lt(q)) err("PART");
+    var cfd = p.cfd || null, entry = Dd(p.entry), exit, fee, gross;
+    if (cfd) {
+      exit = cfdSlipExit(p.side, cfdExitSide(p.side, rawPrice, cfd), cfd);
+      gross = (isLong(p.side) ? exit.sub(entry) : entry.sub(exit)).mul(k).mul(cfd.qc);
+      fee = cfdComm(cfd, k, exit);
+    } else {
+      exit = slipped(p.side, rawPrice, st.settings.slipBps, false);
+      fee = k.mul(exit).mul(pct(st.settings.takerFee));
+      gross = isLong(p.side) ? exit.sub(entry).mul(k) : entry.sub(exit).mul(k);
+    }
+    var mPart = Dd(p.margin).mul(k).div(q);
+    st.cash = Dd(st.cash).add(mPart).add(gross).sub(fee).toPlain();
+    if (!p.qty0) p.qty0 = p.qty;
+    p.qty = q.sub(k).toPlain();
+    p.margin = Dd(p.margin).sub(mPart).toPlain();
+    p.exits = (p.exits || []).concat([{ qty: k.toPlain(), price: exit.toPlain(), time: time, kind: "PARTIAL", gross: gross.toPlain(), fee: fee.toPlain() }]);
+    if (cfd) p.liq = cfdLiq(p.side, entry, Dd(p.qty), cfd, st.cash, Dd(p.margin)).toPlain();
+    return p.exits[p.exits.length - 1];
+  }
+  /* quantity for a share of the open position (25 / 50 / 75 % or any %), rounded down to the exchange step */
+  function partQty(st, sharePct, step) {
+    var p = st.position; if (!p) err("NO_POSITION");
+    var k = Dd(p.qty).mul(pct(sharePct));
+    if (step) k = k.floorToStep(step);
+    return k.toPlain();
   }
   function cancelOrder(st, id) {
     var i = st.orders.findIndex(function (x) { return x.id === id; });
@@ -801,16 +897,27 @@ var Paper = (function () {
       gross = isLong(p.side) ? exit.sub(entry).mul(q) : entry.sub(exit).mul(q);
     }
     st.cash = Dd(st.cash).add(margin).add(gross).sub(fee).toPlain();
+    var exitPx = exit, qtyAll = p.qty, exits = null;
+    if (p.exits && p.exits.length) {
+      // v3.7.0: earlier partial closes – one trade with every exit and the quantity-weighted average exit price
+      exits = p.exits.concat([{ qty: p.qty, price: exit.toPlain(), time: time, kind: kind, gross: gross.toPlain(), fee: fee.toPlain() }]);
+      var qa = ZERO, val = ZERO;
+      exits.forEach(function (x) { qa = qa.add(x.qty); val = val.add(Dd(x.qty).mul(x.price)); });
+      p.exits.forEach(function (x) { gross = gross.add(x.gross); fee = fee.add(x.fee); });
+      exitPx = val.div(qa); qtyAll = qa.toPlain();
+    }
     var fees = Dd(p.entryFee).add(fee), funding = Dd(p.funding);
     net = gross.sub(fees).sub(funding);
-    var tr = { id: p.id, symbol: p.symbol, exchange: p.exchange, mode: p.mode, side: p.side, qty: p.qty, lev: p.lev,
-      entry: p.entry, exit: exit.toPlain(), openTime: p.openTime, closeTime: time, reason: kind,
+    var tr = { id: p.id, symbol: p.symbol, exchange: p.exchange, mode: p.mode, side: p.side, qty: qtyAll, lev: p.lev,
+      entry: p.entry, exit: exitPx.toPlain(), openTime: p.openTime, closeTime: time, reason: kind,
       gross: gross.toPlain(), fees: fees.toPlain(), funding: funding.toPlain(), net: net.toPlain(),
       r: p.plannedRisk && Dd(p.plannedRisk).gt(ZERO) ? net.div(p.plannedRisk).toPlain() : null,
       sl: p.sl, tp: p.tp, uncertain: !!(uncertain || p.uncertain), note: "" };
+    if (exits) tr.exits = exits;
+    if (p.trail) tr.trail = { mode: p.trail.mode, dist: p.trail.dist };
     if (cfd) {
-      tr.lots = q.div(cfd.contract).toPlain();
-      tr.spread = q.mul(cfd.half).mul("2").mul(cfd.qc).toPlain();
+      tr.lots = Dd(qtyAll).div(cfd.contract).toPlain();
+      tr.spread = Dd(qtyAll).mul(cfd.half).mul("2").mul(cfd.qc).toPlain();
       tr.cfd = { broker: cfd.broker || "", account: cfd.account || "" };
     }
     st.trades.push(tr);
@@ -863,15 +970,30 @@ var Paper = (function () {
     }
     // pending limit order
     if (!st.position && st.orders.length) {
-      var od = st.orders[0], L = isLong(od.side), lim = Dd(od.price);
+      var od = st.orders[0], L = isLong(od.side), lim = Dd(od.price), isStop = od.type === "stop";
       var oc = od.cfd ? shiftCandle(c, L ? Dd(od.cfd.half) : Dd(od.cfd.half).neg()) : c;   // ask for Long, bid for Short
       var o = Dd(oc.o), l = Dd(oc.l), h = Dd(oc.h), fill = null;
-      if (L ? o.le(lim) : o.ge(lim)) fill = o;                  // opened already better than the limit
+      if (isStop) {
+        var raw = null;
+        if (L ? o.ge(lim) : o.le(lim)) raw = o;                 // gap through the stop: the open
+        else if (L ? h.ge(lim) : l.le(lim)) raw = lim;          // reached during the candle
+        if (raw) fill = od.cfd ? (L ? raw.add(od.cfd.slip || "0") : raw.sub(od.cfd.slip || "0")) : slipped(od.side, raw, st.settings.slipBps, true);
+      } else if (L ? o.le(lim) : o.ge(lim)) fill = o;           // opened already better than the limit
       else if (L ? l.le(lim) : h.ge(lim)) fill = lim;           // touched during the candle
+      if (fill && isStop) {
+        var qq = Dd(od.qty), need = od.cfd ? qq.mul(fill).mul(od.cfd.qc).div(od.lev || "1").add(cfdComm(od.cfd, qq, fill))
+          : qq.mul(fill).div(od.lev || "1").add(qq.mul(fill).mul(pct(st.settings.takerFee)));
+        if (need.gt(Dd(st.cash).add(od.reserved))) {
+          st.cash = Dd(st.cash).add(od.reserved).toPlain();
+          st.orders.splice(0, 1);
+          events.push({ type: "REJECT", id: od.id, price: fill.toPlain(), code: "CASH" });
+          fill = null;
+        }
+      }
       if (fill) {
         st.cash = Dd(st.cash).add(od.reserved).toPlain();
         st.orders.splice(0, 1);
-        var pos = openPosition(st, od, fill, time, true);
+        var pos = openPosition(st, od, fill, time, !isStop);
         events.push({ type: "FILL", price: fill.toPlain(), id: pos.id });
         var ex = checkExits(st, c, time, true);
         if (ex) { events.push({ type: "CLOSE", trade: ex }); }
@@ -879,6 +1001,11 @@ var Paper = (function () {
     } else if (st.position) {
       var tr = checkExits(st, c, time, false);
       if (tr) events.push({ type: "CLOSE", trade: tr });
+    }
+    // the fill candle does not move a fresh trailing stop: its high/low may have come before the fill
+    if (st.position && st.position.trail && !events.some(function (e) { return e.type === "FILL"; })) {
+      var moved = moveTrail(st, c);
+      if (moved) events.push({ type: "TRAIL", sl: moved });
     }
     if (opts.fundingRate != null && st.position && !st.position.cfd) {
       var pay = applyFunding(st, opts.fundingRate, c.c);
@@ -1053,7 +1180,8 @@ var Paper = (function () {
     nativeTfs: nativeTfs, tfPlan: tfPlan, loadKlines: loadKlines, liveAggregator: liveAggregator, SYMBOLS: SYMBOLS, MARKETS: MARKETS, EXCHANGES: EXCHANGES, EXCHANGE_ORDER: EXCHANGE_ORDER,
     FALLBACK_EX: FALLBACK_EX, DEFAULT_SETTINGS: DEFAULT_SETTINGS,
     marketsForExchange: marketsForExchange, symbolsForExchange: symbolsForExchange, marketById: marketById,
-    newAccount: newAccount, liqPrice: liqPrice, checkOrder: checkOrder, marketOrder: marketOrder, limitOrder: limitOrder,
+    newAccount: newAccount, liqPrice: liqPrice, checkOrder: checkOrder, marketOrder: marketOrder, limitOrder: limitOrder, stopOrder: stopOrder, setTrail: setTrail, moveTrail: moveTrail, trailStop: trailStop,
+    closePart: closePart, partQty: partQty,
     cancelOrder: cancelOrder, setStops: setStops, closePosition: closePosition, applyFunding: applyFunding,
     onCandle: onCandle, unrealized: unrealized, equity: equity, sizeByRisk: sizeByRisk, stats: stats,
     Replay: Replay, validAccount: validAccount, sanitizeAccount: sanitizeAccount, cleanJson: cleanJson,
