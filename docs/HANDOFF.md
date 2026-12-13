@@ -189,6 +189,6 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 
 ## 6. Offene PRs / Branches
 
-- Offene PRs: **keine**.
+- PR #40 `claude/handoff`: diese Datei + Fix des wackeligen 3m-Tests (Selbst-Merge nach grünem CI).
 - Branch `claude/v4.0.0-patterns`: Teil D, gepusht, enthält v3.9 und alle D-Commits. PR noch nicht erstellt.
 - Letzter Merge auf main: PR #39 (v3.9.0) → `282bbcc3`.
