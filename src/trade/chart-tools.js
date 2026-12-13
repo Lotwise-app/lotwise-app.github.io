@@ -704,7 +704,11 @@
     }
   };
   // the Chart() passes no event to up(); remember the last touch end so compat mouse events are ignored
-  chart.cv.addEventListener("touchend", function () { S.touchAt = Date.now(); }, { passive: true });
+  chart.cv.addEventListener("touchend", function () {
+    S.touchAt = Date.now();
+    if (S.menuGuard) { S.menuGuard = false; S.menuGuardUntil = Date.now() + 450; }
+  }, { passive: true });
+  function menuGuarded() { return !!S.menuGuard || Date.now() < (S.menuGuardUntil || 0); }
   chart.cv.addEventListener("touchstart", function () { S.touchAt = Date.now(); }, { passive: true });
   window.addEventListener("mouseup", function () { /* handled by Chart(); compat events after touch are filtered in down() */ });
 
@@ -716,6 +720,8 @@
       S.press = null;
       if (S.moving && S.moving.moved) return;
       S.moving = null;
+      // the finger is still down: the click the browser sends when it lifts must not hit the menu item under it
+      S.menuGuard = true;
       openMenu(p);
     }, 550) };
   }
@@ -938,7 +944,7 @@
       if (open) { var f = pp.querySelector(".ctb"); if (f) f.focus(); }
     });
   });
-  document.addEventListener("click", function (e) { if (!bar.contains(e.target)) closePops(); if (!menu.contains(e.target) && e.target !== chart.cv) closeMenu(); });
+  document.addEventListener("click", function (e) { if (!bar.contains(e.target)) closePops(); if (!menu.contains(e.target) && e.target !== chart.cv && !menuGuarded()) closeMenu(); });
 
   function setTool(id) {
     S.tool = S.tool === id && id !== "move" ? null : id;
@@ -1097,7 +1103,7 @@
     menu.style.left = Math.max(4, Math.min(p.x, W - menu.offsetWidth - 4)) + "px";
     menu.style.top = Math.max(4, Math.min(p.y, H - menu.offsetHeight - 4)) + "px";
     menu.querySelectorAll("[data-act]").forEach(function (b) {
-      b.addEventListener("click", function (e) { e.stopPropagation(); var a = b.getAttribute("data-act"); if (a === "close") closeMenu(); else act(a); });
+      b.addEventListener("click", function (e) { e.stopPropagation(); if (menuGuarded()) return; var a = b.getAttribute("data-act"); if (a === "close") closeMenu(); else act(a); });
     });
     var f = menu.querySelector(".ctb"); if (f) f.focus();
   }

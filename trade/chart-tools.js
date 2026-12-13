@@ -1170,7 +1170,14 @@
   };
   chart.cv.addEventListener("touchend", function() {
     S.touchAt = Date.now();
+    if (S.menuGuard) {
+      S.menuGuard = false;
+      S.menuGuardUntil = Date.now() + 450;
+    }
   }, { passive: true });
+  function menuGuarded() {
+    return !!S.menuGuard || Date.now() < (S.menuGuardUntil || 0);
+  }
   chart.cv.addEventListener("touchstart", function() {
     S.touchAt = Date.now();
   }, { passive: true });
@@ -1183,6 +1190,7 @@
       S.press = null;
       if (S.moving && S.moving.moved) return;
       S.moving = null;
+      S.menuGuard = true;
       openMenu(p);
     }, 550) };
   }
@@ -1433,7 +1441,7 @@
   });
   document.addEventListener("click", function(e) {
     if (!bar.contains(e.target)) closePops();
-    if (!menu.contains(e.target) && e.target !== chart.cv) closeMenu();
+    if (!menu.contains(e.target) && e.target !== chart.cv && !menuGuarded()) closeMenu();
   });
   function setTool(id) {
     S.tool = S.tool === id && id !== "move" ? null : id;
@@ -1684,6 +1692,7 @@
     menu.querySelectorAll("[data-act]").forEach(function(b) {
       b.addEventListener("click", function(e) {
         e.stopPropagation();
+        if (menuGuarded()) return;
         var a = b.getAttribute("data-act");
         if (a === "close") closeMenu();
         else act(a);

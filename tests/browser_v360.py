@@ -270,6 +270,11 @@ def run_v360(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
             break
         pg.wait_for_timeout(300)
     check(pg.is_visible("#ctMenu"), f"phone: long press opens the drawing menu ({diag})")
+    # the click a phone sends when the finger lifts lands on the menu item under the finger: it must not act
+    n_before = count(pg)
+    pg.evaluate("(p) => { const el = document.elementFromPoint(p.x, p.y); if (el) el.click(); }", {"x": body["x"], "y": body["y"]})
+    check(pg.is_visible("#ctMenu") and count(pg) == n_before, "phone: lifting the finger does not trigger the menu item under it")
+    pg.wait_for_timeout(500)
     btn = pg.evaluate("Math.min(...[...document.querySelectorAll('#ctMenu .ctb')].map(b => b.getBoundingClientRect().height))")
     check(btn >= 44, f"phone: menu buttons ≥ 44 px ({btn})")
     pg.click("#ctMenu [data-act='lock']")
