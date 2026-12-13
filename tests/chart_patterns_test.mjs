@@ -46,31 +46,31 @@ const cup = lastOf(path(POS.cupHandle), "cupHandle");
 ok(cup.ctx === "up" && cup.type === "continuation", "context: cup & handle after a rise = continuation");
 
 // —— 3. measured-move targets (real prices) ——
-ok(near(db.target - db.entry, db.entry - db.stop, 1e-6) && near(db.stop, Math.min(db.points[0].p, db.points[2].p)), `double bottom: target = neckline + height (e ${db.entry} s ${db.stop} t ${db.target})`);
+ok(near(db.target - db.level, db.level - db.stop, 1e-6) && near(db.stop, Math.min(db.points[0].p, db.points[2].p)), `double bottom: target = neckline + height (e ${db.level} s ${db.stop} t ${db.target})`);
 const hs = lastOf(CP.mirror(path(POS.inverseHeadShoulders), 400), "headShoulders");
 { const [, n1, head, n2] = hs.points; const k = (n2.p - n1.p) / (n2.i - n1.i), neckAtHead = n1.p + k * (head.i - n1.i);
-  ok(near(hs.entry - hs.target, head.p - neckAtHead, 1e-6), `head & shoulders: target = neckline − (head − neckline) (${(hs.entry - hs.target).toFixed(2)} vs ${(head.p - neckAtHead).toFixed(2)})`); }
+  ok(near(hs.level - hs.target, head.p - neckAtHead, 1e-6), `head & shoulders: target = neckline − (head − neckline) (${(hs.level - hs.target).toFixed(2)} vs ${(head.p - neckAtHead).toFixed(2)})`); }
 const tb = lastOf(path(POS.tripleBottom), "tripleBottom");
-ok(near(tb.target - tb.entry, tb.height, 1e-6) && tb.height > 0, "triple bottom: target = neckline + height");
+ok(near(tb.target - tb.level, tb.height, 1e-6) && tb.height > 0, "triple bottom: target = neckline + height");
 for (const id of ["ascTriangle", "symTriangle", "expTriangle", "rectangle"]) {
   const p = find(path(POS[id]), id).find(x => x.confirmedAt != null);
   const baseH = p.base.top - p.base.bottom;
-  ok(p && near(Math.abs(p.target - p.entry), baseH, 1e-6), `${id}: target = HEIGHT of the base (${baseH.toFixed(2)}), not its width (break ${p.breakDir})`);
+  ok(p && near(Math.abs(p.target - p.level), baseH, 1e-6), `${id}: target = HEIGHT of the base (${baseH.toFixed(2)}), not its width (break ${p.breakDir})`);
 }
 ok(find(path(POS.expTriangle), "expTriangle").some(p => p.breakDir === "down"), "expanding triangle: breaks either way (here down) – two-sided");
 const desc = find(CP.mirror(path(POS.ascTriangle), 400), "descTriangle").find(p => p.confirmedAt != null);
-ok(desc && desc.breakDir === "down" && near(desc.entry - desc.target, desc.base.top - desc.base.bottom, 1e-6), "descending triangle (mirror): break down, target = base height");
+ok(desc && desc.breakDir === "down" && near(desc.level - desc.target, desc.base.top - desc.base.bottom, 1e-6), "descending triangle (mirror): break down, target = base height");
 ok(fw.target === Math.max(fw.points[0].p, fw.points[1].p) || near(fw.target, fw.points[0].p, 1e-6), `falling wedge: target = start of the wedge (${fw.target} vs ${fw.points[0].p})`);
 const rw = lastOf(CP.mirror(path(POS.fallingWedge), 400), "risingWedge");
 ok(near(rw.target, 400 - fw.target, 1e-6), "rising wedge: target = start of the wedge (mirror)");
 const fl = lastOf(path(POS.bullFlag), "bullFlag");
-ok(near(fl.target - fl.entry, fl.points[1].p - fl.points[0].p, 1e-6), "bull flag: target = breakout + pole length");
+ok(near(fl.target - fl.level, fl.points[1].p - fl.points[0].p, 1e-6), "bull flag: target = breakout + pole length");
 const pn = lastOf(path(POS.bullPennant), "bullPennant");
-ok(near(pn.target - pn.entry, pn.points[1].p - pn.points[0].p, 1e-6), "pennant: target = breakout + pole length");
+ok(near(pn.target - pn.level, pn.points[1].p - pn.points[0].p, 1e-6), "pennant: target = breakout + pole length");
 ok(!find(path(POS.bullPennant), "bullFlag").length, "a pennant is not also listed as a flag (same pole)");
-ok(near(cup.target - cup.entry, cup.height, 1e-6) && near(cup.height, cup.entry - cup.points[1].p, 1e-6), "cup & handle: target = rim + cup depth");
+ok(near(cup.target - cup.level, cup.height, 1e-6) && near(cup.height, cup.level - cup.points[1].p, 1e-6), "cup & handle: target = rim + cup depth");
 const rb = lastOf(path(POS.roundingBottom), "roundingBottom");
-ok(near(rb.target - rb.entry, rb.height, 1e-6) && rb.height >= 4 * rb.atr, "rounding bottom: target = rim + depth");
+ok(near(rb.target - rb.level, rb.height, 1e-6) && rb.height >= 4 * rb.atr, "rounding bottom: target = rim + depth");
 
 // —— 4. status: a close confirms, a wick does not; fakeout; retest; volume ——
 function dbUntil(extra, volAt) {
@@ -84,7 +84,7 @@ const trig = p.trigger;
 p = lastOf(dbUntil([[trig + 1.5, 139, trig - 0.2]]), "doubleBottom");
 ok(p.status === "candidate" && p.wicks === 1, `wick above the neckline, close below → still candidate, possible fakeout (${p.status}, wicks ${p.wicks})`);
 p = lastOf(dbUntil([[trig + 1.5, 139, trig + 0.8, 250]]), "doubleBottom");
-ok(p.status === "confirmed" && near(p.entry, trig), `close above the neckline → confirmed (${p.status})`);
+ok(p.status === "confirmed" && near(p.level, trig), `close above the neckline → confirmed (${p.status})`);
 ok(p.vol === "yes" && p.volRatio >= CP.VOL_OK, `break with 2.5× Ø20 volume → volume confirmed (${p.volRatio && p.volRatio.toFixed(2)})`);
 p = lastOf(dbUntil([[trig + 1.5, 139, trig + 0.8]]), "doubleBottom");
 ok(p.vol === "no", "break with normal volume → volume NOT confirmed");
@@ -100,7 +100,7 @@ ok(p.status === "invalid" && p.reason === "stop", "close below the lows before t
 // —— 5. learning plan: Long AND Short, R:R after costs, below 1 marked ——
 const pl = CP.plan(db, { feePct: 0.1, slipPct: 0.05 });
 ok(pl.long && pl.short, "plan: Long AND Short reading");
-ok(pl.long.entry === db.entry && pl.long.target === db.target && pl.long.stop < db.stop, "plan long (textbook reading): entry neckline, stop below the lows − buffer, target measured move");
+ok(pl.long.entry === db.entry && pl.long.target === db.target && pl.long.stop < db.stop, "plan long (textbook reading): entry = confirming close, stop below the lows − buffer, target measured move");
 ok(pl.short.side === "short" && pl.short.entry === db.stop && pl.short.stop > db.entry, "plan short (opposite reading): only if price closes below the lows");
 ok(pl.long.rrNet < pl.long.rr, `costs lower the R:R (${pl.long.rr.toFixed(2)} → ${pl.long.rrNet.toFixed(2)})`);
 const bad = CP.plan(db, { feePct: 15 });
@@ -129,6 +129,17 @@ for (const f of FIXTURES) {
   }
 }
 ok(same, "no look-ahead: result as of candle t ignores everything after t (cut off and changed future), Live = Replay");
+
+// —— 7b. no backdated confirmation: a pattern is confirmed only on or after the candle it became known (foundAt),
+// and cutting the data right after that candle gives the same confirmation (Live = Replay, entry = real close)
+for (const f of FIXTURES) {
+  const cs = load(f).slice(0, 1000), all = CP.analyze(cs);
+  const bad = all.filter(p => p.confirmedAt != null && p.confirmedAt < p.foundAt);
+  ok(bad.length === 0, `${f}: no confirmation before the pattern was known (${bad.length})`);
+  const sample = all.filter(p => p.confirmedAt != null).slice(0, 25);
+  const same = sample.filter(p => { const q = CP.analyze(cs.slice(0, p.confirmedAt + 1)).find(x => x.id === p.id && x.from === p.from && x.last === p.last); return q && q.confirmedAt === p.confirmedAt && Math.abs(q.entry - cs[p.confirmedAt].c) < 1e-9; });
+  ok(sample.length > 5 && same.length === sample.length, `${f}: confirmation and entry (= close) identical with the future cut off (${same.length}/${sample.length})`);
+}
 
 // —— 8. golden test on real candles + speed ——
 const G = JSON.parse(fs.readFileSync(new URL("./fixtures/real/golden-patterns.json", import.meta.url)));

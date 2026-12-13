@@ -133,5 +133,29 @@ for (let r = 0; r < 3; r++) CP.scan(big, { gaps: true });
 const ms = (performance.now() - t0) / 3;
 ok(ms < 150, "all candle patterns on 1,000 candles in " + ms.toFixed(1) + " ms (< 150)");
 
+
+// outcome(): confirmation by close within 3 candles, measured-move target, stop at the other end – Long AND Short
+{
+  const base = [];
+  for (let k = 0; k < 20; k++) base.push({ t: k, o: 100, h: 101, l: 99, c: 100 });
+  const pat = { id: "x", dir: "bull", from: 18, i: 19 };        // pattern high 101, low 99, height 2
+  const run = rows => base.concat(rows.map((r, k) => ({ t: 20 + k, o: r[0], h: r[1], l: r[2], c: r[3] })));
+  let o = CP.outcome(run([[100, 101.5, 99.8, 101.4], [101.4, 103.6, 101, 103.5]]), pat);
+  ok(o.confirmedAt === 20 && o.entry === 101.4 && o.target === 103.4 && o.stop === 99 && o.status === "target", "long: close above 101 confirms, target = entry + 2 reached");
+  o = CP.outcome(run([[100, 101.5, 99.8, 101.4], [101.4, 101.5, 98.5, 99]]), pat);
+  ok(o.status === "stop" && o.exit === 99, "long: low through 99 = stop");
+  o = CP.outcome(run([[100, 101.5, 99.8, 101.4], [101, 104, 98, 100]]), pat);
+  ok(o.status === "stop", "long: stop and target in one candle counts as stop (conservative)");
+  o = CP.outcome(run([[100, 101.2, 99.5, 100.8], [100.8, 101, 99.5, 100.2], [100, 100.9, 99.4, 100]]), pat);
+  ok(o.status === "expired" && o.confirmedAt == null, "long: no close beyond the trigger in 3 candles = expired, never confirmed");
+  o = CP.outcome(run([[100, 100.5, 98.9, 100]]), pat);
+  ok(o.status === "invalid", "long: stop touched before confirmation = invalid");
+  const M = CP.mirror(run([[100, 101.5, 99.8, 101.4], [101.4, 103.6, 101, 103.5]]), 300);
+  o = CP.outcome(M, { id: "x", dir: "bear", from: 18, i: 19 });
+  ok(o.status === "target" && Math.abs(o.entry - 198.6) < 1e-9 && Math.abs(o.target - 196.6) < 1e-9, "short (mirror): close below confirms, target = entry − height");
+  ok(CP.outcome(run([]), { id: "doji", dir: null, from: 19, i: 19 }) === null, "neutral patterns have no outcome");
+  const st = CP.stats(run([[100, 101.5, 99.8, 101.4], [101.4, 103.6, 101, 103.5]]), [pat], { feePct: 0.1, slipPct: 0.05 });
+  ok(st.by.x.found === 1 && st.by.x.target === 1 && st.by.x.small === true && st.by.x.avgR < 2 / 2.4 && st.by.x.avgR > 0.7, "stats: R after costs below the gross 0.83 R, small-sample flag (" + st.by.x.avgR + ")");
+}
 console.log(`candle_patterns_test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

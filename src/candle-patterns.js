@@ -288,11 +288,71 @@ var LotwiseCandles = (function () {
     return cs.map(function (c) { return { t: c.t, o: K - n(c.o), h: K - n(c.l), l: K - n(c.h), c: K - n(c.c), v: c.v }; });
   }
 
+
+  /**
+   * What happened AFTER a pattern (for statistics and the course only – never used to find a pattern, so no look-ahead).
+   * Directional patterns only (dir bull / bear). Trigger = pattern high (bull) / low (bear); confirmed = a CLOSE beyond the
+   * trigger within CONFIRM_N candles; entry = that close; stop = the other end of the pattern; target = entry ± pattern height
+   * (measured move). Then candle by candle: stop or target by wick; both in one candle counts as stop (conservative);
+   * after MAX_HOLD candles the trade is closed at that close ("expired").
+   */
+  var CONFIRM_N = 3, MAX_HOLD = 50, MIN_N = 30;
+  function outcome(cs, p) {
+    if (p.dir !== "bull" && p.dir !== "bear") return null;
+    var up = p.dir === "bull", hi = -Infinity, lo = Infinity;
+    for (var k = p.from; k <= p.i; k++) { hi = Math.max(hi, n(cs[k].h)); lo = Math.min(lo, n(cs[k].l)); }
+    var trig = up ? hi : lo, stop = up ? lo : hi, height = hi - lo;
+    var o = { trigger: trig, stop: stop, height: height, confirmedAt: null, entry: null, target: null, exit: null, exitAt: null, status: "candidate" };
+    for (var j = p.i + 1; j <= Math.min(cs.length - 1, p.i + CONFIRM_N); j++) {
+      var c = n(cs[j].c);
+      if (up ? n(cs[j].l) <= stop : n(cs[j].h) >= stop) { o.status = "invalid"; o.exitAt = j; return o; }
+      if (up ? c > trig : c < trig) { o.confirmedAt = j; o.entry = c; o.target = up ? c + height : c - height; break; }
+    }
+    if (o.confirmedAt == null) { if (p.i + CONFIRM_N <= cs.length - 1) o.status = "expired"; return o; }
+    o.status = "confirmed";
+    for (var m = o.confirmedAt + 1; m < cs.length; m++) {
+      var h = n(cs[m].h), l = n(cs[m].l);
+      var hitS = up ? l <= stop : h >= stop, hitT = up ? h >= o.target : l <= o.target;
+      if (hitS) { o.status = "stop"; o.exit = stop; o.exitAt = m; return o; }
+      if (hitT) { o.status = "target"; o.exit = o.target; o.exitAt = m; return o; }
+      if (m - o.confirmedAt >= MAX_HOLD) { o.status = "expired"; o.exit = n(cs[m].c); o.exitAt = m; return o; }
+    }
+    return o;
+  }
+
+  /** Per pattern id: found, confirmed, target before stop, stop, expired, open, Ø R after costs; small = fewer than 30 closed. */
+  function stats(cs, hits, costs) {
+    costs = costs || {};
+    var fee = (costs.feePct || 0) / 100, slip = (costs.slipPct || 0) / 100;
+    function blank() { return { found: 0, confirmed: 0, target: 0, stop: 0, expired: 0, open: 0, closed: 0, sumR: 0, avgR: null, hit: null, small: true }; }
+    var by = {}, all = blank();
+    function addTo(b, p, o) {
+      b.found++;
+      if (!o || o.confirmedAt == null) return;
+      b.confirmed++;
+      if (o.exit == null) { b.open++; return; }
+      var up = p.dir === "bull", risk = up ? o.entry - o.stop : o.stop - o.entry;
+      if (!(risk > 0)) return;
+      var move = up ? o.exit - o.entry : o.entry - o.exit, cost = o.entry * (fee + 2 * slip);
+      b.closed++; b.sumR += (move - cost) / risk;
+      if (o.status === "target") b.target++; else if (o.status === "stop") b.stop++; else b.expired++;
+    }
+    hits.forEach(function (p) {
+      if (p.dir !== "bull" && p.dir !== "bear") return;
+      var o = outcome(cs, p), e = by[p.id] || (by[p.id] = blank());
+      addTo(e, p, o); addTo(all, p, o);
+    });
+    function fin(b) { b.avgR = b.closed ? b.sumR / b.closed : null; b.hit = b.closed ? b.target / b.closed : null; b.small = b.closed < MIN_N; delete b.sumR; return b; }
+    Object.keys(by).forEach(function (k) { fin(by[k]); });
+    return { by: by, all: fin(all), minN: MIN_N, costs: { feePct: costs.feePct || 0, slipPct: costs.slipPct || 0 } };
+  }
+
   var PAIRS = { hammer: "hangingMan", invertedHammer: "shootingStar" };
 
   return {
     DEF: DEF, BY_ID: BY_ID, ATR_LEN: ATR_LEN, CTX_LEN: CTX_LEN, CTX_ATR: CTX_ATR, PAIRS: PAIRS,
-    atrSeries: atrSeries, context: context, at: at, scan: scan, mirror: mirror, parts: P
+    atrSeries: atrSeries, context: context, at: at, scan: scan, mirror: mirror, parts: P,
+    outcome: outcome, stats: stats, CONFIRM_N: CONFIRM_N, MAX_HOLD: MAX_HOLD
   };
 })();
 if (typeof module !== "undefined") module.exports = LotwiseCandles;

@@ -228,24 +228,26 @@ var LotwiseChartPatterns = (function () {
       for (var j = Math.max(0, i - VOL_LEN); j < i; j++) { var v = num(cs[j].v); if (isFinite(v)) { sm += v; k++; } }
       return k ? sm / k : null;
     }
-    function step(P, i) {
+    function step(P, i, noConfirm) {
       if (P.status === "invalid" || P.status === "target" || P.status === "expired") return;
       var s = P.s, c = cs[i], hi = s > 0 ? num(c.h) : -num(c.l), lo = s > 0 ? num(c.l) : -num(c.h), cl = s * num(c.c);
       var a = atr[i];
       if (P.status === "candidate") {
         if (P.two) {
           var up = P.upper.at(i), dn = P.lower.at(i);
-          if (cl > up || cl < dn) {
+          if ((cl > up || cl < dn) && noConfirm) P.wicks++;
+          else if (cl > up || cl < dn) {
             var bu = cl > up;
             P.status = "confirmed"; P.confirmedAt = i; P.breakDir = bu ? 1 : -1;
-            P.entry = bu ? up : dn; P.trigLv = P.entry;
+            P.trigLv = bu ? up : dn; P.entry = cl;
             P.stop = bu ? dn : up; P.target = bu ? up + P.height : dn - P.height;
           } else if (hi > up || lo < dn) P.wicks++;
           else if (i > P.expiry || up <= dn) { P.status = "expired"; P.endedAt = i; P.reason = "expired"; }
         } else {
           var tg = P.trigger.at(i);
-          if (cl > tg) {
-            P.status = "confirmed"; P.confirmedAt = i; P.breakDir = 1; P.entry = tg; P.trigLv = tg; P.stop = P.stopLv;
+          if (cl > tg && noConfirm) P.wicks++;
+          else if (cl > tg) {
+            P.status = "confirmed"; P.confirmedAt = i; P.breakDir = 1; P.entry = cl; P.trigLv = tg; P.stop = P.stopLv;
             P.target = P.id === "fallingWedge" || P.id === "risingWedge" ? Math.max(P.wedgeStart, tg + 0.5 * a) : tg + P.height;
           } else if (hi > tg) P.wicks++;
           else if (cl < P.stopLv) { P.status = "invalid"; P.endedAt = i; P.reason = "stop"; }
@@ -284,8 +286,9 @@ var LotwiseChartPatterns = (function () {
         if (pv.length > 12) pv.shift();
         var before = found.length;
         templates(t, 1); templates(t, -1);
-        // pattern already on its last candle at discovery: step from last pivot + 1 to t (all ≤ t, no look-ahead)
-        for (var q2 = before; q2 < found.length; q2++) for (var j = found[q2].last + 1; j <= t; j++) step(found[q2], j);
+        // the pattern is known only now (t = last pivot + PIV). Candles between its last pivot and t may stop or expire it,
+        // but a break there cannot confirm it – nobody could act on it yet. Confirmation starts at t, entry = that close.
+        for (var q2 = before; q2 < found.length; q2++) for (var j = found[q2].last + 1; j <= t; j++) step(found[q2], j, j < t);
       });
     }
     // a triple bottom / pennant also contains a double bottom / flag – keep the bigger shape
@@ -309,7 +312,7 @@ var LotwiseChartPatterns = (function () {
       from: P.first, last: P.last, foundAt: P.foundAt, confirmedAt: P.confirmedAt, endedAt: P.endedAt,
       breakDir: P.breakDir == null ? null : (d > 0 ? "up" : "down"),
       points: P.pts, upper: L(s > 0 ? P.upper : P.lower), lower: L(s > 0 ? P.lower : P.upper), trigger: neckAt,
-      entry: P.entry == null ? null : s * P.entry, stop: P.stop == null ? s * P.stopLv : s * P.stop, target: P.target == null ? null : s * P.target,
+      entry: P.entry == null ? null : s * P.entry, level: P.trigLv == null ? null : s * P.trigLv, stop: P.stop == null ? s * P.stopLv : s * P.stop, target: P.target == null ? null : s * P.target,
       height: P.height, base: P.base ? { i: P.base.i, top: s > 0 ? P.base.top : -P.base.bottom, bottom: s > 0 ? P.base.bottom : -P.base.top } : null,
       atr: P.atr, ctx: P.ctx, ctxSrc: P.ctxSrc, wicks: P.wicks, volRatio: P.volRatio,
       vol: P.volRatio == null ? null : P.volRatio >= VOL_OK ? "yes" : "no", retest: P.retest,

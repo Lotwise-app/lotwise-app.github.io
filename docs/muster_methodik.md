@@ -84,6 +84,26 @@ Every pattern has a positive case, a near miss that breaks one number (must NOT 
 only: the candle touches an S/R level, order block, FVG or supply/demand zone of the chart-reading layer. Tap → name,
 rule with the measured values, context.
 
+**What happened after a candle pattern (`outcome`, statistics only):** directional patterns only. Trigger = pattern
+high (Long) / low (Short); confirmed = a close beyond the trigger within 3 candles (entry = that close); stop = the
+other end of the pattern; target = entry ± pattern height. Stop before confirmation = invalid; no close beyond in 3
+candles = expired. Stop and target in one candle → stop. After 50 candles the trade is closed at the close.
+`LotwiseCandles.stats()` gives the same columns as the chart-pattern statistics.
+
+## Learning images and course statistics (`scripts/gen-pattern-lib.mjs`)
+
+Every image in the course, the cheat sheet and the practice modes is drawn from **real candles**: Binance spot klines
+from the public data archive (10 coins, 1h / 4h / 1d, 2021-01-01 – 2024-12-31, about 450,000 candles). For each
+pattern the first example (readable timeframes first) is kept **only if the same detector finds it again** in the
+stored window (same id, place, status; for candles with only the candles up to the pattern). Prices are stored
+relative to the window (0 … 20,000 steps); `tests/pattern_lib_test.mjs` re-runs the detectors on the stored data.
+Patterns without a real example in this sample (all gap patterns – crypto trades 24/7 – plus tri-star and unique
+three river) get **no invented picture**: the course says so. Where a pattern exists in one direction only, the other
+reading is shown on the same real candles mirrored (o' = K − o …) and marked "mirrored".
+The course statistics are the same backtest on all these candles: per timeframe found / confirmed / target before
+stop / stop / closed / Ø R after costs (0.1 % fee round trip + 2 × 0.05 % slippage); fewer than 30 closed = small
+sample. "Without retest" is only known after the trade – that split is descriptive, not something to act on.
+
 ## Chart patterns (`LotwiseChartPatterns`)
 
 Swing points: pivot high / low with 3 candles on each side (`LearnMath.isSwingHigh/Low`, n = 3), known 3 candles
@@ -110,6 +130,13 @@ so Long and Short always use identical numbers.
 *invalid* (stop). Before the break: a close beyond the stop level = invalid; too long without a break (the pattern's
 own width, at least 10 candles after the last pivot) = expired. If one candle touches both stop and target, the stop
 counts (conservative). A gap through the stop exits at the open.
+**Known only after the last pivot:** a pattern exists from the candle on which its last pivot is confirmed
+(`foundAt` = last pivot + 3 candles). Candles between the last pivot and `foundAt` can stop or expire it, but a break
+there does **not** confirm it (nobody could have acted on it); it counts as a wick. Confirmation starts at `foundAt`,
+the **entry is the close of the confirming candle** (not the line) – that is the price a learner could really get.
+The measured-move target is still counted from the trigger line (`level`). Tests: no confirmation before `foundAt`,
+and cutting the data right after the confirming candle gives the same confirmation and entry (v4.0.0 fix found by the
+learning-image test).
 **Fakeout:** a close back inside within 3 candles after the break → invalid ("fakeout").
 **Retest:** within 15 candles after the break a low (high) comes within 0.25 ATR of the trigger line: closes on the
 break side → "retest held", closes back inside → "retest failed".
@@ -127,7 +154,7 @@ Each pattern card shows: prior trend (mandatory for reversals), trigger, confirm
 fakeout), invalidation/stop, target (measured move as in the table), retest, volume. Then a **learning plan, Long AND
 Short**, never a signal:
 
-- textbook reading: entry at the trigger line, stop at the stop level ± 0.1 ATR buffer, target = measured move;
+- textbook reading: entry at the confirming close (before the break: the trigger line), stop at the stop level ± 0.1 ATR buffer, target = measured move;
 - opposite reading: the shape fails – entry at its stop level, stop back at the trigger line, target = the same height.
 - Two-sided patterns (triangles, rectangle): a Long plan for the break up and a Short plan for the break down.
 - R:R gross and **after costs** (fee round trip + 2 × slippage, % of the entry). R:R after costs below 1 is marked in
