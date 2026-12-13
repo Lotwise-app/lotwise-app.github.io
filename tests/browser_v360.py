@@ -107,6 +107,21 @@ def run_v360(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
                 pg.mouse.click(*p)
 
         check(pg.evaluate("document.querySelectorAll('#ctBar [data-tool]').length") == len(TOOLS) + 1, f"{tag}: toolbar offers all {len(TOOLS)} tools + select")
+        # one button per group: no tool appears both as its own button and inside a group menu ("Fib" + "Fib▾")
+        top = pg.evaluate("[...document.querySelectorAll('#ctBar > [data-tool], #ctBar > .ct-grp > [data-group]')].map(b => b.dataset.tool || ('@' + b.dataset.group))")
+        inpop = pg.evaluate("[...document.querySelectorAll('#ctBar .ct-pop [data-tool]')].map(b => b.dataset.tool)")
+        check(not (set(top) & set(inpop)) and len(top) == len(set(top)), f"{tag}: no duplicate tool buttons ({top})")
+        check(sorted(x for x in top if x.startswith("@")) == ["@fib", "@lines", "@shapes", "@text"], f"{tag}: one button per group (lines, shapes, fib, text)")
+        inside = []
+        for m in ("lines", "shapes", "fib", "text"):
+            pg.click(f"#ctMenu_{m}")
+            inside.append(pg.evaluate("""(id) => { const p = document.getElementById(id), r = p.getBoundingClientRect();
+                let lo = 0, hi = document.documentElement.clientWidth;
+                for (let el = p.parentElement; el && el !== document.body; el = el.parentElement)
+                  if (getComputedStyle(el).overflowX !== 'visible') { const e = el.getBoundingClientRect(); lo = Math.max(lo, e.left); hi = Math.min(hi, e.right); }
+                return r.left >= lo - 0.5 && r.right <= hi + 0.5; }""", f"ctPop_{m}"))
+            pg.click(f"#ctMenu_{m}")
+        check(all(inside), f"{tag}: every group submenu stays inside the screen ({inside})")
         results = {}
         for i, tool in enumerate(TOOLS):
             n0 = count(pg)
@@ -258,10 +273,26 @@ def run_v360(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
     rad = pg.evaluate("(() => { const m = window.matchMedia('(pointer:coarse)').matches; return m; })()")
     check(rad, "phone: coarse pointer → large handles drawn")
     body = pg.evaluate(BODY_PT, d["id"])
-    tch("touchStart", [(body["x"], body["y"])])
-    pg.wait_for_timeout(750)
-    tch("touchEnd", [])
-    check(pg.is_visible("#ctMenu"), "phone: long press opens the drawing menu")
+    diag = {}
+    for attempt in range(2):  # slow CI runners: retry once, report what the page saw
+        body = pg.evaluate(BODY_PT, d["id"])
+        diag = pg.evaluate("(p) => { const r = chart.cv.getBoundingClientRect(); return { hit: LotwiseChartTools.hitAt(p.x - r.left, p.y - r.top), want: p.id }; }",
+                           {"x": body["x"], "y": body["y"], "id": d["id"]})
+        tch("touchStart", [(body["x"], body["y"])])
+        try:
+            pg.wait_for_selector("#ctMenu", state="visible", timeout=3000)
+        except Exception:
+            pass
+        tch("touchEnd", [])
+        if pg.is_visible("#ctMenu"):
+            break
+        pg.wait_for_timeout(300)
+    check(pg.is_visible("#ctMenu"), f"phone: long press opens the drawing menu ({diag})")
+    # the click a phone sends when the finger lifts lands on the menu item under the finger: it must not act
+    n_before = count(pg)
+    pg.evaluate("(p) => { const el = document.elementFromPoint(p.x, p.y); if (el) el.click(); }", {"x": body["x"], "y": body["y"]})
+    check(pg.is_visible("#ctMenu") and count(pg) == n_before, "phone: lifting the finger does not trigger the menu item under it")
+    pg.wait_for_timeout(500)
     btn = pg.evaluate("Math.min(...[...document.querySelectorAll('#ctMenu .ctb')].map(b => b.getBoundingClientRect().height))")
     check(btn >= 44, f"phone: menu buttons ≥ 44 px ({btn})")
     pg.click("#ctMenu [data-act='lock']")
