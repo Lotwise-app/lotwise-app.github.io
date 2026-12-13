@@ -256,7 +256,10 @@ def run_v360(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
     check(rad, "phone: coarse pointer → large handles drawn")
     body = pg.evaluate(BODY_PT, d["id"])
     tch("touchStart", [(body["x"], body["y"])])
-    pg.wait_for_timeout(750)
+    try:  # hold until the 550 ms long-press timer has fired (slow CI runners need longer than a fixed wait)
+        pg.wait_for_function("(() => { const m = document.getElementById('ctMenu'); return m && m.offsetParent !== null; })()", timeout=3000)
+    except Exception:
+        pass
     tch("touchEnd", [])
     check(pg.is_visible("#ctMenu"), "phone: long press opens the drawing menu")
     btn = pg.evaluate("Math.min(...[...document.querySelectorAll('#ctMenu .ctb')].map(b => b.getBoundingClientRect().height))")
