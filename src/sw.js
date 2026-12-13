@@ -100,6 +100,8 @@ var PRECACHE = [
   "/lotwise-stats.js",
   "/smc.js",
   "/orderflow.js",
+  "/trade/orderflow-i18n.js",
+  "/trade/orderflow-ui.js",
   "/learn-figs.js",
   "/learn-quiz-figs.js",
   "/markets-math.js",

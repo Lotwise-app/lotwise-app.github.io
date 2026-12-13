@@ -91,6 +91,7 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .lr-dens{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .lr-dens select{min-height:32px}
 .lr-btn{min-height:34px;padding:4px 12px}
+.of-menu{margin:4px 0;font-size:13px}.of-menu summary{cursor:pointer;color:var(--ink)}.of-list{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:6px}.of-note{flex-basis:100%;margin:2px 0 0}.of-panes{display:flex;flex-direction:column;gap:6px;margin-top:6px}.of-pane{border:1px solid var(--line,#2a332e);border-radius:8px;padding:4px 6px}.of-pane[hidden]{display:none}.of-pane canvas{display:block;width:100%;height:90px}@media (max-width:699px){.of-pane canvas{height:70px}}.of-pane-h{font-size:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}.of-src{color:var(--muted);font-size:11px}.of-tester{margin-top:12px}.of-tester summary{cursor:pointer}.of-grid{margin:8px 0}.of-out canvas{display:block;width:100%;margin:8px 0}.of-stats{width:100%;min-width:0}.of-out .tbl-wrap{overflow-x:auto;max-width:100%}.of-trades{min-width:0}.of-stats th{text-align:start;font-weight:500;padding-inline-end:12px;white-space:normal}.of-stats td{text-align:end;white-space:normal;overflow-wrap:anywhere}.of-stats small{color:var(--muted)}.of-trades{font-size:12px}.of-trades td,.of-trades th{padding:2px 6px}
 .lr-legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:4px 0 6px;font-size:12.5px;color:var(--ink)}
 .lr-lgt{font-size:12.5px}.lr-lg{display:inline-flex;align-items:center;gap:6px}.lr-mute{color:var(--mute,#94A3B8)}
 .lr-sq{display:inline-block;width:14px;height:10px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 25%,transparent);border-radius:2px}
@@ -2097,6 +2098,7 @@ Chart.prototype.draw = function () {
     if (l.label) { g.fillStyle = l.color; g.textAlign = "right"; g.fillText(l.label, pw - 6, yy - 8); g.textAlign = "left"; }
   });
   this.geo = { xOf: xOf, y: y, hi: hi, lo: lo, top: top, h: h, pw: pw, ph: ph, volH: volH, n: n, first: first, last: last, dec: dec, W: W, H: H };
+  if (this.layers) for (const f of this.layers) { try { f(g, this.geo); } catch (e) { /* an optional layer must never break the chart */ } }
   if (this.afterDraw) { try { this.afterDraw(g, this.geo); } catch (e) { /* tool layer must never break the chart */ } }
   // crosshair + legend
   let hc = lastC;
@@ -3690,6 +3692,9 @@ else if (location.hash === "#replay") setMode("replay"); else setMode("live");
 <script src="/trade/sd-overlay.js"></script>
 <script src="/trade/chart-read-i18n.js"></script>
 <script src="/trade/chart-read-ui.js"></script>
+<script src="../orderflow.js"></script>
+<script src="/trade/orderflow-i18n.js"></script>
+<script src="/trade/orderflow-ui.js"></script>
 <script src="../teacher-core.js"></script>
 <script src="/trade/task-mode.js"></script>
 

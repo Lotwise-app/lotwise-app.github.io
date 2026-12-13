@@ -20,6 +20,7 @@ from browser_v360 import run_v360  # noqa: E402
 from browser_v350 import run_v350  # noqa: E402
 from browser_v370 import run_v370, run_v370_compare  # noqa: E402
 from browser_v380 import run_v380  # noqa: E402
+from browser_v390 import run_v390  # noqa: E402
 from browser_v370_smc import run_v370_smc  # noqa: E402
 from browser_v370_orders import run_v370_orders  # noqa: E402
 
@@ -3033,6 +3034,7 @@ with sync_playwright() as _pw:
     if _want("v3.6.0 drawing tools"): print("=== v3.6.0 drawing tools"); _safe(lambda: run_v360(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v3.7.0 chart reading"): print("=== v3.7.0 chart reading"); _safe(lambda: run_v370(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR, NOW))
     if _want("v3.8.0 growth sharing"): print("=== v3.8.0 growth sharing"); _safe(lambda: run_v380(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
+    if _want("v3.9.0 order flow"): print("=== v3.9.0 order flow"); _safe(lambda: run_v390(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v3.7.0 SMC"): print("=== v3.7.0 SMC"); _safe(lambda: run_v370_smc(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR, NOW))
     if _want("v3.7.0 orders"): print("=== v3.7.0 orders"); _safe(lambda: run_v370_orders(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if os.environ.get("LW_BEFORE_DIR") and ART_DIR:  # report only: before/after zone counts + screenshots

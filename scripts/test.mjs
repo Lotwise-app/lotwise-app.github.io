@@ -61,6 +61,8 @@ const BUILT = [
   "lotwise-stats.js",
   "smc.js",
   "orderflow.js",
+  path.join("trade", "orderflow-i18n.js"),
+  path.join("trade", "orderflow-ui.js"),
   path.join("knowledge", "index.html"),
   path.join("knowledge", "supply-demand-zones", "index.html"),
   path.join("ar", "knowledge", "supply-demand-zones", "index.html"),
