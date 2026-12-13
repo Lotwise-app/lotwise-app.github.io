@@ -1430,6 +1430,21 @@
       if (b) b.setAttribute("aria-expanded", "false");
     });
   }
+  function fitPop(pp) {
+    pp.style.transform = "";
+    var lo = 0, hi = document.documentElement.clientWidth, el = pp.parentElement;
+    for (; el && el !== document.body; el = el.parentElement) {
+      if (getComputedStyle(el).overflowX !== "visible") {
+        var er = el.getBoundingClientRect();
+        lo = Math.max(lo, er.left);
+        hi = Math.min(hi, er.right);
+      }
+    }
+    var r = pp.getBoundingClientRect(), dx = 0;
+    if (r.right > hi - 4) dx = hi - 4 - r.right;
+    if (r.left + dx < lo + 4) dx = lo + 4 - r.left;
+    if (dx) pp.style.transform = "translateX(" + Math.round(dx) + "px)";
+  }
   MENUS.forEach(function(m) {
     var b = document.getElementById("ctMenu_" + m.id), pp = document.getElementById("ctPop_" + m.id);
     b.addEventListener("click", function(e) {
@@ -1439,6 +1454,7 @@
       pp.hidden = !open;
       b.setAttribute("aria-expanded", open ? "true" : "false");
       if (open) {
+        fitPop(pp);
         var f = pp.querySelector(".ctb");
         if (f) f.focus();
       }

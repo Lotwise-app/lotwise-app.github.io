@@ -109,6 +109,16 @@ def run_v360(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
         inpop = pg.evaluate("[...document.querySelectorAll('#ctBar .ct-pop [data-tool]')].map(b => b.dataset.tool)")
         check(not (set(top) & set(inpop)) and len(top) == len(set(top)), f"{tag}: no duplicate tool buttons ({top})")
         check(sorted(x for x in top if x.startswith("@")) == ["@fib", "@lines", "@shapes", "@text"], f"{tag}: one button per group (lines, shapes, fib, text)")
+        inside = []
+        for m in ("lines", "shapes", "fib", "text"):
+            pg.click(f"#ctMenu_{m}")
+            inside.append(pg.evaluate("""(id) => { const p = document.getElementById(id), r = p.getBoundingClientRect();
+                let lo = 0, hi = document.documentElement.clientWidth;
+                for (let el = p.parentElement; el && el !== document.body; el = el.parentElement)
+                  if (getComputedStyle(el).overflowX !== 'visible') { const e = el.getBoundingClientRect(); lo = Math.max(lo, e.left); hi = Math.min(hi, e.right); }
+                return r.left >= lo - 0.5 && r.right <= hi + 0.5; }""", f"ctPop_{m}"))
+            pg.click(f"#ctMenu_{m}")
+        check(all(inside), f"{tag}: every group submenu stays inside the screen ({inside})")
         results = {}
         for i, tool in enumerate(TOOLS):
             n0 = count(pg)
