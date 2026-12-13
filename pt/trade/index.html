@@ -3,7 +3,7 @@
 <html lang="pt-BR" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-ylWcuRCSbtMoLui4ETnHxFc17ITrlIXBpHAsLBSnnN4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-pCrrouZdNMsqZ1JejctOv4pcuHGU4t8DomCuhvtL/hQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -92,6 +92,28 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .learn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:13px}
 .learn-toggles{display:inline-flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .learn-toggle{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);cursor:pointer}
+.lr-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 2px;font-size:13px}
+.lr-bar[hidden],.lr-legend[hidden]{display:none}
+.lr-dens{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.lr-dens select{min-height:32px}
+.lr-btn{min-height:34px;padding:4px 12px}
+.lr-legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:4px 0 6px;font-size:12.5px;color:var(--ink)}
+.lr-lgt{font-size:12.5px}.lr-lg{display:inline-flex;align-items:center;gap:6px}.lr-mute{color:var(--mute,#94A3B8)}
+.lr-sq{display:inline-block;width:14px;height:10px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 25%,transparent);border-radius:2px}
+.lr-ln{display:inline-block;width:18px;border-top:2px dashed var(--c)}.lr-tri{font-style:normal;font-size:10px;color:#A1AAA3}
+.lr-card{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px;line-height:1.5}
+.lr-card[hidden]{display:none}
+.lr-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.lr-x{min-width:36px;min-height:36px;padding:0 8px}
+.lr-rows{display:grid;gap:2px}.lr-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(148,163,184,.18);padding:2px 0}
+.lr-k{color:var(--mute,#94A3B8)}.lr-v{text-align:end}
+.lr-note{margin:6px 0 0;font-size:12.5px}.lr-more{display:inline-block;margin-top:6px}
+.lr-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.lr-side{padding:8px 10px;border-radius:8px;border:1px solid var(--line)}.lr-side p{margin:4px 0}
+.lr-long{border-color:rgba(53,201,130,.45)}.lr-short{border-color:rgba(239,68,68,.45)}.lr-inv{color:var(--mute,#94A3B8);font-size:12.5px}
+.lr-plan{margin-top:4px;min-height:36px;white-space:normal;text-align:start}
+.lr-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}.lr-count{color:var(--mute,#94A3B8);font-size:12px}
+@media (max-width:640px){.lr-two{grid-template-columns:1fr}html body main .lr-card .lr-nav button.lr-big{min-height:48px!important;min-width:120px;font-size:15px}.lr-btn,.lr-dens select{min-height:44px}.lr-x{min-width:44px;min-height:44px}.lr-plan{min-height:44px}}
 .sd-tip{position:absolute;z-index:6;min-width:190px;max-width:260px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-size:12.5px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .sd-tip b{font-size:13px}.sd-tip .sd-k{color:var(--mute,#94A3B8)}.sd-tip .sd-demand{color:var(--long)}.sd-tip .sd-supply{color:var(--short)}
 .sd-tip .sd-row{display:flex;justify-content:space-between;gap:10px}.sd-tip .sd-note{margin:6px 0 0;font-size:11.5px;color:var(--mute,#94A3B8)}
@@ -320,6 +342,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
 <script src="../../learn-math.js?v=a88f5948"></script>
+<script src="../../chart-read.js?v=e38eb246"></script>
 <script src="../../chart-touch.js?v=347ea782"></script>
 <script>
 const T = {
@@ -1964,8 +1987,12 @@ Chart.prototype.draw = function() {
     const yo = y(c.o), yc = y(c.c);
     g.fillRect(xx - bwid / 2, Math.min(yo, yc), bwid, Math.max(1, Math.abs(yc - yo)));
   }
-  const learnAny = !!(this.learnStruct || this.learnFvg || this.learnOb || this.learnSd);
-  if (!learnAny) this._sdRects = [];
+  const learnAny = !!(this.learnStruct || this.learnFvg || this.learnOb || this.learnSd || this.lrStep);
+  if (!learnAny) {
+    this._sdRects = [];
+    this._lrHits = [];
+    this._lrLabels = [];
+  }
   if (learnAny && typeof LearnMath !== "undefined" && n > 4) {
     const asOf = typeof mode !== "undefined" && mode === "live" ? n - 2 : n - 1;
     if (asOf >= 4) {
@@ -1975,104 +2002,98 @@ Chart.prototype.draw = function() {
       }
       const an = this._learnCache;
       const lastI = Math.min(asOf, n - 1);
-      const placed = [], perCandle = {}, seenText = {};
-      g.font = "10px ui-monospace,Menlo,monospace";
-      const label = (txt, x, yy, col, candleI, dir) => {
-        const key = txt + "@" + candleI;
-        if (seenText[key] || perCandle[candleI]) return false;
-        const w = g.measureText(txt).width + 4, hgt = 12;
-        for (let k = 0; k < 4; k++) {
-          const ty = yy + (dir || -1) * k * 12;
-          const box = { x: x - 2, y: ty - 10, w, h: hgt };
-          if (box.x < 0 || box.x + box.w > pw || box.y < 0 || box.y + box.h > ph) continue;
-          const hit = placed.some((p) => box.x < p.x + p.w && box.x + box.w > p.x && box.y < p.y + p.h && box.y + box.h > p.y);
-          if (hit) continue;
-          placed.push(box);
-          perCandle[candleI] = true;
-          seenText[key] = true;
-          g.fillStyle = col;
-          g.fillText(txt, x, ty);
-          return true;
-        }
-        return false;
+      const CR = typeof LotwiseChartRead !== "undefined" ? LotwiseChartRead : null;
+      const step2 = this.lrStep || null;
+      const on = step2 ? { swings: step2 === "swings" || step2 === "struct", breaks: step2 === "struct", fvg: step2 === "fvg", ob: step2 === "ob", sd: step2 === "sd" } : { swings: !!this.learnStruct, breaks: !!this.learnStruct, fvg: !!this.learnFvg, ob: !!this.learnOb, sd: !!this.learnSd };
+      const small = pw < 560;
+      const fs = small ? 12 : 11, lh = fs + 5;
+      g.font = "600 " + fs + "px ui-monospace,Menlo,monospace";
+      const reqs = [];
+      const label = (txt, x, yy, col, prio, dir, hit) => {
+        reqs.push({ text: txt, w: Math.ceil(g.measureText(txt).width) + 8, h: lh, x, y: yy, dir: dir || -1, prio, col, hit: hit || null });
       };
+      const hits = [];
       this._sdRects = [];
-      if (this.learnSd && LearnMath.findSDZones) {
-        const sdKey = asOf + ":" + n + ":" + this.data[asOf].t;
-        if (this._sdKey !== sdKey) {
-          this._sdZones = LearnMath.findSDZones(this.data, asOf);
-          this._sdKey = sdKey;
+      const hl = this.lrHighlight;
+      if (hl && hl.idx && hl.idx.length) {
+        g.fillStyle = "rgba(250,204,21,.13)";
+        g.strokeStyle = "rgba(250,204,21,.85)";
+        g.lineWidth = 1.5;
+        hl.idx.forEach((i) => {
+          if (i < first - 1 || i > last + 1 || !this.data[i]) return;
+          const xx = xOf(i), c = this.data[i], yt = y(c.h) - 4, yb = y(c.l) + 4;
+          g.fillRect(xx - this.bw / 2, 0, this.bw, ph);
+          g.strokeRect(xx - bwid / 2 - 3, yt, bwid + 6, yb - yt);
+        });
+        g.lineWidth = 1;
+      }
+      if (CR && (on.fvg || on.ob || on.sd)) {
+        const zk = [asOf, n, this.data[asOf].t, on.fvg, on.ob, on.sd, this.lrDensity || "normal", !!this.lrHistory].join(":");
+        if (this._lrKey !== zk) {
+          this._lrZones = CR.zones(this.data, asOf, { fvg: on.fvg, ob: on.ob, sd: on.sd, density: this.lrDensity || "normal", history: !!this.lrHistory });
+          this._lrKey = zk;
         }
-        const live = (this._sdZones || []).filter((z) => z.status !== "invalid");
-        ["demand", "supply"].forEach((kind) => live.filter((z) => z.kind === kind).slice(-3).forEach((z) => {
-          const x0 = xOf(z.baseStart) - bwid / 2, xEnd = xOf(lastI) + bwid / 2;
-          if (xEnd < 0) return;
-          const topY = y(z.top), botY = y(z.bottom), proxY = Math.round(y(z.proximal)) + 0.5;
-          const fresh = z.status === "fresh", rgb = kind === "demand" ? "53,201,130" : "239,68,68";
-          const w = Math.max(this.bw, xEnd - x0), yy0 = Math.min(topY, botY), hh = Math.max(2, Math.abs(botY - topY));
-          g.fillStyle = "rgba(" + rgb + "," + (fresh ? ".22" : ".09") + ")";
+        (this._lrZones || []).forEach((z) => {
+          const x0 = xOf(z.start) - bwid / 2;
+          const x1 = (z.end >= asOf ? xOf(lastI) : xOf(z.end)) + bwid / 2;
+          if (x1 < 0 || x0 > pw) return;
+          const topY = y(z.top), botY = y(z.bottom), yy0 = Math.min(topY, botY), hh = Math.max(2, Math.abs(botY - topY));
+          const w = Math.max(this.bw, x1 - x0), col = CR.colorOf(z);
+          const rgb = col === "#60A5FA" ? "96,165,250" : col === "#C084FC" ? "192,132,252" : col === "#35C982" ? "53,201,130" : "239,68,68";
+          const sel = this.lrSel && this.lrSel === z.id;
+          g.fillStyle = "rgba(" + rgb + "," + (z.active ? sel ? ".30" : ".17" : ".06") + ")";
           g.fillRect(x0, yy0, w, hh);
-          g.strokeStyle = "rgba(" + rgb + "," + (fresh ? ".95" : ".45") + ")";
-          g.lineWidth = 2;
-          g.beginPath();
-          g.moveTo(x0, proxY);
-          g.lineTo(x0 + w, proxY);
-          g.stroke();
+          g.strokeStyle = "rgba(" + rgb + "," + (z.active ? ".8" : ".4") + ")";
+          g.lineWidth = sel ? 2 : 1;
+          if (!z.active) g.setLineDash([3, 3]);
+          g.strokeRect(x0, yy0, w, hh);
+          g.setLineDash([]);
           g.lineWidth = 1;
-          if (z.baseStart >= first && z.baseStart <= last) {
-            if (kind === "demand") label(z.type, x0 + 2, Math.max(topY, botY) + 11, g.strokeStyle, z.baseStart, 1);
-            else label(z.type, x0 + 2, yy0 - 3, g.strokeStyle, z.baseStart, -1);
-          }
-          this._sdRects.push({ z, x: x0, y: yy0, w, h: hh });
-        }));
+          const hit = { kind: z.type, id: z.id, z, x: x0, y: yy0, w, h: hh };
+          hits.push(hit);
+          if (z.type === "sd") this._sdRects.push({ z: z.src, x: x0, y: yy0, w, h: hh });
+          const lx = Math.max(4, x0 + 2), txt = CR.shortLabel(z) + (z.members && z.members.length > 1 ? " \xD7" + z.members.length : "");
+          const pr = z.active ? z.type === "sd" ? 6 : z.type === "ob" ? 5 : 4 : 1;
+          if (z.dir === "up") label(txt, lx, Math.max(topY, botY) + 2, col, pr, 1, hit);
+          else label(txt, lx, yy0 - lh - 2, col, pr, -1, hit);
+        });
       }
-      if (this.learnFvg) (an.openFvgs || []).slice(0, 5).forEach((f) => {
-        const x1 = xOf(f.c1), xEnd = xOf(lastI);
-        const topY = y(f.top), botY = y(f.bottom);
-        const width = Math.max(this.bw, xEnd - x1 + this.bw);
-        g.fillStyle = f.kind === "bull" ? "rgba(53,201,130,.18)" : "rgba(239,68,68,.18)";
-        g.fillRect(x1 - bwid / 2, Math.min(topY, botY), width, Math.max(2, Math.abs(botY - topY)));
-        g.strokeStyle = f.kind === "bull" ? "rgba(53,201,130,.55)" : "rgba(239,68,68,.55)";
-        g.strokeRect(x1 - bwid / 2, Math.min(topY, botY), width, Math.max(2, Math.abs(botY - topY)));
-      });
-      if (this.learnOb) {
-        const obs = (an.orderBlocks || []).filter((ob) => ob && ob.valid);
-        ["bull", "bear"].forEach((kind) => obs.filter((ob) => ob.kind === kind).slice(0, 3).forEach((ob) => {
-          const x0 = xOf(ob.i);
-          const endI = ob.mitigatedAt != null ? Math.min(ob.mitigatedAt, lastI) : lastI;
-          const xEnd = xOf(endI);
-          const topY = y(ob.top), botY = y(ob.bottom);
-          const width = Math.max(this.bw, xEnd - x0 + this.bw);
-          g.fillStyle = kind === "bull" ? "rgba(53,201,130,.2)" : "rgba(249,115,22,.2)";
-          g.fillRect(x0 - bwid / 2, Math.min(topY, botY), width, Math.max(2, Math.abs(botY - topY)));
-          g.strokeStyle = kind === "bull" ? "rgba(53,201,130,.65)" : "rgba(249,115,22,.65)";
-          g.strokeRect(x0 - bwid / 2, Math.min(topY, botY), width, Math.max(2, Math.abs(botY - topY)));
-          if (ob.i >= first && ob.i <= last) {
-            if (kind === "bull") label("OB", x0 - bwid / 2 + 2, Math.max(topY, botY) + 11, g.strokeStyle, ob.i, 1);
-            else label("OB", x0 - bwid / 2 + 2, Math.min(topY, botY) - 3, g.strokeStyle, ob.i, -1);
-          }
-        }));
-      }
-      if (this.learnStruct) {
-        (an.breaks || []).slice(-8).forEach((ev) => {
+      if (on.breaks) {
+        (an.breaks || []).slice(small ? -2 : -4).forEach((ev) => {
           if (ev.i < first - 5 || ev.swingI > last + 5) return;
           const x0 = xOf(ev.swingI), x1 = xOf(ev.i), yy = Math.round(y(ev.level)) + 0.5;
-          g.strokeStyle = ev.type === "BOS" ? "#F59E0B" : "#A1AAA3";
-          g.setLineDash([4, 3]);
-          g.lineWidth = 1;
+          const col = ev.type === "BOS" ? CR ? CR.COLORS.bos : "#F59E0B" : CR ? CR.COLORS.choch : "#E4E8E5";
+          g.strokeStyle = col;
+          g.setLineDash([5, 3]);
+          g.lineWidth = 1.5;
           g.beginPath();
           g.moveTo(x0, yy);
           g.lineTo(x1, yy);
           g.stroke();
           g.setLineDash([]);
-          const tw = g.measureText(ev.type).width;
+          g.lineWidth = 1;
+          g.fillStyle = col;
+          g.beginPath();
+          g.arc(x1, yy, 3, 0, 6.3);
+          g.fill();
+          const hit = { kind: ev.type === "BOS" ? "bos" : "choch", id: ev.type + ":" + ev.i, ev, x: Math.min(x0, x1), y: yy - 7, w: Math.abs(x1 - x0) + 4, h: 14 };
+          hits.push(hit);
+          const tw = g.measureText(ev.type).width + 8;
           const lx = Math.min(pw - tw - 4, Math.max(4, (x0 + x1) / 2 - tw / 2));
-          label(ev.type, lx, ev.dir === "up" ? yy - 4 : yy + 12, g.strokeStyle, ev.i, ev.dir === "up" ? -1 : 1);
+          label(ev.type + (ev.dir === "up" ? " \u2191" : " \u2193"), lx, ev.dir === "up" ? yy - lh - 3 : yy + 3, col, 8, ev.dir === "up" ? -1 : 1, hit);
+        });
+      }
+      if (on.swings) {
+        const keepN = small ? 4 : 8, lastHs = {}, lastLs = {};
+        (an.swings || []).filter((s) => s.type === "high").slice(-keepN).forEach((s) => {
+          lastHs[s.i] = 1;
+        });
+        (an.swings || []).filter((s) => s.type === "low").slice(-keepN).forEach((s) => {
+          lastLs[s.i] = 1;
         });
         (an.swings || []).forEach((s) => {
           if (s.i < first - 2 || s.i > last + 2) return;
-          const xx = xOf(s.i);
-          const yy = y(s.price);
+          const xx = xOf(s.i), yy = y(s.price);
           g.fillStyle = s.type === "high" ? "#7FE0B0" : "#FCA5A5";
           g.beginPath();
           if (s.type === "high") {
@@ -2086,13 +2107,38 @@ Chart.prototype.draw = function() {
           }
           g.closePath();
           g.fill();
-          if (s.label && s.ref) {
-            const tw = g.measureText(s.label).width;
-            label(s.label, xx - tw / 2, s.type === "high" ? yy - 10 : yy + 17, "#C9CFCB", s.i, s.type === "high" ? -1 : 1);
+          if (s.label && s.ref && (s.type === "high" ? lastHs[s.i] : lastLs[s.i])) {
+            const tw = g.measureText(s.label).width + 8;
+            label(s.label, xx - tw / 2, s.type === "high" ? yy - 8 - lh : yy + 8, "#C9CFCB", s.i > asOf - 40 ? 3 : 2, s.type === "high" ? -1 : 1);
           }
         });
       }
-      this._learnLabels = placed.length;
+      const avoid = [];
+      try {
+        const cr = this.cv.getBoundingClientRect();
+        ["legend", "chartFs"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el || el.hidden || !el.offsetParent) return;
+          const r = el.getBoundingClientRect();
+          if (r.width && r.height) avoid.push({ x: r.left - cr.left - 2, y: r.top - cr.top - 2, w: r.width + 4, h: r.height + 4 });
+        });
+      } catch (e) {
+      }
+      this._lrAvoid = avoid;
+      const lay = CR ? CR.layoutLabels(reqs, { w: pw, h: ph }, avoid) : { placed: [], dropped: reqs.length };
+      lay.placed.forEach((p) => {
+        g.fillStyle = "rgba(11,15,13,.82)";
+        g.fillRect(p.x, p.y, p.w, p.h);
+        g.fillStyle = p.col;
+        g.textBaseline = "middle";
+        g.fillText(p.text, p.x + 4, p.y + p.h / 2 + 0.5);
+        g.textBaseline = "alphabetic";
+        if (p.hit) hits.push({ kind: p.hit.kind, id: p.hit.id, z: p.hit.z, ev: p.hit.ev, x: p.x, y: p.y, w: p.w, h: p.h, label: true });
+      });
+      this._lrHits = hits;
+      this._lrLabels = lay.placed.map((p) => ({ text: p.text, x: p.x, y: p.y, w: p.w, h: p.h, fs }));
+      this._lrDropped = lay.dropped;
+      this._learnLabels = lay.placed.length;
       g.font = "11px ui-monospace,Menlo,monospace";
     }
   }
@@ -4174,6 +4220,8 @@ else setMode("live");
 <script src="/trade/chart-mobile.js?v=b817b50d"></script>
 <script src="/trade/sd-exercise.js?v=ca518c7f"></script>
 <script src="/trade/sd-overlay.js?v=d36deabb"></script>
+<script src="/trade/chart-read-i18n.js?v=f63c0234"></script>
+<script src="/trade/chart-read-ui.js?v=38f4fb3a"></script>
 <script src="../../teacher-core.js?v=8a7bb90a"></script>
 <script src="/trade/task-mode.js?v=160ac5af"></script>
 

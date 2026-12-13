@@ -330,3 +330,27 @@ Also checked by reading the code, with no findings:
 | 94 | Tooltip (hover / tap) with pattern, time, edges, status, “kein Signal” | D P | NOT PRESENT | PASS | `v3.5.0: trade: tooltip …` |
 | 95 | “Plan” fills entry / stop exactly, places no order, Long + Short | D P | NOT PRESENT | PASS | `v3.5.0: trade: Plan fills LONG …`, `supply zone plans a SHORT`, `Plan places no order` |
 | 96 | Lexicon (8 terms), knowledge ↔ stage 5 links, teacher template | D | NOT PRESENT | PASS | `v3.5.0: lexicon …`, `knowledge … links to Learn stage 5`, `teacher: template …` |
+
+## Addendum v3.7.0 – Chart reading
+
+| # | Function | View | Before | After | Reason / test |
+|---|---|---|---|---|---|
+| 107 | Max 1 / 2 / all zones per type above and below the price (Few / Normal / All) | D P | up to 5 FVG + 3+3 OB + 3+3 S&D, newest, not nearest | PASS | `unit: chart_read_test.mjs` (density caps); `v3.7 desktop: Normal → max 2 …`, `Wenig → max 1 …` |
+| 108 | Overlapping zones merged, filled / invalid hidden, “show history” | D | NOT PRESENT | PASS | `unit: merge, hiding filled FVG / invalid OB`; `v3.7 desktop: 'Historie zeigen' …` |
+| 109 | Fixed colours + legend, labels “FVG ↑” / “OB ↓”, no label overlap, ≥ 11 px (12 px phone) | D P | labels 10 px, could cover the price legend, no legend | PASS | `unit: layoutLabels`; `v3.7 desktop/phone: … labels, no overlap …` (bounding boxes) |
+| 110 | Only the last 2 BOS/CHoCH on a small chart; confirmed swings only; line swing → break candle | D P | last 8 | PASS | `v3.7 phone: only the last 2 BOS/CHoCH` |
+| 111 | “Why?” panel per type with candle values, highlight, lesson link | D P | S&D tooltip only | PASS | `unit: panel numbers = candle values` (Long + Short); `v3.7 desktop: click on FVG/OB/SD/BOS/CHoCH opens the right reason`, `phone: tap …` |
+| 112 | “Chart lesen”: structure, last break, nearest zones, long AND short reading, no signal; scenario fills form only | D P | NOT PRESENT | PASS | `v3.7 read: …` |
+| 113 | Explain mode step by step, Live + Replay, large buttons on the phone | D P | NOT PRESENT | PASS | `v3.7 steps: …`, `v3.7 replay: …`, `v3.7 phone: Weiter / Zurück ≥ 48 px` |
+| 114 | Same detector library as the course | – | – | PASS | `unit: chart-read uses the learn-math.js detectors (same object)` |
+
+Before / after, same BTC-like test candles (the sandbox has no exchange access), all four overlays on, zones drawn / BOS-CHoCH lines:
+
+| Timeframe | Desktop before | Desktop after (Normal) | Phone before | Phone after (Normal) |
+|---|---|---|---|---|
+| 15m | 15 zones / 8 lines | 11 / 4 | 15 / 8 | 11 / 2 |
+| 1h | 13 / 8 | 11 / 4 | 13 / 8 | 11 / 2 |
+| 4h | 16 / 8 | 12 / 4 | 16 / 8 | 12 / 2 |
+
+With “Few” at most 6 zones are drawn. Before, labels could overlap each other and the price legend; after, the bounding-box test finds 0 overlaps.
+

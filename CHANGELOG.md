@@ -1,3 +1,24 @@
+## v3.7.0 – Chart reading: clean zones + “Why?”
+
+The learning overlay in Practice (Live + Replay) is tidier and explains itself. It uses the same detectors as the course (`learn-math.js`); a unit test proves this.
+- **Clean-up**
+  - Setting **Few / Normal / All**: at most 1 / 2 / any zones per type above and below the price (the nearest ones).
+  - Overlapping zones of the same type and direction are merged (label “×2”).
+  - Filled FVGs and touched or invalid order blocks / S&D zones are hidden. **“Show history”** shows them dashed; boxes end where they were filled or became invalid.
+  - Fixed colours per type (FVG blue, OB violet, demand green, supply red, BOS amber, CHoCH light) plus a **legend**. Labels like “FVG ↑”, “OB ↓”, “RBR ↑”.
+  - Labels never overlap (and never cover the price legend), have a dark background and are at least 11 px (12 px on the phone). On a small chart only the newest 2 BOS/CHoCH are drawn (4 on a wide one); swing labels only for the newest highs and lows, and only for confirmed swings (2 candles on each side).
+  - BOS/CHoCH lines run from the broken swing to the break candle.
+- **“Why?” panel** on click / tap of a zone or line; the candles involved are marked yellow.
+  - FVG: candle 1 and 3 values, gap, impulse body as n × ATR, status open / partly filled % / filled date.
+  - BOS: broken level, close of the break candle – “a wick alone does not count”. CHoCH: the swings involved.
+  - OB: the last opposite candle (O/H/L/C), the broken level, where it becomes invalid.
+  - S&D: pattern, base candles, leg-out strength, number of tests.
+  - “Learn more” opens the matching lesson.
+- **“Read the chart”**: structure (up / down / sideways) with the last 2 highs and lows, last BOS/CHoCH, nearest zone above and below with range and % distance, and always both a **long reading and a short reading** (what would have to happen, where it would no longer hold). Note “A model's reading – not a signal.” Buttons fill entry / stop of the order form only; the learner confirms.
+- **Explain mode “Step by step”**: swings → structure/BOS → FVG → OB → zones with Back / Next (large buttons on the phone), in Live and Replay.
+- Settings stored locally in `lw_chart_read`.
+- New files: `src/chart-read.js` (pure logic, `tests/chart_read_test.mjs`), `src/trade/chart-read-ui.js`, `src/trade/chart-read-i18n.js` (7 languages), Playwright section `tests/browser_v370.py`.
+
 ## v3.5.0 – Supply & Demand
 
 - **New course stage 5 “Supply & Demand”** after stage 4 (SMC). The old stages 5–7 are now stages 6–8.

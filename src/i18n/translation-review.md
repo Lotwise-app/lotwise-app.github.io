@@ -2,6 +2,14 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v3.7.0 Chart reading
+
+| Language | Key / place | Note |
+|---|---|---|
+| all | `src/trade/chart-read-i18n.js` | “Why?” panel, “Read the chart”, explain mode, legend. FVG, OB, BOS, CHoCH, HH/HL/LH/LL, ATR, DBR/RBR/RBD/DBD stay in English as in the course. Both readings always appear together; wording “would have to … / invalid on a close …” – never a recommendation. |
+| de | `noSignal` | Owner wording, verbatim: „Lesart eines Modells – kein Signal.“ |
+| ar | `prev` / `next` | Arrows point the RTL way (“رجوع ▶”, “◀ التالي”). |
+
 ## v3.5.0 Supply & Demand
 
 | Language | Key / place | Note |
