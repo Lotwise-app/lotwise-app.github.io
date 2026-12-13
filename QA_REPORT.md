@@ -438,6 +438,20 @@ Before / after screenshots (`/de/trade/`, structure + FVG + OB on; the same gene
 | New labels in 7 languages, Arabic RTL | PASS | `tests/orders_i18n_test.mjs` 197, Playwright i18n |
 | Golden tests with real candles | NOT TESTED | Exchange hosts are blocked in the sandbox; the GitHub Actions job to fetch public Binance files was not approved in this session. Generated BTC/ETH/XAU-like data is used instead. |
 
+### Lighthouse v3.7.0 vs main v3.6.1 (performance not worse)
+
+Lighthouse 12 (mobile preset, simulated throttling), both trees served locally **with gzip** like GitHub Pages; exchange hosts are blocked in the sandbox for both. Median of the runs (Performance / Accessibility / Best practices / SEO):
+
+| Page | main v3.6.1 | v3.7.0 | Runs |
+|---|---|---|---|
+| `/` | 99 / 100 / 96 / 100, LCP 1.2 s | 99 / 100 / 96 / 100, LCP 1.2 s | 3 |
+| `/de/trade/` | 76, LCP 1.50 s, CLS 0.72 | **78**, LCP 1.38 s, CLS 0.31–0.51 | 7 |
+| `/de/learn/`, `/de/calculator/` | 75 / 75 | 75 / 75 (same LCP, TBT, CLS) | 1 (no gzip) |
+| `/de/journal/` | 65 | 81 | 1 (no gzip) |
+| `/de/learn/4/` | 72.5 | 73.5 (CLS equal 1.116) | 4 (no gzip) |
+
+Without gzip the practice page carries +237 KB of uncompressed script (SMC engine, order texts); with gzip `smc.js` is 5.9 KB on the wire. Accessibility, best practices and SEO are unchanged everywhere.
+
 ## Addendum v3.9.0 – Order flow, volume, options, macro, strategy tester
 
 Views: D = desktop 1366 px, P = phone 390×844 with touch. Live exchange hosts are blocked in the sandbox; streams and

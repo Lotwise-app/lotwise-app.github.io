@@ -4,6 +4,7 @@ Imported by tests/browser_test.py (route mocks + run_v220_currency).
 Rates: 1 USDT = 34.12 TRY (Binance USDTTRY), 1 USDT = 0.8 EUR (Binance EURUSDT 1.25).
 """
 import json
+import os
 import re
 import time
 import urllib.parse as up
@@ -202,7 +203,9 @@ def run_v220_currency(pw, BASE, check, route_apis, FAKE_WS, shot_dir=None, art_d
     with pg.expect_download() as dl:
         pg.click("#lwgExport")
     bk = json.loads(open(dl.value.path(), encoding="utf-8").read())
-    check(bk.get("lotwise") == "lotwise-backup" and bk.get("app") == "3.8.0", f"backup: header app 3.8.0 ({bk.get('app')})")
+    _gsrc = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "lotwise-guide.js"), encoding="utf-8").read()
+    _ver = re.search(r'var VERSION = "([^"]+)"', _gsrc).group(1)
+    check(bk.get("lotwise") == "lotwise-backup" and bk.get("app") == _ver, f"backup: header app {_ver} ({bk.get('app')})")
     check(bk.get("keys", {}).get("lw_currency") == "BRL", "backup: export contains lw_currency")
     pg.evaluate("(() => { const s = document.getElementById('curSelectMyData'); s.size = 13; s.style.height = 'auto'; })()")
     shot(pg, "v220-currency-picker-mydata-390", pg.locator("#lwgMyData"))
