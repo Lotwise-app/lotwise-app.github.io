@@ -192,6 +192,7 @@ footer a{color:var(--ink)}
           <label class="f"><span data-i18n="stop">Stop-loss</span><input id="stop" inputmode="decimal"></label>
           <label class="f"><span data-i18n="tp">Take-profit</span><input id="tp" inputmode="decimal"></label>
           <label class="f"><span data-i18n="exit">Exit</span><input id="exit" inputmode="decimal"></label>
+          <label class="f span2"><span data-i18n="exitsLbl">Partial exits</span><input id="exits" inputmode="text" autocomplete="off" data-i18n-ph="exitsPh"></label>
           <label class="f"><span data-i18n="qty">Quantity</span><input id="qty" inputmode="decimal"></label>
           <label class="f"><span data-i18n="lev">Leverage</span><input id="lev" inputmode="decimal" value="10"></label>
           <label class="f"><span data-i18n="feeIn">Entry fee (%)</span><input id="feeIn" inputmode="decimal" value="0.05"></label>
@@ -229,9 +230,9 @@ footer a{color:var(--ink)}
     <div class="tools" style="margin-bottom:12px">
       <button class="btn" type="button" id="exportJson" data-i18n="exportJson">Export JSON</button>
       <button class="btn" type="button" id="exportCsv" data-i18n="exportCsv">Export CSV</button>
-      <button class="btn" type="button" id="importBtn" data-i18n="importJson">Import JSON</button>
+      <button class="btn" type="button" id="importBtn" data-i18n="importAny">Import JSON / CSV</button>
       <button class="btn danger" type="button" id="wipeBtn" data-i18n="wipe">Delete all</button>
-      <input id="importFile" type="file" accept="application/json,.json" hidden>
+      <input id="importFile" type="file" accept="application/json,.json,text/csv,.csv" hidden>
     </div>
     <div class="lwg-filter" id="lwgFilterList"></div>
     <div class="list" id="tradeList"></div>
@@ -342,6 +343,11 @@ const T = {
     stop: "Stop-loss",
     tp: "Take-profit",
     exit: "Exit",
+    exitsLbl: "Partial exits",
+    exitsPh: "quantity@price; …  e.g. 0.5@110; 1.5@105 – the exit is then the average",
+    importAny: "Import JSON / CSV",
+    csvAdded: "{n} trades added from the CSV file ({s} rows skipped). Nothing was replaced.",
+    exitsBad: "The partial exits must add up to the quantity (format: quantity@price; …).",
     qty: "Quantity",
     lev: "Leverage",
     feeIn: "Entry fee (%)",
@@ -482,6 +488,11 @@ const T = {
     stop: "Stop-Loss",
     tp: "Take-Profit",
     exit: "Ausstieg",
+    exitsLbl: "Teilausstiege",
+    exitsPh: "Menge@Preis; …  z. B. 0.5@110; 1.5@105 – der Ausstieg ist dann der Durchschnitt",
+    importAny: "JSON / CSV importieren",
+    csvAdded: "{n} Trades aus der CSV-Datei hinzugefügt ({s} Zeilen übersprungen). Nichts wurde ersetzt.",
+    exitsBad: "Die Teilausstiege müssen zusammen die Menge ergeben (Format: Menge@Preis; …).",
     qty: "Menge",
     lev: "Hebel",
     feeIn: "Gebühr Entry (%)",
@@ -622,6 +633,11 @@ const T = {
     stop: "Zarar durdur",
     tp: "Kâr al",
     exit: "Çıkış",
+    exitsLbl: "Kısmi çıkışlar",
+    exitsPh: "miktar@fiyat; …  örn. 0.5@110; 1.5@105 – çıkış bu durumda ortalamadır",
+    importAny: "JSON / CSV içe aktar",
+    csvAdded: "CSV dosyasından {n} işlem eklendi ({s} satır atlandı). Hiçbir şey değiştirilmedi.",
+    exitsBad: "Kısmi çıkışların toplamı miktara eşit olmalı (biçim: miktar@fiyat; …).",
     qty: "Miktar",
     lev: "Kaldıraç",
     feeIn: "Giriş komisyonu (%)",
@@ -762,6 +778,11 @@ const T = {
     stop: "إيقاف الخسارة",
     tp: "جني الأرباح",
     exit: "الخروج",
+    exitsLbl: "Partial exits",
+    exitsPh: "quantity@price; …  e.g. 0.5@110; 1.5@105 – the exit is then the average",
+    importAny: "Import JSON / CSV",
+    csvAdded: "{n} trades added from the CSV file ({s} rows skipped). Nothing was replaced.",
+    exitsBad: "The partial exits must add up to the quantity (format: quantity@price; …).",
     qty: "الكمية",
     lev: "الرافعة المالية",
     feeIn: "رسوم الدخول (%)",
@@ -924,6 +945,11 @@ const T = {
     stop: "Stop-Loss",
     tp: "Take-Profit",
     exit: "Salida",
+    exitsLbl: "Partial exits",
+    exitsPh: "quantity@price; …  e.g. 0.5@110; 1.5@105 – the exit is then the average",
+    importAny: "Import JSON / CSV",
+    csvAdded: "{n} trades added from the CSV file ({s} rows skipped). Nothing was replaced.",
+    exitsBad: "The partial exits must add up to the quantity (format: quantity@price; …).",
     qty: "Cantidad",
     lev: "Apalancamiento",
     feeIn: "Comisión de entrada (%)",
@@ -1086,6 +1112,11 @@ const T = {
     stop: "Стоп-лосс",
     tp: "Take-Profit",
     exit: "Выход",
+    exitsLbl: "Partial exits",
+    exitsPh: "quantity@price; …  e.g. 0.5@110; 1.5@105 – the exit is then the average",
+    importAny: "Import JSON / CSV",
+    csvAdded: "{n} trades added from the CSV file ({s} rows skipped). Nothing was replaced.",
+    exitsBad: "The partial exits must add up to the quantity (format: quantity@price; …).",
     qty: "Количество",
     lev: "Кредитное плечо",
     feeIn: "Комиссия входа (%)",
@@ -1248,6 +1279,11 @@ const T = {
     stop: "Stop-Loss",
     tp: "Take-Profit",
     exit: "Saída",
+    exitsLbl: "Partial exits",
+    exitsPh: "quantity@price; …  e.g. 0.5@110; 1.5@105 – the exit is then the average",
+    importAny: "Import JSON / CSV",
+    csvAdded: "{n} trades added from the CSV file ({s} rows skipped). Nothing was replaced.",
+    exitsBad: "The partial exits must add up to the quantity (format: quantity@price; …).",
     qty: "Quantidade",
     lev: "Alavancagem",
     feeIn: "Taxa de entrada (%)",
@@ -1529,6 +1565,7 @@ function applyLang() {
   if (lang === "ar") document.documentElement.dir = "rtl";
   else document.documentElement.dir = "ltr";
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.setAttribute("placeholder", t(el.dataset.i18nPh)); });
   document.querySelectorAll("[data-i18n-aria]").forEach(el => {
     const k = el.getAttribute("data-i18n-aria");
     if (k && t(k)) el.setAttribute("aria-label", t(k));
@@ -1541,6 +1578,16 @@ function applyLang() {
   renderMetrics(); renderList(); renderStats(); renderReview(); updateBackupBanner();
 }
 
+/* v3.7.0: partial exits "0.5@110; 1.5@105" → [{ qty, price }] (null when empty) */
+function parseExits(txt) {
+  if (!txt) return null;
+  return txt.split(/[;\n]+/).map(x => x.trim()).filter(Boolean).map(x => {
+    const m = x.replace(/,/g, ".").split("@");
+    if (m.length !== 2) throw new Error("EXITS");
+    return { qty: m[0].trim(), price: m[1].trim() };
+  });
+}
+function exitsText(list) { return (list || []).map(x => x.qty + "@" + x.price).join("; "); }
 function collectForm() {
   const checklist = {};
   document.querySelectorAll("[data-chk]").forEach(c => { checklist[c.dataset.chk] = c.checked; });
@@ -1562,7 +1609,8 @@ function collectForm() {
     equity: v("#equity") || null, setup: $("#setup").value === SETUP_NEW ? setupPrev : $("#setup").value,
     feeling: $("#feeling").value, source: formSource,
     checklist, ruleBreaks, tags, note: $("#note").value.trim().slice(0,2000),
-    screenshot: v("#screenshot"), closedAt: v("#exit") ? new Date().toISOString() : null
+    screenshot: v("#screenshot"), closedAt: (v("#exit") || v("#exits")) ? new Date().toISOString() : null,
+    exits: parseExits(v("#exits"))
   };
 }
 
@@ -1738,7 +1786,7 @@ function applyDraft() {
   if (d.exchange && names.indexOf(d.exchange) >= 0) $("#exchange").value = d.exchange;
   else if (d.exchange) { $("#exchange").value = "__other__"; $("#exchangeOther").hidden = false; $("#exchangeOther").value = d.exchange; }
   const put = (id, val) => { if (val != null && val !== "") $(id).value = String(val); };
-  put("#market", d.market); put("#entry", d.entry); put("#stop", d.stop); put("#tp", d.tp); put("#exit", d.exit);
+  put("#market", d.market); put("#entry", d.entry); put("#stop", d.stop); put("#tp", d.tp); put("#exit", d.exit); if (Array.isArray(d.exits) && d.exits.length) put("#exits", exitsText(d.exits.slice(0, 20)));
   put("#qty", d.qty); put("#lev", d.lev); put("#feeIn", d.feeIn); put("#feeOut", d.feeOut); put("#equity", d.equity); put("#note", d.note);
   const note = $("#lwgJDraft");
   note.hidden = false; note.textContent = lwgT(formSource === "practice" ? "draftPractice" : "draftCalc");
@@ -1762,6 +1810,8 @@ function saveTrade() {
   if (sampleMode && !editingId) { leaveSample(); renderSampleBanner(); renderFilters(); }
   try {
     const f = collectForm();
+    if (f.exits) { try { f.exit = Journal.avgExit(f.exits, f.qty); } catch (e2) { throw Object.assign(new Error("EXITS"), { exits: true }); } }
+    else delete f.exits;
     const m = Journal.computeMetrics(f);
     const trade = Object.assign({}, f, {
       id: editingId || (++store.seq),
@@ -1782,7 +1832,7 @@ function saveTrade() {
     renderFilters(); renderList(); renderStats(); renderReview();
   } catch (e) {
     clearTimeout(saveMsgTimer);
-    msg.hidden = false; msg.className = "err"; msg.textContent = t("invalid");
+    msg.hidden = false; msg.className = "err"; msg.textContent = e && (e.exits || e.message === "EXITS") ? t("exitsBad") : t("invalid");
   }
 }
 
@@ -1799,7 +1849,7 @@ function persistEquityField() {
   } catch (e) {}
 }
 function resetForm(clearMsg) {
-  ["#exchange","#exchangeOther","#market","#entry","#stop","#tp","#exit","#qty","#screenshot","#note"].forEach(id => { $(id).value = ""; });
+  ["#exchange","#exchangeOther","#market","#entry","#stop","#tp","#exit","#exits","#qty","#screenshot","#note"].forEach(id => { $(id).value = ""; });
   $("#exchangeOther").hidden = true;
   $("#feeIn").value = "0.05"; $("#feeOut").value = "0.05"; $("#lev").value = "10";
   document.querySelectorAll("[data-chk],[data-rb],[data-tag]").forEach(c => { c.checked = false; });
@@ -1826,7 +1876,7 @@ function loadTrade(tr) {
     else { $("#exchange").value = "__other__"; $("#exchangeOther").hidden = false; $("#exchangeOther").value = exv; }
   })(); $("#market").value = tr.market || "";
   $("#entry").value = tr.entry || ""; $("#stop").value = tr.stop || ""; $("#tp").value = tr.tp || "";
-  $("#exit").value = tr.exit || ""; $("#qty").value = tr.qty || ""; $("#lev").value = tr.lev || "";
+  $("#exit").value = tr.exit || ""; $("#exits").value = exitsText(tr.exits); $("#qty").value = tr.qty || ""; $("#lev").value = tr.lev || "";
   $("#feeIn").value = tr.feeIn || ""; $("#feeOut").value = tr.feeOut || ""; $("#equity").value = tr.equity || "";
   $("#setup").value = tr.setup || "other"; $("#feeling").value = tr.feeling || "calm";
   $("#screenshot").value = tr.screenshot || ""; $("#note").value = tr.note || "";
@@ -1853,7 +1903,7 @@ function renderList() {
     return `<article class="item" data-id="${esc(String(tr.id))}">
       <h3>${esc(tr.side)} ${esc(tr.market||"?")} · ${esc(tr.exchange||"")}${srcTag}</h3>
       <div class="meta">${esc((tr.openedAt||"").slice(0,16).replace("T"," "))} · ${esc(setupLabel(tr.setup))}
-      · <span class="num" style="${cls}">${esc(res)}${tr.resultR!=null?" · "+esc(fmt(tr.resultR,2))+" R":""}</span></div>
+      · <span class="num" style="${cls}">${esc(res)}${tr.resultR!=null?" · "+esc(fmt(tr.resultR,2))+" R":""}</span>${tr.exits && tr.exits.length ? ` · <span class="num" title="${esc(exitsText(tr.exits))}">Ø ${esc(fmt(tr.exit, 2))} (${esc(String(tr.exits.length))}×)</span>` : ""}</div>
       ${learn ? `<div class="lwg-learns">${learn}</div>` : ""}
       <div class="actions"><button class="btn" data-edit="${esc(String(tr.id))}" type="button">${esc(t("edit"))}</button>
       ${replayA}
@@ -2060,7 +2110,21 @@ $("#importFile").onchange = () => {
   const f = $("#importFile").files[0]; if (!f) return;
   if (f.size > 10 * 1024 * 1024) { alert(t("importBad")); $("#importFile").value = ""; return; }
   const r = new FileReader();
+  const isCsv = /\.csv$/i.test(f.name) || f.type === "text/csv";
   r.onload = () => {
+    if (isCsv) {
+      // v3.7.0: our own CSV export comes back in – the trades are ADDED, nothing is replaced
+      try {
+        const res = Journal.fromCSV(r.result);
+        if (!res.trades.length) throw new Error("empty");
+        if (sampleMode) leaveSample();
+        res.trades.forEach(tr => { try { const m = Journal.computeMetrics(tr); Object.assign(tr, { riskUsdt: m.riskUsdt, resultUsdt: m.resultUsdt, resultR: m.resultR }); } catch (e3) {} });
+        Journal.appendTrades(store, res.trades); persist(); applyLang();
+        alert(t("csvAdded").replace("{n}", String(res.trades.length)).replace("{s}", String(res.skipped)));
+      } catch (e) { alert(t("importBad")); }
+      $("#importFile").value = "";
+      return;
+    }
     try {
       const j = JSON.parse(r.result);
       if (sampleMode) leaveSample();

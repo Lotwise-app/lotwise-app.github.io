@@ -70,6 +70,7 @@ var PRECACHE = [
   "/trade/sd-exercise.js",
   "/trade/sd-overlay.js",
   "/trade/chart-read-i18n.js",
+  "/trade/orders-i18n.js",
   "/trade/chart-read-ui.js",
   "/lotwise-guide-i18n.js",
   "/lotwise-guide-core.js",

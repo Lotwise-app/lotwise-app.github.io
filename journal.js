@@ -65,6 +65,31 @@ var Journal = (function() {
     });
     return out;
   }
+  function cleanExits(list) {
+    if (!Array.isArray(list)) return null;
+    var out = list.slice(0, 20).filter(function(x) {
+      if (!x || typeof x !== "object") return false;
+      try {
+        return Dd(x.qty).gt(ZERO) && Dd(x.price).gt(ZERO);
+      } catch (e) {
+        return false;
+      }
+    }).map(function(x) {
+      return { qty: Dd(x.qty).toPlain(), price: Dd(x.price).toPlain() };
+    });
+    return out.length ? out : null;
+  }
+  function avgExit(exits, qty) {
+    var list = cleanExits(exits);
+    if (!list || list.length !== exits.length) throw new ENG.CalcError("VALIDATION_ERROR", "EXITS");
+    var q = ZERO, v = ZERO;
+    list.forEach(function(x) {
+      q = q.add(x.qty);
+      v = v.add(Dd(x.qty).mul(x.price));
+    });
+    if (qty != null && !q.sub(qty).isZero()) throw new ENG.CalcError("VALIDATION_ERROR", "EXITS_QTY");
+    return v.div(q).toPlain();
+  }
   function sanitizeStore(data) {
     if (!data || typeof data !== "object" || !Array.isArray(data.trades)) return emptyStore();
     var knownBreaks = RULE_BREAKS.map(function(r) {
@@ -88,6 +113,7 @@ var Journal = (function() {
       }) : [];
       if (c.feeling != null && FEELINGS.indexOf(c.feeling) < 0) c.feeling = "";
       if (c.checklist && (typeof c.checklist !== "object" || Array.isArray(c.checklist))) c.checklist = {};
+      if (c.exits != null) c.exits = cleanExits(c.exits);
       return c;
     });
     var seq = typeof out.seq === "number" && isFinite(out.seq) ? Math.max(out.seq, maxId) : maxId;
@@ -104,7 +130,7 @@ var Journal = (function() {
     }).map(function(s) {
       return { id: s.id, name: String(s.name == null ? "" : s.name).slice(0, 80) };
     }) : [];
-    if (out.lastBackupAt != null && typeof out.lastBackupAt !== "string") out.lastBackupAt = null;
+    if (out.lastBackupAt != null && !(typeof out.lastBackupAt === "string" || typeof out.lastBackupAt === "number" && isFinite(out.lastBackupAt))) out.lastBackupAt = null;
     return out;
   }
   function loadRaw(storage) {
@@ -184,6 +210,7 @@ var Journal = (function() {
     var mmr = input.mmr != null && String(input.mmr).trim() !== "" ? String(input.mmr) : "0.5";
     var tp = input.tp != null && String(input.tp).trim() !== "" ? String(input.tp) : null;
     var exit = input.exit != null && String(input.exit).trim() !== "" ? String(input.exit) : null;
+    if (Array.isArray(input.exits) && input.exits.length) exit = avgExit(input.exits, input.qty);
     if (side !== "LONG" && side !== "SHORT") throw new ENG.CalcError("VALIDATION_ERROR", "INVALID");
     if (qty.le(ZERO)) throw new ENG.CalcError("VALIDATION_ERROR", "QTY");
     if (side === "LONG" && !stop.lt(entry)) throw new ENG.CalcError("INVALID_STOP_DIRECTION", "STOP_LONG");
@@ -600,7 +627,8 @@ var Journal = (function() {
       "riskUsdt",
       "note",
       "screenshot",
-      "tags"
+      "tags",
+      "exits"
     ];
     var lines = [cols.join(",")];
     trades.forEach(function(t) {
@@ -608,6 +636,9 @@ var Journal = (function() {
         var v = t[c];
         if (c === "ruleBreaks") v = (t.ruleBreaks || []).join("|");
         if (c === "tags") v = (t.tags || []).join("|");
+        if (c === "exits") v = (t.exits || []).map(function(x) {
+          return x.qty + "@" + x.price;
+        }).join("|");
         if (v === null || v === void 0) v = "";
         v = String(v);
         if (/^[=+\-@\t\r]/.test(v) && isNaN(Number(v))) v = "'" + v;
@@ -617,6 +648,102 @@ var Journal = (function() {
       }).join(","));
     });
     return lines.join("\n");
+  }
+  var CSV_NUM = ["entry", "stop", "tp", "exit", "qty", "lev", "feeIn", "feeOut", "equity", "resultUsdt", "resultR", "riskUsdt"];
+  function parseCsvRows(text) {
+    var rows = [], row = [], f = "", q = false, i = 0, ch;
+    text = String(text || "").replace(/^\uFEFF/, "");
+    for (; i < text.length; i++) {
+      ch = text[i];
+      if (q) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') {
+            f += '"';
+            i++;
+          } else q = false;
+        } else f += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ",") {
+        row.push(f);
+        f = "";
+      } else if (ch === "\n" || ch === "\r") {
+        if (ch === "\r" && text[i + 1] === "\n") i++;
+        row.push(f);
+        f = "";
+        rows.push(row);
+        row = [];
+      } else f += ch;
+      if (rows.length > 20001) break;
+    }
+    if (f !== "" || row.length) {
+      row.push(f);
+      rows.push(row);
+    }
+    return rows.filter(function(r) {
+      return r.length > 1 || (r[0] || "").trim() !== "";
+    });
+  }
+  function fromCSV(text) {
+    var rows = parseCsvRows(text);
+    if (!rows.length) throw new ENG.CalcError("VALIDATION_ERROR", "CSV");
+    var head = rows[0].map(function(h) {
+      return h.trim();
+    });
+    if (head.indexOf("side") < 0 || head.indexOf("entry") < 0 || head.indexOf("market") < 0) throw new ENG.CalcError("VALIDATION_ERROR", "CSV");
+    var trades = [], skipped = 0;
+    rows.slice(1, 20001).forEach(function(r) {
+      var t = {}, ok = true;
+      head.forEach(function(h, k) {
+        var v = r[k] == null ? "" : String(r[k]);
+        if (v.charAt(0) === "'" && /^'[=+\-@\t\r]/.test(v)) v = v.slice(1);
+        if (h === "ruleBreaks" || h === "tags") {
+          t[h] = v ? v.split("|") : [];
+          return;
+        }
+        if (h === "exits") {
+          t.exits = v ? v.split("|").map(function(x) {
+            var a = x.split("@");
+            return { qty: a[0], price: a[1] };
+          }) : null;
+          return;
+        }
+        if (CSV_NUM.indexOf(h) >= 0) {
+          if (v.trim() === "") {
+            t[h] = null;
+            return;
+          }
+          try {
+            t[h] = Dd(v.trim()).toPlain();
+          } catch (e) {
+            ok = false;
+          }
+          return;
+        }
+        if (h === "id") return;
+        t[h] = v.slice(0, 2e3);
+      });
+      if (!ok || t.side !== "LONG" && t.side !== "SHORT" || !t.entry) {
+        skipped++;
+        return;
+      }
+      trades.push(t);
+    });
+    var clean = sanitizeStore({ trades }).trades;
+    clean.forEach(function(t) {
+      delete t.id;
+      if (t.exits === null) delete t.exits;
+    });
+    return { trades: clean, skipped };
+  }
+  function appendTrades(store, trades) {
+    var seq = store.seq || 0;
+    trades.forEach(function(t) {
+      var c = Object.assign({}, t);
+      c.id = ++seq;
+      store.trades.push(c);
+    });
+    store.seq = seq;
+    return store;
   }
   function daysSinceBackup(data, nowMs) {
     if (!data || !data.lastBackupAt) return Infinity;
@@ -640,6 +767,8 @@ var Journal = (function() {
     sanitizeStore,
     save: saveRaw,
     computeMetrics,
+    avgExit,
+    cleanExits,
     ruleBreakCost,
     allRuleBreakCosts,
     groupStats,
@@ -652,6 +781,8 @@ var Journal = (function() {
     checklistComplete,
     checklistFidelity,
     toCSV,
+    fromCSV,
+    appendTrades,
     daysSinceBackup,
     markBackup,
     needsBackupReminder,

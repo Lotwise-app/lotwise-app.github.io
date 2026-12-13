@@ -180,16 +180,19 @@ function at(day, hour) { return new Date(2026, 10, day, hour, 0, 0).toISOString(
   ok(!C.restore({ lotwise: "lotwise-backup", keys: { foreign: "x" } }, mem()).ok, "backup without Lotwise keys rejected");
 }
 
-/* ── backup reminder after 14 days ── */
+/* ── backup reminder after more than 7 days (v3.7.0 order: "nach >7 Tagen", can be switched off) ── */
 {
   const DAY = 86400000, t0 = Date.UTC(2026, 10, 1);
   const s = mem({ lw_first_seen: String(t0) });
   ok(!C.backupReminderDue(s, t0 + 20 * DAY), "no reminder without user data");
   s.setItem("lw_learn_plan", "x");
-  ok(!C.backupReminderDue(s, t0 + 13 * DAY), "no reminder before 14 days");
-  ok(C.backupReminderDue(s, t0 + 14 * DAY), "reminder after 14 days since first use");
+  ok(!C.backupReminderDue(s, t0 + 7 * DAY), "no reminder at exactly 7 days");
+  ok(C.backupReminderDue(s, t0 + 7 * DAY + 1), "reminder after more than 7 days since first use");
   s.setItem("lw_backup_at", String(t0 + 10 * DAY));
-  ok(!C.backupReminderDue(s, t0 + 20 * DAY) && C.backupReminderDue(s, t0 + 24 * DAY), "reminder 14 days after last backup");
+  ok(!C.backupReminderDue(s, t0 + 17 * DAY) && C.backupReminderDue(s, t0 + 18 * DAY), "reminder more than 7 days after the last backup");
+  s.setItem("lw_backup_remind", "off");
+  ok(!C.backupReminderDue(s, t0 + 40 * DAY), "switched off: no reminder");
+  s.removeItem("lw_backup_remind");
   s.setItem("lw_backup_snooze", String(t0 + 30 * DAY));
   ok(!C.backupReminderDue(s, t0 + 25 * DAY), "snooze respected");
   eq(C.daysSince(t0, t0 + 15 * DAY + 5), 15, "days since");

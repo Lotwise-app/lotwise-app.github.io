@@ -3,7 +3,7 @@
 <html lang="ru" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-AU7ua+pZrPsMaCaXLhNZ8nJCgXcldx4bZNf+il9LRRA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-qkldjG7GgGBBRlKY/N73H0pyBt1/fbv6et5RMKdu/q0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -96,6 +96,7 @@ footer a{color:var(--ink)}
   <h1 data-i18n="title">Брокеры и биржи</h1>
   <p class="lead" data-i18n="lead">Какие провайдеры работают в Lotwise и насколько хорошо – прямо из наших автоматических тестов. Криптобиржи подключены вживую. CFD- и форекс-брокеры – это профили с нейтральными референсными ценами.</p>
   <p class="notice" id="notAffiliated" data-i18n="noteText">Lotwise не связан ни с одним брокером или биржей. Никаких реальных ордеров, никакого доступа к счетам, никаких API-ключей – всё остаётся в твоём браузере.</p>
+  <p class="notice" id="noAffLinks" data-i18n="noAffText">Никаких рекламных или партнёрских ссылок: каждая ссылка на этой странице ведёт на официальный источник (страницы комиссий, справка, регуляторы) без партнёрских и отслеживающих кодов. Lotwise ничего не получает от брокеров и бирж.</p>
   <div data-lw-terms="spread,commission,lot,margin,swap"></div>
   <p class="cta"><a href="../calculator/#cfd" data-i18n="ctaCalc">Открыть калькулятор CFD →</a><a href="../trade/?from=calc&amp;ex=icmarkets&amp;sym=EURUSD" data-i18n="ctaTrade">Практика CFD на виртуальные деньги →</a></p>
 
@@ -155,6 +156,7 @@ const T = {
     title: "Brokers & exchanges",
     lead: "Which providers work in Lotwise, and how well \u2013 straight from our automated tests. Crypto exchanges are connected live. CFD and forex brokers are profiles with neutral reference prices.",
     noteText: "Lotwise is not affiliated with any broker or exchange. No real orders, no account access, no API keys \u2013 everything stays in your browser.",
+    noAffText: "No advertising or affiliate links: every link on this page goes to an official source (fee pages, help articles, regulators) without partner or tracking codes. Lotwise earns nothing from any broker or exchange.",
     tableTitle: "Compatibility",
     tableLead: "Every cell comes from an automated test, not from a promise. \u2705 works \xB7 \u26A0\uFE0F works with limits (reason below) \xB7 \u274C not available \xB7 \u2014 not needed.",
     tested: "Browser tests with recorded data: {d}. Live check of the data sources: {l}.",
@@ -200,6 +202,7 @@ const T = {
     title: "Broker & B\xF6rsen",
     lead: "Welche Anbieter in Lotwise funktionieren und wie gut \u2013 direkt aus unseren automatischen Tests. Krypto-B\xF6rsen sind live angebunden. CFD- und Forex-Broker sind Profile mit neutralen Referenzkursen.",
     noteText: "Lotwise ist mit keinem Broker und keiner B\xF6rse verbunden. Keine echten Orders, kein Kontozugriff, keine API-Schl\xFCssel \u2013 alles bleibt in deinem Browser.",
+    noAffText: "Keine Werbe- oder Affiliate-Links: Jeder Link auf dieser Seite f\xFChrt zu einer offiziellen Quelle (Geb\xFChrenseiten, Hilfe-Artikel, Aufsicht) ohne Partner- oder Tracking-Code. Lotwise verdient an keinem Broker und keiner B\xF6rse.",
     tableTitle: "Kompatibilit\xE4t",
     tableLead: "Jede Zelle stammt aus einem automatischen Test, nicht aus einem Versprechen. \u2705 funktioniert \xB7 \u26A0\uFE0F mit Einschr\xE4nkungen (Grund unten) \xB7 \u274C nicht verf\xFCgbar \xB7 \u2014 nicht n\xF6tig.",
     tested: "Browser-Tests mit aufgezeichneten Daten: {d}. Live-Check der Datenquellen: {l}.",
@@ -245,6 +248,7 @@ const T = {
     title: "Arac\u0131 kurumlar ve borsalar",
     lead: "Lotwise'da hangi sa\u011Flay\u0131c\u0131lar\u0131n ne kadar iyi \xE7al\u0131\u015Ft\u0131\u011F\u0131 \u2013 do\u011Frudan otomatik testlerimizden. Kripto borsalar\u0131 canl\u0131 ba\u011Fl\u0131. CFD ve forex arac\u0131 kurumlar\u0131, tarafs\u0131z referans fiyatl\u0131 profillerdir.",
     noteText: "Lotwise hi\xE7bir arac\u0131 kurum veya borsa ile ba\u011Flant\u0131l\u0131 de\u011Fildir. Ger\xE7ek emir yok, hesap eri\u015Fimi yok, API anahtar\u0131 yok \u2013 her \u015Fey taray\u0131c\u0131nda kal\u0131r.",
+    noAffText: "Reklam veya ortakl\u0131k (affiliate) ba\u011Flant\u0131s\u0131 yok: Bu sayfadaki her ba\u011Flant\u0131 ortakl\u0131k ya da izleme kodu olmadan resm\xEE bir kayna\u011Fa (\xFCcret sayfalar\u0131, yard\u0131m makaleleri, d\xFCzenleyiciler) gider. Lotwise hi\xE7bir arac\u0131 kurumdan veya borsadan para kazanmaz.",
     tableTitle: "Uyumluluk",
     tableLead: "Her h\xFCcre bir vaatten de\u011Fil, otomatik bir testten gelir. \u2705 \xE7al\u0131\u015F\u0131yor \xB7 \u26A0\uFE0F s\u0131n\u0131rl\u0131 (sebep a\u015Fa\u011F\u0131da) \xB7 \u274C mevcut de\u011Fil \xB7 \u2014 gerekli de\u011Fil.",
     tested: "Kay\u0131tl\u0131 verilerle taray\u0131c\u0131 testleri: {d}. Veri kaynaklar\u0131n\u0131n canl\u0131 kontrol\xFC: {l}.",
@@ -290,6 +294,7 @@ const T = {
     title: "\u0627\u0644\u0648\u0633\u0637\u0627\u0621 \u0648\u0627\u0644\u0645\u0646\u0635\u0627\u062A",
     lead: "\u0623\u064A \u0627\u0644\u0645\u0632\u0648\u0651\u062F\u064A\u0646 \u064A\u0639\u0645\u0644\u0648\u0646 \u0641\u064A Lotwise \u0648\u0645\u062F\u0649 \u062C\u0648\u062F\u062A\u0647\u0645 \u2013 \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 \u0627\u062E\u062A\u0628\u0627\u0631\u0627\u062A\u0646\u0627 \u0627\u0644\u0622\u0644\u064A\u0629. \u0645\u0646\u0635\u0627\u062A \u0627\u0644\u0639\u0645\u0644\u0627\u062A \u0627\u0644\u0631\u0642\u0645\u064A\u0629 \u0645\u062A\u0635\u0644\u0629 \u0645\u0628\u0627\u0634\u0631\u0629. \u0648\u0633\u0637\u0627\u0621 \u0627\u0644\u0639\u0642\u0648\u062F \u0645\u0642\u0627\u0628\u0644 \u0627\u0644\u0641\u0631\u0648\u0642\u0627\u062A \u0648\u0627\u0644\u0641\u0648\u0631\u0643\u0633 \u0647\u0645 \u0645\u0644\u0641\u0627\u062A \u062A\u0639\u0631\u064A\u0641 \u0628\u0623\u0633\u0639\u0627\u0631 \u0645\u0631\u062C\u0639\u064A\u0629 \u0645\u062D\u0627\u064A\u062F\u0629.",
     noteText: "Lotwise \u063A\u064A\u0631 \u062A\u0627\u0628\u0639 \u0644\u0623\u064A \u0648\u0633\u064A\u0637 \u0623\u0648 \u0645\u0646\u0635\u0629. \u0644\u0627 \u0623\u0648\u0627\u0645\u0631 \u062D\u0642\u064A\u0642\u064A\u0629\u060C \u0648\u0644\u0627 \u0648\u0635\u0648\u0644 \u0625\u0644\u0649 \u0627\u0644\u062D\u0633\u0627\u0628\u0627\u062A\u060C \u0648\u0644\u0627 \u0645\u0641\u0627\u062A\u064A\u062D API \u2013 \u0643\u0644 \u0634\u064A\u0621 \u064A\u0628\u0642\u0649 \u0641\u064A \u0645\u062A\u0635\u0641\u062D\u0643.",
+    noAffText: "\u0644\u0627 \u0631\u0648\u0627\u0628\u0637 \u0625\u0639\u0644\u0627\u0646\u064A\u0629 \u0623\u0648 \u0631\u0648\u0627\u0628\u0637 \u062A\u0633\u0648\u064A\u0642 \u0628\u0627\u0644\u0639\u0645\u0648\u0644\u0629: \u0643\u0644 \u0631\u0627\u0628\u0637 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062D\u0629 \u064A\u0642\u0648\u062F \u0625\u0644\u0649 \u0645\u0635\u062F\u0631 \u0631\u0633\u0645\u064A (\u0635\u0641\u062D\u0627\u062A \u0627\u0644\u0631\u0633\u0648\u0645\u060C \u0645\u0642\u0627\u0644\u0627\u062A \u0627\u0644\u0645\u0633\u0627\u0639\u062F\u0629\u060C \u0627\u0644\u062C\u0647\u0627\u062A \u0627\u0644\u0631\u0642\u0627\u0628\u064A\u0629) \u062F\u0648\u0646 \u0631\u0645\u0648\u0632 \u0634\u0631\u0627\u0643\u0629 \u0623\u0648 \u062A\u062A\u0628\u0651\u0639. \u0644\u0627 \u064A\u0643\u0633\u0628 Lotwise \u0634\u064A\u0626\u064B\u0627 \u0645\u0646 \u0623\u064A \u0648\u0633\u064A\u0637 \u0623\u0648 \u0645\u0646\u0635\u0629.",
     tableTitle: "\u0627\u0644\u062A\u0648\u0627\u0641\u0642",
     tableLead: "\u0643\u0644 \u062E\u0627\u0646\u0629 \u062A\u0623\u062A\u064A \u0645\u0646 \u0627\u062E\u062A\u0628\u0627\u0631 \u0622\u0644\u064A\u060C \u0644\u0627 \u0645\u0646 \u0648\u0639\u062F. \u2705 \u064A\u0639\u0645\u0644 \xB7 \u26A0\uFE0F \u064A\u0639\u0645\u0644 \u0645\u0639 \u0642\u064A\u0648\u062F (\u0627\u0644\u0633\u0628\u0628 \u0623\u062F\u0646\u0627\u0647) \xB7 \u274C \u063A\u064A\u0631 \u0645\u062A\u0627\u062D \xB7 \u2014 \u063A\u064A\u0631 \u0645\u0637\u0644\u0648\u0628.",
     tested: "\u0627\u062E\u062A\u0628\u0627\u0631\u0627\u062A \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0628\u0628\u064A\u0627\u0646\u0627\u062A \u0645\u0633\u062C\u0651\u0644\u0629: {d}. \u0627\u0644\u0641\u062D\u0635 \u0627\u0644\u0645\u0628\u0627\u0634\u0631 \u0644\u0645\u0635\u0627\u062F\u0631 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A: {l}.",
@@ -335,6 +340,7 @@ const T = {
     title: "Br\xF3kers y exchanges",
     lead: "Qu\xE9 proveedores funcionan en Lotwise y c\xF3mo de bien \u2013 directamente de nuestras pruebas autom\xE1ticas. Los exchanges cripto est\xE1n conectados en vivo. Los br\xF3kers de CFD y forex son perfiles con precios de referencia neutrales.",
     noteText: "Lotwise no est\xE1 afiliado a ning\xFAn br\xF3ker ni exchange. Sin \xF3rdenes reales, sin acceso a cuentas, sin claves API \u2013 todo se queda en tu navegador.",
+    noAffText: "Sin enlaces publicitarios ni de afiliados: cada enlace de esta p\xE1gina lleva a una fuente oficial (p\xE1ginas de comisiones, art\xEDculos de ayuda, reguladores) sin c\xF3digos de socio ni de seguimiento. Lotwise no gana nada de ning\xFAn br\xF3ker ni exchange.",
     tableTitle: "Compatibilidad",
     tableLead: "Cada celda viene de una prueba autom\xE1tica, no de una promesa. \u2705 funciona \xB7 \u26A0\uFE0F con l\xEDmites (motivo abajo) \xB7 \u274C no disponible \xB7 \u2014 no hace falta.",
     tested: "Pruebas de navegador con datos grabados: {d}. Prueba en vivo de las fuentes de datos: {l}.",
@@ -380,6 +386,7 @@ const T = {
     title: "\u0411\u0440\u043E\u043A\u0435\u0440\u044B \u0438 \u0431\u0438\u0440\u0436\u0438",
     lead: "\u041A\u0430\u043A\u0438\u0435 \u043F\u0440\u043E\u0432\u0430\u0439\u0434\u0435\u0440\u044B \u0440\u0430\u0431\u043E\u0442\u0430\u044E\u0442 \u0432 Lotwise \u0438 \u043D\u0430\u0441\u043A\u043E\u043B\u044C\u043A\u043E \u0445\u043E\u0440\u043E\u0448\u043E \u2013 \u043F\u0440\u044F\u043C\u043E \u0438\u0437 \u043D\u0430\u0448\u0438\u0445 \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0445 \u0442\u0435\u0441\u0442\u043E\u0432. \u041A\u0440\u0438\u043F\u0442\u043E\u0431\u0438\u0440\u0436\u0438 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u044B \u0432\u0436\u0438\u0432\u0443\u044E. CFD- \u0438 \u0444\u043E\u0440\u0435\u043A\u0441-\u0431\u0440\u043E\u043A\u0435\u0440\u044B \u2013 \u044D\u0442\u043E \u043F\u0440\u043E\u0444\u0438\u043B\u0438 \u0441 \u043D\u0435\u0439\u0442\u0440\u0430\u043B\u044C\u043D\u044B\u043C\u0438 \u0440\u0435\u0444\u0435\u0440\u0435\u043D\u0441\u043D\u044B\u043C\u0438 \u0446\u0435\u043D\u0430\u043C\u0438.",
     noteText: "Lotwise \u043D\u0435 \u0441\u0432\u044F\u0437\u0430\u043D \u043D\u0438 \u0441 \u043E\u0434\u043D\u0438\u043C \u0431\u0440\u043E\u043A\u0435\u0440\u043E\u043C \u0438\u043B\u0438 \u0431\u0438\u0440\u0436\u0435\u0439. \u041D\u0438\u043A\u0430\u043A\u0438\u0445 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0445 \u043E\u0440\u0434\u0435\u0440\u043E\u0432, \u043D\u0438\u043A\u0430\u043A\u043E\u0433\u043E \u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u043A \u0441\u0447\u0435\u0442\u0430\u043C, \u043D\u0438\u043A\u0430\u043A\u0438\u0445 API-\u043A\u043B\u044E\u0447\u0435\u0439 \u2013 \u0432\u0441\u0451 \u043E\u0441\u0442\u0430\u0451\u0442\u0441\u044F \u0432 \u0442\u0432\u043E\u0451\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435.",
+    noAffText: "\u041D\u0438\u043A\u0430\u043A\u0438\u0445 \u0440\u0435\u043A\u043B\u0430\u043C\u043D\u044B\u0445 \u0438\u043B\u0438 \u043F\u0430\u0440\u0442\u043D\u0451\u0440\u0441\u043A\u0438\u0445 \u0441\u0441\u044B\u043B\u043E\u043A: \u043A\u0430\u0436\u0434\u0430\u044F \u0441\u0441\u044B\u043B\u043A\u0430 \u043D\u0430 \u044D\u0442\u043E\u0439 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u0432\u0435\u0434\u0451\u0442 \u043D\u0430 \u043E\u0444\u0438\u0446\u0438\u0430\u043B\u044C\u043D\u044B\u0439 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A (\u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u043A\u043E\u043C\u0438\u0441\u0441\u0438\u0439, \u0441\u043F\u0440\u0430\u0432\u043A\u0430, \u0440\u0435\u0433\u0443\u043B\u044F\u0442\u043E\u0440\u044B) \u0431\u0435\u0437 \u043F\u0430\u0440\u0442\u043D\u0451\u0440\u0441\u043A\u0438\u0445 \u0438 \u043E\u0442\u0441\u043B\u0435\u0436\u0438\u0432\u0430\u044E\u0449\u0438\u0445 \u043A\u043E\u0434\u043E\u0432. Lotwise \u043D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u043F\u043E\u043B\u0443\u0447\u0430\u0435\u0442 \u043E\u0442 \u0431\u0440\u043E\u043A\u0435\u0440\u043E\u0432 \u0438 \u0431\u0438\u0440\u0436.",
     tableTitle: "\u0421\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u043E\u0441\u0442\u044C",
     tableLead: "\u041A\u0430\u0436\u0434\u0430\u044F \u044F\u0447\u0435\u0439\u043A\u0430 \u2013 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442 \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u043E\u0433\u043E \u0442\u0435\u0441\u0442\u0430, \u0430 \u043D\u0435 \u043E\u0431\u0435\u0449\u0430\u043D\u0438\u0435. \u2705 \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \xB7 \u26A0\uFE0F \u0441 \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u044F\u043C\u0438 (\u043F\u0440\u0438\u0447\u0438\u043D\u0430 \u043D\u0438\u0436\u0435) \xB7 \u274C \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E \xB7 \u2014 \u043D\u0435 \u043D\u0443\u0436\u043D\u043E.",
     tested: "\u0411\u0440\u0430\u0443\u0437\u0435\u0440\u043D\u044B\u0435 \u0442\u0435\u0441\u0442\u044B \u043D\u0430 \u0437\u0430\u043F\u0438\u0441\u0430\u043D\u043D\u044B\u0445 \u0434\u0430\u043D\u043D\u044B\u0445: {d}. \u0416\u0438\u0432\u0430\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u043E\u0432 \u0434\u0430\u043D\u043D\u044B\u0445: {l}.",
@@ -425,6 +432,7 @@ const T = {
     title: "Brokers e exchanges",
     lead: "Quais provedores funcionam no Lotwise e qu\xE3o bem \u2013 direto dos nossos testes autom\xE1ticos. As exchanges de cripto est\xE3o conectadas ao vivo. Brokers de CFD e forex s\xE3o perfis com pre\xE7os de refer\xEAncia neutros.",
     noteText: "O Lotwise n\xE3o \xE9 afiliado a nenhum broker ou exchange. Sem ordens reais, sem acesso a contas, sem chaves de API \u2013 tudo fica no seu navegador.",
+    noAffText: "Sem links de publicidade ou afiliados: cada link desta p\xE1gina leva a uma fonte oficial (p\xE1ginas de taxas, artigos de ajuda, reguladores) sem c\xF3digos de parceiro ou rastreamento. O Lotwise n\xE3o ganha nada de nenhum broker ou exchange.",
     tableTitle: "Compatibilidade",
     tableLead: "Cada c\xE9lula vem de um teste autom\xE1tico, n\xE3o de uma promessa. \u2705 funciona \xB7 \u26A0\uFE0F com limites (motivo abaixo) \xB7 \u274C n\xE3o dispon\xEDvel \xB7 \u2014 n\xE3o necess\xE1rio.",
     tested: "Testes de navegador com dados gravados: {d}. Teste ao vivo das fontes de dados: {l}.",
@@ -468,7 +476,7 @@ document.querySelectorAll("[data-i18n]").forEach((el) => {
 });
 </script>
 <script src="../../engine.js?v=c8d100cb"></script>
-<script src="../../paper.js?v=4fec24a9"></script>
+<script src="../../paper.js?v=808fa32f"></script>
 <script src="../../brokers-data.js?v=db393e20"></script>
 <script src="../../refdata.js?v=6cdbb5be"></script>
 <script src="../../cfd-i18n.js?v=1acdd5b1"></script>
@@ -486,10 +494,10 @@ document.querySelectorAll("[data-i18n]").forEach((el) => {
 <script src="../../help-data.js?v=486477a7"></script>
 <script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
 <script src="../../lotwise-help.js?v=b76e9cbc"></script>
-<script src="/lotwise-guide-i18n.js?v=b5c23528"></script>
-<script src="/lotwise-guide-core.js?v=a34f9e74"></script>
+<script src="/lotwise-guide-i18n.js?v=8766816d"></script>
+<script src="/lotwise-guide-core.js?v=f5626823"></script>
 <script src="/search-data.js?v=c7a73ee8"></script>
-<script src="/lotwise-guide.js?v=4aa50bc6"></script>
+<script src="/lotwise-guide.js?v=b6956ace"></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>
 </html>

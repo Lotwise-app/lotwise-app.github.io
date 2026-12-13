@@ -274,12 +274,15 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
         <div class="seg" role="group">
           <button type="button" data-otype="market" aria-pressed="true" data-i18n="market">Market</button>
           <button type="button" data-otype="limit" aria-pressed="false" data-i18n="limit">Limit</button>
+          <button type="button" data-otype="stop" aria-pressed="false" data-i18n="oStop">Stop</button>
         </div>
         <div class="grid2">
-          <label class="f" id="limitBox" hidden><span data-i18n="price">Limit price</span><input id="oprice" inputmode="decimal"></label>
+          <label class="f" id="limitBox" hidden><span id="opriceLabel" data-i18n="price">Limit price</span><input id="oprice" inputmode="decimal"></label>
           <label class="f"><span data-i18n="lev">Leverage</span><input id="olev" inputmode="decimal" value="5"></label>
           <label class="f"><span data-i18n="sl">Stop-loss</span><input id="osl" inputmode="decimal"></label>
           <label class="f"><span data-i18n="tp">Take-profit</span><input id="otp" inputmode="decimal"></label>
+          <label class="f"><span data-i18n="trail">Trailing stop</span><select id="otrailMode"><option value="" data-i18n="trailOff">off</option><option value="pct" data-i18n="trailPct">distance in %</option><option value="price" data-i18n="trailPrice">distance in price</option></select></label>
+          <label class="f" id="otrailBox" hidden><span data-i18n="trailDist">Distance</span><input id="otrail" inputmode="decimal"></label>
         </div>
         <div class="sizerow">
           <label class="f"><span id="qtyLabel">Quantity</span><input id="oqty" inputmode="decimal"></label>
@@ -346,6 +349,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <script src="../smc.js"></script>
 <script src="../chart-read.js"></script>
 <script src="../chart-touch.js"></script>
+<script src="/trade/orders-i18n.js"></script>
 <script>
 /* ============================================================ texts ===== */
 const T = {
@@ -1692,6 +1696,7 @@ const T = {
   }
 };
 let lang = "en";
+if (window.LotwiseOrdersI18n) LotwiseOrdersI18n.merge(T);   // v3.7.0 order types
 (function initLang() {
   let pageLang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
   if (pageLang.indexOf("pt") === 0) pageLang = "pt"; else pageLang = pageLang.slice(0, 2);
@@ -2932,7 +2937,10 @@ function togglePlay() {
 
 /* =================================================================== orders ===== */
 function handleEvents(ev) {
-  ev.forEach(e => { if (e.type === "CLOSE") { message(t("closed", { ccy: quoteCcy(), net: fmt(e.trade.net, 2) }), !D(e.trade.net).lt("0")); renderJournal(); } });
+  ev.forEach(e => {
+    if (e.type === "REJECT") message(t("rejected", { price: fmt(e.price, pd()) }), false);
+    if (e.type === "TRAIL") { const ps = $("#psl"); if (ps && document.activeElement !== ps) ps.value = e.sl; }
+    if (e.type === "CLOSE") { message(t("closed", { ccy: quoteCcy(), net: fmt(e.trade.net, 2) }), !D(e.trade.net).lt("0")); renderJournal(); } });
 }
 function message(text, ok) { $("#omsg").innerHTML = text ? `<div class="msg ${ok ? "ok" : "err"}">${esc(text)}</div>` : ""; }
 function errText(e) {
@@ -2944,12 +2952,14 @@ function readOrder() {
   const v = id => $(id).value.trim().replace(",", ".");
   const o = { side, qty: v("#oqty"), lev: v("#olev") || "1", sl: v("#osl") || null, tp: v("#otp") || null,
     symbol: base(), exchange: $("#ex").value, mode: mode, spec: spec };
-  if (otype === "limit") o.price = v("#oprice");
-  [o.qty, o.lev, o.sl, o.tp, o.price].forEach(x => { if (x !== null && x !== undefined && x !== "" && !validNum(x)) throw new Error("INVALID"); });
+  if (otype === "limit" || otype === "stop") o.price = v("#oprice");
+  const tm = $("#otrailMode").value, td = v("#otrail");
+  if (tm && td) o.trail = { mode: tm, dist: td };
+  [o.qty, o.lev, o.sl, o.tp, o.price, o.trail && o.trail.dist].forEach(x => { if (x !== null && x !== undefined && x !== "" && !validNum(x)) throw new Error("INVALID"); });
   if (!o.qty) throw new Error("QTY");
   if (cfdOn()) {
     // the form takes lots; the engine works in units (lots × contract size)
-    const ext = cfdOrderExt(otype === "limit" && o.price ? o.price : lastPrice);
+    const ext = cfdOrderExt((otype === "limit" || otype === "stop") && o.price ? o.price : lastPrice);
     o.lots = o.qty;
     o.qty = D(o.qty).mul(ext.contract).toPlain();
     o.cfd = ext;
@@ -2963,9 +2973,10 @@ function placeOrder() {
   try {
     const o = readOrder(), a = A();
     if (otype === "market") { const p = Paper.marketOrder(a, o, lastPrice, lastTime || Date.now()); message(t("opened", { side: side, price: fmt(p.entry, pd()) }), true); }
+    else if (otype === "stop") { Paper.stopOrder(a, o, lastPrice, lastTime || Date.now()); message(t("stopPlaced", { price: fmt(o.price, pd()) }), true); }
     else { Paper.limitOrder(a, o, lastTime || Date.now()); message(t("limitPlaced", { price: fmt(o.price, pd()) }), true); }
     a.lastTime = mode === "live" ? Date.now() : a.lastTime; save();
-    ["#oqty", "#osl", "#otp"].forEach(id => { $(id).value = ""; });
+    ["#oqty", "#osl", "#otp", "#otrail"].forEach(id => { $(id).value = ""; });
   } catch (e) { message(errText(e)); }
   renderAll();
 }
@@ -2974,7 +2985,7 @@ function sizeByRisk() {
   const sl = $("#osl").value.trim().replace(",", "."); if (!sl) { message(t("needSl")); return; }
   if (cfdOn()) {
     try {
-      const entry = otype === "limit" && $("#oprice").value ? $("#oprice").value.trim().replace(",", ".") : String(lastPrice);
+      const entry = otype !== "market" && $("#oprice").value ? $("#oprice").value.trim().replace(",", ".") : String(lastPrice);
       const r = LotwiseCfd.size({ broker: $("#ex").value, account: cfdAcctId(), symbol: base(), accCcy: "USD",
         balance: Paper.equity(A(), lastPrice).toPlain(), riskPct: $("#orisk").value.trim().replace(",", ".") || "1",
         side: side, entry: entry, stop: sl, rates: cfdRatesNow(lastPrice), levMode: "custom", lev: $("#olev").value.trim().replace(",", ".") || "1" });
@@ -2985,7 +2996,7 @@ function sizeByRisk() {
     return;
   }
   try {
-    const entry = otype === "limit" && $("#oprice").value ? $("#oprice").value.trim().replace(",", ".") : lastPrice;
+    const entry = otype !== "market" && $("#oprice").value ? $("#oprice").value.trim().replace(",", ".") : lastPrice;
     $("#oqty").value = Paper.sizeByRisk(A(), side, entry, sl, $("#orisk").value.trim().replace(",", ".") || "1", spec);
     message("");
   } catch (e) { message(errText(e)); }
@@ -2996,11 +3007,11 @@ function renderSummary() {
   const box = $("#osum"), a = A();
   let html = "", lines = [];
   try {
-    const o = readOrder(), ref = otype === "limit" && o.price ? o.price : lastPrice;
+    const o = readOrder(), ref = otype !== "market" && o.price ? o.price : lastPrice, priced = otype === "limit" ? "Limit" : "Stop";
     if (!ref) throw new Error("x");
     if (o.cfd) {
       const c = o.cfd, q = D(o.qty), lev = D(o.lev), U = "USD";
-      const entry = otype === "market" ? Paper.cfdEntry(side, ref, c, true) : D(ref);
+      const entry = otype === "limit" ? D(ref) : Paper.cfdEntry(side, ref, c, true);
       const value = q.mul(entry).mul(c.qc), margin = value.div(lev), fee = Paper.cfdComm(c, q, entry);
       const spreadCost = q.mul(c.half).mul("2").mul(c.qc);
       const liq = Paper.cfdLiq(side, entry, q, c, D(a.cash).sub(margin).sub(fee), margin);
@@ -3021,12 +3032,12 @@ function renderSummary() {
         lines.push({ price: Number(o.sl), color: "rgba(239,68,68,.7)", label: "SL", dash: [6, 4] });
       }
       if (o.tp) lines.push({ price: Number(o.tp), color: "rgba(53,201,130,.7)", label: "TP", dash: [6, 4] });
-      if (otype === "limit" && o.price) lines.push({ price: Number(o.price), color: "rgba(161,170,163,.8)", label: "Limit", dash: [6, 4] });
+      if (otype !== "market" && o.price) lines.push({ price: Number(o.price), color: "rgba(161,170,163,.8)", label: priced, dash: [6, 4] });
     } else {
-    const q = D(o.qty), lev = D(o.lev), st = a.settings, entry = otype === "market"
+    const q = D(o.qty), lev = D(o.lev), st = a.settings, entry = otype !== "limit"
       ? D(ref).mul(D("1").add(D(st.slipBps).div("10000").mul(side === "LONG" ? "1" : "-1"))) : D(ref);
     const value = q.mul(entry), margin = value.div(lev), liq = Paper.liqPrice(side, entry, lev, st.mmr);
-    const feeIn = value.mul(D(otype === "market" ? st.takerFee : st.makerFee).div("100"));
+    const feeIn = value.mul(D(otype !== "limit" ? st.takerFee : st.makerFee).div("100"));
     html += row(t("pv"), fmt(value, 2) + " " + quoteCcy()) + row(t("margin"), fmt(margin, 2) + " " + quoteCcy()) + row(t("fee"), fmt(feeIn, 4) + " " + quoteCcy()) + row(t("liq"), fmt(liq, pd()));
     lines.push({ price: liq.toNumber(), color: "rgba(245,158,11,.7)", label: "Liq", dash: [6, 4] });
     if (o.sl) {
@@ -3036,7 +3047,7 @@ function renderSummary() {
       lines.push({ price: Number(o.sl), color: "rgba(239,68,68,.7)", label: "SL", dash: [6, 4] });
     }
     if (o.tp) lines.push({ price: Number(o.tp), color: "rgba(53,201,130,.7)", label: "TP", dash: [6, 4] });
-    if (otype === "limit" && o.price) lines.push({ price: Number(o.price), color: "rgba(161,170,163,.8)", label: "Limit", dash: [6, 4] });
+    if (otype !== "market" && o.price) lines.push({ price: Number(o.price), color: "rgba(161,170,163,.8)", label: priced, dash: [6, 4] });
     }
   } catch (e) { html = ""; lines = []; }
   box.innerHTML = html;
@@ -3047,17 +3058,18 @@ function renderSummary() {
     if (pos.tp) live.push({ price: Number(pos.tp), color: "#35C982", label: "TP" });
     lines = [];
   }
-  a.orders.forEach(o => { live.push({ price: Number(o.price), color: "#A1AAA3", label: "Limit", dash: [4, 4] });
+  if (pos && pos.trail) live.push({ price: Number(pos.trail.best), color: "rgba(161,170,163,.6)", label: "Trail", dash: [1, 3] });
+  a.orders.forEach(o => { live.push({ price: Number(o.price), color: "#A1AAA3", label: o.type === "stop" ? "Stop" : "Limit", dash: [4, 4] });
     if (o.sl) live.push({ price: Number(o.sl), color: "#EF4444", label: "SL", dash: [2, 3] }); if (o.tp) live.push({ price: Number(o.tp), color: "#35C982", label: "TP", dash: [2, 3] }); });
   chart.setLines((mode === "live" && (pos || a.orders.length) && !sameMarket(a)) ? lines : live.concat(lines));
-  $("#oplace").textContent = t(otype === "market" ? "place" : "placeLimit", { side: side });
+  $("#oplace").textContent = t(otype === "market" ? "place" : otype === "stop" ? "placeStop" : "placeLimit", { side: side });
   $("#oplace").className = "btn place " + side;
 }
 /* loss at stop and net R:R for the form, with the same costs as the simulation */
 function ENGrr(o, entry, q) {
   const st = A().settings, s = D(st.slipBps).div("10000"), L = side === "LONG";
   const exitSl = L ? D(o.sl).mul(D("1").sub(s)) : D(o.sl).mul(D("1").add(s));
-  const feeIn = q.mul(entry).mul(D(otype === "market" ? st.takerFee : st.makerFee).div("100"));
+  const feeIn = q.mul(entry).mul(D(otype !== "limit" ? st.takerFee : st.makerFee).div("100"));
   const loss = (L ? entry.sub(exitSl) : exitSl.sub(entry)).mul(q).add(feeIn).add(q.mul(exitSl).mul(D(st.takerFee).div("100")));
   let rr = null;
   if (o.tp) { const win = (L ? D(o.tp).sub(entry) : entry.sub(D(o.tp))).mul(q).sub(feeIn).sub(q.mul(o.tp).mul(D(st.makerFee).div("100")));
@@ -3077,7 +3089,7 @@ function positionUiKey(a) {
   const p = a.position;
   const orderIds = (a.orders || []).map(o => o.id).join(",");
   if (!p) return "none|" + orderIds;
-  return [p.side, p.symbol, p.exchange || "", String(p.qty), String(p.entry), String(p.lev), orderIds].join("|");
+  return [p.side, p.symbol, p.exchange || "", String(p.qty), String(p.entry), String(p.lev), orderIds, p.trail ? p.trail.mode + p.trail.dist : "", (p.exits || []).length].join("|");
 }
 function updatePositionLive(a, p) {
   const mark = $("#posMark"), upnlEl = $("#posUpnl"), fund = $("#posFund");
@@ -3116,6 +3128,33 @@ function wirePositionControls() {
     } catch (e) { message(errText(e)); }
     renderAll();
   };
+  const doPart = pctStr => {
+    if (!lastPrice) return;
+    try {
+      const a = A(), p = a.position;
+      const stp = p.cfd ? (spec && spec.step ? D(spec.step).mul(p.cfd.contract).toPlain() : null) : (spec && spec.step ? spec.step : null);
+      const q = Paper.partQty(a, pctStr, stp);
+      const x = Paper.closePart(a, q, lastPrice, lastTime || Date.now());
+      save();
+      message(t("partDone", { q: p.cfd ? fmt(D(q).div(p.cfd.contract), qd()) + " " + ct("lots") : fmt(q, qd()), price: fmt(x.price, pd()) }), true);
+    } catch (e) { message(errText(e)); }
+    renderAll();
+  };
+  box.querySelectorAll("[data-part]").forEach(b => { b.onclick = () => doPart(b.dataset.part); });
+  const pg = $("#ppartGo");
+  if (pg) pg.onclick = () => { const v = $("#ppart").value.trim().replace(",", "."); if (!validNum(v)) { message(t("err").PART); return; } doPart(v); };
+  const ts = $("#ptrailSet");
+  if (ts) ts.onclick = () => {
+    if (!lastPrice) return;
+    try {
+      const m = $("#ptrailMode").value, d = $("#ptrail").value.trim().replace(",", ".");
+      if (m && !validNum(d)) throw new Error("TRAIL");
+      const p = Paper.setTrail(A(), m ? { mode: m, dist: d } : null, lastPrice);
+      save();
+      message(m ? t("trailOn", { d: m === "pct" ? fmt(d, 2) + " %" : fmt(d, pd()), sl: fmt(p.sl, pd()) }) : t("saved"), true);
+    } catch (e) { message(errText(e)); }
+    renderAll();
+  };
   box.querySelectorAll("[data-cancel]").forEach(b => {
     b.onclick = () => { Paper.cancelOrder(A(), Number(b.dataset.cancel)); save(); renderAll(); };
   });
@@ -3144,9 +3183,19 @@ function renderPosition(force) {
       (p.cfd ? row("Swap", esc(ct("notModelled"))) : row(t("fundingPaid"), `<span id="posFund">${fmt(p.funding, 4)}</span>`)) + `</div>
       <div class="grid2" style="margin-top:8px"><label class="f"><span>${esc(t("sl"))}</span><input id="psl" inputmode="decimal" value="${esc(p.sl || "")}"></label>
       <label class="f"><span>${esc(t("tp"))}</span><input id="ptp" inputmode="decimal" value="${esc(p.tp || "")}"></label></div>
-      <div class="tools"><button class="btn" id="pstops" type="button">${esc(t("saveStops"))}</button><button class="btn" id="pclose" type="button">${esc(t("close"))}</button></div>`;
+      <p class="hint" id="posOco" style="margin:6px 0 0">${esc(t("ocoNote"))}</p>
+      <div class="tools"><button class="btn" id="pstops" type="button">${esc(t("saveStops"))}</button><button class="btn" id="pclose" type="button">${esc(t("close"))}</button></div>
+      <details id="posTrail" style="margin-top:8px"${p.trail ? " open" : ""}><summary>${esc(t("trail"))}${p.trail ? " · " + esc(p.trail.mode === "pct" ? fmt(p.trail.dist, 2) + " %" : fmt(p.trail.dist, pd())) : ""}</summary>
+        <div class="grid2" style="margin-top:6px"><label class="f"><span>${esc(t("trail"))}</span><select id="ptrailMode"><option value="pct"${!p.trail || p.trail.mode === "pct" ? " selected" : ""}>${esc(t("trailPct"))}</option><option value="price"${p.trail && p.trail.mode === "price" ? " selected" : ""}>${esc(t("trailPrice"))}</option><option value=""${""}>${esc(t("trailOff"))}</option></select></label>
+        <label class="f"><span>${esc(t("trailDist"))}</span><input id="ptrail" inputmode="decimal" value="${esc(p.trail ? p.trail.dist : "")}"></label></div>
+        <p class="hint" style="margin:4px 0">${esc(t("trailHint"))}</p>
+        <button class="btn" id="ptrailSet" type="button">${esc(t("trailSet"))}</button></details>
+      <details id="posPart" style="margin-top:8px"><summary>${esc(t("partClose"))}${p.exits && p.exits.length ? " · " + esc(t("exitsN", { n: p.exits.length })) : ""}</summary>
+        <div class="tools" style="margin-top:6px">${[25, 50, 75].map(x => `<button class="btn" type="button" data-part="${x}">${esc(t("partBtn", { p: x }))}</button>`).join("")}</div>
+        <div class="sizerow"><label class="f"><span>${esc(t("partFree"))}</span><input id="ppart" inputmode="decimal" placeholder="10"></label><button class="btn" type="button" id="ppartGo">${esc(t("partBtn", { p: "…" }))}</button></div>
+        ${p.exits && p.exits.length ? `<div class="num" id="posExits">${p.exits.map(x => row(fmtTime(x.time, true), (p.cfd ? fmt(D(x.qty).div(p.cfd.contract), qd()) : fmt(x.qty, qd())) + " @ " + fmt(x.price, pd()))).join("")}</div>` : ""}</details>`;
   } else html += `<p id="posEmpty" style="color:var(--muted);margin:0">${esc(t("none"))}</p>`;
-  a.orders.forEach(o => { html += `<div class="row num" style="margin-top:8px"><span>${esc(t("order"))}: ${esc(o.side)} ${o.cfd ? fmt(D(o.qty).div(o.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(o.qty, qd())} @ ${fmt(o.price, pd())}</span><span><button class="btn" data-cancel="${esc(String(o.id))}" type="button">${esc(t("cancel"))}</button></span></div>`; });
+  a.orders.forEach(o => { html += `<div class="row num" style="margin-top:8px"><span>${esc(t("order"))}${o.type === "stop" ? " (" + esc(t("oStop")) + ")" : ""}: ${esc(o.side)} ${o.cfd ? fmt(D(o.qty).div(o.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(o.qty, qd())} @ ${fmt(o.price, pd())}</span><span><button class="btn" data-cancel="${esc(String(o.id))}" type="button">${esc(t("cancel"))}</button></span></div>`; });
   box.innerHTML = html;
   wirePositionControls();
 }
@@ -3185,7 +3234,7 @@ function renderJournal() {
   a.trades.slice().reverse().forEach(tr => {
     const net = D(tr.net);
     html += `<tr><td>${esc(fmtTime(tr.closeTime, true))}</td><td>${esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange)} ${esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : (tr.symbol + "/USDT"))}</td><td class="${tr.side === "LONG" ? "pnl-pos" : "pnl-neg"}">${esc(tr.side)}</td>
-      <td class="num">${tr.lots ? fmt(tr.lots, 2) + " " + esc(ct("lots")) : fmt(tr.qty, 4)}</td><td class="num">${fmt(tr.entry, pd())}</td><td class="num">${fmt(tr.exit, pd())}</td>
+      <td class="num">${tr.lots ? fmt(tr.lots, 2) + " " + esc(ct("lots")) : fmt(tr.qty, 4)}</td><td class="num">${fmt(tr.entry, pd())}</td><td class="num"${tr.exits ? ` title="${esc(tr.exits.map(x => fmt(x.qty, 4) + " @ " + fmt(x.price, pd())).join(" · "))}"` : ""}>${tr.exits ? "Ø " : ""}${fmt(tr.exit, pd())}${tr.exits ? `<br><small>${esc(t("exitsN", { n: tr.exits.length }))}</small>` : ""}</td>
       <td class="num ${net.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(net, 2)}</td><td class="num">${tr.r ? fmt(tr.r, 2) : "–"}</td>
       <td>${esc(t("r" + tr.reason))}${tr.uncertain ? `<span class="tag" title="${esc(t("uncertainTip"))}">${esc(t("uncertain"))}</span>` : ""}</td>
       <td class="l"><input data-note="${esc(String(tr.id))}" value="${esc(tr.note || "")}" placeholder="${esc(t("notePh"))}"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="${esc(String(tr.id))}" data-lwg="toJournalPractice"></button></td></tr>`;
@@ -3297,7 +3346,10 @@ document.querySelectorAll(".side button").forEach(b => b.addEventListener("click
   side = b.dataset.side; document.querySelectorAll(".side button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderSummary(); }));
 document.querySelectorAll("[data-otype]").forEach(b => b.addEventListener("click", () => {
   otype = b.dataset.otype; document.querySelectorAll("[data-otype]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-  $("#limitBox").hidden = otype !== "limit"; if (otype === "limit" && !$("#oprice").value && lastPrice) $("#oprice").value = lastPrice; renderSummary(); }));
+  $("#limitBox").hidden = otype === "market"; $("#opriceLabel").textContent = t(otype === "stop" ? "stopPrice" : "price");
+  if (otype !== "market" && !$("#oprice").value && lastPrice) $("#oprice").value = lastPrice; renderSummary(); }));
+$("#otrailMode").addEventListener("change", () => { $("#otrailBox").hidden = !$("#otrailMode").value; renderSummary(); });
+$("#otrail").addEventListener("input", renderSummary);
 ["#oqty", "#olev", "#osl", "#otp", "#oprice"].forEach(id => $(id).addEventListener("input", renderSummary));
 $("#oplace").addEventListener("click", placeOrder);
 $("#osize").addEventListener("click", sizeByRisk);

@@ -301,15 +301,19 @@ var LotwiseGuideCore = (function () {
     var p = parseJSON(storage.getItem("lw_pro_journal"));
     return !!(p && Array.isArray(p.trades) && p.trades.length);
   }
-  /** Backup reminder: data exists and the last backup (or first use) is 14+ days ago. */
+  /** Backup reminder (v3.7.0): data exists and the last backup (or first use) is more than 7 days ago.
+      The learner can switch it off on "My data" (lw_backup_remind = "off"). */
+  var REMIND_DAYS = 7;
+  function backupReminderOff(storage) { return !!storage && storage.getItem("lw_backup_remind") === "off"; }
   function backupReminderDue(storage, nowMs) {
     if (!hasUserData(storage)) return false;
+    if (backupReminderOff(storage)) return false;
     var snooze = num(storage.getItem("lw_backup_snooze"));
     if (snooze !== null && snooze > nowMs) return false;
     var base = lastBackupAt(storage);
     if (base === null) base = num(storage.getItem("lw_first_seen"));
     if (base === null) return false;
-    return nowMs - base >= 14 * DAY;
+    return nowMs - base > REMIND_DAYS * DAY;
   }
   function daysSince(ms, nowMs) { return ms === null ? null : Math.floor((nowMs - ms) / DAY); }
 
@@ -564,7 +568,7 @@ var LotwiseGuideCore = (function () {
     insights: insights, closedTrades: closedTrades, filterSource: filterSource, sourceOf: sourceOf,
     weekStart: weekStart, weekly: weekly, weekKey: weekKey, addDays: addDays, reviewNoticeDue: reviewNoticeDue,
     isDataKey: isDataKey, category: category, collect: collect, wipeAll: wipeAll, summarize: summarize, restore: restore, detectKind: detectKind,
-    lastBackupAt: lastBackupAt, hasUserData: hasUserData, backupReminderDue: backupReminderDue, daysSince: daysSince,
+    lastBackupAt: lastBackupAt, hasUserData: hasUserData, backupReminderDue: backupReminderDue, backupReminderOff: backupReminderOff, REMIND_DAYS: REMIND_DAYS, daysSince: daysSince,
     fold: fold, buildIndex: buildIndex, search: search,
     checklist: checklist, tick: tick, setHidden: setHidden,
     sampleJournal: sampleJournal, samplePractice: samplePractice, samplePro: samplePro,

@@ -245,5 +245,39 @@ function seeded(withEquity) {
   is(J.groupStats([{ setup: "__proto__", resultR: "1", resultUsdt: "5" }], t => t.setup).length >= 0, true, "groupStats: __proto__ key does not crash");
 }
 
+/* ── v3.7.0: several exits, average exit price, CSV round trip, backup time kept ── */
+{
+  // Long 2 @ 100: 0.5 @ 110 + 1.5 @ 105 → average (55 + 157.5) / 2 = 106.25
+  is(J.avgExit([{ qty: "0.5", price: "110" }, { qty: "1.5", price: "105" }], "2"), "106.25", "avgExit: quantity-weighted average");
+  let bad = false; try { J.avgExit([{ qty: "0.5", price: "110" }], "2"); } catch (e) { bad = e.message === "EXITS_QTY"; }
+  is(bad, true, "avgExit: exits must add up to the quantity");
+  bad = false; try { J.avgExit([{ qty: "x", price: "110" }], null); } catch (e) { bad = e.message === "EXITS"; }
+  is(bad, true, "avgExit: invalid numbers refused");
+  // the result with several exits equals the result at the average exit (no fees): (106.25 − 100) × 2 = 12.5
+  const m = J.computeMetrics({ side: "LONG", entry: "100", stop: "95", qty: "2", exits: [{ qty: "0.5", price: "110" }, { qty: "1.5", price: "105" }] });
+  is(m.resultUsdt, "12.5", "computeMetrics: result from the partial exits");
+  is(m.resultR, "1.25", "computeMetrics: 12.5 / risk 10 = 1.25 R");
+  const ms = J.computeMetrics({ side: "SHORT", entry: "100", stop: "105", qty: "1", exits: [{ qty: "0.4", price: "90" }, { qty: "0.6", price: "95" }] });
+  is(ms.resultUsdt, "7", "Short: (100 − 93) × 1 with average 0.4 × 90 + 0.6 × 95 = 93");
+  const rows = [{ id: 7, openedAt: "2026-11-01T10:00:00.000Z", exchange: "OKX", market: "BTC", side: "LONG", entry: "100", stop: "95", qty: "2", exit: "106.25",
+    exits: [{ qty: "0.5", price: "110" }, { qty: "1.5", price: "105" }], note: 'a, "b"\nc', ruleBreaks: [], tags: [] },
+    { id: 8, market: "=HYPERLINK(1)", side: "SHORT", entry: "50", stop: "55", qty: "1", ruleBreaks: [], tags: [] }];
+  const back = J.fromCSV(J.toCSV(rows));
+  is(back.trades.length, 2, "CSV round trip: both rows back");
+  is(back.skipped, 0, "CSV round trip: nothing skipped");
+  is(JSON.stringify(back.trades[0].exits), JSON.stringify(rows[0].exits), "CSV round trip: exits kept");
+  is(back.trades[0].note, rows[0].note, "CSV round trip: comma, quotes and line break in a note kept");
+  is(back.trades[1].market, "=HYPERLINK(1)", "CSV round trip: formula guard removed again on import (text, never run)");
+  is(back.trades[0].id, undefined, "CSV import: ids are given new");
+  const st = J.emptyStore(); st.trades.push({ id: 1, side: "LONG", entry: "1", ruleBreaks: [], tags: [] }); st.seq = 1;
+  J.appendTrades(st, back.trades);
+  is(st.trades.length, 3, "CSV import adds, nothing is replaced");
+  is(st.trades[2].id, 3, "new ids continue the sequence");
+  let csvBad = false; try { J.fromCSV("hello,world\n1,2"); } catch (e) { csvBad = e.message === "CSV"; }
+  is(csvBad, true, "a foreign CSV is refused");
+  const b = J.markBackup(J.emptyStore(), 1790000000000);
+  is(J.sanitizeStore(b).lastBackupAt, 1790000000000, "the last backup time survives loading (was dropped before v3.7.0)");
+}
+
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

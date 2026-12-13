@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -94,6 +95,8 @@ function hasPath(obj, dotted) {
 for (const rel of PAGES) {
   const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
   const T = extractT(html);
+  // v3.7.0: /trade/ merges the order-type texts from orders-i18n.js into T at load (same as in the browser)
+  if (T && /src="\/trade\/orders-i18n\.js[?"]/.test(html)) createRequire(import.meta.url)(path.join(ROOT, "src", "trade", "orders-i18n.js")).merge(T);
   check(!!T && T.en, `${rel}: T.en missing`);
   if (!T || !T.en) continue;
   const enKeys = leafKeys(T.en);
