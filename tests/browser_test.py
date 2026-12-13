@@ -1908,7 +1908,7 @@ def run_v180_learn():
     check((ROOT / "learn-math.js").is_file(), "learn-math.js built")
     sw = (ROOT / "sw.js").read_text()
     check("/learn/" in sw and "learn-math.js" in sw and "course-data.js" in sw, "SW precaches learn")
-    check("lotwise-v3.5.0" in sw, "SW cache lotwise-v3.5.0")
+    check("lotwise-v3.7.0" in sw, "SW cache lotwise-v3.7.0")
     langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
     with sync_playwright() as pw:
         b = pw.chromium.launch()
@@ -1940,7 +1940,7 @@ def run_v180_learn():
         pg = ctx.new_page()
         pg.goto(BASE + "/learn/")
         pg.wait_for_selector(".stage-card", timeout=8000)
-        check(len(pg.query_selector_all(".stage-card")) == 7, "7 stage cards")
+        check(len(pg.query_selector_all(".stage-card")) == 8, "8 stage cards")
         check(pg.query_selector(".disclaimer") is not None, "learn disclaimer present")
         check(pg.query_selector("#lexList") is not None, "lexicon present")
 
@@ -2516,8 +2516,8 @@ def run_v200_pro():
         pg.mouse.click(box["x"] + box["width"]*0.7, box["y"] + box["height"]*0.6)
         kinds = pg.evaluate("LotwiseChartTools.state.drawings.map(d => d.type)")
         check("hline" in kinds and "fib" in kinds, f"chart tools: hline + fib drawn ({kinds})")
-        keys = [k for k in pg.evaluate("Object.keys(localStorage)") if k.startswith("lw_draw_")]
-        check(len(keys) == 1, f"chart tools: drawings saved per market+TF ({keys})")
+        keys = [k for k in pg.evaluate("Object.keys(localStorage)") if k.startswith("lw_drawings_")]
+        check(len(keys) == 1, f"chart tools: drawings saved per market (v3.6: lw_drawings_…, timeframe per drawing) ({keys})")
         pg.keyboard.press("?"); check(pg.is_visible("#ctKeys"), "chart tools: '?' shows the shortcut list")
         pg.keyboard.press("Escape"); check(not pg.is_visible("#ctKeys"), "chart tools: Esc closes it")
         pg.fill("#osl", ""); pg.focus("#osl"); pg.keyboard.press("b")

@@ -9,6 +9,13 @@ Honest flags for human review before shipping ar / es / ru / pt locales.
 | all | `src/trade/chart-read-i18n.js` | “Why?” panel, “Read the chart”, explain mode, legend. FVG, OB, BOS, CHoCH, HH/HL/LH/LL, ATR, DBR/RBR/RBD/DBD stay in English as in the course. Both readings always appear together; wording “would have to … / invalid on a close …” – never a recommendation. |
 | de | `noSignal` | Owner wording, verbatim: „Lesart eines Modells – kein Signal.“ |
 | ar | `prev` / `next` | Arrows point the RTL way (“رجوع ▶”, “◀ التالي”). |
+## v3.6.0 Drawing tools
+
+| Language | Key / place | Note |
+|---|---|---|
+| all | `src/trade/draw-i18n.js` | Tool names, groups, edit buttons, hints. Fibonacci, CRV, Long / Short stay as in the calculator. The position box says “netto” per language (`net`). |
+| all | Teacher page `fDraw*`, `drawOk`, `drawBad`, `drawRemove` | Attaching drawings (JSON from Practice) to a task. |
+| ar | Toolbar | Icons are not mirrored; text runs RTL. |
 
 ## v3.5.0 Supply & Demand
 
@@ -18,6 +25,7 @@ Honest flags for human review before shipping ar / es / ru / pt locales.
 | all | `src/trade/sd-overlay.js` | Tooltip labels, “Plan”, and the message after “Plan” (“check the values and place the practice order yourself”). Note “Lernhilfe, kein Signal” in every language. |
 | all | `src/learn-figs.js` SD5L | Picture labels; ar “خروج قوي 1.5×ATR” avoids a mirrored ≥ sign. |
 | de | Teacher template | Owner wording, verbatim: „Markiere 2 Nachfrage- und 2 Angebotszonen im Replay“. |
+| ar, es, ru, pt | Teacher template labels (`tplLabel`, `tplSd*`), trade toggle `learnAidSd` | Were still English after the first draft; now translated (ar “العرض/الطلب”, es/pt “Oferta/Demanda”, ru “Спрос/Предложение”). |
 
 ## v3.4.2 Learn course fix
 

@@ -331,6 +331,20 @@ Also checked by reading the code, with no findings:
 | 95 | “Plan” fills entry / stop exactly, places no order, Long + Short | D P | NOT PRESENT | PASS | `v3.5.0: trade: Plan fills LONG …`, `supply zone plans a SHORT`, `Plan places no order` |
 | 96 | Lexicon (8 terms), knowledge ↔ stage 5 links, teacher template | D | NOT PRESENT | PASS | `v3.5.0: lexicon …`, `knowledge … links to Learn stage 5`, `teacher: template …` |
 
+## Addendum v3.6.0 – Drawing tools
+
+| # | Function | View | Before | After | Reason / test |
+|---|---|---|---|---|---|
+| 97 | Lines (trend, ray, extended, vertical, horizontal, horizontal ray, channel, arrow), shapes (rectangle, ellipse, brush), Fibonacci retracement + extension with switchable levels, measure | D P | PARTLY (trend, horizontal, rectangle, Fib) | PASS | `v3.6.0: <tool>: drawn / moved / restyled / deleted / undone` for all 19 tools, desktop + phone |
+| 98 | Position Long / Short = calculator (risk, quantity, fees, slippage, CRV net), exact decimals | D P | NOT PRESENT | PASS | `unit: draw_core_test.mjs` (Long + Short = positionSize / riskReward); `v3.6.0: position LONG/SHORT = Paper.sizeByRisk` |
+| 99 | “Als Übungsorder übernehmen” fills the form, places nothing | D P | NOT PRESENT | PASS | `v3.6.0: take order fills … / no order placed` |
+| 100 | Undo / redo (Ctrl/⌘+Z, Shift+Z, Y), copy / paste / duplicate, lock, hide, layers | D | NOT PRESENT | PASS | `v3.6.0: undo / redo …`, `unit: History` |
+| 101 | Magnet weak / strong snaps to OHLC | D P | PARTLY (on/off) | PASS | `unit: snap`, `v3.6.0: magnet …` |
+| 102 | Style per drawing, “show on all timeframes”, object list | D P | NOT PRESENT | PASS | `v3.6.0: style …`, `all timeframes …`, `object list …` |
+| 103 | Phone: magnifier, handles ≥ 44 px, long-press menu, no page scroll, full-screen hint | P | NOT PRESENT | PASS | `v3.6.0 phone: …` (CDP touch events) |
+| 104 | Storage per market, JSON export / import, migration of old `lw_draw_*` without loss | D | per timeframe, no export | PASS | `unit: migrateOld / load / importJson (hostile input)`; `v3.6.0: migration …`, `export / import …` |
+| 105 | Teacher attaches drawings to a task, student sees them locked | D | NOT PRESENT | PASS | `unit: teacher packDrawings / unpackDrawings`; `v3.6.0: teacher → student drawings` |
+| 106 | 7 languages, Arabic RTL | D | – | PASS | `v3.6.0: <lang>: toolbar translated` |
 ## Addendum v3.7.0 – Chart reading
 
 | # | Function | View | Before | After | Reason / test |
