@@ -175,6 +175,7 @@ var LotwisePatPractice = (function (root) {
       return new Promise(function (res) { cv.toBlob(function (b) { res(b); }, "image/png"); });
     }).then(function (blob) {
       if (!blob) return;
+      root.LotwisePatPractice._lastBlob = blob;
       var nameF = "lotwise-pattern-cheat-sheet-" + lang(l) + ".png", file = null, nav = root.navigator;
       try { file = new root.File([blob], nameF, { type: "image/png" }); } catch (e) {}
       if (file && nav.canShare && nav.canShare({ files: [file] }) && nav.share) {
@@ -183,7 +184,6 @@ var LotwisePatPractice = (function (root) {
       var u = URL.createObjectURL(blob), a = doc.createElement("a"); a.href = u; a.download = nameF; doc.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
       msg.textContent = t(l, "pngDone");
-      root.LotwisePatPractice._lastBlob = blob;
     });
   }
 

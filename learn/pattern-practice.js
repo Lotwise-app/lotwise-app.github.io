@@ -422,6 +422,7 @@ var LotwisePatPractice = (function(root) {
       });
     }).then(function(blob) {
       if (!blob) return;
+      root.LotwisePatPractice._lastBlob = blob;
       var nameF = "lotwise-pattern-cheat-sheet-" + lang(l) + ".png", file = null, nav = root.navigator;
       try {
         file = new root.File([blob], nameF, { type: "image/png" });
@@ -443,7 +444,6 @@ var LotwisePatPractice = (function(root) {
         URL.revokeObjectURL(u);
       }, 4e3);
       msg.textContent = t(l, "pngDone");
-      root.LotwisePatPractice._lastBlob = blob;
     });
   }
   function practice(box, l, n) {
