@@ -192,6 +192,25 @@ ok(laOk, "I: incremental (candles up to k) = complete run seen at k, for swing 2
 }
 ok(S.LM === LM, "I: the engine uses the course library object itself");
 
+/* ---------- K: premium/discount as of a candle; shared engine per candle array ---------- */
+{
+  const e = S.run(B);
+  const pd = e.premiumDiscountAt(25);
+  ok(pd && Math.abs(pd.hi - 105.3) < 1e-9 && Math.abs(pd.lo - 97.7) < 1e-9 && Math.abs(pd.eq - 101.5) < 1e-9 && pd.dir === "down", "K: P/D from the last confirmed swing high 105.3 / low 97.7, 50 % = 101.5, direction of the last break");
+  ok(Math.abs(pd.pos - (B[25].c - 97.7) / 7.6 * 100) < 1e-9 && pd.zone === "discount", `K: position ${pd.pos.toFixed(2)} % of the range → discount`);
+  ok(Math.abs(pd.ote[0] - (97.7 + 7.6 * 0.62)) < 1e-9 && Math.abs(pd.ote[1] - (97.7 + 7.6 * 0.79)) < 1e-9, "K: OTE 62–79 % of the leg");
+  const p15 = e.premiumDiscountAt(15);
+  ok(p15 && p15.dir === "up" && p15.lo === 98.5 && p15.hi === 102.8 && p15.confirmedAt <= 15, "K: at candle 15 only swings confirmed by then (102.8 / 98.5) – no look-ahead");
+  const cs = walk(21, 300);
+  const a = S.forCandles(cs, 150), b = S.forCandles(cs, 299);
+  ok(a === b && b.c.length === 300, "K: one engine per candle array, extended when k grows (Replay step)");
+  eq(strip(S.forCandles(cs, 100).snapshot(100)), strip(S.run(cs.slice(0, 101)).snapshot(100)), "K: shared engine seen at an earlier candle = fresh engine");
+  const cs2 = cs.slice(); cs2[299] = Object.assign({}, cs[299], { c: cs[299].c * 1.01 });
+  const live = cs.slice(0, 299).concat([cs[299]]);
+  const e1 = S.forCandles(live, 299); live[299] = cs2[299];
+  ok(S.forCandles(live, 299) !== e1, "K: changed last candle → engine rebuilt (no stale state)");
+}
+
 /* ---------- J: performance – 1,000 candles, everything on ---------- */
 {
   const cs = walk(11, 1000);

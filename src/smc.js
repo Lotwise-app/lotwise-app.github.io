@@ -280,10 +280,10 @@
     this.liq = this.liq.filter(function (L) {
       if (i < L.from) return true;
       if (L.type === "high") {
-        if (x.c > L.level) { L.swing.takenAt = i; return false; }
+        if (x.c > L.level) { L.swing.takenAt = i; if (L.eq) L.eq.takenAt = i; return false; }
         if (x.h > L.level && x.c < L.level) { me._sweep(L, i, "down"); return false; }
       } else {
-        if (x.c < L.level) { L.swing.takenAt = i; return false; }
+        if (x.c < L.level) { L.swing.takenAt = i; if (L.eq) L.eq.takenAt = i; return false; }
         if (x.l < L.level && x.c > L.level) { me._sweep(L, i, "up"); return false; }
       }
       return true;
@@ -304,6 +304,7 @@
   Engine.prototype._sweep = function (L, i, dir) {
     var x = this.c[i];
     L.swing.sweptAt = i;
+    if (L.eq) L.eq.sweptAt = i;
     this._add({ kind: "SWP", key: L.swing.i + L.type, i: i, dir: dir, level: L.level, swingI: L.swing.i, swingT: L.swing.t, swingPrice: L.swing.price,
       eq: L.eq ? L.eq.id : null, wick: dir === "down" ? x.h : x.l, close: x.c, confirmedAt: i, t: x.t });
   };
@@ -326,15 +327,28 @@
   };
 
   /* ---------------- reading the state ---------------- */
-  /** Premium / discount from the last confirmed swing high and low (as of now). */
-  Engine.prototype.premiumDiscount = function () {
-    var H = this.lastSwingHigh, L = this.lastSwingLow, last = this.c[this.c.length - 1];
+  /**
+   * Premium / discount as of candle k (default: last) from the last swing high and swing low confirmed by then.
+   * 50 % line = equilibrium; OTE 62–79 % retracement of the leg in the direction of the last structure break.
+   */
+  Engine.prototype.premiumDiscountAt = function (k) {
+    var end = k == null ? this.c.length - 1 : Math.min(k, this.c.length - 1), H = null, L = null, B = null;
+    for (var n = this.events.length - 1; n >= 0 && (!H || !L || !B); n--) {
+      var e = this.events[n];
+      if (e.confirmedAt > end) continue;
+      if (e.kind === "swing") { if (e.type === "high" && !H) H = e; if (e.type === "low" && !L) L = e; }
+      else if ((e.kind === "BOS" || e.kind === "CHoCH") && !B) B = e;
+    }
+    var last = this.c[end];
     if (!H || !L || !last || !(H.price > L.price)) return null;
-    var range = H.price - L.price, eq = L.price + range / 2, up = this.trend !== "down";
+    var range = H.price - L.price, eq = L.price + range / 2, up = !B || B.dir === "up";
     var pos = (last.c - L.price) / range * 100;
-    return { hi: H.price, hiI: H.i, lo: L.price, loI: L.i, eq: eq, pos: pos, zone: last.c > eq ? "premium" : last.c < eq ? "discount" : "eq",
-      ote: up ? [H.price - range * 0.79, H.price - range * 0.62] : [L.price + range * 0.62, L.price + range * 0.79], dir: up ? "up" : "down" };
+    return { hi: H.price, hiI: H.i, hiAt: H.confirmedAt, lo: L.price, loI: L.i, loAt: L.confirmedAt, eq: eq, pos: pos, close: last.c, k: end,
+      zone: last.c > eq ? "premium" : last.c < eq ? "discount" : "eq", breakId: B ? B.id : null,
+      ote: up ? [H.price - range * 0.79, H.price - range * 0.62] : [L.price + range * 0.62, L.price + range * 0.79], dir: up ? "up" : "down",
+      confirmedAt: Math.max(H.confirmedAt, L.confirmedAt) };
   };
+  Engine.prototype.premiumDiscount = function () { return this.premiumDiscountAt(); };
 
   /** Status of a zone as of candle k (needed when one engine serves several replay positions). */
   function statusAt(e, k) {
@@ -368,6 +382,7 @@
       if (v.invalidAt != null && v.invalidAt > end) v.invalidAt = null;
       if (v.sweptAt != null && v.sweptAt > end) delete v.sweptAt;
       if (v.takenAt != null && v.takenAt > end) delete v.takenAt;
+      if (v.kind === "EQH" || v.kind === "EQL") v.status = v.sweptAt != null ? "swept" : v.takenAt != null ? "taken" : "open";
       out.push(v);
     }
     return out;
@@ -375,11 +390,32 @@
 
   function run(candles, opts, upTo) { return new Engine(opts).feed(candles, upTo); }
 
+  /**
+   * Shared engine per candle array (chart, Replay, "Why?", "Read the chart"): fed only with the candles up to k and
+   * extended candle by candle when k grows (Replay step, new closed candle). Rebuilt when the series changed
+   * (other symbol / timeframe, older history loaded, a candle corrected). Because nothing looks ahead,
+   * snapshot(k) of an engine that is already further is exactly what an engine fed up to k shows.
+   */
+  var cache = typeof WeakMap !== "undefined" ? new WeakMap() : null;
+  function same(a, b) { return !!(a && b) && a.t === b.t && N(a.o) === b.o && N(a.h) === b.h && N(a.l) === b.l && N(a.c) === b.c; }
+  function forCandles(candles, k, opts) {
+    var end = Math.min(k == null ? candles.length - 1 : k, candles.length - 1), key = JSON.stringify(opts || {});
+    var ent = cache ? cache.get(candles) : null, eng = ent ? ent[key] : null;
+    if (eng) {
+      var m = eng.c.length - 1;
+      if (m >= 0 && (!same(candles[0], eng.c[0]) || !same(candles[m], eng.c[m]) || (m > 0 && !same(candles[m >> 1], eng.c[m >> 1])))) eng = null;
+    }
+    if (!eng) eng = new Engine(opts);
+    if (eng.c.length - 1 < end) eng.feed(candles, end);
+    if (cache) { if (!ent) { ent = {}; cache.set(candles, ent); } ent[key] = eng; }
+    return eng;
+  }
+
   /** Kinds per overlay switch (chart menu). */
   var GROUPS = { structure: ["swing", "BOS", "CHoCH"], fvg: ["FVG"], ob: ["OB"], breaker: ["BRK"], liquidity: ["SWP", "EQH", "EQL"],
     pd: ["PD"], idm: ["IDM"], disp: ["DISP"], retest: ["RT"] };
 
-  var api = { Engine: Engine, run: run, statusAt: statusAt, DEFAULTS: DEFAULTS, GROUPS: GROUPS, LM: LM };
+  var api = { Engine: Engine, run: run, forCandles: forCandles, statusAt: statusAt, DEFAULTS: DEFAULTS, GROUPS: GROUPS, LM: LM };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.LotwiseSMC = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
