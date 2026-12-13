@@ -102,6 +102,7 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .lr-dens{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .lr-dens select{min-height:32px}
 .lr-btn{min-height:34px;padding:4px 12px}
+.pat-row{display:inline-flex;align-items:center;gap:6px}.pat-row select,.pat-costs input{min-height:32px;font-size:13px}.pat-costs input{width:72px}.pat-costs{gap:10px;flex-wrap:wrap}.pat-msg{margin:4px 0}.pat-liq{margin:6px 0}.pat-liq svg{max-width:100%;height:auto}.pat-why{border:1px solid var(--line,#2a332e);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--panel,#111814)}.pat-why[hidden]{display:none}.pat-why header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.pat-why h3{margin:0;font-size:15px}.pat-why h4{margin:10px 0 4px;font-size:13px}.pat-kv{display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line,#2a332e);font-size:13px}.pat-kv span{color:var(--muted)}.pat-kv b{font-weight:500;overflow-wrap:anywhere}.pat-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:699px){.pat-plans{grid-template-columns:1fr}.pat-kv{grid-template-columns:1fr}}.pat-plan{border:1px solid var(--line,#2a332e);border-radius:8px;padding:6px 8px}.pat-plan .btn{margin-top:6px;min-height:44px;display:inline-flex;align-items:center}.pat-bad{color:#FCA5A5}.pat-stats{font-size:12px}.pat-stats td,.pat-stats th{padding:2px 6px;text-align:end}.pat-stats th[scope=row]{text-align:start;font-weight:500}.pat-statbox{margin-top:8px}.pat-statbox summary{cursor:pointer}
 .of-menu{margin:4px 0;font-size:13px}.of-menu summary{cursor:pointer;color:var(--ink)}.of-list{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:6px}.of-note{flex-basis:100%;margin:2px 0 0}.of-panes{display:flex;flex-direction:column;gap:6px;margin-top:6px}.of-pane{border:1px solid var(--line,#2a332e);border-radius:8px;padding:4px 6px}.of-pane[hidden]{display:none}.of-pane canvas{display:block;width:100%;height:90px}@media (max-width:699px){.of-pane canvas{height:70px}}.of-pane-h{font-size:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}.of-src{color:var(--muted);font-size:11px}.of-tester{margin-top:12px}.of-tester summary{cursor:pointer}.of-grid{margin:8px 0}.of-out canvas{display:block;width:100%;margin:8px 0}.of-stats{width:100%;min-width:0}.of-out .tbl-wrap{overflow-x:auto;max-width:100%}.of-trades{min-width:0}.of-stats th{text-align:start;font-weight:500;padding-inline-end:12px;white-space:normal}.of-stats td{text-align:end;white-space:normal;overflow-wrap:anywhere}.of-stats small{color:var(--muted)}.of-trades{font-size:12px}.of-trades td,.of-trades th{padding:2px 6px}
 .lr-legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:4px 0 6px;font-size:12.5px;color:var(--ink)}
 .lr-lgt{font-size:12.5px}.lr-lg{display:inline-flex;align-items:center;gap:6px}.lr-mute{color:var(--mute,#94A3B8)}
@@ -4476,6 +4477,12 @@ else setMode("live");
 <script src="../../orderflow.js?v=a5c8ef81"></script>
 <script src="/trade/orderflow-i18n.js?v=f088764d"></script>
 <script src="/trade/orderflow-ui.js?v=4d3ea6b2"></script>
+<script src="../../candle-patterns.js?v=95d1719e"></script>
+<script src="../../chart-patterns.js?v=cd792d22"></script>
+<script src="../../daytrade.js?v=198796da"></script>
+<script src="../../pattern-i18n.js?v=f81757d2"></script>
+<script src="/trade/patterns-i18n.js?v=8247b32c"></script>
+<script src="/trade/patterns-ui.js?v=41800cfe"></script>
 <script src="../../teacher-core.js?v=8a7bb90a"></script>
 <script src="/trade/task-mode.js?v=160ac5af"></script>
 

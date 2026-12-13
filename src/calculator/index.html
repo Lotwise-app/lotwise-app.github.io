@@ -1840,6 +1840,8 @@ let inCurPref = "USDT";
 try { if (localStorage.getItem("lw_calc_input_cur") === "fiat") inCurPref = "fiat"; } catch (e) {}
 let fxShownCode = null;
 let marketsEntryOverride = null;
+// v4.0.0: "Plan in the calculator" from a pattern card (?entry=&stop=&tp=&side=) – a learning plan, never an order
+let planLevels = null;
 let deepLinkPair = false;
 let priceAwaitingLive = false;
 (function readMarketsDeepLink() {
@@ -1859,8 +1861,12 @@ let priceAwaitingLive = false;
         marketDataEx = calcEx;
       }
     }
-    if (qe) marketsEntryOverride = String(qe).trim().replace(",", ".");
-    else {
+    if (qe) {
+      marketsEntryOverride = String(qe).trim().replace(",", ".");
+      const qs = q.get("stop"), qt = q.get("tp"), qd = q.get("side");
+      const num = v => v != null && /^[0-9]+([.,][0-9]+)?$/.test(String(v).trim()) ? String(v).trim().replace(",", ".") : null;
+      if (num(qs) && num(qt) && (qd === "LONG" || qd === "SHORT")) planLevels = { stop: num(qs), tp: num(qt), side: qd };
+    } else {
       const se = localStorage.getItem("lw_markets_entry");
       if (se) {
         marketsEntryOverride = String(se).trim().replace(",", ".");
@@ -2389,7 +2395,12 @@ async function seedExamplePrices(base) {
         marketsEntryOverride = null;
         const tick = FALLBACK_TICK[base] || null;
         if (my !== seedSeq || userEditedPs) return;
-        writePsLevels(exampleTradeLevels({ side, entry, tick }));
+        if (planLevels) {
+          side = planLevels.side;
+          document.querySelectorAll(".side button").forEach(x => x.setAttribute("aria-pressed", x.dataset.side === side));
+          writePsLevels({ entry, stop: planLevels.stop, takeProfit: planLevels.tp });
+          autoLevels = null; userEditedPs = true; planLevels = null;
+        } else writePsLevels(exampleTradeLevels({ side, entry, tick }));
         stopCoach = false;
         priceAwaitingLive = false;
         if (netNote === t("priceFailed") || netNote === t("priceLoading")) netNote = "";

@@ -1,0 +1,172 @@
+/* Lotwise v4.0.0 – texts of the "Patterns & day trading" menu, overlay and "Why?" card on /trade/ (7 languages).
+   Learning aid – a model's reading, never a signal, no recommendation, no promised hit rate. */
+(function (root) {
+  "use strict";
+  var T = {
+    en: {
+      menu: "Patterns & day trading", chart: "Chart patterns", candle: "Candle patterns", fZones: "at zones only", fRev: "reversal", fCont: "continuation", fAll: "all",
+      day: "Day lines", ses: "Sessions", orb: "Opening range (ORB)", mtf: "Higher-timeframe filter", liq: "Liquidity window", news: "News marks", cost: "Cost check",
+      note: "All off by default. Learning aid – a model's reading, not a signal. Long AND Short reading.",
+      candidate: "candidate", confirmed: "confirmed", invalid: "invalid", target: "target reached", expired: "expired", fakeout: "fakeout",
+      pdh: "Prev. day high", pdl: "Prev. day low", dayOpen: "Daily open (00:00 UTC)", weekOpen: "Weekly open", round: "Round number",
+      asia: "Tokyo", london: "London", newyork: "New York", sesNote: "Exchange hours in local time incl. daylight saving. Crypto trades 24/7 – shown as orientation.",
+      why: "Why?", close: "Close", prior: "Prior trend", up: "up", down: "down", side: "sideways", fromStruct: "from the structure (HH/HL · LH/LL)", fromMove: "from the price move (structure still sideways)",
+      trigger: "Trigger", confirm: "Confirmation", confirmTxt: "a candle CLOSES beyond the line – a wick alone is a possible fakeout", wicks: "{n} wick(s) beyond the line without a close",
+      stopL: "Invalid / stop", targetL: "Target (measured move)", retest: "Retest", held: "held", failed: "failed", none: "none yet", volume: "Volume",
+      volYes: "confirmed (break candle {x} × Ø20)", volNo: "not confirmed ({x} × Ø20)", volNone: "no volume data", volCrypto: "Crypto volume is split across many exchanges – this is only the selected exchange.",
+      htf: "Higher timeframe ({tf})", htfWith: "with the higher trend", htfAgainst: "against the higher trend", htfSide: "higher timeframe sideways",
+      plan: "Learning plan (not a signal)", long: "Long", short: "Short", textbook: "textbook reading", opposite: "opposite reading", entry: "Entry", stop: "Stop", tgt: "Target",
+      rr: "R:R", rrNet: "after costs", below1: "R:R after costs below 1", costWarn: "Costs take {x} % of the move to the target (> 20 %).",
+      toCalc: "Plan in the calculator", lesson: "Lesson", feeL: "Fee per side %", slipL: "Slippage %",
+      stats: "Statistics on these candles", statsLead: "Lotwise backtest of exactly these rules on the {n} loaded candles ({tf}, {from} – {to}), costs {fee} % + slippage {slip} %. Past ≠ future.",
+      sFound: "found", sConf: "confirmed", sTarget: "target first", sStop: "stop", sFake: "fakeout", sAvgR: "Ø R after costs", small: "Only {n} closed – an anecdote, not a statistic (fewer than 30).",
+      gapNote: "Gap patterns are off: this market trades 24/7 and has (almost) no real gaps.", orbNo: "ORB {m} min needs candles of {m} min or shorter.",
+      orbBox: "ORB {m} min", newsSoon: "News {when}: {name} – ±15 min can move fast.", newsNone: "News: data currently unavailable", newsNext: "Next: {name} {when}",
+      liqTitle: "Ø volume per hour (30 days, local time)", candleTap: "Tap a symbol for rule and values.", values: "Measured values", rule: "Rule", context: "Context",
+      maxNote: "At most 2 chart patterns are shown (confirmed first, newest first).", disclaimer: "Learning aid – a model's reading. No signal, no recommendation."
+    },
+    de: {
+      menu: "Muster & Daytrading", chart: "Chartmuster", candle: "Kerzenmuster", fZones: "nur an Zonen", fRev: "Umkehr", fCont: "Fortsetzung", fAll: "alle",
+      day: "Tageslinien", ses: "Sessions", orb: "Opening Range (ORB)", mtf: "Filter höherer Zeitrahmen", liq: "Liquiditätsfenster", news: "News-Marken", cost: "Kosten-Check",
+      note: "Standardmäßig alles aus. Lernhilfe – Lesart eines Modells, kein Signal. Immer Long- UND Short-Lesart.",
+      candidate: "Kandidat", confirmed: "bestätigt", invalid: "ungültig", target: "Ziel erreicht", expired: "abgelaufen", fakeout: "Fakeout",
+      pdh: "Vortageshoch", pdl: "Vortagestief", dayOpen: "Tagesöffnung (00:00 UTC)", weekOpen: "Wochenöffnung", round: "Runde Zahl",
+      asia: "Tokio", london: "London", newyork: "New York", sesNote: "Börsenzeiten in deiner Ortszeit inkl. Sommerzeit. Krypto handelt rund um die Uhr – nur zur Orientierung.",
+      why: "Warum?", close: "Schließen", prior: "Vortrend", up: "aufwärts", down: "abwärts", side: "seitwärts", fromStruct: "aus der Struktur (HH/HL · LH/LL)", fromMove: "aus der Preisbewegung (Struktur noch seitwärts)",
+      trigger: "Auslöser", confirm: "Bestätigung", confirmTxt: "eine Kerze SCHLIESST jenseits der Linie – ein Docht allein ist ein möglicher Fakeout", wicks: "{n} Docht(e) über die Linie ohne Schlusskurs",
+      stopL: "Ungültig / Stop", targetL: "Ziel (Measured Move)", retest: "Retest", held: "gehalten", failed: "gescheitert", none: "noch keiner", volume: "Volumen",
+      volYes: "bestätigt (Ausbruchskerze {x} × Ø20)", volNo: "nicht bestätigt ({x} × Ø20)", volNone: "keine Volumendaten", volCrypto: "Krypto-Volumen verteilt sich auf viele Börsen – hier nur die gewählte Börse.",
+      htf: "Höherer Zeitrahmen ({tf})", htfWith: "mit dem höheren Trend", htfAgainst: "gegen den höheren Trend", htfSide: "höherer Zeitrahmen seitwärts",
+      plan: "Lernplan (kein Signal)", long: "Long", short: "Short", textbook: "Lehrbuch-Lesart", opposite: "Gegen-Lesart", entry: "Einstieg", stop: "Stop", tgt: "Ziel",
+      rr: "CRV", rrNet: "nach Kosten", below1: "CRV nach Kosten unter 1", costWarn: "Kosten fressen {x} % der Strecke bis zum Ziel (> 20 %).",
+      toCalc: "Im Rechner planen", lesson: "Lektion", feeL: "Gebühr pro Seite %", slipL: "Slippage %",
+      stats: "Statistik auf diesen Kerzen", statsLead: "Lotwise-Backtest genau dieser Regeln auf den {n} geladenen Kerzen ({tf}, {from} – {to}), Kosten {fee} % + Slippage {slip} %. Vergangenheit ≠ Zukunft.",
+      sFound: "gefunden", sConf: "bestätigt", sTarget: "Ziel zuerst", sStop: "Stop", sFake: "Fakeout", sAvgR: "Ø R nach Kosten", small: "Nur {n} abgeschlossen – eine Anekdote, keine Statistik (weniger als 30).",
+      gapNote: "Lückenmuster sind aus: dieser Markt handelt rund um die Uhr und hat (fast) keine echten Lücken.", orbNo: "ORB {m} Min braucht Kerzen von {m} Min oder kürzer.",
+      orbBox: "ORB {m} Min", newsSoon: "News {when}: {name} – ±15 Min kann es schnell gehen.", newsNone: "News: Daten gerade nicht verfügbar", newsNext: "Nächste: {name} {when}",
+      liqTitle: "Ø Volumen je Stunde (30 Tage, Ortszeit)", candleTap: "Tippe ein Symbol für Regel und Werte an.", values: "Gemessene Werte", rule: "Regel", context: "Kontext",
+      maxNote: "Höchstens 2 Chartmuster werden gezeigt (bestätigte zuerst, neueste zuerst).", disclaimer: "Lernhilfe – Lesart eines Modells. Kein Signal, keine Empfehlung."
+    },
+    tr: {
+      menu: "Formasyonlar ve gün içi", chart: "Grafik formasyonları", candle: "Mum formasyonları", fZones: "yalnızca bölgelerde", fRev: "dönüş", fCont: "devam", fAll: "tümü",
+      day: "Gün çizgileri", ses: "Seanslar", orb: "Açılış aralığı (ORB)", mtf: "Üst zaman dilimi filtresi", liq: "Likidite penceresi", news: "Haber işaretleri", cost: "Maliyet kontrolü",
+      note: "Varsayılan olarak hepsi kapalı. Öğrenme aracı – bir modelin okuması, sinyal değil. Her zaman Long VE Short okuma.",
+      candidate: "aday", confirmed: "onaylandı", invalid: "geçersiz", target: "hedefe ulaştı", expired: "süresi doldu", fakeout: "sahte kırılım",
+      pdh: "Önceki gün yükseği", pdl: "Önceki gün düşüğü", dayOpen: "Gün açılışı (00:00 UTC)", weekOpen: "Hafta açılışı", round: "Yuvarlak sayı",
+      asia: "Tokyo", london: "Londra", newyork: "New York", sesNote: "Borsa saatleri yerel saatinde, yaz saati dahil. Kripto 7/24 işlem görür – yalnızca yön bulmak için.",
+      why: "Neden?", close: "Kapat", prior: "Önceki trend", up: "yukarı", down: "aşağı", side: "yatay", fromStruct: "yapıdan (HH/HL · LH/LL)", fromMove: "fiyat hareketinden (yapı henüz yatay)",
+      trigger: "Tetikleyici", confirm: "Onay", confirmTxt: "bir mum çizginin ötesinde KAPANIR – tek başına fitil olası sahte kırılımdır", wicks: "kapanış olmadan çizginin ötesine {n} fitil",
+      stopL: "Geçersiz / stop", targetL: "Hedef (ölçülen hareket)", retest: "Yeniden test", held: "tuttu", failed: "başarısız", none: "henüz yok", volume: "Hacim",
+      volYes: "onaylandı (kırılım mumu {x} × Ø20)", volNo: "onaylanmadı ({x} × Ø20)", volNone: "hacim verisi yok", volCrypto: "Kripto hacmi birçok borsaya dağılır – burada yalnızca seçili borsa var.",
+      htf: "Üst zaman dilimi ({tf})", htfWith: "üst trendle aynı yönde", htfAgainst: "üst trende karşı", htfSide: "üst zaman dilimi yatay",
+      plan: "Öğrenme planı (sinyal değil)", long: "Long", short: "Short", textbook: "ders kitabı okuması", opposite: "karşı okuma", entry: "Giriş", stop: "Stop", tgt: "Hedef",
+      rr: "R:R", rrNet: "maliyet sonrası", below1: "Maliyet sonrası R:R 1'in altında", costWarn: "Maliyetler hedefe kadar olan mesafenin %{x}'ini yiyor (> %20).",
+      toCalc: "Hesaplayıcıda planla", lesson: "Ders", feeL: "Taraf başı ücret %", slipL: "Kayma %",
+      stats: "Bu mumlardaki istatistik", statsLead: "Tam bu kuralların yüklenen {n} mumda Lotwise testi ({tf}, {from} – {to}), maliyet %{fee} + kayma %{slip}. Geçmiş ≠ gelecek.",
+      sFound: "bulundu", sConf: "onaylandı", sTarget: "önce hedef", sStop: "stop", sFake: "sahte kırılım", sAvgR: "Maliyet sonrası Ø R", small: "Yalnızca {n} kapandı – bir anekdot, istatistik değil (30'dan az).",
+      gapNote: "Boşluk formasyonları kapalı: bu piyasa 7/24 işlem görür ve (neredeyse) gerçek boşluğu yoktur.", orbNo: "ORB {m} dk için {m} dk veya daha kısa mumlar gerekir.",
+      orbBox: "ORB {m} dk", newsSoon: "Haber {when}: {name} – ±15 dk hızlı olabilir.", newsNone: "Haberler: veriler şu anda kullanılamıyor", newsNext: "Sıradaki: {name} {when}",
+      liqTitle: "Saat başına Ø hacim (30 gün, yerel saat)", candleTap: "Kural ve değerler için bir sembole dokun.", values: "Ölçülen değerler", rule: "Kural", context: "Bağlam",
+      maxNote: "En fazla 2 grafik formasyonu gösterilir (önce onaylananlar, önce en yeniler).", disclaimer: "Öğrenme aracı – bir modelin okuması. Sinyal yok, tavsiye yok."
+    },
+    ar: {
+      menu: "الأنماط والتداول اليومي", chart: "أنماط الرسم البياني", candle: "أنماط الشموع", fZones: "عند المناطق فقط", fRev: "انعكاس", fCont: "استمرار", fAll: "الكل",
+      day: "خطوط اليوم", ses: "الجلسات", orb: "نطاق الافتتاح (ORB)", mtf: "مرشّح الإطار الأعلى", liq: "نافذة السيولة", news: "علامات الأخبار", cost: "فحص التكاليف",
+      note: "كل شيء مطفأ افتراضيًا. أداة تعلّم – قراءة نموذج وليست إشارة. دائمًا قراءة Long وShort.",
+      candidate: "مرشّح", confirmed: "مؤكَّد", invalid: "غير صالح", target: "بلغ الهدف", expired: "منتهٍ", fakeout: "اختراق كاذب",
+      pdh: "قمة اليوم السابق", pdl: "قاع اليوم السابق", dayOpen: "افتتاح اليوم (00:00 UTC)", weekOpen: "افتتاح الأسبوع", round: "رقم مستدير",
+      asia: "طوكيو", london: "لندن", newyork: "نيويورك", sesNote: "ساعات البورصات بتوقيتك المحلي مع التوقيت الصيفي. العملات الرقمية تُتداول طوال الوقت – للاسترشاد فقط.",
+      why: "لماذا؟", close: "إغلاق", prior: "الاتجاه السابق", up: "صاعد", down: "هابط", side: "عرضي", fromStruct: "من الهيكل (HH/HL · LH/LL)", fromMove: "من حركة السعر (الهيكل ما زال عرضيًا)",
+      trigger: "المحفّز", confirm: "التأكيد", confirmTxt: "شمعة تُغلق خلف الخط – الذيل وحده اختراق كاذب محتمل", wicks: "{n} ذيل خلف الخط دون إغلاق",
+      stopL: "غير صالح / الإيقاف", targetL: "الهدف (الحركة المقاسة)", retest: "إعادة الاختبار", held: "صمد", failed: "فشل", none: "لا شيء بعد", volume: "الحجم",
+      volYes: "مؤكَّد (شمعة الاختراق {x} × Ø20)", volNo: "غير مؤكَّد ({x} × Ø20)", volNone: "لا بيانات حجم", volCrypto: "حجم العملات الرقمية موزّع على منصات كثيرة – هنا المنصة المختارة فقط.",
+      htf: "الإطار الأعلى ({tf})", htfWith: "مع الاتجاه الأعلى", htfAgainst: "عكس الاتجاه الأعلى", htfSide: "الإطار الأعلى عرضي",
+      plan: "خطة تعلّم (ليست إشارة)", long: "Long", short: "Short", textbook: "قراءة الكتاب", opposite: "القراءة المعاكسة", entry: "الدخول", stop: "الإيقاف", tgt: "الهدف",
+      rr: "العائد/المخاطرة", rrNet: "بعد التكاليف", below1: "العائد/المخاطرة بعد التكاليف أقل من 1", costWarn: "التكاليف تأكل {x}٪ من المسافة إلى الهدف (> 20٪).",
+      toCalc: "خطّط في الحاسبة", lesson: "الدرس", feeL: "الرسوم لكل جهة ٪", slipL: "الانزلاق ٪",
+      stats: "إحصاءات على هذه الشموع", statsLead: "اختبار Lotwise لهذه القواعد نفسها على {n} شمعة محمّلة ({tf}، {from} – {to})، تكاليف {fee}٪ + انزلاق {slip}٪. الماضي ≠ المستقبل.",
+      sFound: "وُجد", sConf: "مؤكَّد", sTarget: "الهدف أولًا", sStop: "الإيقاف", sFake: "اختراق كاذب", sAvgR: "متوسط R بعد التكاليف", small: "{n} صفقة مغلقة فقط – حكاية وليست إحصاءً (أقل من 30).",
+      gapNote: "أنماط الفجوات مطفأة: هذا السوق يُتداول طوال الوقت ولا توجد فيه فجوات حقيقية تقريبًا.", orbNo: "ORB {m} دقيقة يحتاج شموعًا مدتها {m} دقيقة أو أقل.",
+      orbBox: "ORB {m} د", newsSoon: "خبر {when}: {name} – قد تتحرك الأسعار بسرعة خلال ±15 دقيقة.", newsNone: "الأخبار: البيانات غير متاحة حاليًا", newsNext: "التالي: {name} {when}",
+      liqTitle: "متوسط الحجم لكل ساعة (30 يومًا، بالتوقيت المحلي)", candleTap: "اضغط على رمز لرؤية القاعدة والقيم.", values: "القيم المقاسة", rule: "القاعدة", context: "السياق",
+      maxNote: "يُعرض نمطان على الأكثر (المؤكَّد أولًا، الأحدث أولًا).", disclaimer: "أداة تعلّم – قراءة نموذج. لا إشارة ولا توصية."
+    },
+    es: {
+      menu: "Patrones y day trading", chart: "Patrones de gráfico", candle: "Patrones de velas", fZones: "solo en zonas", fRev: "giro", fCont: "continuación", fAll: "todos",
+      day: "Líneas del día", ses: "Sesiones", orb: "Rango de apertura (ORB)", mtf: "Filtro de marco superior", liq: "Ventana de liquidez", news: "Marcas de noticias", cost: "Control de costes",
+      note: "Todo apagado por defecto. Ayuda de aprendizaje – lectura de un modelo, no una señal. Siempre lectura Long Y Short.",
+      candidate: "candidato", confirmed: "confirmado", invalid: "inválido", target: "objetivo alcanzado", expired: "caducado", fakeout: "ruptura falsa",
+      pdh: "Máximo del día anterior", pdl: "Mínimo del día anterior", dayOpen: "Apertura diaria (00:00 UTC)", weekOpen: "Apertura semanal", round: "Número redondo",
+      asia: "Tokio", london: "Londres", newyork: "Nueva York", sesNote: "Horario de las bolsas en tu hora local con horario de verano. Cripto cotiza 24/7 – solo como orientación.",
+      why: "¿Por qué?", close: "Cerrar", prior: "Tendencia previa", up: "al alza", down: "a la baja", side: "lateral", fromStruct: "de la estructura (HH/HL · LH/LL)", fromMove: "del movimiento del precio (estructura aún lateral)",
+      trigger: "Disparador", confirm: "Confirmación", confirmTxt: "una vela CIERRA más allá de la línea – una mecha sola es una posible ruptura falsa", wicks: "{n} mecha(s) más allá de la línea sin cierre",
+      stopL: "Inválido / stop", targetL: "Objetivo (movimiento medido)", retest: "Retesteo", held: "aguantó", failed: "falló", none: "aún ninguno", volume: "Volumen",
+      volYes: "confirmado (vela de ruptura {x} × Ø20)", volNo: "no confirmado ({x} × Ø20)", volNone: "sin datos de volumen", volCrypto: "El volumen cripto se reparte entre muchos exchanges – aquí solo el elegido.",
+      htf: "Marco superior ({tf})", htfWith: "a favor de la tendencia superior", htfAgainst: "contra la tendencia superior", htfSide: "marco superior lateral",
+      plan: "Plan de aprendizaje (no es una señal)", long: "Long", short: "Short", textbook: "lectura de manual", opposite: "lectura contraria", entry: "Entrada", stop: "Stop", tgt: "Objetivo",
+      rr: "R:R", rrNet: "tras costes", below1: "R:R tras costes por debajo de 1", costWarn: "Los costes se comen el {x} % del recorrido al objetivo (> 20 %).",
+      toCalc: "Planificar en la calculadora", lesson: "Lección", feeL: "Comisión por lado %", slipL: "Deslizamiento %",
+      stats: "Estadística en estas velas", statsLead: "Backtest de Lotwise de estas mismas reglas en las {n} velas cargadas ({tf}, {from} – {to}), costes {fee} % + deslizamiento {slip} %. Pasado ≠ futuro.",
+      sFound: "encontrados", sConf: "confirmados", sTarget: "objetivo primero", sStop: "stop", sFake: "ruptura falsa", sAvgR: "Ø R tras costes", small: "Solo {n} cerrados – una anécdota, no una estadística (menos de 30).",
+      gapNote: "Los patrones con hueco están apagados: este mercado cotiza 24/7 y (casi) no tiene huecos reales.", orbNo: "ORB {m} min necesita velas de {m} min o menos.",
+      orbBox: "ORB {m} min", newsSoon: "Noticia {when}: {name} – en ±15 min puede moverse rápido.", newsNone: "Noticias: datos no disponibles en este momento", newsNext: "Siguiente: {name} {when}",
+      liqTitle: "Ø volumen por hora (30 días, hora local)", candleTap: "Toca un símbolo para ver regla y valores.", values: "Valores medidos", rule: "Regla", context: "Contexto",
+      maxNote: "Se muestran como mucho 2 patrones (confirmados primero, más recientes primero).", disclaimer: "Ayuda de aprendizaje – lectura de un modelo. Sin señal, sin recomendación."
+    },
+    ru: {
+      menu: "Паттерны и дейтрейдинг", chart: "Графические паттерны", candle: "Свечные паттерны", fZones: "только у зон", fRev: "разворот", fCont: "продолжение", fAll: "все",
+      day: "Линии дня", ses: "Сессии", orb: "Диапазон открытия (ORB)", mtf: "Фильтр старшего таймфрейма", liq: "Окно ликвидности", news: "Метки новостей", cost: "Проверка издержек",
+      note: "По умолчанию всё выключено. Учебная помощь – прочтение модели, не сигнал. Всегда прочтение Long И Short.",
+      candidate: "кандидат", confirmed: "подтверждён", invalid: "недействителен", target: "цель достигнута", expired: "истёк", fakeout: "ложный пробой",
+      pdh: "Максимум прошлого дня", pdl: "Минимум прошлого дня", dayOpen: "Открытие дня (00:00 UTC)", weekOpen: "Открытие недели", round: "Круглое число",
+      asia: "Токио", london: "Лондон", newyork: "Нью-Йорк", sesNote: "Часы бирж по вашему местному времени с учётом летнего времени. Крипта торгуется 24/7 – только для ориентира.",
+      why: "Почему?", close: "Закрыть", prior: "Предыдущий тренд", up: "вверх", down: "вниз", side: "боковик", fromStruct: "по структуре (HH/HL · LH/LL)", fromMove: "по движению цены (структура ещё боковая)",
+      trigger: "Триггер", confirm: "Подтверждение", confirmTxt: "свеча ЗАКРЫВАЕТСЯ за линией – одна тень лишь возможный ложный пробой", wicks: "{n} тень(ей) за линией без закрытия",
+      stopL: "Отмена / стоп", targetL: "Цель (измеренное движение)", retest: "Ретест", held: "устоял", failed: "не устоял", none: "пока нет", volume: "Объём",
+      volYes: "подтверждён (свеча пробоя {x} × Ø20)", volNo: "не подтверждён ({x} × Ø20)", volNone: "нет данных об объёме", volCrypto: "Объём крипты распределён по многим биржам – здесь только выбранная биржа.",
+      htf: "Старший таймфрейм ({tf})", htfWith: "по старшему тренду", htfAgainst: "против старшего тренда", htfSide: "старший таймфрейм в боковике",
+      plan: "Учебный план (не сигнал)", long: "Long", short: "Short", textbook: "прочтение по учебнику", opposite: "обратное прочтение", entry: "Вход", stop: "Стоп", tgt: "Цель",
+      rr: "R:R", rrNet: "после издержек", below1: "R:R после издержек ниже 1", costWarn: "Издержки съедают {x} % пути до цели (> 20 %).",
+      toCalc: "Спланировать в калькуляторе", lesson: "Урок", feeL: "Комиссия за сторону %", slipL: "Проскальзывание %",
+      stats: "Статистика на этих свечах", statsLead: "Бэктест Lotwise именно этих правил на {n} загруженных свечах ({tf}, {from} – {to}), издержки {fee} % + проскальзывание {slip} %. Прошлое ≠ будущее.",
+      sFound: "найдено", sConf: "подтверждено", sTarget: "сначала цель", sStop: "стоп", sFake: "ложный пробой", sAvgR: "Ø R после издержек", small: "Закрыто только {n} – это случай, а не статистика (меньше 30).",
+      gapNote: "Паттерны с гэпом выключены: этот рынок торгуется 24/7 и (почти) не имеет настоящих гэпов.", orbNo: "Для ORB {m} мин нужны свечи {m} мин или короче.",
+      orbBox: "ORB {m} мин", newsSoon: "Новость {when}: {name} – в пределах ±15 мин движение может быть быстрым.", newsNone: "Новости: данные сейчас недоступны", newsNext: "Следующая: {name} {when}",
+      liqTitle: "Ø объём по часам (30 дней, местное время)", candleTap: "Нажмите на символ, чтобы увидеть правило и значения.", values: "Измеренные значения", rule: "Правило", context: "Контекст",
+      maxNote: "Показываются не более 2 паттернов (сначала подтверждённые, сначала новые).", disclaimer: "Учебная помощь – прочтение модели. Не сигнал, не рекомендация."
+    },
+    pt: {
+      menu: "Padrões e day trade", chart: "Padrões gráficos", candle: "Padrões de candles", fZones: "só em zonas", fRev: "reversão", fCont: "continuação", fAll: "todos",
+      day: "Linhas do dia", ses: "Sessões", orb: "Faixa de abertura (ORB)", mtf: "Filtro de tempo gráfico maior", liq: "Janela de liquidez", news: "Marcas de notícias", cost: "Checagem de custos",
+      note: "Tudo desligado por padrão. Ajuda de aprendizado – leitura de um modelo, não um sinal. Sempre leitura Long E Short.",
+      candidate: "candidato", confirmed: "confirmado", invalid: "inválido", target: "alvo atingido", expired: "expirado", fakeout: "rompimento falso",
+      pdh: "Máxima do dia anterior", pdl: "Mínima do dia anterior", dayOpen: "Abertura diária (00:00 UTC)", weekOpen: "Abertura semanal", round: "Número redondo",
+      asia: "Tóquio", london: "Londres", newyork: "Nova York", sesNote: "Horário das bolsas no seu horário local com horário de verão. Cripto negocia 24/7 – só como orientação.",
+      why: "Por quê?", close: "Fechar", prior: "Tendência anterior", up: "de alta", down: "de baixa", side: "lateral", fromStruct: "pela estrutura (HH/HL · LH/LL)", fromMove: "pelo movimento do preço (estrutura ainda lateral)",
+      trigger: "Gatilho", confirm: "Confirmação", confirmTxt: "um candle FECHA além da linha – um pavio sozinho é um possível rompimento falso", wicks: "{n} pavio(s) além da linha sem fechamento",
+      stopL: "Inválido / stop", targetL: "Alvo (movimento medido)", retest: "Reteste", held: "segurou", failed: "falhou", none: "ainda nenhum", volume: "Volume",
+      volYes: "confirmado (candle de rompimento {x} × Ø20)", volNo: "não confirmado ({x} × Ø20)", volNone: "sem dados de volume", volCrypto: "O volume cripto se divide entre muitas corretoras – aqui só a escolhida.",
+      htf: "Tempo gráfico maior ({tf})", htfWith: "a favor da tendência maior", htfAgainst: "contra a tendência maior", htfSide: "tempo gráfico maior lateral",
+      plan: "Plano de estudo (não é sinal)", long: "Long", short: "Short", textbook: "leitura de livro", opposite: "leitura contrária", entry: "Entrada", stop: "Stop", tgt: "Alvo",
+      rr: "R:R", rrNet: "após custos", below1: "R:R após custos abaixo de 1", costWarn: "Os custos comem {x} % do caminho até o alvo (> 20 %).",
+      toCalc: "Planejar na calculadora", lesson: "Lição", feeL: "Taxa por lado %", slipL: "Slippage %",
+      stats: "Estatística nestes candles", statsLead: "Backtest da Lotwise exatamente destas regras nos {n} candles carregados ({tf}, {from} – {to}), custos {fee} % + slippage {slip} %. Passado ≠ futuro.",
+      sFound: "encontrados", sConf: "confirmados", sTarget: "alvo primeiro", sStop: "stop", sFake: "rompimento falso", sAvgR: "Ø R após custos", small: "Só {n} fechados – uma anedota, não uma estatística (menos de 30).",
+      gapNote: "Padrões com gap estão desligados: este mercado negocia 24/7 e (quase) não tem gaps reais.", orbNo: "ORB {m} min precisa de candles de {m} min ou menos.",
+      orbBox: "ORB {m} min", newsSoon: "Notícia {when}: {name} – em ±15 min pode andar rápido.", newsNone: "Notícias: dados indisponíveis no momento", newsNext: "Próxima: {name} {when}",
+      liqTitle: "Ø volume por hora (30 dias, horário local)", candleTap: "Toque num símbolo para ver regra e valores.", values: "Valores medidos", rule: "Regra", context: "Contexto",
+      maxNote: "No máximo 2 padrões são mostrados (confirmados primeiro, mais novos primeiro).", disclaimer: "Ajuda de aprendizado – leitura de um modelo. Sem sinal, sem recomendação."
+    }
+  };
+  function lang() {
+    var l = (document.documentElement.lang || "en").toLowerCase();
+    if (l.indexOf("pt") === 0) return "pt";
+    l = l.slice(0, 2); return T[l] ? l : "en";
+  }
+  function t(k, v) {
+    var s = (T[lang()] && T[lang()][k]) || T.en[k] || k;
+    if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); });
+    return s;
+  }
+  root.LotwisePatUI18n = { T: T, t: t, lang: lang };
+})(typeof window !== "undefined" ? window : globalThis);

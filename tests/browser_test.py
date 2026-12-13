@@ -23,6 +23,7 @@ from browser_v380 import run_v380  # noqa: E402
 from browser_v390 import run_v390, run_v390_pro  # noqa: E402
 from browser_v370_smc import run_v370_smc  # noqa: E402
 from browser_v370_orders import run_v370_orders  # noqa: E402
+from browser_v400 import run_v400  # noqa: E402
 
 # Repo root = parent of tests/; serve built pages via a tiny local server
 ROOT = Path(__file__).resolve().parents[1]
@@ -3036,6 +3037,7 @@ with sync_playwright() as _pw:
     if _want("v3.8.0 growth sharing"): print("=== v3.8.0 growth sharing"); _safe(lambda: run_v380(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v3.9.0 order flow"): print("=== v3.9.0 order flow"); _safe(lambda: run_v390(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v3.9.0 pro options macro"): print("=== v3.9.0 pro options macro"); _safe(lambda: run_v390_pro(_pw, BASE, check, route_pro, ART_DIR))
+    if _want("v4.0.0 patterns"): print("=== v4.0.0 patterns"); _safe(lambda: run_v400(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v3.7.0 SMC"): print("=== v3.7.0 SMC"); _safe(lambda: run_v370_smc(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR, NOW))
     if _want("v3.7.0 orders"): print("=== v3.7.0 orders"); _safe(lambda: run_v370_orders(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if os.environ.get("LW_BEFORE_DIR") and ART_DIR:  # report only: before/after zone counts + screenshots

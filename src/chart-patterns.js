@@ -300,7 +300,8 @@ var LotwiseChartPatterns = (function () {
   /** Back to real prices: lines as two points, levels, plan values (long and short reading are added by plan()). */
   function publish(P, end) {
     var s = P.s, d = (P.breakDir || 1) * s;
-    var to = P.endedAt != null ? P.endedAt : end;
+    // lines end at the break (confirmed) or the end of the pattern; a candidate's lines reach the current candle
+    var to = P.confirmedAt != null ? P.confirmedAt : P.endedAt != null ? P.endedAt : end;
     var L = function (ln) { return ln ? { a: { i: P.first, p: s * ln.at(P.first) }, b: { i: to, p: s * ln.at(to) } } : null; };
     var neckAt = P.trigger ? s * P.trigger.at(P.confirmedAt != null ? P.confirmedAt : to) : null;
     return {
