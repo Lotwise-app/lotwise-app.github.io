@@ -133,3 +133,137 @@ def run_v390(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
     check(not errs, f"order flow i18n: no page errors {errs[:2]}")
     ctx.close()
     b.close()
+
+
+def run_v390_pro(pw, BASE, check, route_pro, art_dir=None):
+    """/pro/ options (Deribit, faked) + macro card (data/macro.json): desktop + phone, 7 languages, honest 'unavailable'."""
+    import json, datetime
+    MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+    today = datetime.datetime.now(datetime.timezone.utc)
+
+    def inst(cur, days, strike, typ):
+        d = today + datetime.timedelta(days=days)
+        return f"{cur}-{d.day}{MON[d.month - 1]}{d.year % 100:02d}-{strike}-{typ}"
+
+    def book(cur):
+        base = 100000 if cur == "BTC" else 4000
+        st = [int(base * 0.9), base, int(base * 1.1)]
+        rows = []
+        for days in (3, 30):
+            for i, s in enumerate(st):
+                rows.append({"instrument_name": inst(cur, days, s, "C"), "open_interest": [10, 20, 30][i], "mark_iv": 50 + i, "underlying_price": base + 500, "volume": 1})
+                rows.append({"instrument_name": inst(cur, days, s, "P"), "open_interest": [15, 10, 5][i], "mark_iv": 52 + i, "underlying_price": base + 500, "volume": 1})
+        return rows  # calls 60 + 60 = 120, puts 30 + 30 = 60 → PCR 0.50
+
+    state = {"deribit_fail": False, "macro": None, "deribit_calls": 0}
+
+    def deribit(route, req):
+        state["deribit_calls"] += 1
+        if state["deribit_fail"]:
+            return route.fulfill(status=503, body="")
+        cur = "ETH" if "currency=ETH" in req.url else "BTC"
+        route.fulfill(status=200, content_type="application/json", body=json.dumps({"jsonrpc": "2.0", "result": book(cur)}))
+
+    MACRO = {"version": 1, "generatedAt": "2026-12-12T06:17:00.000Z", "series": [
+        {"id": "us10y", "unit": "pct", "freq": "daily", "source": "FRED (St. Louis Fed)", "sourceUrl": "https://fred.stlouisfed.org/series/DGS10", "yoy": False,
+         "date": "2026-12-11", "value": 4.21, "prevDate": "2026-12-10", "prev": 4.18, "fetchedAt": "2026-12-12T06:17:00.000Z"},
+        {"id": "uscpi", "unit": "pct", "freq": "monthly", "source": "FRED (St. Louis Fed)", "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCSL", "yoy": True,
+         "date": "2026-10-01", "value": 2.9, "prevDate": "2026-09-01", "prev": 3.0, "fetchedAt": "2026-12-12T06:17:00.000Z"},
+        {"id": "ecbdfr", "unit": "pct", "freq": "event", "source": "ECB Data Portal", "sourceUrl": "https://data.ecb.europa.eu/data/datasets/FM/FM.B.U2.EUR.4F.KR.DFR.LEV", "yoy": False,
+         "date": "2026-12-12", "value": 2.0, "prevDate": "2026-12-11", "prev": 2.0, "fetchedAt": "2026-12-12T06:17:00.000Z"}]}
+
+    def macro(route, req):
+        if state["macro"] is None:
+            return route.continue_()  # the real committed file
+        route.fulfill(status=200, content_type="application/json", body=json.dumps(state["macro"]))
+
+    b = pw.chromium.launch()
+
+    def page(width, touch, lang=""):
+        ctx = b.new_context(viewport={"width": width, "height": 900 if width > 500 else 844}, service_workers="block",
+                            has_touch=touch, is_mobile=touch, device_scale_factor=2 if art_dir else 1)
+        route_pro(ctx)
+        ctx.route("https://www.deribit.com/**", deribit)
+        ctx.route("**/data/macro.json", macro)
+        pg = ctx.new_page()
+        errs, csp = [], []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.on("console", lambda m: csp.append(m.text) if "Content Security Policy" in m.text or "Refused to" in m.text else None)
+        pg.goto(f"{BASE}/{lang}pro/", wait_until="domcontentloaded")
+        pg.wait_for_function("!!window.LotwiseProExtra", timeout=20000)
+        return ctx, pg, errs, csp
+
+    def wait_opt(pg):
+        pg.wait_for_function("!document.querySelector('#optBody .lw-state-loading')", timeout=20000)
+
+    def wait_macro(pg):
+        pg.wait_for_function("!document.querySelector('#macroBody .lw-state-loading')", timeout=20000)
+
+    SIGNAL = ["bullish", "bearish", "bullisch", "bärisch", "kaufsignal", "verkaufssignal", "buy signal", "sell signal", "kaufen!", "empfehlung:"]
+
+    for label, width, touch in [("desktop", 1366, False), ("phone", 390, True)]:
+        state["macro"] = MACRO; state["deribit_fail"] = False
+        ctx, pg, errs, csp = page(width, touch, "de/")
+        wait_opt(pg); wait_macro(pg)
+        o = pg.evaluate("""() => ({
+            h: document.querySelector('#options h2').textContent, toc: [...document.querySelectorAll('nav.toc a')].map(a => a.getAttribute('href')),
+            pcr: (document.getElementById('optPcr') || {}).textContent, rows: document.querySelectorAll('#optTable tbody tr').length,
+            src: (document.querySelector('#optBody .src') || {}).textContent || '', note: (document.querySelector('#optBody .note') || {}).textContent || '',
+            mp: [...document.querySelectorAll('#optTable tbody tr')].map(r => r.children[3].textContent),
+            mrows: [...document.querySelectorAll('#macroTable tbody tr')].map(r => r.dataset.id),
+            m10: (document.querySelector('#macroTable tr[data-id=us10y]') || {}).textContent || '',
+            mlink: (document.querySelector('#macroTable tr[data-id=us10y] a') || {}).href || '',
+            cpi: (document.querySelector('#macroTable tr[data-id=uscpi]') || {}).textContent || '',
+            text: (document.getElementById('options').textContent + document.getElementById('macro').textContent).toLowerCase(),
+            ow: document.documentElement.scrollWidth - document.documentElement.clientWidth })""")
+        check(o["h"].startswith("Optionen (Deribit)"), f"v3.9 pro {label}: options card in German ({o['h']!r})")
+        check("#options" in o["toc"] and "#macro" in o["toc"], f"v3.9 pro {label}: section links for options + macro")
+        check(o["pcr"] == "0,50", f"v3.9 pro {label}: put/call ratio = 60/120 = 0,50 ({o['pcr']!r})")
+        check(o["rows"] == 2, f"v3.9 pro {label}: one row per future expiry ({o['rows']})")
+        check(all("100.000" in m for m in o["mp"]), f"v3.9 pro {label}: max pain per expiry = 100.000 ({o['mp']})")
+        check("Deribit" in o["src"] and "Stand" in o["src"], f"v3.9 pro {label}: options source + time ({o['src'][:60]!r})")
+        check("keine Prognose" in o["note"], f"v3.9 pro {label}: 'no forecast' note on options")
+        check(o["mrows"] == ["us10y", "uscpi", "ecbdfr"], f"v3.9 pro {label}: macro rows in fixed order ({o['mrows']})")
+        check("4,21 %" in o["m10"] and "2026-12-11" in o["m10"] and "FRED" in o["m10"] and "4,18 %" in o["m10"], f"v3.9 pro {label}: macro value, date, source, previous")
+        check(o["mlink"].startswith("https://fred.stlouisfed.org/"), f"v3.9 pro {label}: macro source link")
+        check("ggü. Vorjahr" in o["cpi"], f"v3.9 pro {label}: CPI marked as year-over-year change")
+        check(not any(w in o["text"] for w in SIGNAL), f"v3.9 pro {label}: no signal / rating words")
+        check(o["ow"] <= 1, f"v3.9 pro {label}: no horizontal overflow ({o['ow']})")
+        pg.click("#options .seg button[data-cur=ETH]")
+        wait_opt(pg)
+        e = pg.evaluate("() => [...document.querySelectorAll('#optTable tbody tr')].map(r => r.children[3].textContent)")
+        check(len(e) == 2 and all("4.000" in m for m in e), f"v3.9 pro {label}: ETH switch → ETH strikes ({e})")
+        pg.click("#options .seg button[data-cur=BTC]"); wait_opt(pg)
+        if art_dir:
+            for sid in ("options", "macro"):
+                try: pg.locator("#" + sid).screenshot(path=f"{art_dir}/v390_pro_{sid}_{label}.png")
+                except Exception as ex: print("  (screenshot skipped:", sid, str(ex)[:80], ")")
+        check(not errs, f"v3.9 pro {label}: no page errors ({errs[:2]})")
+        check(not csp, f"v3.9 pro {label}: no CSP violations ({csp[:2]})")
+        ctx.close()
+
+    # Honest failure: Deribit blocked, macro file still empty (as committed before the first job run).
+    state["deribit_fail"] = True; state["macro"] = None
+    ctx, pg, errs, csp = page(390, True, "de/")
+    wait_opt(pg); wait_macro(pg)
+    u = pg.evaluate("() => [document.getElementById('optBody').textContent, document.getElementById('macroBody').textContent]")
+    check("Daten gerade nicht verfügbar" in u[0], f"v3.9 pro: Deribit blocked → 'Daten gerade nicht verfügbar' ({u[0][:60]!r})")
+    check("Daten gerade nicht verfügbar" in u[1] and "GitHub" in u[1], f"v3.9 pro: macro without data → honest 'unavailable' + job note")
+    check(not errs and not csp, "v3.9 pro: failure path without page/CSP errors")
+    ctx.close()
+
+    # 7 languages (ar RTL).
+    state["deribit_fail"] = False; state["macro"] = MACRO
+    import importlib
+    heads = {}
+    for lang in ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]:
+        ctx, pg, errs, csp = page(1366, False, lang)
+        wait_opt(pg); wait_macro(pg)
+        r = pg.evaluate("() => [document.querySelector('#options h2 span').textContent, document.querySelector('#macro h2 span').textContent, document.documentElement.dir, document.querySelector('#macroTable tr[data-id=us10y] td').textContent]")
+        heads[lang or "en/"] = r
+        check(not errs, f"v3.9 pro {lang or 'en/'}: no page errors")
+        ctx.close()
+    check(len(set(h[0] for h in heads.values())) >= 6, f"v3.9 pro: options heading translated ({[h[0] for h in heads.values()]})")
+    check(len(set(h[3] for h in heads.values())) == 7, "v3.9 pro: macro row label differs in all 7 languages")
+    check(heads["ar/"][2] == "rtl" and "الخيارات" in heads["ar/"][0], f"v3.9 pro ar: RTL + Arabic heading ({heads['ar/']})")
+    b.close()
