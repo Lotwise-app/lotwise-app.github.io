@@ -18,6 +18,7 @@ import { writeSearchData } from "./gen-search-index.mjs";
 import { generateTrustPages } from "./gen-trust-pages.mjs";
 import { applyCsp } from "./csp.mjs";
 import { generateKnowledge, knowledgePages } from "./gen-knowledge.mjs";
+import { generateSmcMethod, smcMethodPages } from "./gen-smc-method.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -147,6 +148,7 @@ if (!fs.existsSync(SRC)) {
 
 generateTrustPages();
 const knowledgeModel = await generateKnowledge();
+generateSmcMethod();
 writeSearchData(knowledgeModel);
 
 const files = walk(SRC);
@@ -201,7 +203,7 @@ for (const spec of PAGE_SPECS) {
 }
 
 // Knowledge pages render every language directly from the content modules (no T dictionary to localize).
-for (const pg of knowledgePages(knowledgeModel)) {
+for (const pg of knowledgePages(knowledgeModel).concat(smcMethodPages())) {
   for (const lang of LOCALES) {
     let html = pg.render(lang).replace(/<script>([\s\S]*?)<\/script>/g, (_m, code) => "<script>\n" + lower(code) + "</script>");
     html = applyCsp(bustLocalScripts(html));

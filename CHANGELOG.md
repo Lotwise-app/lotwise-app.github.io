@@ -1,3 +1,28 @@
+## v3.7.0 – SMC upgrade: detect correctly, draw cleanly, explain
+
+One SMC library for everything: `src/smc.js` (built on `learn-math.js`). Course pictures, chart overlay, “Why?” panel, “Read the chart”, Replay, lessons, lexicon and the new methodology page use the same engine, and a unit test checks this. Learning aid – a model's reading, not a signal.
+- **Methodology**
+  - New page **“How Lotwise detects”** (`/learn/smc/`, 7 languages) and `docs/smc_methodik.md`.
+  - 13 concepts, each with its rule, default values and convention differences: swings (2/2, settable 2–5), BOS on the close, CHoCH, displacement (body ≥ 1.5 × ATR 14, small wick), FVG (open / partly filled % / filled at), order block (with displacement; fresh / mitigated / invalid), breaker, sweep, EQH/EQL (tolerance 0.1 % or 0.1 × ATR), inducement, premium/discount (50 % line, OTE 0.62–0.79), retest.
+- **No look-ahead**
+  - The engine works candle by candle (`push`). Live and Replay use the same incremental path.
+  - Every mark carries “confirmed at candle X”, and a status is always shown as of the candle being looked at.
+- **Overlay menu**
+  - Layers: structure, FVG, OB, breaker, liquidity (EQH/EQL, sweeps), premium/discount, inducement.
+  - On the first visit only structure + FVG + OB are on. Saved choices are kept.
+  - Legend with fixed colours; labels “BRK ↑”, “EQH”, “SWP”, “IDM”. A partly filled FVG is drawn paler.
+- **“Why?”** for every type: breaker, sweep, EQH/EQL, inducement and premium/discount, with real candle values, “Confirmed at candle …” and “Learn more” (to the lesson and to the methodology page).
+- **“Read the chart”** now also shows premium/discount and open liquidity above and below. The explain mode goes swings → structure → liquidity → FVG → OB/breaker → P/D.
+- **Learning**
+  - New lesson **4.7b Breaker Block** after the order block lesson: 2 pictures drawn by the engine, rule to remember, common mistake, 2 quiz questions and a Replay exercise with the breaker layer.
+  - Lexicon: Breaker Block, Mitigation; Equal Highs/Lows now gives the tolerance; Retest is linked.
+  - Lesson 4.4 opens Replay with the liquidity layer, 4.8 with premium/discount.
+  - Existing chapter IDs stay the same, so saved progress is kept.
+- **Tests**
+  - `tests/smc_test.mjs`: hand-built Long and Short cases with edge cases, no look-ahead (incremental = full, also for BTC/ETH/XAU-like data on 5m/15m/1h/4h), the same detectors as the course, and 1,000 candles in about 7 ms.
+  - `tests/smc_method_test.mjs`: the page, the markdown and the engine defaults agree, in 7 languages.
+  - Playwright `tests/browser_v370_smc.py` (desktop + phone 390 × 844 touch): tap each zone type, no label overlap, panel numbers = candle values, layer switches, Live = Replay.
+
 ## v3.7.0 – Chart reading: clean zones + “Why?”
 
 The learning overlay in Practice (Live + Replay) is tidier and explains itself. It uses the same detectors as the course (`learn-math.js`); a unit test proves this.

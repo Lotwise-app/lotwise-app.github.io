@@ -283,7 +283,7 @@ function chromeT() {
   return CHROME;
 }
 
-function pageShell({ lang, enPath, srcRel, title, desc, body, bodyAttrs, scripts }) {
+export function pageShell({ lang, enPath, srcRel, title, desc, body, bodyAttrs, scripts }) {
   const L = NAV_I18N[lang];
   const C = chromeT()[lang] || chromeT().en;
   const url = SITE + "/" + localePrefix(lang) + enPath.replace(/^\//, "");

@@ -368,3 +368,40 @@ Before / after, same BTC-like test candles (the sandbox has no exchange access),
 
 With “Few” at most 6 zones are drawn. Before, labels could overlap each other and the price legend; after, the bounding-box test finds 0 overlaps.
 
+
+## Addendum v3.7.0 – SMC upgrade
+
+One library (`src/smc.js` on top of `src/learn-math.js`) for course pictures, chart overlay, “Why?”, “Read the chart”, Replay, lessons, lexicon and `/learn/smc/`. Views: D = desktop 1440 px, P = phone 390 × 844 with touch.
+
+| Concept | Lesson | Lexicon | Chart (D P) | Why? (D P) | Tests |
+|---|---|---|---|---|---|
+| Swing high / low (2/2, settable 2–5) | PASS (1.x, 4.1) | PASS | PASS | PASS (“confirmed at candle i + n”) | PASS `unit: smc_test A, E, H`; `v3.7.0 SMC: steps` |
+| BOS (on the close) | PASS 4.2 | PASS | PASS | PASS | PASS `unit: smc_test A, G`; `v3.7.0 SMC: tap bos` |
+| CHoCH | PASS 4.3 | PASS | PASS | PASS | PASS `unit: smc_test B, G`; `v3.7.0 SMC: tap choch` |
+| Displacement (body ≥ 1.5 × ATR 14, wick ≤ 35 %) | PASS 4.5 | PASS | PASS (OB only with displacement) | PASS (n × ATR row) | PASS `unit: smc_test B` |
+| FVG (open / partial % / filled at) | PASS 4.5–4.6 | PASS | PASS (partial drawn paler, box ends at fill) | PASS | PASS `unit: smc_test F`, `chart_read_test`; `v3.7.0 SMC: tap fvg` |
+| Order block (fresh / mitigated / invalid) | PASS 4.7 | PASS (+ Mitigation) | PASS | PASS | PASS `unit: smc_test B, B2`; `v3.7.0 SMC: tap ob` |
+| Breaker | PASS 4.7b (new) | PASS (new) | PASS (“BRK ↑/↓”) | PASS | PASS `unit: smc_test B, L`; `v3.7.0 SMC: tap brk` |
+| Liquidity sweep | PASS 4.4 (opens the liquidity layer) | PASS | PASS (“SWP”) | PASS | PASS `unit: smc_test A, D`; `v3.7.0 SMC: tap swp` |
+| EQH / EQL (0.1 % or 0.1 × ATR) | PASS 4.4 | PASS (tolerance named) | PASS (“EQH/EQL”) | PASS | PASS `unit: smc_test D` (tolerance edge cases) |
+| Inducement | PASS 4.5 | PASS | PASS (“IDM”) | PASS | PASS `unit: smc_test C`; `v3.7.0 SMC: tap idm` |
+| Premium / discount, 50 %, OTE 0.62–0.79 | PASS 4.8 (opens the P/D layer) | PASS | PASS | PASS | PASS `unit: smc_test B, K`; `v3.7.0 SMC: pd` |
+| Retest | PASS 4.7b | PASS | PASS (in the Why? rows) | PASS | PASS `unit: smc_test B` |
+| No look-ahead, Live = Replay | PASS (method page) | – | PASS | PASS (“confirmed at candle …”) | PASS `unit: smc_test I, I2` (BTC/ETH/XAU-like data, 5m/15m/1h/4h); `v3.7.0 SMC: Live = Replay` |
+
+Other items of the order:
+
+| Item | Result | Test |
+|---|---|---|
+| Methodology page `/learn/smc/` + `docs/smc_methodik.md`, 7 languages | PASS | `unit: smc_method_test.mjs` (page = markdown = engine defaults) |
+| One library everywhere | PASS | `unit: smc_test L` (course figure = engine = overlay, script order on every page) |
+| Overlay default: only structure + FVG + OB; switches saved | PASS | `bt: v1.8.1 learn`, `v3.7.0 SMC: first visit` |
+| Density, merge, history, legend, no label overlap, max 2 BOS/CHoCH on small charts | PASS | `v3.7.0 chart reading`, `v3.7.0 SMC: labels do not overlap` |
+| Panel numbers = candle values | PASS | `unit: chart_read_test`; `v3.7.0 SMC: times = candle times` |
+| “Read the chart”: Long AND Short reading, P/D, open liquidity, no signal | PASS | `v3.7.0 SMC: read box`, forbidden-words check |
+| Explain mode in Live, Replay and on the phone | PASS | `v3.7.0 SMC: steps (phone)` |
+| Performance: 1,000 candles < 100 ms | PASS (about 7 ms in Node, about 8 ms in the browser) | `unit: smc_test J`; `v3.7.0 SMC: perf` |
+| Existing user data: progress, overlay choice, drawings | PASS (chapter IDs unchanged, new lesson as 4.7b, saved choices kept) | `unit: learn_course_test`, `guide_core_test`; `bt: v3.6.0` |
+| Golden tests with **real** historical candles | **NOT TESTED** | The sandbox cannot reach any exchange, and fetching fixtures with a GitHub Actions job needs the owner's approval. All chart tests use generated BTC/ETH/XAU-like candles. |
+
+Before / after screenshots (`/de/trade/`, structure + FVG + OB on; the same generated candles; “before” = main at v3.6.0): BTC 1h, ETH 15m, XAU 4h, desktop and phone.

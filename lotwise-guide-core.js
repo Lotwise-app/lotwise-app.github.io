@@ -722,6 +722,7 @@ var LotwiseGuideCore = (function() {
     "4.5": "overlay",
     "4.6": "overlay",
     "4.7": "overlay",
+    "4.7b": "overlay",
     "4.8": "chartTools",
     "4.9": "overlay",
     "5.1": "sdOverlay",

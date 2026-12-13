@@ -410,6 +410,7 @@ var LotwiseAcademy = (function() {
     "4.5": "fvg",
     "4.6": "fvg",
     "4.7": "ob",
+    "4.7b": "ob",
     "4.8": "structure",
     "4.9": "order",
     "5.1": "sd",

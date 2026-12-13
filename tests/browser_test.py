@@ -1959,9 +1959,10 @@ def run_v180_learn():
         pg.evaluate("() => { try { localStorage.removeItem('lw_learn_overlay'); } catch(e){} }")
         pg.reload()
         pg.wait_for_selector("#learnStruct", timeout=8000)
-        check(pg.evaluate("() => !document.getElementById('learnStruct').checked && !document.getElementById('learnFvg').checked && !document.getElementById('learnOb').checked"),
-              "overlay toggles off by default")
-        check(pg.evaluate("() => typeof chart === 'undefined' || !chart.learnOn"), "chart.learnOn false by default")
+        # v3.7.0 order: "Standard nur Struktur+FVG+OB" – first visit shows exactly these three, everything else off
+        check(pg.evaluate("() => ['learnStruct','learnFvg','learnOb'].every(id => document.getElementById(id).checked) && ['learnSd','learnBrk','learnLiq','learnPd','learnIdm'].every(id => !document.getElementById(id).checked)"),
+              "overlay default: only structure + FVG + OB")
+        check(pg.evaluate("() => typeof chart === 'undefined' || (chart.learnOn && !chart.learnSd && !chart.learnBrk && !chart.learnLiq && !chart.learnPd && !chart.learnIdm)"), "chart default layers = structure + FVG + OB")
         pg.goto(SITE + "?learn=1")
         pg.wait_for_selector("#learnStruct", timeout=8000)
         check(pg.evaluate("() => !!document.getElementById('learnStruct').checked && !!document.getElementById('learnFvg').checked && !!document.getElementById('learnOb').checked"),

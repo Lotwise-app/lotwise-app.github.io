@@ -233,7 +233,7 @@ for (const side of ["long", "short"]) {
     is(exB.rows.find((r) => r.k === "obInvalidClose").v, cs[20].c, side + ": breaker panel – close that broke the OB = candle 20");
     is(exB.rows.find((r) => r.k === "zoneHigh").v, cs[12].h, side + ": breaker zone high = OB candle high");
     is(exB.hl.join(","), "12,20,21", side + ": breaker highlights OB, invalidation and break candle");
-    is(exB.lesson, "4/#ch-4-9", side + ": breaker links its lesson");
+    is(exB.lesson, "4/#ch-4-7b", side + ": breaker links its lesson");
     is(CR.shortLabel(brk), "BRK " + (down === "up" ? "↑" : "↓"), side + ": label BRK");
     // premium / discount
     const pd = CR.premiumDiscount(cs, 25);

@@ -23,7 +23,7 @@
     "#F472B6": "244,114,182", "#22D3EE": "34,211,238", "#A3E635": "163,230,53", "#FDE68A": "253,230,138", "#C9CFCB": "201,207,203" };
   /** Lesson anchors (relative to /trade/ → ../learn/…). */
   var LESSON = { swings: "4/#ch-4-1", bos: "4/#ch-4-2", choch: "4/#ch-4-3", liq: "4/#ch-4-4", idm: "4/#ch-4-5", fvg: "4/#ch-4-6", ob: "4/#ch-4-7",
-    brk: "4/#ch-4-9", pd: "4/#ch-4-8", sd: "5/#ch-5-1", method: "smc/" };
+    brk: "4/#ch-4-7b", pd: "4/#ch-4-8", sd: "5/#ch-5-1", method: "smc/" };
   /** Zones per type and side of the price. */
   var DENSITY = { few: 1, normal: 2, all: Infinity };
   var HISTORY_MAX = 6;

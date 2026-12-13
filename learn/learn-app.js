@@ -265,6 +265,7 @@
     fvg: "fvg",
     disp: "disp",
     ob: "ob",
+    brk: "brk",
     flow: "flow",
     candles: "candle",
     sd5Dbr: "sd5Dbr",

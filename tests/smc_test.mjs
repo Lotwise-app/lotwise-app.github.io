@@ -192,6 +192,43 @@ ok(laOk, "I: incremental (candles up to k) = complete run seen at k, for swing 2
 }
 ok(S.LM === LM, "I: the engine uses the course library object itself");
 
+// I2: market-shaped series (BTC-, ETH-, XAU-like price level and volatility) on 5m / 15m / 1h / 4h.
+// The sandbox has no exchange access, so these are generated – real fixtures are listed as open in QA_REPORT.
+// Live path = candle-by-candle push(); replay/full path = one run over all candles; both must agree at every k.
+function market(sym, tfMin, n) {
+  const P = { BTC: [97000, 0.0042], ETH: [3600, 0.0055], XAU: [2650, 0.0016] }[sym];
+  let x = (sym.charCodeAt(0) * 131 + tfMin * 7) % 233280, p = P[0], drift = 0;
+  const rnd = () => { x = (x * 9301 + 49297) % 233280; return x / 233280; };
+  const vol = P[1] * Math.sqrt(tfMin / 60), out = [];
+  for (let i = 0; i < n; i++) {
+    if (i % 60 === 0) drift = (rnd() - 0.5) * vol * 0.5;
+    const v = vol * (rnd() < 0.07 ? 2.6 : 1) * (0.6 + rnd() * 0.8);
+    const o = p, c = o * (1 + drift + (rnd() - 0.5) * 2 * v);
+    out.push({ t: 1.7e12 + i * tfMin * 60000, o, h: Math.max(o, c) * (1 + rnd() * v * 0.5), l: Math.min(o, c) * (1 - rnd() * v * 0.5), c });
+    p = c;
+  }
+  return out;
+}
+{
+  let okAll = true, msg = "", cases = 0;
+  for (const sym of ["BTC", "ETH", "XAU"]) for (const tf of [5, 15, 60, 240]) {
+    const cs = market(sym, tf, 600), full = S.run(cs);
+    const live = new S.Engine();
+    for (let k = 0; k < cs.length; k++) {
+      live.push(cs[k]);
+      if (k % 37 === 0 || k === cs.length - 1) {
+        cases++;
+        const a = strip(full.snapshot(k)), b = strip(live.snapshot(k));
+        if (a.length !== b.length || a.some((v, j) => v !== b[j])) { okAll = false; msg = `${sym} ${tf}m k ${k}`; break; }
+        if (live.snapshot(k).some((e) => e.confirmedAt > k || e.i > k)) { okAll = false; msg = `${sym} ${tf}m future mark at ${k}`; break; }
+        const pa = JSON.stringify(full.premiumDiscountAt(k)), pb = JSON.stringify(live.premiumDiscountAt(k));
+        if (pa !== pb) { okAll = false; msg = `${sym} ${tf}m P/D k ${k}`; break; }
+      }
+    }
+  }
+  ok(okAll && cases > 150, `I2: live (push per candle) = replay (full run) for BTC/ETH/XAU-like data on 5m/15m/1h/4h (${cases} checkpoints) ${msg}`);
+}
+
 /* ---------- K: premium/discount as of a candle; shared engine per candle array ---------- */
 {
   const e = S.run(B);
@@ -209,6 +246,52 @@ ok(S.LM === LM, "I: the engine uses the course library object itself");
   const live = cs.slice(0, 299).concat([cs[299]]);
   const e1 = S.forCandles(live, 299); live[299] = cs2[299];
   ok(S.forCandles(live, 299) !== e1, "K: changed last candle → engine rebuilt (no stale state)");
+}
+
+/* ---------- L: one library – course figures, lexicon, chart, "Why?" use the same engine ---------- */
+{
+  const fs = await import("node:fs");
+  const read = (f) => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8");
+  globalThis.LotwiseSMC = S;
+  const F = require("../src/learn-figs.js");
+  const CR = require("../src/chart-read.js");
+  for (const side of ["long", "short"]) {
+    const a = F.analyzeFig("brk", side), cs = a.candles, last = cs.length - 1;
+    const snap = S.run(cs).snapshot(last);
+    const brk = snap.find((e) => e.kind === "BRK"), ob = snap.find((e) => e.kind === "OB");
+    ok(a.smcBrk && brk && a.smcBrk.id === brk.id && a.smcBrk.top === brk.top && a.smcBrk.bottom === brk.bottom, `L ${side}: lesson 4.7b figure breaker = engine breaker`);
+    ok(a.smcOb && ob && a.smcOb.invalidAt === ob.invalidAt && ob.invalidAt < brk.confirmedAt, `L ${side}: figure shows OB → invalid → breaker in this order`);
+    const z = CR.zones(cs, last, { brk: true, density: "all", history: true }).find((x) => x.type === "brk");
+    ok(z && z.top === brk.top && z.bottom === brk.bottom && z.dir === brk.dir, `L ${side}: chart overlay breaker on the figure candles = the figure's breaker`);
+    ok(brk.dir === (side === "long" ? "up" : "down"), `L ${side}: long figure = BRK ↑, short figure = BRK ↓`);
+    const svg = F.render("brk", side, {});
+    ok(svg.indexOf("BRK " + (side === "long" ? "↑" : "↓")) > 0 && svg.indexOf("OB " + (side === "long" ? "↓" : "↑")) > 0, `L ${side}: SVG labels OB and BRK`);
+  }
+  const src = { chart: read("src/chart-read.js"), figs: read("src/learn-figs.js"), smc: read("src/smc.js") };
+  ok(/LotwiseSMC/.test(src.chart) && /LotwiseSMC/.test(src.figs) && /LearnMath/.test(src.smc), "L: chart-read and learn-figs use LotwiseSMC, smc.js uses LearnMath");
+  ok(!/function\s+(fvgAt|isSwingHigh|isSwingLow|findStructureBreaks|atrAt)\b/.test(src.smc + src.chart + src.figs), "L: no detector copies outside learn-math.js");
+  const trade = read("src/trade/index.html"), learn4 = read("src/learn/4/index.html");
+  ok(trade.indexOf("learn-math.js") < trade.indexOf("smc.js") && trade.indexOf("smc.js") < trade.indexOf("chart-read.js"), "L: trade page loads learn-math → smc → chart-read");
+  ok(learn4.indexOf("learn-math.js") < learn4.indexOf("smc.js") && learn4.indexOf("smc.js") < learn4.indexOf("learn-figs.js"), "L: course page loads learn-math → smc → learn-figs");
+  // lesson + lexicon content
+  const vm = await import("node:vm");
+  const ctx = {}; vm.createContext(ctx);
+  vm.runInContext(read("src/learn/course-data.js") + ";this.C=LotwiseLearnCourse;", ctx);
+  const C = ctx.C, ch = C.chapters["4.7b"];
+  const st4 = C.stages.find((x) => x.chapters.indexOf("4.7b") >= 0);
+  ok(st4 && st4.chapters.indexOf("4.7b") === st4.chapters.indexOf("4.7") + 1, "L: Breaker lesson sits right after the Order Block lesson (stage 4)");
+  ok(ch && ch.fig === "brk", "L: lesson 4.7b uses the candle figure 'brk' (long + short)");
+  for (const lg of ["en", "de", "tr", "ar", "es", "ru", "pt"]) {
+    const t = (k) => ch[k] && (ch[k][lg] || (typeof ch[k] === "string" ? ch[k] : null));
+    const q = ch.quiz && (ch.quiz[lg] || ch.quiz);
+    ok(t("title") && t("body") && t("takeaway") && t("mistake") && Array.isArray(q) && q.length === 2, `L ${lg}: breaker lesson has text, Merksatz, common mistake and 2 quiz questions`);
+  }
+  const lex = C.lexicon || [];
+  const names = lex.map((x) => x.term || x[0] || x.t);
+  for (const w of ["Breaker Block", "Mitigation", "Retest", "Equal Highs/Lows"]) ok(JSON.stringify(lex).indexOf(w) >= 0, `L: lexicon has '${w}'`);
+  const ACADEX = require("../src/learn/academy-ex.js");
+  ok(ACADEX.P["4.7b"] && /b/.test(ACADEX.P["4.7b"].ov) && ACADEX.T["4.7b"] && ACADEX.T["4.7b"].length === 7, "L: Replay exercise for 4.7b with the Breaker overlay, 7 languages");
+  ok(/l/.test(ACADEX.P["4.4"].ov) && /p/.test(ACADEX.P["4.8"].ov), "L: lesson 4.4 opens the Liquidity overlay, 4.8 the Premium/Discount overlay");
 }
 
 /* ---------- J: performance – 1,000 candles, everything on ---------- */

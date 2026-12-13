@@ -232,4 +232,38 @@ def run_v370_smc(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
             check(pg.evaluate("document.documentElement.dir") == "rtl", "v3.7 SMC ar: page is RTL")
     check(errs == [], "v3.7 SMC languages: no page errors " + str(errs[:2]))
     ctx.close()
+
+    # ------------------------------------------------------------ learn: "How Lotwise detects" + Breaker lesson 4.7b
+    IDS = ["swing", "bos", "choch", "disp", "fvg", "ob", "brk", "liq", "eq", "idm", "pd", "rt", "live"]
+    for width, touch in ((1440, False), (390, True)):
+        dev = "phone" if touch else "desktop"
+        for lg in ["de", "en", "tr", "ar", "es", "ru", "pt"]:
+            ctx, pg, errs = new_page(width=width, touch=touch)
+            pg.goto(BASE + ("/learn/smc/" if lg == "en" else f"/{lg}/learn/smc/"), wait_until="load")
+            have = pg.evaluate("(ids) => ids.filter(i => document.getElementById(i))", IDS)
+            check(have == IDS, f"v3.7 learn/smc {lg} {dev}: all 13 concepts present ({len(have)})")
+            if lg == "de":
+                t = pg.inner_text("body")
+                check("Lernhilfe" in t and "kein Signal" in t, f"v3.7 learn/smc de {dev}: note 'Lernhilfe – Lesart eines Modells'")
+                check(not any(w in t for w in FORBIDDEN), f"v3.7 learn/smc de {dev}: no signal words")
+            if lg == "ar":
+                check(pg.evaluate("document.documentElement.dir") == "rtl", f"v3.7 learn/smc ar {dev}: RTL")
+            ovf = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            check(ovf <= 1, f"v3.7 learn/smc {lg} {dev}: no sideways scrolling ({ovf}px)")
+            check(errs == [], f"v3.7 learn/smc {lg} {dev}: no page errors " + str(errs[:2]))
+            if lg == "de":
+                shot(pg, f"v370smc_learn_smc_{dev}")
+            ctx.close()
+        ctx, pg, errs = new_page(width=width, touch=touch)
+        pg.goto(BASE + "/de/learn/4/#ch-4-7b", wait_until="load")
+        pg.wait_for_selector("#ch-4-7b", timeout=10000)
+        figs = pg.evaluate("[...document.querySelectorAll('#ch-4-7b .fig[data-fig]')].map(f => [f.dataset.fig, !!f.querySelector('svg'), f.querySelector('svg') ? f.querySelector('svg').textContent : ''])")
+        check(len(figs) == 2 and all(f[1] for f in figs), f"v3.7 lesson 4.7b {dev}: 2 breaker pictures drawn ({[f[0] for f in figs]})")
+        check(all("BRK" in f[2] for f in figs), f"v3.7 lesson 4.7b {dev}: both pictures label the breaker")
+        quiz = pg.evaluate("document.querySelectorAll('#ch-4-7b .quiz .qopts').length")
+        check(quiz >= 2, f"v3.7 lesson 4.7b {dev}: 2 quiz questions ({quiz})")
+        check(errs == [], f"v3.7 lesson 4.7b {dev}: no page errors " + str(errs[:2]))
+        pg.evaluate("document.getElementById('ch-4-7b').scrollIntoView()")
+        shot(pg, f"v370smc_lesson_47b_{dev}", "#ch-4-7b")
+        ctx.close()
     b.close()
