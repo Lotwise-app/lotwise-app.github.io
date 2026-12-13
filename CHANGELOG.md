@@ -81,6 +81,12 @@ The learning overlay in Practice (Live + Replay) is tidier and explains itself. 
 - **Explain mode “Step by step”**: swings → structure/BOS → FVG → OB → zones with Back / Next (large buttons on the phone), in Live and Replay.
 - Settings stored locally in `lw_chart_read`.
 - New files: `src/chart-read.js` (pure logic, `tests/chart_read_test.mjs`), `src/trade/chart-read-ui.js`, `src/trade/chart-read-i18n.js` (7 languages), Playwright section `tests/browser_v370.py`.
+## v3.6.1 – Toolbar tidy-up, CI green again
+
+- **Drawing toolbar: one button per group.** Before, “Fib” and “Fib▾”, “T” and “T▾”, a trend line button and “Lines▾” stood side by side. Now there is one button each for Lines, Shapes, Fibonacci and Text. It opens a submenu with every tool of the group and shows the tool you chose last there (stored locally in `lw_chart_grp`, listed on “Your data”). Select, Measure, Long and Short stay single buttons. Keyboard shortcuts, drawings and settings are unchanged.
+- **CI**: the test “live 1m update builds the current 3m candle” sent a stream message and read the candle 100 ms later. In that time the simulated exchange could answer a heartbeat with its own candle (close 101), so the test sometimes failed. It now sends and reads in the same step. The app behaviour is unchanged: the newest tick wins, as before.
+- New `docs/branch-protection.md`: how to make the CI check required before merging into `main`.
+
 ## v3.6.0 – Drawing tools
 
 New drawing tools in Practice (Live + Replay), like in a charting app. Everything stays in this browser.

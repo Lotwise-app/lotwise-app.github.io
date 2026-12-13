@@ -264,7 +264,7 @@ def run_v330(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
     if zone:
         def draw(top, bottom, i0, i1):
             if pg.get_attribute("[data-tool=rect]", "aria-pressed") != "true":
-                pg.click("[data-tool=rect]")
+                pg.click("#ctMenu_shapes"); pg.click("#ctPop_shapes [data-tool=rect]")
             pg.evaluate("chart.cv.scrollIntoView({block: 'center'})")
             pts = pg.evaluate("""([top, bottom, i0, i1]) => { const g = chart.geo, r = chart.cv.getBoundingClientRect();
                 return [[r.left + g.xOf(i0), r.top + g.y(top)], [r.left + g.xOf(i1), r.top + g.y(bottom)]]; }""", [top, bottom, i0, i1])
@@ -337,8 +337,8 @@ def run_v330(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
     pg.goto(BASE + "/learn/", wait_until="load")
     pg.wait_for_function("!!document.querySelector('#lex-pip')", timeout=5000)
     lex = pg.evaluate("({ pip: (document.querySelector('#lex-pip .lex-lesson') || {}).getAttribute ? document.querySelector('#lex-pip .lex-lesson').getAttribute('href') : null, card: !!document.querySelector('#knowledgeCard a'), n: document.querySelectorAll('#lexList li').length, links: document.querySelectorAll('#lexList .lex-lesson').length })")
-    check(lex["pip"] and lex["pip"].endswith("knowledge/pip-tick/") and lex["card"] and lex["n"] == 55 and lex["links"] == 20,
-          f"learn: 55-term lexicon (47 + 8 S&D terms), 20 terms link to their lesson, knowledge card ({lex})")
+    check(lex["pip"] and lex["pip"].endswith("knowledge/pip-tick/") and lex["card"] and lex["n"] == 57 and lex["links"] == 20,
+          f"learn: 57-term lexicon (47 + 8 S&D terms + Breaker Block, Mitigation from v3.7.0), 20 terms link to their lesson, knowledge card ({lex})")
     check(page_errs(errs) == [], f"search/learn: no page errors {page_errs(errs)[:1]}")
     ctx.close()
     b.close()
