@@ -115,6 +115,17 @@ Lotwise therefore never shows prices as coming from the broker:
 | BingX | – (no CORS on REST; chart starts from live candles) | `open-api-swap.bingx.com/swap-market` (gzip) |
 | Hyperliquid | `api.hyperliquid.xyz/info` | `api.hyperliquid.xyz/ws` |
 
+## Order flow, options, macro (v3.9.0)
+
+| Source | Used for | Endpoint | Update | Key |
+|---|---|---|---|---|
+| Binance USDⓈ-M futures (public streams) | Footprint, delta / CVD (`aggTrade`), order book (`depth20@500ms`) – live only, switched off by default | `wss://fstream.binance.com/ws/<sym>usdt@aggTrade`, `…@depth20@500ms` | real time | – |
+| [Deribit](https://docs.deribit.com/) public API | Options on `/pro/`: put/call ratio, max pain, ATM IV per expiry | `GET https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=BTC&kind=option` | 5 min cache | – |
+| [FRED](https://fred.stlouisfed.org/) CSV download | Macro card (via the daily GitHub job → `data/macro.json`) | `https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10` | daily job | – |
+| [ECB Data Portal](https://data.ecb.europa.eu/) | ECB deposit facility rate (same job) | `https://data-api.ecb.europa.eu/service/data/FM/B.U2.EUR.4F.KR.DFR.LEV?format=csvdata` | daily job | – |
+
+Method and limits: `docs/orderflow_methodik.md`.
+
 ## How the `/brokers/` compatibility table is produced
 
 1. `tests/browser_v310.py` (part of `npm run test:browser`) runs every provider × feature against

@@ -2,6 +2,16 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v3.9.0 Order flow, options, macro
+
+| Language | Key / place | Note |
+|---|---|---|
+| all | `src/trade/orderflow-i18n.js` | POC, VAH, VAL, VWAP, CVD, Footprint, ATR stay in English (technical names, as in the course). “Delta” stays “Delta” (ar “الدلتا”). |
+| all | `src/pro/pro-extra.js` `S` | “Max pain”, “Put/Call”, “ATM IV”, “OI” stay as technical names; ar uses Latin letters for them. Macro series names (Fed funds, CPI, VIX, ECB/EZB deposit rate) are the usual local names – worth a native check (tr “AMB mevduat faizi”, ru «Ставка по депозитам ЕЦБ»). |
+| all | `scripts/learn-content/stage9.mjs`, `tests9.mjs` | New stage 9. Wording always “Long reading / Short reading”, never “bullish / bearish”; “no forecast” in each lesson. |
+| ru | stage 9 | “Лонг-прочтение / Шорт-прочтение” chosen to match earlier stages. |
+| es, pt | menu name | es “Flujo de órdenes y volumen”, pt “Fluxo de ordens e volume”; lessons keep “order flow” as the English term in the stage lead. |
+
 ## v3.8.0 Growth + sharing
 
 | Language | Key / place | Note |

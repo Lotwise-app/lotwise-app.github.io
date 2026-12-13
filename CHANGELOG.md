@@ -1,3 +1,27 @@
+## v3.9.0 – Order flow, volume, options, macro, strategy tester
+
+All switchable, **off by default**, no server, no key. Method: `docs/orderflow_methodik.md`. Readings of data – no signals.
+
+- **Practice / Replay – menu “Order flow & volume”** (`src/orderflow.js`, `src/trade/orderflow-ui.js`, 7 languages):
+  - Volume profile of the visible candles (POC, value area 70 %, VAH / VAL) – an estimate from candles, said so.
+  - Session VWAP (00:00 UTC) with ±1σ / ±2σ bands, no look-ahead.
+  - Footprint (sells × buys per price, delta per candle) and a Delta / CVD sub-pane from the public Binance
+    `aggTrade` stream; order-book sub-pane (`depth20`, imbalance in ±1 %, source + time). Live and Binance only;
+    Replay says honestly “live only” and closes the streams.
+  - Phone: at most 2 sub-panes. Nothing is opened while every switch is off.
+- **Strategy tester** under the chart (visible history): MA cross, breakout, VWAP cross; Long / Short / both; ATR stop,
+  R:R target, fees and slippage; entry at the next open, stop-first on same-candle hits (“uncertain”), gap exits;
+  trades, sum / average R, max drawdown, equity curve, trade list, sample size and “past ≠ future”. < 100 ms.
+- **/pro/ – Options (Deribit)**: BTC / ETH open interest, put/call ratio, max pain and ATM IV per expiry, source + time.
+- **/pro/ – Macro data**: daily GitHub job (`.github/workflows/macro.yml`, keyless FRED CSV + ECB Data Portal) →
+  `data/macro.json` (strict schema, fail closed). Each row: value, date, previous value, source link, fetch time.
+  Until the first job run: “Data currently unavailable”.
+- **Learn – stage 9 “Order flow & volume”** (4 lessons, own SVG figures Long + Short, stage test with 8 questions,
+  6 lexicon terms, Replay exercises for 9.1 / 9.2, “Apply now” targets). The course now has 9 stages.
+- CSP: `https://www.deribit.com` added to `connect-src`.
+- Tests: `tests/orderflow_test.mjs` (now part of `npm test`), `tests/macro_test.mjs`, Playwright `tests/browser_v390.py`
+  (sections “v3.9.0 order flow”, “v3.9.0 pro options macro”: desktop + phone 390×844, 7 languages).
+
 ## v3.8.0 – Measurable growth + sharing (no accounts, no server)
 
 - **Anonymous statistics (GoatCounter, cookieless)** – `src/lotwise-stats.js`, `docs/metrics.md`.

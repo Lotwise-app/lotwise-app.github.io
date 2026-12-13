@@ -437,3 +437,28 @@ Before / after screenshots (`/de/trade/`, structure + FVG + OB on; the same gene
 | /brokers/: no advertising or affiliate links (33 outbound links checked) | PASS | `tests/no_affiliate_test.mjs` 46 |
 | New labels in 7 languages, Arabic RTL | PASS | `tests/orders_i18n_test.mjs` 197, Playwright i18n |
 | Golden tests with real candles | NOT TESTED | Exchange hosts are blocked in the sandbox; the GitHub Actions job to fetch public Binance files was not approved in this session. Generated BTC/ETH/XAU-like data is used instead. |
+
+## Addendum v3.9.0 – Order flow, volume, options, macro, strategy tester
+
+Views: D = desktop 1366 px, P = phone 390×844 with touch. Live exchange hosts are blocked in the sandbox; streams and
+Deribit are faked in Playwright with the real message formats. Method: `docs/orderflow_methodik.md`.
+
+| # | Check | View | Before | After | Evidence |
+|---|---|---|---|---|---|
+| 128 | All order-flow switches off by default, no extra stream opened | D P | NOT PRESENT | PASS | `v3.9 … default off`, `no aggTrade/depth socket` |
+| 129 | Volume profile inside the visible range, Σ bins = visible volume, POC / VA (unit, hand-computed) | D P | NOT PRESENT | PASS | `unit: orderflow_test.mjs` (52); `v3.9 VP …` |
+| 130 | VWAP session reset 00:00 UTC, bands, no look-ahead (prefix test) | – | NOT PRESENT | PASS | `unit: vwap …`, `prefix unchanged` |
+| 131 | Footprint buys 9 / sells 3 / delta 6 from a fake `aggTrade`; CVD pane with source | D P | NOT PRESENT | PASS | `v3.9 footprint …`, `CVD pane source` |
+| 132 | Order book imbalance −1/7 with source + time; switching the book keeps the footprint data | D P | NOT PRESENT | PASS | `v3.9 book …` |
+| 133 | Phone: at most 2 sub-panes; no horizontal overflow | P | – | PASS | `v3.9 phone: max 2 panes`, `no overflow` |
+| 134 | Replay: “live only”, streams closed; OKX: “Binance only” | D | – | PASS | `v3.9 replay …`, `OKX note` |
+| 135 | Strategy tester Long + Short, costs, stop-first, gap exit, < 100 ms, disclaimer, no signal words | D P | NOT PRESENT | PASS | `unit: backtest …`; `v3.9 tester …` |
+| 136 | /pro/ options: PCR 0.50, max pain per expiry, ATM IV, ETH switch, source + time | D P | NOT PRESENT | PASS | `v3.9 pro desktop/phone: …` |
+| 137 | /pro/ Deribit blocked → “Daten gerade nicht verfügbar”; macro without data → honest + job note | P | – | PASS | `v3.9 pro: Deribit blocked …`, `macro without data …` |
+| 138 | Macro: value, date, previous, source link, YoY label; fixed order | D P | NOT PRESENT | PASS | `v3.9 pro …: macro …` |
+| 139 | Macro job: parsers (FRED/ECB real formats), YoY, strict schema, no key in any URL, fail closed | – | NOT PRESENT | PASS | `unit: macro_test.mjs` (20) |
+| 140 | Course stage 9: 4 lessons, Long + Short figure each, stage test 8 questions (5 with figures), 7 languages | D P | NOT PRESENT | PASS | `unit: learn_course_test.js`; `v3.9 learn/9 …` |
+| 141 | 7 languages incl. ar RTL for menu, panes, tester, /pro/ cards | D | – | PASS | `v3.9 … 7 languages`, `v3.9 pro ar: RTL` |
+| 142 | 0 CSP violations, 0 page errors (Deribit added to `connect-src`) | D P | – | PASS | suite: `CSP violations: 0` |
+| 143 | Real Deribit / Binance / FRED responses | – | – | **NOT TESTED** | Hosts are blocked in the sandbox; formats follow the public docs. Checked after going live with the live smoke test (the page must show data or the honest “unavailable” line). |
+| 144 | First run of the macro job on GitHub | – | – | **NOT TESTED** | Runs only on `main` (schedule / manual start); until then the card says “Daten gerade nicht verfügbar”. |
