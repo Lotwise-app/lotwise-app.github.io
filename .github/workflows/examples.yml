@@ -1,0 +1,48 @@
+name: Current pattern examples
+
+# Weekly: scan BTC, ETH, SOL, XRP, BNB (Binance spot, data-api.binance.vision) and XAU, XAG (Hyperliquid xyz) on
+# 5m/15m/1h/4h/1d over the last 30 days with the SAME detectors as the chart, check every example (re-detection in its
+# own window, size, readability) and publish the clearest one per pattern and reading – whatever its result.
+# Keyless public sources only. Fails closed: on any error nothing is committed.
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pattern-examples
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "20"
+      - name: Example scanner tests (fixtures, no look-ahead, quality gate)
+        run: node tests/examples_test.mjs
+      - name: Scan the last 30 days and write data/examples
+        run: node scripts/examples/scan-examples.mjs
+      - name: Validate data/examples (strict)
+        run: node scripts/examples/validate-examples.mjs data/examples
+      - name: Only data/examples may change
+        run: |
+          changed="$(git status --porcelain --untracked-files=all | awk '{print $2}' | grep -v '^data/examples/' || true)"
+          if [ -n "$changed" ]; then echo "Unexpected changes:"; echo "$changed"; exit 1; fi
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/examples
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "chore(examples): weekly current pattern examples"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

@@ -399,6 +399,15 @@ var LotwisePatLibUI = (function(root) {
         var b = d.querySelector(".pl-body");
         if (b.getAttribute("data-done")) return;
         b.innerHTML = cardBody(d.getAttribute("data-kind"), d.getAttribute("data-id"), l, ch);
+        var EU = typeof LotwiseExamplesUI !== "undefined" ? LotwiseExamplesUI : null;
+        if (EU) {
+          var sl = document.createElement("div");
+          sl.innerHTML = EU.slotHtml([d.getAttribute("data-kind") + ":" + d.getAttribute("data-id")], ch);
+          var acts = b.querySelector(".actions");
+          if (acts) acts.parentNode.insertBefore(sl.firstChild, acts);
+          else b.appendChild(sl.firstChild);
+          EU.fill(b.querySelector(".ex-slot"), l, ch);
+        }
         b.setAttribute("data-done", "1");
         wireQuiz(b, l);
       });

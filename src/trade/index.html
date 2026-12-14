@@ -3587,8 +3587,12 @@ function lwgOpenLearnReplay() {
   if (lwgQ.tf && lwgHasOpt("#tf", lwgQ.tf)) $("#tf").value = lwgQ.tf;
   // v4.0.0: a pattern-library card passes the time of its real example (at) – Replay starts 40 candles before it,
   // so the pattern forms candle by candle (only past candles are ever shown)
-  const at = Number(lwgQ.at);
-  $("#rstart").value = toLocalInput(isFinite(at) && at > Date.UTC(2015, 0, 1) && at < Date.now() ? new Date(at - 40 * tfMs()) : defaultStart());
+  // v4.0.0 current examples: pause=1 stops EXACTLY at the candle before the confirmation (at = its open time) –
+  // no later candle is on the chart until the user steps on
+  const at = Number(lwgQ.at), okAt = isFinite(at) && at > Date.UTC(2015, 0, 1) && at < Date.now();
+  const exact = okAt && lwgQ.pause === "1";
+  $("#rstart").value = toLocalInput(okAt ? new Date(exact ? at : at - 40 * tfMs()) : defaultStart());
+  window.lwgTrade.learnPause = exact ? at : null;
   setMode("replay");
   loadReplay();
 }

@@ -116,6 +116,8 @@ var PRECACHE = [
   "/learn/pattern-lib-i18n.js",
   "/learn/pattern-lib.js",
   "/learn/pattern-practice.js",
+  "/learn/examples-core.js",
+  "/learn/examples-ui.js",
   "/trade/patterns-i18n.js",
   "/trade/patterns-ui.js",
   "/learn-figs.js",

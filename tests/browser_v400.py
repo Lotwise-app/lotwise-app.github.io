@@ -245,3 +245,119 @@ def run_v400(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
     check(errs == [], f"learn/teacher: no page errors {errs[:1]}")
     ctx.close()
     b.close()
+
+
+def run_examples(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
+    """v4.0.0 current real examples: lesson slot, stage 10 card, pattern of the week, teacher, Replay pause, honest fallbacks.
+
+    data/examples is produced by the weekly job; here the scanner runs on the fixed fixtures (tests/fixtures/examples) into a
+    temp folder that is served for /data/examples/ – the page code is the real one.
+    """
+    import os
+    import subprocess
+    import tempfile
+    import time
+    repo = ROOT.parent
+    tmp = tempfile.mkdtemp(prefix="lwexb-")
+    out = pathlib.Path(tmp) / "examples"
+    subprocess.run(["node", str(repo / "scripts/examples/scan-examples.mjs"), "--fixtures", str(ROOT / "fixtures/examples"),
+                    "--now", "1735689600000", "--out", str(out)], check=True, capture_output=True)
+    ix = json.loads((out / "index.json").read_text())
+    mode = {"v": "ok"}
+
+    def serve(route, req):
+        rel = req.url.split("/data/examples/", 1)[1].split("?")[0]
+        f = out / rel
+        if mode["v"] == "down" or not f.is_file() or ".." in rel:
+            return route.fulfill(status=404, body="")
+        route.fulfill(status=200, content_type="application/json", body=f.read_bytes())
+
+    b = pw.chromium.launch()
+
+    def new_page(width=1366, touch=False):
+        ctx = b.new_context(viewport={"width": width, "height": 900 if width > 500 else 844}, service_workers="block",
+                            has_touch=touch, is_mobile=touch, device_scale_factor=2 if art_dir else 1)
+        route_apis(ctx)
+        ctx.route("**/data/examples/**", serve)
+        ctx.add_init_script(FAKE_WS)
+        pg = ctx.new_page()
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        return ctx, pg, errs
+
+    WEEK = {"de": "Aktuelles Beispiel dieser Woche", "en": "Current example this week", "tr": "Bu haftanın güncel örneği", "ar": "المثال الحالي لهذا الأسبوع",
+            "es": "Ejemplo actual de esta semana", "ru": "Актуальный пример этой недели", "pt": "Exemplo atual desta semana"}
+    AUTO = {"de": "Echter Chart – automatisch erkannt", "en": "Real chart – detected automatically", "tr": "Gerçek grafik – otomatik tespit",
+            "ar": "رسم حقيقي – اكتُشف تلقائيًا", "es": "Gráfico real – detectado automáticamente", "ru": "Реальный график – найден автоматически",
+            "pt": "Gráfico real – detectado automaticamente"}
+    for touch in (False, True):
+        dev = "phone" if touch else "desktop"
+        ctx, pg, errs = new_page(390 if touch else 1366, touch)
+        for lang in LANGS:
+            pre = "" if lang == "en" else "/" + lang
+            pg.goto(f"{BASE}{pre}/learn/4/#ch-4-6")
+            pg.wait_for_selector("article[data-ch='4.6'] .ex-slot .ex-fig svg", timeout=20000)
+            s = pg.evaluate("""(() => { const el = document.querySelector("article[data-ch='4.6'] .ex-slot");
+                const svg = el.querySelector('svg'); const r = svg.getBoundingClientRect();
+                return { t: el.innerText, n: el.querySelectorAll('.ex-fig').length, w: r.width, vw: innerWidth,
+                  href: el.querySelector('.ex-act a').getAttribute('href'), dir: getComputedStyle(el).direction,
+                  ovf: document.documentElement.scrollWidth - document.documentElement.clientWidth }; })()""")
+            check(WEEK[lang] in s["t"] and AUTO[lang] in s["t"], f"examples {dev} {lang}: lesson 4.6 shows the current example with caption")
+            check(s["n"] == 2, f"examples {dev} {lang}: FVG Long AND Short example ({s['n']})")
+            check("&pause=1" in s["href"] and "from=learn" in s["href"], f"examples {dev} {lang}: 'Open in Replay' pauses before the confirmation")
+            check(s["ovf"] <= 1 and s["w"] <= s["vw"], f"examples {dev} {lang}: figure fits the screen ({s['w']:.0f}/{s['vw']})")
+            check(not FORBID.search(s["t"]), f"examples {dev} {lang}: no signal words")
+            if lang == "ar":
+                check(s["dir"] == "rtl", "examples ar: RTL")
+            if lang in ("de", "ar") and art_dir:
+                pg.locator("article[data-ch='4.6'] .ex-slot").screenshot(path=str(pathlib.Path(art_dir) / f"v400_example_{dev}_{lang}.png"))
+        # stage 10 card: chart pattern example below the standard picture
+        pg.goto(f"{BASE}/de/learn/10/#pat-inverseHeadShoulders")
+        pg.wait_for_selector("#pat-inverseHeadShoulders[open] .ex-slot .ex-fig svg", timeout=20000)
+        c = pg.evaluate("document.querySelector('#pat-inverseHeadShoulders .ex-slot').innerText")
+        check("Ziel erreicht" in c and "Long-Lesart" in c, f"examples {dev}: stage 10 card shows the real example with its result")
+        # a pattern without a clean example → standard picture only, honest note
+        pg.goto(f"{BASE}/de/learn/10/?r=2#pat-doubleBottom")  # new load (a hash change alone does not reload)
+        pg.wait_for_selector("#pat-doubleBottom[open] .ex-slot .ex-none", timeout=20000)
+        check(pg.locator("#pat-doubleBottom .pl-body svg").count() >= 1, f"examples {dev}: no example → standard picture still shown + 'kein klares Beispiel'")
+        # pattern of the week: home + learn overview
+        for path in ("/de/", "/de/learn/", "/ar/"):
+            pg.goto(BASE + path)
+            pg.wait_for_selector("#potw .potw-card", timeout=20000)
+            tt = pg.evaluate("document.querySelector('#potw').textContent")
+            exp = ix["featured"]["text"]["ar" if path == "/ar/" else "de"]
+            check(exp["potw"] in tt and exp["name"] in tt and exp["result"] in tt, f"examples {dev} {path}: pattern of the week tile ({tt[:40]!r})")
+            check(pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 1, f"examples {dev} {path}: no overflow")
+            if art_dir and path == "/de/":
+                pg.locator("#potw").screenshot(path=str(pathlib.Path(art_dir) / f"v400_potw_{dev}.png"))
+        # data unavailable → honest note
+        mode["v"] = "down"
+        ctx.clear_cookies()
+        pg.goto(f"{BASE}/de/learn/5/#ch-5-2")
+        pg.wait_for_selector("article[data-ch='5.2'] .ex-slot .ex-na", timeout=20000)
+        check("Daten gerade nicht verfügbar" in pg.evaluate("document.querySelector(\"article[data-ch='5.2'] .ex-slot\").innerText"), f"examples {dev}: source down → 'Daten gerade nicht verfügbar'")
+        pg.goto(BASE + "/de/")
+        pg.wait_for_selector("#potw:not([hidden])", timeout=20000)
+        check("nicht verfügbar" in pg.evaluate("document.querySelector('#potw').innerText"), f"examples {dev}: tile says unavailable when the data is missing")
+        mode["v"] = "ok"
+        check(errs == [], f"examples {dev}: no page errors {errs[:1]}")
+        ctx.close()
+
+    # Replay jump: pause exactly on the candle before the confirmation, no later candle on the chart
+    ctx, pg, errs = new_page()
+    now = int(time.time() * 1000)
+    at = now - now % 3600000 - 30 * 3600000
+    pg.goto(f"{BASE}/de/trade/?from=learn&ch=4.6&ex=binance&sym=BTC&tf=1h&at={at}&pause=1&ov=none&mode=replay")
+    pg.wait_for_function("typeof replay !== 'undefined' && replay && chart.data && chart.data.length > 50", timeout=25000)
+    r = pg.evaluate("({ cur: replay.current().t, last: chart.data[chart.data.length - 1].t, maxT: Math.max.apply(null, chart.data.map(c => c.t)) })")
+    check(r["cur"] == at and r["last"] == at and r["maxT"] == at, f"replay pause: chart ends at the pause candle, nothing after it ({r}, at={at})")
+    # teacher: send an example as a task
+    pg.goto(f"{BASE}/de/teacher/")
+    pg.wait_for_selector("#exTeach [data-ex-i]", timeout=20000)
+    pg.click("#exTeach [data-ex-i='0']")
+    pg.wait_for_function("document.getElementById('fTitle').value.indexOf('Beispiel:') === 0", timeout=10000)
+    tv = pg.evaluate("({ t: fTitle.value, sym: fSym.value, tf: fTf.value, start: fStart.value, ch: fChapter.value })")
+    check(tv["sym"] and tv["tf"] in ("1h", "4h", "1d") and tv["start"].startswith("2024-1") and tv["ch"], f"teacher: example fills the task form ({tv})")
+    check(errs == [], f"examples replay/teacher: no page errors {errs[:1]}")
+    ctx.close()
+    b.close()

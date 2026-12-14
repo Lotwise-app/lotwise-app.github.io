@@ -473,6 +473,7 @@
     html += '<p class="ch-lead">' + esc(tt(ch.lead)) + "</p>";
     html += '<p class="ch-body">' + esc(tt(ch.body)) + "</p>";
     html += figFor(ch.fig, tt(ch.longLbl), tt(ch.shortLbl));
+    if (window.LotwiseExamplesUI) html += window.LotwiseExamplesUI.chapterHtml(ch.id); // v4.0.0: current real example next to the standard picture
     html += '<div class="call"><strong>' + esc(ui("takeaway")) + "</strong>" + esc(tt(ch.takeaway)) + "</div>";
     html += '<div class="call mistake"><strong>' + esc(ui("mistake")) + "</strong>" + esc(tt(ch.mistake)) + "</div>";
     html += comprehensionHtml(ch);
@@ -834,6 +835,7 @@
     wireQuizzes(root, map);
     wireComprehension(root);
     if (window.LotwisePatLibUI) root.querySelectorAll(".pl-lib").forEach(function (el) { window.LotwisePatLibUI.mount(el, pageLang(), el.getAttribute("data-pl-ch")); });
+    if (window.LotwiseExamplesUI) window.LotwiseExamplesUI.fillAll(root, pageLang());
     wireMarkDone(root, prog);
     wireLastSeen(root, st);
     wirePlan();

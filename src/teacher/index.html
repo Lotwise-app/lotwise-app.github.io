@@ -125,6 +125,12 @@ footer a{color:var(--ink)}
     <a href="#free" data-i18n="freeTab">Free for your students</a>
   </nav>
 
+  <section class="card" id="exTeachCard" aria-labelledby="hExTeach">
+    <h2 id="hExTeach" data-i18n="exTeachTitle">Current real examples as a task</h2>
+    <p class="muted" data-i18n="exTeachLead">Found automatically this week with the same detectors as the chart – every result is shown (target, stop, open). Send one as a Replay task.</p>
+    <div id="exTeach"></div>
+  </section>
+
   <section class="card" id="create" aria-labelledby="hCreate">
     <h2 id="hCreate" data-i18n="tabCreate">Create a task</h2>
     <p class="muted" data-i18n="createLead">Fill in the rules. Students cannot change these settings.</p>
@@ -305,6 +311,8 @@ const T = {
     tplPatInstr: "Step through the candles in Replay with the “Patterns” layer on. Find 2 chart patterns. For each: name, trend before it, the line that confirms it, and the candle that closed beyond it (or why it stayed a candidate). Write a learning plan with Long AND Short reading (entry, stop, measured move). No signals: you describe what the rule card says.",
     tplCandleTitle: "Candle patterns: 3 patterns in context",
     tplCandleInstr: "Step through the candles in Replay with the “Patterns” layer and the “Candles” filter on. Pick 3 candle patterns. For each: name, the trend before it (context), and whether a close beyond its high or low followed within 3 candles. Note one case where the same shape meant something else in another context. No signals.",
+    exTeachLead: "Found automatically this week with the same detectors as the chart – every result is shown (target, stop, open). Send one as a Replay task.",
+    exTeachTitle: "Current real examples as a task",
     fDraw: "Attach drawings (optional)",
     fDrawHint: "A JSON file from Practice → Objects → Export. Up to 20 drawings; students see them locked on the chart.",
     drawOk: "{n} drawings attached.",
@@ -471,6 +479,8 @@ const T = {
     tplPatInstr: "Geh im Replay mit eingeschaltetem Overlay „Muster“ durch die Kerzen. Finde 2 Chartmuster. Notiere je: Name, Trend davor, die Linie, die es bestätigt, und die Kerze, die jenseits davon geschlossen hat (oder warum es ein Kandidat blieb). Schreibe einen Lernplan mit Long- UND Short-Lesart (Einstieg, Stopp, Kursziel). Keine Signale: Du beschreibst, was die Regelkarte sagt.",
     tplCandleTitle: "Kerzenmuster: 3 Muster im Kontext",
     tplCandleInstr: "Geh im Replay mit dem Overlay „Muster“ und dem Filter „Kerzen“ durch die Kerzen. Wähle 3 Kerzenmuster. Notiere je: Name, den Trend davor (Kontext) und ob innerhalb von 3 Kerzen ein Schluss jenseits von Hoch oder Tief folgte. Notiere einen Fall, in dem dieselbe Form in anderem Kontext etwas anderes bedeutete. Keine Signale.",
+    exTeachLead: "Diese Woche automatisch mit denselben Detektoren wie im Chart gefunden – jedes Ergebnis wird gezeigt (Ziel, Stopp, offen). Schick eins als Replay-Aufgabe.",
+    exTeachTitle: "Aktuelle echte Beispiele als Aufgabe",
     fDraw: "Zeichnungen anhängen (optional)",
     fDrawHint: "Eine JSON-Datei aus Üben → Objekte → Exportieren. Bis zu 20 Zeichnungen; Schüler sehen sie gesperrt im Chart.",
     drawOk: "{n} Zeichnungen angehängt.",
@@ -637,6 +647,8 @@ const T = {
     tplPatInstr: "“Formasyonlar” katmanı açıkken Replay’de mumlar arasında ilerle. 2 grafik formasyonu bul. Her biri için: ad, önceki trend, onaylayan çizgi ve onun ötesinde kapanan mum (ya da neden aday kaldığı). Long VE Short okumalı bir öğrenme planı yaz (giriş, stop, hedef). Sinyal yok: kural kartının söylediğini tarif edersin.",
     tplCandleTitle: "Mum formasyonları: bağlam içinde 3 formasyon",
     tplCandleInstr: "“Formasyonlar” katmanı ve “Mumlar” filtresi açıkken Replay’de ilerle. 3 mum formasyonu seç. Her biri için: ad, önceki trend (bağlam) ve 3 mum içinde tepe ya da dibin ötesinde bir kapanış olup olmadığı. Aynı şeklin başka bağlamda başka anlama geldiği bir örneği not et. Sinyal yok.",
+    exTeachLead: "Bu hafta grafikteki aynı dedektörlerle otomatik bulundu – her sonuç gösterilir (hedef, stop, açık). Birini Replay görevi olarak gönder.",
+    exTeachTitle: "Görev olarak güncel gerçek örnekler",
     fDraw: "Çizim ekle (isteğe bağlı)",
     fDrawHint: "Alıştırma → Nesneler → Dışa aktar ile alınan bir JSON dosyası. En fazla 20 çizim; öğrenciler bunları grafikte kilitli görür.",
     drawOk: "{n} çizim eklendi.",
@@ -803,6 +815,8 @@ const T = {
     tplPatInstr: "Step through the candles in Replay with the “Patterns” layer on. Find 2 chart patterns. For each: name, trend before it, the line that confirms it, and the candle that closed beyond it (or why it stayed a candidate). Write a learning plan with Long AND Short reading (entry, stop, measured move). No signals: you describe what the rule card says.",
     tplCandleTitle: "Candle patterns: 3 patterns in context",
     tplCandleInstr: "Step through the candles in Replay with the “Patterns” layer and the “Candles” filter on. Pick 3 candle patterns. For each: name, the trend before it (context), and whether a close beyond its high or low followed within 3 candles. Note one case where the same shape meant something else in another context. No signals.",
+    exTeachLead: "Found automatically this week with the same detectors as the chart – every result is shown (target, stop, open). Send one as a Replay task.",
+    exTeachTitle: "Current real examples as a task",
     fDraw: "Attach drawings (optional)",
     fDrawHint: "A JSON file from Practice → Objects → Export. Up to 20 drawings; students see them locked on the chart.",
     drawOk: "{n} drawings attached.",
@@ -991,6 +1005,8 @@ const T = {
     tplPatInstr: "Step through the candles in Replay with the “Patterns” layer on. Find 2 chart patterns. For each: name, trend before it, the line that confirms it, and the candle that closed beyond it (or why it stayed a candidate). Write a learning plan with Long AND Short reading (entry, stop, measured move). No signals: you describe what the rule card says.",
     tplCandleTitle: "Candle patterns: 3 patterns in context",
     tplCandleInstr: "Step through the candles in Replay with the “Patterns” layer and the “Candles” filter on. Pick 3 candle patterns. For each: name, the trend before it (context), and whether a close beyond its high or low followed within 3 candles. Note one case where the same shape meant something else in another context. No signals.",
+    exTeachLead: "Found automatically this week with the same detectors as the chart – every result is shown (target, stop, open). Send one as a Replay task.",
+    exTeachTitle: "Current real examples as a task",
     fDraw: "Attach drawings (optional)",
     fDrawHint: "A JSON file from Practice → Objects → Export. Up to 20 drawings; students see them locked on the chart.",
     drawOk: "{n} drawings attached.",
@@ -1179,6 +1195,8 @@ const T = {
     tplPatInstr: "Step through the candles in Replay with the “Patterns” layer on. Find 2 chart patterns. For each: name, trend before it, the line that confirms it, and the candle that closed beyond it (or why it stayed a candidate). Write a learning plan with Long AND Short reading (entry, stop, measured move). No signals: you describe what the rule card says.",
     tplCandleTitle: "Candle patterns: 3 patterns in context",
     tplCandleInstr: "Step through the candles in Replay with the “Patterns” layer and the “Candles” filter on. Pick 3 candle patterns. For each: name, the trend before it (context), and whether a close beyond its high or low followed within 3 candles. Note one case where the same shape meant something else in another context. No signals.",
+    exTeachLead: "Found automatically this week with the same detectors as the chart – every result is shown (target, stop, open). Send one as a Replay task.",
+    exTeachTitle: "Current real examples as a task",
     fDraw: "Attach drawings (optional)",
     fDrawHint: "A JSON file from Practice → Objects → Export. Up to 20 drawings; students see them locked on the chart.",
     drawOk: "{n} drawings attached.",
@@ -1367,6 +1385,8 @@ const T = {
     tplPatInstr: "Step through the candles in Replay with the “Patterns” layer on. Find 2 chart patterns. For each: name, trend before it, the line that confirms it, and the candle that closed beyond it (or why it stayed a candidate). Write a learning plan with Long AND Short reading (entry, stop, measured move). No signals: you describe what the rule card says.",
     tplCandleTitle: "Candle patterns: 3 patterns in context",
     tplCandleInstr: "Step through the candles in Replay with the “Patterns” layer and the “Candles” filter on. Pick 3 candle patterns. For each: name, the trend before it (context), and whether a close beyond its high or low followed within 3 candles. Note one case where the same shape meant something else in another context. No signals.",
+    exTeachLead: "Found automatically this week with the same detectors as the chart – every result is shown (target, stop, open). Send one as a Replay task.",
+    exTeachTitle: "Current real examples as a task",
     fDraw: "Attach drawings (optional)",
     fDrawHint: "A JSON file from Practice → Objects → Export. Up to 20 drawings; students see them locked on the chart.",
     drawOk: "{n} drawings attached.",
@@ -1509,6 +1529,11 @@ document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.d
 <script src="/trade/draw-core.js"></script>
 <script src="../vendor/qrcode.js"></script>
 <script src="../chart-touch.js"></script>
+<script src="/pattern-i18n.js"></script>
+<script src="/chart-patterns.js"></script>
+<script src="/candle-patterns.js"></script>
+<script src="/learn/examples-core.js"></script>
+<script src="/learn/examples-ui.js"></script>
 <script src="/teacher/teacher-app.js"></script>
 <script src="../lotwise-config.js"></script>
 <script src="../help-data.js"></script>

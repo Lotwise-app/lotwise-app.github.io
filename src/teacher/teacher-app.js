@@ -89,6 +89,28 @@
     chSel.value = kind === "chart" ? "10.2" : "10.4";
     $("#fTitle").focus();
   }
+  /* v4.0.0: current real examples (weekly job) → "Send as a task" fills market, timeframe, start (30 candles before the
+     pattern), candle count and chapter; the teacher can change everything before creating the link */
+  var exBox = $("#exTeach");
+  if (exBox && window.LotwiseExamplesUI && window.LotwiseExamples) {
+    var two = function (n) { return (n < 10 ? "0" : "") + n; };
+    window.LotwiseExamplesUI.teacher(exBox, lang, function (f) {
+      var exId = f.exId && P.symbolsForExchange(f.exId) && P.symbolsForExchange(f.exId).indexOf(f.sym) >= 0 ? f.exId :
+        Array.prototype.map.call(exSel.options, function (o) { return o.value; }).filter(function (id) { return P.symbolsForExchange(id).indexOf(f.sym) >= 0; })[0];
+      if (!exId) return;
+      exSel.value = exId; symSel.value = f.sym; fillSyms(); symSel.value = f.sym;
+      if (Array.prototype.some.call(tfSel.options, function (o) { return o.value === f.tf; })) tfSel.value = f.tf;
+      var d = new Date(f.start);
+      $("#fStart").value = d.getUTCFullYear() + "-" + two(d.getUTCMonth() + 1) + "-" + two(d.getUTCDate()) + "T" + two(d.getUTCHours()) + ":" + two(d.getUTCMinutes());
+      $("#fN").value = String(Math.max(50, Math.min(200, f.n)));
+      var ch = String(f.ch || "").replace(/b$/, "");
+      if (Array.prototype.some.call(chSel.options, function (o) { return o.value === ch; })) chSel.value = ch;
+      $("#fTitle").value = String(f.title).slice(0, 80);
+      $("#fOverlay").checked = false;
+      var c = $("#create"); if (c && c.scrollIntoView) c.scrollIntoView({ block: "start" });
+      $("#fTitle").focus({ preventScroll: true });
+    });
+  }
   var tpP = $("#tplPat"), tpC = $("#tplCandle");
   if (tpP) tpP.addEventListener("click", function () { tplPattern("chart"); });
   if (tpC) tpC.addEventListener("click", function () { tplPattern("candle"); });
