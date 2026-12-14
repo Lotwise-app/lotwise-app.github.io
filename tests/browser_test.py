@@ -23,6 +23,7 @@ from browser_v380 import run_v380  # noqa: E402
 from browser_v390 import run_v390, run_v390_pro  # noqa: E402
 from browser_v370_smc import run_v370_smc  # noqa: E402
 from browser_v370_orders import run_v370_orders  # noqa: E402
+from browser_v400 import run_v400, run_examples  # noqa: E402
 
 # Repo root = parent of tests/; serve built pages via a tiny local server
 ROOT = Path(__file__).resolve().parents[1]
@@ -1955,7 +1956,7 @@ def run_v180_learn():
         pg = ctx.new_page()
         pg.goto(BASE + "/learn/")
         pg.wait_for_selector(".stage-card", timeout=8000)
-        check(len(pg.query_selector_all(".stage-card")) == 9, "9 stage cards (v3.9.0: stage 9 order flow & volume)")
+        check(len(pg.query_selector_all(".stage-card")) == 10, "10 stage cards (v4.0.0: stage 10 chart & candle patterns)")
         check(pg.query_selector(".disclaimer") is not None, "learn disclaimer present")
         check(pg.query_selector("#lexList") is not None, "lexicon present")
 
@@ -3047,6 +3048,8 @@ with sync_playwright() as _pw:
     if _want("v3.8.0 growth sharing"): print("=== v3.8.0 growth sharing"); _safe(lambda: run_v380(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v3.9.0 order flow"): print("=== v3.9.0 order flow"); _safe(lambda: run_v390(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v3.9.0 pro options macro"): print("=== v3.9.0 pro options macro"); _safe(lambda: run_v390_pro(_pw, BASE, check, route_pro, ART_DIR))
+    if _want("v4.0.0 patterns"): print("=== v4.0.0 patterns"); _safe(lambda: run_v400(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
+    if _want("v4.0.0 examples"): print("=== v4.0.0 examples"); _safe(lambda: run_examples(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v3.7.0 SMC"): print("=== v3.7.0 SMC"); _safe(lambda: run_v370_smc(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR, NOW))
     if _want("v3.7.0 orders"): print("=== v3.7.0 orders"); _safe(lambda: run_v370_orders(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if os.environ.get("LW_BEFORE_DIR") and ART_DIR:  # report only: before/after zone counts + screenshots

@@ -322,3 +322,21 @@ footer a:hover { color: var(--lw-green-soft); }
 .sdx-out[data-code="match"] { color: var(--lw-green); }
 .sdx-out[data-code="tooWide"], .sdx-out[data-code="tooNarrow"], .sdx-out[data-code="offset"] { color: #FCD34D; }
 .sdx-out[data-code="miss"] { color: var(--lw-red-soft); }
+
+/* v4.0.0 current real examples (lessons, pattern of the week, teacher) */
+.ex-slot{margin:14px 0;padding:12px;border:1px solid var(--lw-border);border-radius:12px;background:var(--lw-surface-1)}
+.ex-slot .ex-h{margin:0 0 4px;font-size:16px}
+.ex-slot .ex-upd,.ex-slot .ex-load{margin:0 0 8px;font-size:13px}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.ex-fig{margin:0}
+.ex-svg svg{display:block;width:100%;height:auto;border-radius:8px}
+.ex-fig figcaption{display:flex;flex-direction:column;gap:2px;font-size:13px;margin-top:6px;overflow-wrap:anywhere}
+.ex-res.ex-target{color:var(--lw-green)}.ex-res.ex-stop{color:#EF4444}.ex-res.ex-fakeout{color:#F59E0B}
+.ex-act{margin:6px 0 0}.ex-act .btn{min-height:var(--lw-tap,44px)}
+.ex-arch{margin-top:10px}.ex-arch ul{list-style:none;padding:0;margin:6px 0}.ex-arch li{margin:4px 0}
+.ex-arch .linkish{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;padding:6px 0;text-align:start;font:inherit;min-height:32px}
+.potw{margin:0 0 var(--lw-space-3,14px)}
+.potw-card{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--lw-border);border-radius:12px;background:var(--lw-surface-1);color:inherit;text-decoration:none}
+.potw-k{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--lw-green)}
+.potw-n{font-size:17px}.potw-m,.potw-a{font-size:13px}
+.ex-tlist{list-style:none;padding:0;margin:8px 0}.ex-tlist li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--lw-border)}

@@ -8,7 +8,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ["Fetch news RSS"]
+    workflows: ["Fetch news RSS", "Current pattern examples"]
     types: [completed]
     branches: [main]
   workflow_dispatch:

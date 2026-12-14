@@ -277,41 +277,55 @@ export const PAGE_SPECS = [
       en: {
         title: "Lotwise – Learn trading – beginner course",
         description:
-          "Nine-stage beginner course: basics, charts, indicators, market structure, supply & demand, sessions, risk, safety and order flow. Concepts for reading charts – not trading signals.",
+          "Ten-stage beginner course: basics, charts, indicators, market structure, supply & demand, sessions, risk, safety, order flow and chart & candle patterns. Concepts for reading charts – not trading signals.",
       },
       de: {
         title: "Lotwise – Trading lernen – Kurs für Anfänger",
         description:
-          "Neunstufiger Anfängerkurs: Basics, Charts, Indikatoren, Marktstruktur, Supply & Demand, Sessions, Risiko, Sicherheit und Order Flow. Konzepte zum Chartlesen – keine Trading-Signale.",
+          "Zehnstufiger Anfängerkurs: Basics, Charts, Indikatoren, Marktstruktur, Supply & Demand, Sessions, Risiko, Sicherheit, Order Flow sowie Chart- und Kerzenmuster. Konzepte zum Chartlesen – keine Trading-Signale.",
       },
       tr: {
         title: "Lotwise – Trading öğren – başlangıç kursu",
         description:
-          "Dokuz aşamalı başlangıç kursu: temeller, grafikler, göstergeler, piyasa yapısı, arz ve talep, seanslar, risk, güvenlik ve emir akışı (order flow). Grafik okuma kavramları – alım-satım sinyali yok.",
+          "On aşamalı başlangıç kursu: temeller, grafikler, göstergeler, piyasa yapısı, arz ve talep, seanslar, risk, güvenlik, emir akışı (order flow) ve grafik/mum formasyonları. Grafik okuma kavramları – alım-satım sinyali yok.",
       },
       ar: {
         title: "Lotwise – تعلّم التداول – دورة للمبتدئين",
         description:
-          "دورة من تسع مراحل للمبتدئين: الأساسيات والرسوم والمؤشرات وهيكل السوق والعرض والطلب والجلسات والمخاطر والأمان وتدفق الأوامر. مفاهيم لقراءة الرسوم – بلا إشارات تداول.",
+          "دورة من عشر مراحل للمبتدئين: الأساسيات والرسوم والمؤشرات وهيكل السوق والعرض والطلب والجلسات والمخاطر والأمان وتدفق الأوامر وأنماط الرسم والشموع. مفاهيم لقراءة الرسوم – بلا إشارات تداول.",
       },
       es: {
         title: "Lotwise – Aprender trading – curso para principiantes",
         description:
-          "Curso de nueve etapas para principiantes: bases, gráficos, indicadores, estructura, oferta y demanda, sesiones, riesgo, seguridad y order flow. Conceptos para leer gráficos – sin señales de trading.",
+          "Curso de diez etapas para principiantes: bases, gráficos, indicadores, estructura, oferta y demanda, sesiones, riesgo, seguridad, order flow y patrones de gráfico y velas. Conceptos para leer gráficos – sin señales de trading.",
       },
       ru: {
         title: "Lotwise – Обучение трейдингу – курс для начинающих",
         description:
-          "Девятиступенчатый курс: основы, графики, индикаторы, структура рынка, спрос и предложение, сессии, риск, безопасность и поток ордеров. Понятия для чтения графиков – без торговых сигналов.",
+          "Десятиступенчатый курс: основы, графики, индикаторы, структура рынка, спрос и предложение, сессии, риск, безопасность, поток ордеров, графические и свечные паттерны. Понятия для чтения графиков – без торговых сигналов.",
       },
       pt: {
         title: "Lotwise – Aprender trading – curso para iniciantes",
         description:
-          "Curso de nove etapas para iniciantes: bases, gráficos, indicadores, estrutura, oferta e demanda, sessões, risco, segurança e order flow. Conceitos para ler gráficos – sem sinais de trading.",
+          "Curso de dez etapas para iniciantes: bases, gráficos, indicadores, estrutura, oferta e demanda, sessões, risco, segurança, order flow e padrões de gráfico e velas. Conceitos para ler gráficos – sem sinais de trading.",
       },
     },
   },
-  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({
+  {
+    src: path.join("learn", "patterns", "index.html"),
+    key: "learn",
+    enPath: "/learn/patterns/",
+    meta: {
+      en: { title: "Lotwise – Pattern cheat sheet & practice", description: "Every chart and candle pattern from real candles on one printable page, plus two practice modes graded against the rule card. Concepts for reading charts – not trading signals." },
+      de: { title: "Lotwise – Muster-Spickzettel & Übung", description: "Alle Chart- und Kerzenmuster aus echten Kerzen auf einer druckbaren Seite, dazu zwei Übungsmodi mit Bewertung nach der Regelkarte. Konzepte zum Chartlesen – keine Trading-Signale." },
+      tr: { title: "Lotwise – Formasyon kopya kâğıdı ve alıştırma", description: "Gerçek mumlardan tüm grafik ve mum formasyonları yazdırılabilir tek sayfada; kural kartına göre puanlanan iki alıştırma modu. Grafik okuma kavramları – alım-satım sinyali yok." },
+      ar: { title: "Lotwise – ورقة مراجعة الأنماط والتمرين", description: "كل أنماط الرسم والشموع من شموع حقيقية في صفحة قابلة للطباعة، مع وضعي تمرين يُقيَّمان حسب بطاقة القاعدة. مفاهيم لقراءة الرسوم – بلا إشارات تداول." },
+      es: { title: "Lotwise – Chuleta de patrones y práctica", description: "Todos los patrones de gráfico y de velas de velas reales en una página imprimible, con dos modos de práctica evaluados según la ficha de reglas. Conceptos para leer gráficos – sin señales de trading." },
+      ru: { title: "Lotwise – Шпаргалка по паттернам и практика", description: "Все графические и свечные паттерны из реальных свечей на одной странице для печати и два режима практики с оценкой по карточке правила. Понятия для чтения графиков – без торговых сигналов." },
+      pt: { title: "Lotwise – Cola de padrões e prática", description: "Todos os padrões de gráfico e de velas de velas reais numa página imprimível, com dois modos de prática avaliados pelo cartão de regras. Conceitos para ler gráficos – sem sinais de trading." },
+    },
+  },
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({
     src: path.join("learn", String(n), "index.html"),
     key: "learn",
     enPath: `/learn/${n}/`,

@@ -1,4 +1,4 @@
-/* Lotwise v3.9.0 – order flow & volume on /trade/ (Live and Replay). Everything is off by default.
+/* Lotwise v4.0.0 – order flow & volume on /trade/ (Live and Replay). Everything is off by default.
    - Volume profile (visible candles, POC, 70 % value area) and session VWAP with ±1σ/±2σ – from candles, so Replay
      shows only what was known at the current candle.
    - Footprint (aggressive sells × buys per price) and Delta/CVD – from the public Binance Futures trade stream; live only.

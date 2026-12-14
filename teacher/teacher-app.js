@@ -132,7 +132,17 @@
     "8.1",
     "8.2",
     "8.3",
-    "8.4"
+    "8.4",
+    "9.1",
+    "9.2",
+    "9.3",
+    "9.4",
+    "10.1",
+    "10.2",
+    "10.3",
+    "10.4",
+    "10.5",
+    "10.6"
   ];
   CH.forEach(function(id) {
     chSel.appendChild(el("option", { value: id }, id));
@@ -171,6 +181,59 @@
     $("#fOverlay").checked = false;
     chSel.value = "5.3";
     $("#fTitle").focus();
+  });
+  function tplPattern(kind) {
+    $("#fTitle").value = t(kind === "chart" ? "tplPatTitle" : "tplCandleTitle");
+    instr.value = t(kind === "chart" ? "tplPatInstr" : "tplCandleInstr").slice(0, 500);
+    count();
+    var tf = kind === "chart" ? "4h" : "1h";
+    if (Array.prototype.some.call(tfSel.options, function(o) {
+      return o.value === tf;
+    })) tfSel.value = tf;
+    $("#fN").value = kind === "chart" ? "200" : "150";
+    $("#fOverlay").checked = false;
+    chSel.value = kind === "chart" ? "10.2" : "10.4";
+    $("#fTitle").focus();
+  }
+  var exBox = $("#exTeach");
+  if (exBox && window.LotwiseExamplesUI && window.LotwiseExamples) {
+    var two = function(n) {
+      return (n < 10 ? "0" : "") + n;
+    };
+    window.LotwiseExamplesUI.teacher(exBox, lang, function(f) {
+      var exId = f.exId && P.symbolsForExchange(f.exId) && P.symbolsForExchange(f.exId).indexOf(f.sym) >= 0 ? f.exId : Array.prototype.map.call(exSel.options, function(o) {
+        return o.value;
+      }).filter(function(id) {
+        return P.symbolsForExchange(id).indexOf(f.sym) >= 0;
+      })[0];
+      if (!exId) return;
+      exSel.value = exId;
+      symSel.value = f.sym;
+      fillSyms();
+      symSel.value = f.sym;
+      if (Array.prototype.some.call(tfSel.options, function(o) {
+        return o.value === f.tf;
+      })) tfSel.value = f.tf;
+      var d2 = new Date(f.start);
+      $("#fStart").value = d2.getUTCFullYear() + "-" + two(d2.getUTCMonth() + 1) + "-" + two(d2.getUTCDate()) + "T" + two(d2.getUTCHours()) + ":" + two(d2.getUTCMinutes());
+      $("#fN").value = String(Math.max(50, Math.min(200, f.n)));
+      var ch = String(f.ch || "").replace(/b$/, "");
+      if (Array.prototype.some.call(chSel.options, function(o) {
+        return o.value === ch;
+      })) chSel.value = ch;
+      $("#fTitle").value = String(f.title).slice(0, 80);
+      $("#fOverlay").checked = false;
+      var c = $("#create");
+      if (c && c.scrollIntoView) c.scrollIntoView({ block: "start" });
+      $("#fTitle").focus({ preventScroll: true });
+    });
+  }
+  var tpP = $("#tplPat"), tpC = $("#tplCandle");
+  if (tpP) tpP.addEventListener("click", function() {
+    tplPattern("chart");
+  });
+  if (tpC) tpC.addEventListener("click", function() {
+    tplPattern("candle");
   });
   var freeEx = $("#freeExBtn");
   if (freeEx) freeEx.addEventListener("click", function() {

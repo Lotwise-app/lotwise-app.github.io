@@ -15,7 +15,7 @@ const LANGS = ["en", "de", "tr", "ar", "es", "ru", "pt"];
 const UI = {
   en: {
     title: "Learn trading – beginner course",
-    lead: "Nine stages from exchange basics to market structure and order flow. Concepts for reading charts – not signals.",
+    lead: "Ten stages from exchange basics to market structure, order flow and chart & candle patterns. Concepts for reading charts – not signals.",
     disclaimer:
       "These concepts help you read charts. They do not always work. They are not trading signals or buy/sell recommendations. Always practice with a stop and fixed risk.",
     progress: "{x} of {y} chapters",
@@ -59,7 +59,7 @@ const UI = {
   },
   de: {
     title: "Trading lernen – Kurs für Anfänger",
-    lead: "Neun Stufen von den Börsen-Grundlagen bis zu Marktstruktur und Order Flow. Konzepte zum Chartlesen – keine Signale.",
+    lead: "Zehn Stufen von den Börsen-Grundlagen bis zu Marktstruktur, Order Flow sowie Chart- und Kerzenmuster. Konzepte zum Chartlesen – keine Signale.",
     disclaimer:
       "Diese Konzepte helfen beim Chartlesen. Sie funktionieren nicht immer. Sie sind keine Trading-Signale und keine Kauf-/Verkaufsempfehlungen. Übe immer mit Stop und festem Risiko.",
     progress: "{x} von {y} Kapiteln",
@@ -103,7 +103,7 @@ const UI = {
   },
   tr: {
     title: "Trading öğren – başlangıç kursu",
-    lead: "Borsa temellerinden piyasa yapısına ve emir akışına dokuz aşama. Grafik okuma kavramları – sinyal değil.",
+    lead: "Borsa temellerinden piyasa yapısına, emir akışına ve grafik/mum formasyonlarına on aşama. Grafik okuma kavramları – sinyal değil.",
     disclaimer:
       "Bu kavramlar grafik okumaya yardımcı olur. Her zaman işe yaramaz. Alım-satım sinyali veya tavsiye değildir. Her zaman stop ve sabit riskle pratik yapın.",
     progress: "{y} bölümden {x}",
@@ -147,7 +147,7 @@ const UI = {
   },
   ar: {
     title: "تعلّم التداول – دورة للمبتدئين",
-    lead: "تسع مراحل من أساسيات المنصة إلى هيكل السوق وتدفق الأوامر. مفاهيم لقراءة الرسوم – ليست إشارات.",
+    lead: "عشر مراحل من أساسيات المنصة إلى هيكل السوق وتدفق الأوامر وأنماط الرسم والشموع. مفاهيم لقراءة الرسوم – ليست إشارات.",
     disclaimer:
       "تساعد هذه المفاهيم على قراءة الرسوم. لا تنجح دائمًا. ليست إشارات تداول أو توصيات شراء/بيع. تدرب دائمًا بوقف وخاطرة ثابتة.",
     progress: "{x} من {y} فصلًا",
@@ -191,7 +191,7 @@ const UI = {
   },
   es: {
     title: "Aprender trading – curso para principiantes",
-    lead: "Nueve etapas desde lo básico del exchange hasta la estructura de mercado y el order flow. Conceptos para leer gráficos – no señales.",
+    lead: "Diez etapas desde lo básico del exchange hasta la estructura de mercado, el order flow y los patrones de gráfico y velas. Conceptos para leer gráficos – no señales.",
     disclaimer:
       "Estos conceptos ayudan a leer gráficos. No siempre funcionan. No son señales de trading ni recomendaciones de compra/venta. Practica siempre con stop y riesgo fijo.",
     progress: "{x} de {y} capítulos",
@@ -235,7 +235,7 @@ const UI = {
   },
   ru: {
     title: "Обучение трейдингу – курс для начинающих",
-    lead: "Девять ступеней от основ биржи до структуры рынка и потока ордеров. Понятия для чтения графиков – не сигналы.",
+    lead: "Десять ступеней от основ биржи до структуры рынка, потока ордеров, графических и свечных паттернов. Понятия для чтения графиков – не сигналы.",
     disclaimer:
       "Эти понятия помогают читать графики. Они работают не всегда. Это не торговые сигналы и не рекомендации купить/продать. Всегда практикуйтесь со стопом и фиксированным риском.",
     progress: "{x} из {y} глав",
@@ -279,7 +279,7 @@ const UI = {
   },
   pt: {
     title: "Aprender trading – curso para iniciantes",
-    lead: "Nove etapas do básico da exchange à estrutura de mercado e ao order flow. Conceitos para ler gráficos – sem sinais.",
+    lead: "Dez etapas do básico da exchange à estrutura de mercado, ao order flow e aos padrões de gráfico e velas. Conceitos para ler gráficos – sem sinais.",
     disclaimer:
       "Estes conceitos ajudam a ler gráficos. Nem sempre funcionam. Não são sinais de trading nem recomendações de compra/venda. Pratique sempre com stop e risco fixo.",
     progress: "{x} de {y} capítulos",
@@ -322,6 +322,18 @@ const UI = {
     free: "grátis e código aberto",
   },
 };
+
+/* v4.0.0: 4-step learning plan for chart & candle patterns on the course start page */
+const PLAN4 = {
+  en: { planTitle: "Your pattern plan in 4 steps", plan1: "Learn: read stage 10 – every pattern with a Long and a Short picture from real candles.", plan2: "Recognise: cheat sheet and “Recognise patterns”, until you know the rule cards.", plan3: "Practise: Replay with the “Patterns” layer, then the “50 patterns” round.", plan4: "Plan: entry, stop and target only as a learning plan in the calculator – then months of paper trading before real money.", planSheet: "Cheat sheet & practice" },
+  de: { planTitle: "Dein Muster-Lernplan in 4 Schritten", plan1: "Lernen: Stufe 10 lesen – jedes Muster mit Long- und Short-Bild aus echten Kerzen.", plan2: "Erkennen: Spickzettel und „Muster erkennen“, bis du die Regelkarten kennst.", plan3: "Üben: Replay mit dem Overlay „Muster“, danach die Runde „50 Muster“.", plan4: "Planen: Einstieg, Stopp und Ziel nur als Lernplan im Rechner – danach monatelang Papertrading, bevor echtes Geld ins Spiel kommt.", planSheet: "Spickzettel & Übung" },
+  tr: { planTitle: "4 adımda formasyon öğrenme planın", plan1: "Öğren: 10. aşamayı oku – her formasyon gerçek mumlardan Long ve Short resmiyle.", plan2: "Tanı: kural kartlarını bilene kadar kopya kâğıdı ve “Formasyon tanı”.", plan3: "Alıştır: “Formasyonlar” katmanıyla Replay, sonra “50 formasyon” turu.", plan4: "Planla: giriş, stop ve hedef yalnızca hesaplayıcıda öğrenme planı olarak – gerçek paradan önce aylarca kâğıt üzerinde işlem.", planSheet: "Kopya kâğıdı ve alıştırma" },
+  ar: { planTitle: "خطة تعلّم الأنماط في 4 خطوات", plan1: "تعلّم: اقرأ المرحلة 10 – كل نمط بصورة شراء وصورة بيع من شموع حقيقية.", plan2: "تعرّف: ورقة المراجعة و«تعرّف على الأنماط» حتى تعرف بطاقات القواعد.", plan3: "تمرّن: Replay مع طبقة «الأنماط»، ثم جولة «50 نمطًا».", plan4: "خطّط: الدخول والوقف والهدف كخطة تعلّم في الحاسبة فقط – ثم أشهر من التداول الورقي قبل المال الحقيقي.", planSheet: "ورقة المراجعة والتمرين" },
+  es: { planTitle: "Tu plan de patrones en 4 pasos", plan1: "Aprender: lee la etapa 10 – cada patrón con imagen Long y Short de velas reales.", plan2: "Reconocer: chuleta y “Reconocer patrones” hasta que conozcas las fichas de reglas.", plan3: "Practicar: Replay con la capa “Patrones” y luego la ronda “50 patrones”.", plan4: "Planificar: entrada, stop y objetivo solo como plan de aprendizaje en la calculadora – luego meses de paper trading antes de dinero real.", planSheet: "Chuleta y práctica" },
+  ru: { planTitle: "План изучения паттернов в 4 шага", plan1: "Учить: прочитай ступень 10 – каждый паттерн с картинкой Long и Short из реальных свечей.", plan2: "Узнавать: шпаргалка и «Узнай паттерн», пока не выучишь карточки правил.", plan3: "Тренировать: Replay со слоем «Паттерны», затем раунд «50 паттернов».", plan4: "Планировать: вход, стоп и цель только как учебный план в калькуляторе – затем месяцы бумажной торговли до реальных денег.", planSheet: "Шпаргалка и практика" },
+  pt: { planTitle: "Seu plano de padrões em 4 passos", plan1: "Aprender: leia a etapa 10 – cada padrão com imagem Long e Short de velas reais.", plan2: "Reconhecer: cola e “Reconhecer padrões” até conhecer os cartões de regras.", plan3: "Praticar: Replay com a camada “Padrões” e depois a rodada “50 padrões”.", plan4: "Planejar: entrada, stop e alvo só como plano de aprendizagem na calculadora – depois meses de paper trading antes de dinheiro real.", planSheet: "Cola e prática" },
+};
+for (const l of LANGS) Object.assign(UI[l], PLAN4[l]);
 
 function L(map) {
   const o = {};
@@ -560,6 +572,28 @@ const STAGES = [
     },
     ["9.1", "9.2", "9.3", "9.4"]
   ),
+  stageMeta(
+    10,
+    {
+      en: "Chart & candle patterns",
+      de: "Chart- & Kerzenmuster",
+      tr: "Grafik ve mum formasyonları",
+      ar: "أنماط الرسم والشموع",
+      es: "Patrones de gráfico y de velas",
+      ru: "Графические и свечные паттерны",
+      pt: "Padrões gráficos e de candles",
+    },
+    {
+      en: "Part 1: chart patterns (10.1–10.3). Part 2: candle patterns and day trading (10.4–10.6). Every picture from real candles, checked by the same detectors as the chart.",
+      de: "Teil 1: Chartmuster (10.1–10.3). Teil 2: Kerzenmuster und Daytrading (10.4–10.6). Jedes Bild aus echten Kerzen, geprüft mit denselben Detektoren wie im Chart.",
+      tr: "Bölüm 1: grafik formasyonları (10.1–10.3). Bölüm 2: mum formasyonları ve gün içi işlem (10.4–10.6). Her resim gerçek mumlardan, grafikteki aynı dedektörlerle kontrol edildi.",
+      ar: "الجزء 1: أنماط الرسم (10.1–10.3). الجزء 2: أنماط الشموع والتداول اليومي (10.4–10.6). كل صورة من شموع حقيقية، فُحصت بالكواشف نفسها كما في الرسم.",
+      es: "Parte 1: patrones de gráfico (10.1–10.3). Parte 2: patrones de velas y day trading (10.4–10.6). Cada imagen sale de velas reales, revisada con los mismos detectores que el gráfico.",
+      ru: "Часть 1: графические паттерны (10.1–10.3). Часть 2: свечные паттерны и дейтрейдинг (10.4–10.6). Каждая картинка из реальных свечей, проверена теми же детекторами, что и график.",
+      pt: "Parte 1: padrões gráficos (10.1–10.3). Parte 2: padrões de candles e day trade (10.4–10.6). Cada imagem vem de candles reais, conferida pelos mesmos detectores do gráfico.",
+    },
+    ["10.1", "10.2", "10.3", "10.4", "10.5", "10.6"]
+  ),
 ];
 
 // —— Chapter content, stage tests and lexicon live in scripts/learn-content/*.mjs ——
@@ -622,7 +656,7 @@ function buildTest(stage, list) {
 }
 
 const CHAPTERS = {};
-for (let n = 1; n <= 9; n++) {
+for (let n = 1; n <= 10; n++) {
   for (const raw of await load("stage" + n + ".mjs")) CHAPTERS[raw.id] = buildChapter(raw);
 }
 for (const st of STAGES) {
@@ -630,7 +664,7 @@ for (const st of STAGES) {
 }
 if (Object.keys(CHAPTERS).length !== STAGES.reduce((a, s) => a + s.chapters.length, 0)) throw new Error("Chapter count does not match stage lists");
 
-const T = { ...(await load("tests1-4.mjs")), ...(await load("tests5.mjs")), ...(await load("tests6-8.mjs")), ...(await load("tests9.mjs")) };
+const T = { ...(await load("tests1-4.mjs")), ...(await load("tests5.mjs")), ...(await load("tests6-8.mjs")), ...(await load("tests9.mjs")), ...(await load("tests10.mjs")) };
 const stageTests = {};
 for (const st of STAGES) {
   const list = T[st.n] || [];

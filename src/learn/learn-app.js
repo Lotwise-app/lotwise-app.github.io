@@ -228,7 +228,7 @@
 
   function learnRoot() {
     var page = document.body.getAttribute("data-learn-page");
-    return page === "stage" ? "../" : "./";
+    return page === "stage" || page === "patterns" ? "../" : "./";
   }
 
   function tradeHref() {
@@ -306,12 +306,25 @@
     var LF = window.LearnFigs;
     var QF = window.LearnQuizFigs;
     var svg = null;
-    if (QF && QF[spec.fig]) svg = QF[spec.fig](spec, pageLang());
+    if (spec.fig === "patlib" && window.LotwisePatLibUI) { var pf = window.LotwisePatLibUI.figure(spec.kind, spec.id, spec.side || "long", { lang: pageLang(), bare: spec.bare !== false }); svg = pf && pf.svg; }
+    else if (QF && QF[spec.fig]) svg = QF[spec.fig](spec, pageLang());
     else if (LF) svg = LF.render(spec.fig, spec.side || "long", { bare: spec.bare !== false, letters: spec.letters, lang: pageLang(), labels: { noBos: figTxt("noBos") } });
     return svg ? '<div class="fig qfig">' + svg + "</div>" : "";
   }
 
+  /* v4.0.0: "patlib:<chart|candle>:<id>" = Long and Short picture from real candles (pattern library, same detectors) */
+  function patlibFig(fig, longL, shortL) {
+    var U = window.LotwisePatLibUI, m = /^patlib:(chart|candle):(\w+)$/.exec(fig || "");
+    if (!U || !m) return null;
+    var L = U.figure(m[1], m[2], "long", { lang: pageLang() }), S = U.figure(m[1], m[2], "short", { lang: pageLang() });
+    if (!L || !S) return null;
+    return '<div class="duo"><div class="fig" data-fig="' + esc(m[2]) + '-long">' + L.svg + '<p class="fig-cap">' + esc(longL) + "<br><small>" + esc(L.caption) + "</small></p></div>" +
+      '<div class="fig" data-fig="' + esc(m[2]) + '-short">' + S.svg + '<p class="fig-cap">' + esc(shortL) + "<br><small>" + esc(S.caption) + "</small></p></div></div>";
+  }
+
   function figFor(fig, longL, shortL) {
+    var pl = patlibFig(fig, longL, shortL);
+    if (pl) return pl;
     var dataHtml = dataFigHtml(fig, longL, shortL);
     if (dataHtml) return dataHtml;
     var QF = window.LearnQuizFigs;
@@ -460,11 +473,13 @@
     html += '<p class="ch-lead">' + esc(tt(ch.lead)) + "</p>";
     html += '<p class="ch-body">' + esc(tt(ch.body)) + "</p>";
     html += figFor(ch.fig, tt(ch.longLbl), tt(ch.shortLbl));
+    if (window.LotwiseExamplesUI) html += window.LotwiseExamplesUI.chapterHtml(ch.id); // v4.0.0: current real example next to the standard picture
     html += '<div class="call"><strong>' + esc(ui("takeaway")) + "</strong>" + esc(tt(ch.takeaway)) + "</div>";
     html += '<div class="call mistake"><strong>' + esc(ui("mistake")) + "</strong>" + esc(tt(ch.mistake)) + "</div>";
     html += comprehensionHtml(ch);
     html += quizHtml(ch.id, ch.quiz);
     html += exerciseHtml(ch);
+    if (window.LotwisePatLibUI) html += window.LotwisePatLibUI.chapterHtml(ch.id, pageLang());
     html += '<div class="actions">';
     var exr = ACAD && ACAD.exercise(ch.id);
     if (ch.practice !== false && !(exr && !exr.journal)) {
@@ -501,7 +516,7 @@
       try { localStorage.setItem(PLAN_KEY, ta.value || ""); } catch (e) {}
     };
     if (exp) exp.onclick = function () {
-      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "3.9.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
+      var blob = new Blob([JSON.stringify({ lotwise: "learn-plan", version: "4.0.0", plan: ta.value || "" }, null, 2)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "lotwise-learn-plan.json";
@@ -694,6 +709,16 @@
       html += "</div>";
       html += '<p class="ac-path">' + esc(A("beginnerPath")) + "</p></section>";
     }
+    // v4.0.0: 4-step learning plan for chart & candle patterns (learn → recognise → practise → plan)
+    if (ui("planTitle") && ui("planTitle") !== "planTitle") {
+      var rootP = learnRoot();
+      html += '<section class="ac-plan4" id="plan4"><h2>' + esc(ui("planTitle")) + '</h2><ol>' +
+        '<li><a href="' + rootP + '10/">' + esc(ui("plan1")) + '</a></li>' +
+        '<li><a href="' + rootP + 'patterns/#recog">' + esc(ui("plan2")) + '</a></li>' +
+        '<li><a href="' + rootP + 'patterns/#fifty">' + esc(ui("plan3")) + '</a></li>' +
+        '<li>' + esc(ui("plan4")) + '</li></ol>' +
+        '<p><a class="btn" href="' + rootP + 'patterns/">' + esc(ui("planSheet")) + '</a></p></section>';
+    }
     html += '<div class="progress-wrap"><div class="progress-label" id="learnProgress">' + esc(fmt(ui("progress"), c)) +
       '</div><div class="progress-track"><div class="progress-bar" id="learnProgressBar" style="width:' +
       (c.y ? Math.round((c.x / c.y) * 100) : 0) + '%"></div></div>';
@@ -783,6 +808,7 @@
     html += "<h1>" + esc(fmt(ui("stageOf"), { n: st.n }) + " · " + tt(st.title)) + "</h1>";
     if (ACAD) html += '<p class="ac-stage-count" id="acStageCount">' + esc(A("stageLessons", sc)) + "</p></div></div>";
     html += '<p class="lead">' + esc(tt(st.lead)) + "</p>";
+    if (stageN === 10 && ui("planSheet") !== "planSheet") html += '<p><a class="btn" id="plSheetLink" href="' + learnRoot() + 'patterns/">' + esc(ui("planSheet")) + "</a></p>";
     if (ACAD) html += '<h2 class="ac-toc-h">' + esc(A("chapterList")) + "</h2>";
     html += '<nav class="toc' + (ACAD ? " ac-toc" : "") + '">';
     st.chapters.forEach(function (id) {
@@ -803,11 +829,13 @@
     html += stageTestHtml(stageN, prog);
     html += '<div class="actions stage-nav">';
     if (stageN > 1) html += '<a class="btn" href="' + learnRoot() + (stageN - 1) + '/">' + esc(ui("prevStage")) + "</a>";
-    if (stageN < 7) html += '<a class="btn primary" href="' + learnRoot() + (stageN + 1) + '/">' + esc(ui("nextStage")) + "</a>";
+    if (stageN < COURSE.stages.length) html += '<a class="btn primary" href="' + learnRoot() + (stageN + 1) + '/">' + esc(ui("nextStage")) + "</a>";
     html += "</div>";
     root.innerHTML = html;
     wireQuizzes(root, map);
     wireComprehension(root);
+    if (window.LotwisePatLibUI) root.querySelectorAll(".pl-lib").forEach(function (el) { window.LotwisePatLibUI.mount(el, pageLang(), el.getAttribute("data-pl-ch")); });
+    if (window.LotwiseExamplesUI) window.LotwiseExamplesUI.fillAll(root, pageLang());
     wireMarkDone(root, prog);
     wireLastSeen(root, st);
     wirePlan();
@@ -862,7 +890,7 @@
     document.querySelectorAll("[data-learn-ui]").forEach(function (el) {
       var k = el.getAttribute("data-learn-ui");
       // Stage pages render their own h1/lead inside #learnRoot
-      if (page === "stage" && (k === "title" || k === "lead")) {
+      if ((page === "stage" || page === "patterns") && (k === "title" || k === "lead")) {
         el.hidden = true;
         return;
       }

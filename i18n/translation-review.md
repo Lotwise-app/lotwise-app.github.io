@@ -2,6 +2,15 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v4.0.0 Patterns + current examples
+
+| Language | Key / place | Note |
+|---|---|---|
+| all | `src/pattern-i18n.js`, `src/candle-rules-i18n.js`, `src/learn/pattern-lib-i18n.js` | Pattern names follow common local usage; where no usual local name exists the English name stays in brackets. Readings always "Long / Short", never bullish / bearish. |
+| all | `src/learn/examples-core.js` `TX` | Result labels "Ziel erreicht / Stopp getroffen / noch offen / Fakeout"; "Echter Chart – automatisch erkannt". ar keeps “Long / Short” in Latin letters like the course (never «شراء / بيع» = buy / sell, which would read as a recommendation). |
+| ar, es, ru, pt | `src/i18n/teacher.json` `tplPat*`, `tplCandle*`, `exTeach*` | Were English since 4.0 development; now translated. Wording "Long Y Short" etc. kept in Latin letters. |
+| all | `scripts/macro/macro-lib.mjs` event names | CPI, NFP, PPI, JOLTS, ECI stay as abbreviations (BLS names). |
+
 ## v3.9.0 Order flow, options, macro
 
 | Language | Key / place | Note |

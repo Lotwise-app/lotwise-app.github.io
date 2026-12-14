@@ -6,6 +6,14 @@ const root = path.resolve(process.argv[2] || path.join(__dirname, ".."));
 globalThis.LearnMath = require(path.join(root, "learn-math.js"));
 globalThis.LearnFigs = require(path.join(root, "learn-figs.js"));
 const QF = require(path.join(root, "learn-quiz-figs.js"));
+// v4.0.0: stage 10 test pictures come from the pattern library (real candles, same detectors)
+globalThis.LotwiseChartPatterns = require(path.join(root, "chart-patterns.js"));
+globalThis.LotwiseCandles = require(path.join(root, "candle-patterns.js"));
+globalThis.LotwiseCandleRules = require(path.join(root, "candle-rules-i18n.js"));
+globalThis.LotwisePatI18n = require(path.join(root, "pattern-i18n.js"));
+globalThis.LotwisePatLibI18n = require(path.join(root, "learn", "pattern-lib-i18n.js"));
+globalThis.LotwisePatLib = require(path.join(root, "learn", "pattern-lib-data.js"));
+const PL = require(path.join(root, "learn", "pattern-lib.js"));
 const C = require(path.join(root, "learn", "course-data.js"));
 const LF = globalThis.LearnFigs;
 
@@ -23,7 +31,7 @@ function allLangs(map, where, opts) {
 
 // Stages and chapters
 ok(C.version === "1.8.1", "course version 1.8.1");
-ok(C.stages.length === 9, "9 stages (v3.5.0: Supply & Demand is stage 5; v3.9.0: Order flow & volume is stage 9)");
+ok(C.stages.length === 10, "10 stages (v3.5.0: Supply & Demand is stage 5; v3.9.0: Order flow & volume is stage 9; v4.0.0: chart & candle patterns is stage 10)");
 const s9 = C.stages.find(s => s.n === 9);
 ok(s9 && s9.title.de === "Order Flow & Volumen" && s9.chapters.join(",") === "9.1,9.2,9.3,9.4", "stage 9 = Order flow & volume, 9.1–9.4");
 ["9.1", "9.2", "9.3", "9.4"].forEach(id => ok(C.chapters[id] && /^of9/.test(C.chapters[id].fig), id + ": own order-flow figure"));
@@ -31,7 +39,7 @@ const s5 = C.stages.find(s => s.n === 5);
 ok(s5 && s5.title.en === "Supply & Demand" && s5.chapters.join(",") === "5.1,5.2,5.3,5.4,5.5,5.6,5.7", "stage 5 = Supply & Demand, 5.1–5.7");
 const s7 = C.stages.find(s => s.n === 7);
 ok(s7 && s7.chapters.length === 7 && s7.chapters[6] === "7.7", "stage 7 (risk, plan & psychology) has 7.1–7.7");
-ok(C.stages.map(s => s.n).join(",") === "1,2,3,4,5,6,7,8,9", "stages numbered 1–9");
+ok(C.stages.map(s => s.n).join(",") === "1,2,3,4,5,6,7,8,9,10", "stages numbered 1–10");
 ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7"].forEach(id => ok(C.chapters[id] && /^sd5/.test(C.chapters[id].fig), id + ": S&D figure from candle data"));
 let total = 0;
 C.stages.forEach(st => {
@@ -54,7 +62,7 @@ C.stages.forEach(st => {
     });
   });
 });
-ok(total === Object.keys(C.chapters).length && total === 56, "56 chapters in total – v3.7.0 adds 4.7b Breaker Block, v3.9.0 adds 9.1–9.4 (got " + total + ")");
+ok(total === Object.keys(C.chapters).length && total === 62, "62 chapters in total – v3.7.0 adds 4.7b Breaker Block, v3.9.0 adds 9.1–9.4, v4.0.0 adds 10.1–10.6 (got " + total + ")");
 
 // Stage tests: own questions, 8–10, ≥3 image questions, figures render
 const chapterQs = new Set();
@@ -74,7 +82,7 @@ C.stages.forEach(st => {
     counts[q.c]++;
     if (q.fig) {
       LANGS.forEach(l => {
-        const svg = QF[q.fig.fig] ? QF[q.fig.fig](q.fig, l) : LF.render(q.fig.fig, q.fig.side || "long", { bare: true, letters: q.fig.letters });
+        const svg = q.fig.fig === "patlib" ? (PL.figure(q.fig.kind, q.fig.id, q.fig.side || "long", { lang: l, bare: true }) || {}).svg : QF[q.fig.fig] ? QF[q.fig.fig](q.fig, l) : LF.render(q.fig.fig, q.fig.side || "long", { bare: true, letters: q.fig.letters });
         ok(typeof svg === "string" && svg.indexOf("<svg") === 0 && /<(path|rect|line|text)/.test(svg.slice(200)), w + " figure renders (" + l + ")");
         ok(!/NaN|undefined/.test(svg || ""), w + " figure has no NaN/undefined (" + l + ")");
       });

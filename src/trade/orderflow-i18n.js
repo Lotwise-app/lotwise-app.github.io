@@ -1,4 +1,4 @@
-/* Lotwise v3.9.0 – texts for order flow, volume and the strategy tester on /trade/ (7 languages).
+/* Lotwise v4.0.0 – texts for order flow, volume and the strategy tester on /trade/ (7 languages).
    Learning aid – no signals, no recommendations, no promises. */
 (function (root) {
   "use strict";

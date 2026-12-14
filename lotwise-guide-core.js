@@ -755,7 +755,13 @@ var LotwiseGuideCore = (function() {
     "9.1": "practice",
     "9.2": "practice",
     "9.3": "practice",
-    "9.4": "proOptions"
+    "9.4": "proOptions",
+    "10.1": "patChart",
+    "10.2": "patChart",
+    "10.3": "patChart",
+    "10.4": "patCandle",
+    "10.5": "patCandle",
+    "10.6": "dayTools"
   };
   var FEATURE_PATH = {
     calc: "calculator/",
@@ -769,6 +775,9 @@ var LotwiseGuideCore = (function() {
     proFunding: "pro/#funding",
     proCorr: "pro/#corr",
     proOptions: "pro/#options",
+    patChart: "trade/?from=learn&ex=binance&sym=BTC&tf=4h&ov=none&pat=chart&mode=replay",
+    patCandle: "trade/?from=learn&ex=binance&sym=BTC&tf=1h&ov=none&pat=candle&mode=replay",
+    dayTools: "trade/?from=learn&ex=binance&sym=BTC&tf=15m&ov=none&pat=day&mode=replay",
     review: "journal/#review",
     journal: "journal/",
     journalGuide: "journal/#guide",

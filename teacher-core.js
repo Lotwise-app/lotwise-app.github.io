@@ -314,9 +314,9 @@
     if (!isNum(t.lev) || Math.floor(t.lev) !== t.lev || t.lev < LIMITS.minLev || t.lev > LIMITS.maxLev) return fail("LEVERAGE", "lev");
     if (typeof t.slReq !== "boolean") return fail("FORMAT", "slReq");
     if (typeof t.overlay !== "boolean") return fail("FORMAT", "overlay");
-    if (t.chapter != null && (typeof t.chapter !== "string" || !/^[1-8]\.[1-9]$/.test(t.chapter))) return fail("CHAPTER", "chapter");
+    if (t.chapter != null && (typeof t.chapter !== "string" || !/^(?:[1-9]|10)\.[1-9]$/.test(t.chapter))) return fail("CHAPTER", "chapter");
     if (t.cv != null && t.cv !== 2) return fail("FORMAT", "cv");
-    if (t.cv == null && t.chapter != null && /^8\./.test(t.chapter)) return fail("CHAPTER", "chapter");
+    if (t.cv == null && t.chapter != null && /^(?:8|9|10)\./.test(t.chapter)) return fail("CHAPTER", "chapter");
     if (t.draw != null && (!validDraw(t.draw) || !t.draw.length)) return fail("DRAWINGS", "draw");
     if (t.due != null) {
       if (typeof t.due !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(t.due) || isNaN(Date.parse(t.due + "T00:00:00Z"))) return fail("DUE", "due");

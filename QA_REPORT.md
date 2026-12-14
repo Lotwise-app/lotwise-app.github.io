@@ -476,3 +476,30 @@ Deribit are faked in Playwright with the real message formats. Method: `docs/ord
 | 142 | 0 CSP violations, 0 page errors (Deribit added to `connect-src`) | D P | – | PASS | suite: `CSP violations: 0` |
 | 143 | Real Deribit / Binance / FRED responses | – | – | **NOT TESTED** | Hosts are blocked in the sandbox; formats follow the public docs. Checked after going live with the live smoke test (the page must show data or the honest “unavailable” line). |
 | 144 | First run of the macro job on GitHub | – | – | **NOT TESTED** | Runs only on `main` (schedule / manual start); until then the card says “Daten gerade nicht verfügbar”. |
+
+## Addendum v4.0.0 – Chart & candle patterns, day-trading tools, current real examples
+
+Views: D = desktop 1366 px, P = phone 390×844 with touch. Method: `docs/muster_methodik.md`. Full Playwright suite on
+this branch: **3407 OK / 0 FAIL, 0 CSP violations**. `npm test`: all passed (incl. `examples_test.mjs` 1110 checks).
+
+| # | Check | View | Before | After | Evidence |
+|---|---|---|---|---|---|
+| 145 | Pattern layer off by default; at most 2 chart patterns; candidate → confirmed → target / stop / fakeout | D P | NOT PRESENT | PASS | `bt: v4.0.0 patterns`; `unit: chart_patterns_test.mjs` |
+| 146 | No look-ahead: overlay at the Replay candle = detector on data up to that candle | D | NOT PRESENT | PASS | `v4.0 replay: … (no look-ahead)` |
+| 147 | "Why?" card: rule card, Long AND Short plan, "Plan in the calculator" fills entry / stop / target / side | D P | NOT PRESENT | PASS | `v4.0 why card …`, `calculator …` |
+| 148 | Candle patterns: symbols, context, filter; rule texts in 7 languages | D P | NOT PRESENT | PASS | `unit: candle_patterns_test.mjs`, `pattern_i18n_test.mjs` |
+| 149 | Day tools: day lines, sessions (DST), ORB, liquidity window, news line from BLS or honest "unavailable" | D P | NOT PRESENT | PASS | `unit: daytrade_test.mjs`, `macro_test.mjs` (34) |
+| 150 | Course stage 10 (6 lessons), pattern library cards, quiz without empty answers, Replay hand-over | D P | NOT PRESENT | PASS | `unit: learn_course_test.js`, `pattern_lib_ui_test.mjs`; `v4.0 learn 10 …` |
+| 151 | Cheat sheet (print, PNG), "Recognise patterns", "50 patterns", 4-step plan, 7 languages + RTL | D P | NOT PRESENT | PASS | `unit: pattern_practice_test.mjs` (507); `v4.0 cheat sheet …` |
+| 152 | Teacher templates (chart / candle) in 7 languages; chapters 9.x / 10.x | D | NOT PRESENT | PASS | `unit: teacher_core_test`; `teacher: chart pattern template …` |
+| 153 | Current examples: scanner on fixtures finds the expected examples, rejects bad ones with a reason, report.md | – | NOT PRESENT | PASS | `unit: examples_test.mjs` |
+| 154 | Current examples: drawn values = detector values on the stored candles; gate rejects tampered plan / result / candles / pause | – | NOT PRESENT | PASS | `validate-examples.mjs`; `examples_test.mjs` |
+| 155 | Current examples: no look-ahead (confirmed on the series cut after the confirmation); no cherry-picking (target AND stop published) | – | NOT PRESENT | PASS | `examples_test.mjs` |
+| 156 | Lessons 4.x / 5.x / 9.x / stage 10 cards show "Aktuelles Beispiel dieser Woche", caption, result; figure fits the phone; 7 languages + RTL | D P | NOT PRESENT | PASS | `bt: v4.0.0 examples` |
+| 157 | "Im Replay öffnen" pauses on the candle before the confirmation – no later candle on the chart | D | NOT PRESENT | PASS | `replay pause: chart ends at the pause candle …` |
+| 158 | No clean example → standard picture + "kein klares Beispiel"; source down / job not run yet → "Daten gerade nicht verfügbar", no console error | D P | NOT PRESENT | PASS | `bt: v4.0.0 examples`; `teacher: no console errors` |
+| 159 | "Muster der Woche" tile (home, learn) and teacher "Als Aufgabe verschicken" | D P | NOT PRESENT | PASS | `bt: v4.0.0 examples` |
+| 160 | 12-week archive, then files deleted | – | NOT PRESENT | PASS | `examples_test.mjs` |
+| 161 | Lighthouse not worse than v3.9 (`/` 99/100/96/100, de/trade 80–84, de/journal 85–86, de/learn 75; new de/learn/10 93) | D | – | PASS | local Lighthouse, same runner, 2 runs each |
+| 162 | First run of the weekly examples job against Binance / Hyperliquid | – | – | **NOT TESTED** | Hosts are blocked in the sandbox; started by hand after the merge, result in `data/examples/report.md`. |
+| 163 | BLS calendar against the real bls.gov | – | – | **NOT TESTED** | Host blocked in the sandbox; parser tested on the real iCalendar format; on failure the page says "unavailable". |

@@ -1,3 +1,40 @@
+## v4.0.0 – Chart patterns, candle patterns, day-trading tools, current real examples
+
+Readings of a model – **no signals, no buy/sell recommendations, no promised hit rates**. Every pattern: Long AND Short
+reading, "Lernhilfe – Lesart eines Modells". Method: `docs/muster_methodik.md`. All pictures drawn by Lotwise from real
+candles and checked by the same detector as the chart – no outside images or texts.
+
+- **Practice / Replay – layer "Patterns"** (off by default): chart patterns (double/triple top+bottom, head & shoulders,
+  rounding, cup & handle, flags, pennants, triangles, rectangle, wedges) with candidate → confirmed (close beyond the
+  line) → target / stop / fakeout; at most 2 at a time; "Why?" card with rule card and Long + Short learning plan;
+  "Plan in the calculator". Candle patterns with symbols, context and filter. No look-ahead: overlay as of the Replay
+  candle = detector on the data up to that candle.
+- **Day-trading tools**: previous day high/low/close, sessions (Asia / London / New York), opening range (ORB note),
+  liquidity windows; news line from the BLS release calendar (CPI, NFP, PPI, JOLTS, ECI) via the daily macro job –
+  if the calendar cannot be fetched: "News: Daten gerade nicht verfügbar".
+- **Learn – stage 10 "Chart & candle patterns"** (6 lessons, pattern library with a card per pattern: standard picture
+  from real candles, rule card, honest own statistics with sample size and costs, quiz, "Open in Replay"); lessons
+  "5 rules" and "Day trading with patterns"; 4-step plan on the overview. The course now has 10 stages, 62 chapters.
+- **Cheat sheet** `/learn/patterns/` (print + PNG share) and practice modes "Recognise patterns" and "50 patterns"
+  (graded against the rule card: name + reading).
+- **Current real examples (weekly job)** – `.github/workflows/examples.yml`, `scripts/examples/scan-examples.mjs`:
+  BTC, ETH, SOL, XRP, BNB (Binance spot) and XAU, XAG (Hyperliquid xyz) on 5m/15m/1h/4h/1d, last 30 days, same
+  detectors. The clearest example per pattern and reading (score never looks at the result); "Ziel erreicht",
+  "Stopp getroffen", "noch offen" and fakeouts are all shown. Quality gate: re-detection on the stored candles must
+  give exactly the drawn values, minimum size in ATR, enough candles, no label overlap. Without a clean example:
+  "Diese Woche kein klares Beispiel gefunden". `data/examples/index.json`, one JSON + SVG per example,
+  `data/examples/report.md` (found / rejected with reason); 12-week archive "Frühere Beispiele", then deleted.
+  - Lessons 4.2–4.7b (SMC), 5.2/5.5 (S&D), 9.1/9.2 (order flow) and every stage 10 card show
+    "Aktuelles Beispiel dieser Woche" with date, caption (market · exchange · timeframe · local time ·
+    "Echter Chart – automatisch erkannt") and "Im Replay öffnen": Replay pauses on the candle before the
+    confirmation (`pause=1`), no later candle on the chart.
+  - "Muster der Woche" tile on the home page and the learn overview; teacher page: "Als Aufgabe verschicken".
+- **Lexicon** +7 terms; **teacher templates** "Find 2 chart patterns" / "Read 3 candle patterns" (now translated in
+  all 7 languages).
+- Tests: `candle_patterns_test.mjs`, `chart_patterns_test.mjs`, `daytrade_test.mjs`, `pattern_*_test.mjs`,
+  `examples_test.mjs` (fixtures, quality gate, no look-ahead, archive, 7 languages); Playwright `tests/browser_v400.py`
+  (sections "v4.0.0 patterns", "v4.0.0 examples": desktop + phone 390×844, 7 languages, ar RTL).
+
 ## v3.9.0 – Order flow, volume, options, macro, strategy tester
 
 All switchable, **off by default**, no server, no key. Method: `docs/orderflow_methodik.md`. Readings of data – no signals.

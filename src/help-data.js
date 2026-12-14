@@ -4323,13 +4323,13 @@ var LOTWISE_HELP_DATA = [
       "pt": "Onde aprender termos de estrutura?"
     },
     "a": {
-      "en": "Open the Learn course (9 stages): basics, charts, indicators, market structure, sessions, risk and safety, plus Replay practice. Homepage lesson 12 points there too.",
-      "de": "Öffne den Lernen-Kurs (9 Stufen): Basics, Charts, Indikatoren, Marktstruktur, Sessions, Risiko und Sicherheit plus Replay-Übung. Lektion 12 auf der Startseite verweist ebenfalls dorthin.",
-      "tr": "Öğren kursunu açın (9 aşama): temeller, grafikler, göstergeler, piyasa yapısı, seanslar, risk ve güvenlik; Replay pratiği de var. Ana sayfa ders 12 de oraya yönlendirir.",
-      "ar": "افتح دورة تعلّم (9 مراحل): الأساسيات والرسوم والمؤشرات وهيكل السوق والجلسات والمخاطر والأمان مع تمرين Replay. الدرس 12 في الصفحة الرئيسية يشير إليها أيضًا.",
-      "es": "Abre el curso Aprender (9 etapas): bases, gráficos, indicadores, estructura, sesiones, riesgo y seguridad, con práctica en Replay. La lección 12 de la home también enlaza allí.",
-      "ru": "Откройте курс Обучение (9 ступеней): основы, графики, индикаторы, структура, сессии, риск и безопасность плюс Replay. Урок 12 на главной тоже ведёт туда.",
-      "pt": "Abra o curso Aprender (9 etapas): bases, gráficos, indicadores, estrutura, sessões, risco e segurança, com prática no Replay. A lição 12 da home também aponta para lá."
+      "en": "Open the Learn course (10 stages): basics, charts, indicators, market structure, sessions, risk and safety, plus Replay practice. Homepage lesson 12 points there too.",
+      "de": "Öffne den Lernen-Kurs (10 Stufen): Basics, Charts, Indikatoren, Marktstruktur, Sessions, Risiko und Sicherheit plus Replay-Übung. Lektion 12 auf der Startseite verweist ebenfalls dorthin.",
+      "tr": "Öğren kursunu açın (10 aşama): temeller, grafikler, göstergeler, piyasa yapısı, seanslar, risk ve güvenlik; Replay pratiği de var. Ana sayfa ders 12 de oraya yönlendirir.",
+      "ar": "افتح دورة تعلّم (10 مراحل): الأساسيات والرسوم والمؤشرات وهيكل السوق والجلسات والمخاطر والأمان مع تمرين Replay. الدرس 12 في الصفحة الرئيسية يشير إليها أيضًا.",
+      "es": "Abre el curso Aprender (10 etapas): bases, gráficos, indicadores, estructura, sesiones, riesgo y seguridad, con práctica en Replay. La lección 12 de la home también enlaza allí.",
+      "ru": "Откройте курс Обучение (10 ступеней): основы, графики, индикаторы, структура, сессии, риск и безопасность плюс Replay. Урок 12 на главной тоже ведёт туда.",
+      "pt": "Abra o curso Aprender (10 etapas): bases, gráficos, indicadores, estrutura, sessões, risco e segurança, com prática no Replay. A lição 12 da home também aponta para lá."
     },
     "keywords": {
       "en": [

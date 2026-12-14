@@ -3,7 +3,7 @@
 <html lang="tr" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-tOnAWRNqno4MhHRM/3vPZmpySF3LQj5UONGdHlJw3cI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-iU0Brl0/w8cwUonXH0NPXiWrfBCxCnJvXtWnuTIVlHg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -102,6 +102,7 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .lr-dens{display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .lr-dens select{min-height:32px}
 .lr-btn{min-height:34px;padding:4px 12px}
+.pat-row{display:inline-flex;align-items:center;gap:6px}.pat-row select,.pat-costs input{min-height:32px;font-size:13px}.pat-costs input{width:72px}.pat-costs{gap:10px;flex-wrap:wrap}.pat-msg{margin:4px 0}.pat-liq{margin:6px 0}.pat-liq svg{max-width:100%;height:auto}.pat-why{border:1px solid var(--line,#2a332e);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--panel,#111814)}.pat-why[hidden]{display:none}.pat-why header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.pat-why h3{margin:0;font-size:15px}.pat-why h4{margin:10px 0 4px;font-size:13px}.pat-kv{display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line,#2a332e);font-size:13px}.pat-kv span{color:var(--muted)}.pat-kv b{font-weight:500;overflow-wrap:anywhere}.pat-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:699px){.pat-plans{grid-template-columns:1fr}.pat-kv{grid-template-columns:1fr}}.pat-plan{border:1px solid var(--line,#2a332e);border-radius:8px;padding:6px 8px}.pat-plan .btn{margin-top:6px;min-height:44px;display:inline-flex;align-items:center}.pat-bad{color:#FCA5A5}.pat-stats{font-size:12px}.pat-stats td,.pat-stats th{padding:2px 6px;text-align:end}.pat-stats th[scope=row]{text-align:start;font-weight:500}.pat-statbox{margin-top:8px}.pat-statbox summary{cursor:pointer}
 .of-menu{margin:4px 0;font-size:13px}.of-menu summary{cursor:pointer;color:var(--ink)}.of-list{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:6px}.of-note{flex-basis:100%;margin:2px 0 0}.of-panes{display:flex;flex-direction:column;gap:6px;margin-top:6px}.of-pane{border:1px solid var(--line,#2a332e);border-radius:8px;padding:4px 6px}.of-pane[hidden]{display:none}.of-pane canvas{display:block;width:100%;height:90px}@media (max-width:699px){.of-pane canvas{height:70px}}.of-pane-h{font-size:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}.of-src{color:var(--muted);font-size:11px}.of-tester{margin-top:12px}.of-tester summary{cursor:pointer}.of-grid{margin:8px 0}.of-out canvas{display:block;width:100%;margin:8px 0}.of-stats{width:100%;min-width:0}.of-out .tbl-wrap{overflow-x:auto;max-width:100%}.of-trades{min-width:0}.of-stats th{text-align:start;font-weight:500;padding-inline-end:12px;white-space:normal}.of-stats td{text-align:end;white-space:normal;overflow-wrap:anywhere}.of-stats small{color:var(--muted)}.of-trades{font-size:12px}.of-trades td,.of-trades th{padding:2px 6px}
 .lr-legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:4px 0 6px;font-size:12.5px;color:var(--ink)}
 .lr-lgt{font-size:12.5px}.lr-lg{display:inline-flex;align-items:center;gap:6px}.lr-mute{color:var(--mute,#94A3B8)}
@@ -206,7 +207,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <link rel="stylesheet" href="../../lotwise-fonts.css?v=1181694d">
 <link rel="stylesheet" href="../../lotwise-rtl.css?v=b9464d18">
 <link rel="stylesheet" href="../../lotwise-chrome.css?v=2f11cffe">
-<link rel="stylesheet" href="../../lotwise-theme.css?v=fca6a0e9">
+<link rel="stylesheet" href="../../lotwise-theme.css?v=ea67c295">
 <style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 </head>
 <body>
@@ -344,7 +345,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Öğrenmek için simülasyon. Sinyal yok, yatırım tavsiyesi değildir. Gerçek gerçekleşmeler, komisyonlar ve tasfiye kuralları borsaya göre değişir. Binance, OKX, Bybit ve diğer borsalardan herkese açık piyasa verileri.</p>
-    <p>Lotwise v3.9.0 · <a href="../calculator/" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../pro/" data-i18n="navPro">Pro veriler</a> · <a href="../knowledge/" data-foot="knowledge">Bilgi Merkezi</a> · <a href="../brokers/" data-foot="brokers">Aracı kurumlar ve borsalar</a> · <a href="../about/" data-foot="about">Lotwise hakkında</a> · <a href="../faq/" data-foot="faq">SSS</a> · <a href="../storage/" data-foot="storage">Verilerin</a> · <a href="../legal/" data-foot="legal">Yasal bilgiler</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Eğitmenler için</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Çeviri hatası bildir</a></p>
+    <p>Lotwise v4.0.0 · <a href="../calculator/" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../pro/" data-i18n="navPro">Pro veriler</a> · <a href="../knowledge/" data-foot="knowledge">Bilgi Merkezi</a> · <a href="../brokers/" data-foot="brokers">Aracı kurumlar ve borsalar</a> · <a href="../about/" data-foot="about">Lotwise hakkında</a> · <a href="../faq/" data-foot="faq">SSS</a> · <a href="../storage/" data-foot="storage">Verilerin</a> · <a href="../legal/" data-foot="legal">Yasal bilgiler</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Eğitmenler için</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Çeviri hatası bildir</a></p>
   </div>
 </footer>
 
@@ -4345,7 +4346,10 @@ function lwgOpenLearnReplay() {
     window.lwgTrade.exSwapped = ex().name;
   }
   if (lwgQ.tf && lwgHasOpt("#tf", lwgQ.tf)) $("#tf").value = lwgQ.tf;
-  $("#rstart").value = toLocalInput(defaultStart());
+  const at = Number(lwgQ.at), okAt = isFinite(at) && at > Date.UTC(2015, 0, 1) && at < Date.now();
+  const exact = okAt && lwgQ.pause === "1";
+  $("#rstart").value = toLocalInput(okAt ? new Date(exact ? at : at - 40 * tfMs()) : defaultStart());
+  window.lwgTrade.learnPause = exact ? at : null;
   setMode("replay");
   loadReplay();
 }
@@ -4476,7 +4480,14 @@ else setMode("live");
 <script src="../../orderflow.js?v=a5c8ef81"></script>
 <script src="/trade/orderflow-i18n.js?v=f088764d"></script>
 <script src="/trade/orderflow-ui.js?v=4d3ea6b2"></script>
-<script src="../../teacher-core.js?v=8a7bb90a"></script>
+<script src="../../candle-patterns.js?v=9536393a"></script>
+<script src="../../chart-patterns.js?v=086874ef"></script>
+<script src="../../daytrade.js?v=198796da"></script>
+<script src="../../candle-rules-i18n.js?v=7e53a710"></script>
+<script src="../../pattern-i18n.js?v=549231f4"></script>
+<script src="/trade/patterns-i18n.js?v=8247b32c"></script>
+<script src="/trade/patterns-ui.js?v=d93be35f"></script>
+<script src="../../teacher-core.js?v=275c2ee1"></script>
 <script src="/trade/task-mode.js?v=160ac5af"></script>
 
 <script src="../../lotwise-lang.js?v=8ebaeadd"></script>
@@ -4484,15 +4495,15 @@ else setMode("live");
 <script src="../../lotwise-native.js?v=2638d06c"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
-<script src="../../knowledge-terms.js?v=fc48f5fe"></script>
+<script src="../../knowledge-terms.js?v=1877b7f6"></script>
 <script src="../../lotwise-terms.js?v=d0491609"></script>
-<script src="../../help-data.js?v=ef1b7dd5"></script>
+<script src="../../help-data.js?v=3cbda2fe"></script>
 <script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
 <script src="../../lotwise-help.js?v=b76e9cbc"></script>
-<script src="/lotwise-guide-i18n.js?v=5074e297"></script>
-<script src="/lotwise-guide-core.js?v=822f5736"></script>
-<script src="/search-data.js?v=7cb9bb4a"></script>
-<script src="/lotwise-guide.js?v=e3c71320"></script>
+<script src="/lotwise-guide-i18n.js?v=f4a6359a"></script>
+<script src="/lotwise-guide-core.js?v=dd94c026"></script>
+<script src="/search-data.js?v=d209d00e"></script>
+<script src="/lotwise-guide.js?v=6f80711d"></script>
 <script src="/lotwise-stats.js?v=098f29af" data-gc=""></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>
