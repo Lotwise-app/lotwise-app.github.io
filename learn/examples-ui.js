@@ -19,7 +19,7 @@ var LotwiseExamplesUI = (function(root) {
   }
   function index() {
     if (!idxP) idxP = getJSON(BASE + "index.json").then(function(j) {
-      return j && j.version === 1 && j.items ? j : null;
+      return j && j.version === 1 && j.items && j.generatedAt ? j : null;
     }).catch(function() {
       idxP = null;
       return null;

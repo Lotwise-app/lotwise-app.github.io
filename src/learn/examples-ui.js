@@ -14,7 +14,7 @@ var LotwiseExamplesUI = (function (root) {
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function getJSON(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); }
   function index() {
-    if (!idxP) idxP = getJSON(BASE + "index.json").then(function (j) { return j && j.version === 1 && j.items ? j : null; }).catch(function () { idxP = null; return null; });
+    if (!idxP) idxP = getJSON(BASE + "index.json").then(function (j) { return j && j.version === 1 && j.items && j.generatedAt ? j : null; /* generatedAt null = the job has not run yet */ }).catch(function () { idxP = null; return null; });
     return idxP;
   }
   function load(file) {
