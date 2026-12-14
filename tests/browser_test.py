@@ -1956,7 +1956,7 @@ def run_v180_learn():
         pg = ctx.new_page()
         pg.goto(BASE + "/learn/")
         pg.wait_for_selector(".stage-card", timeout=8000)
-        check(len(pg.query_selector_all(".stage-card")) == 9, "9 stage cards (v3.9.0: stage 9 order flow & volume)")
+        check(len(pg.query_selector_all(".stage-card")) == 10, "10 stage cards (v4.0.0: stage 10 chart & candle patterns)")
         check(pg.query_selector(".disclaimer") is not None, "learn disclaimer present")
         check(pg.query_selector("#lexList") is not None, "lexicon present")
 
