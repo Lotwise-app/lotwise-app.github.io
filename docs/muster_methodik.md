@@ -193,3 +193,48 @@ market data archive (data.binance.vision, spot klines), fetched 13 Dec 2026. Gol
 the first 1,000 candles of each file is stored in `golden-patterns.json`; a rule change has to update it on purpose
 (`node scripts/gen-pattern-golden.mjs`) and be explained here.
 Speed (CI machine class): all chart + candle patterns on 1,000 candles well below 150 ms (measured ~10–30 ms).
+
+## Current real examples (weekly job)
+
+Code: `src/learn/examples-core.js` (`LotwiseExamples`, Node + browser) · `scripts/examples/scan-examples.mjs` ·
+`scripts/examples/validate-examples.mjs` · `src/learn/examples-ui.js` · workflow `.github/workflows/examples.yml` ·
+tests `tests/examples_test.mjs`, Playwright section "v4.0.0 examples" · fixtures `tests/fixtures/examples/`.
+
+**Sources (keyless, public).** Binance spot klines from `data-api.binance.vision` (BTC, ETH, SOL, XRP, BNB / USDT) and
+Hyperliquid `candleSnapshot` for `xyz:GOLD` / `xyz:SILVER` (the same XAU / XAG references the chart uses). Timeframes
+5m, 15m, 1h, 4h, 1d; last 30 days plus 200 candles of history for context. Only closed candles; rows with high < low or
+off-grid times are dropped. A source that fails is named in the report – the job never invents data.
+
+**Detection.** The same functions as the chart and the lessons: `LotwiseChartPatterns.analyze`, `LotwiseCandles.scan`
++ `outcome` (directional patterns), `LotwiseSMC` events (BOS, CHoCH, sweep, displacement, FVG, order block, breaker),
+`LearnMath.findSDZones` (RBR, DBR, RBD, DBD) and `LotwiseOrderflow` (volume profile of the last 96 candles, session
+VWAP ±1σ/±2σ – descriptions, no result).
+
+**Result.** Chart patterns: the detector's own status (target / stop / fakeout / still open). Candle patterns:
+`CA.outcome` (close beyond the pattern → measured target, stop behind it). Zones (FVG, OB, breaker, S&D): learning plan
+entry at the proximal edge, stop 0.1 ATR behind the distal edge, target 2R; stop is checked before target inside the
+same candle. BOS / CHoCH / sweep / displacement: "confirmed" only.
+
+**Choice – no cherry-picking.** Per pattern and reading (Long / Short) the example with the highest clarity score is
+taken; ties → the more recent one. The score uses size in ATR, completeness and readability – **never the result**.
+So winners and losers are published the same way, and the result is printed on the picture.
+
+**Quality gate (before publishing).**
+1. The example is cut into its own window (30 candles before → result + 6) and stored quantised (20 000 steps).
+   The detector runs again on these stored candles and must return exactly the drawn values (plan, marks, result) –
+   `validate-examples.mjs` fails the job otherwise.
+2. Minimum size: chart ≥ 1.2 ATR, candle ≥ 0.8 ATR, SMC zone ≥ 0.15 ATR, S&D zone ≥ 0.2 ATR; zones ≤ 3 ATR; chart
+   patterns ≥ 12 candles and not overlapping another chart pattern.
+3. At least 3 candles after the confirmation; window ≤ 170 candles (phone).
+4. Entry / stop / target lines at least 9 px apart in the 360 × 200 figure (no label overlap); text ≥ 9 px.
+Everything rejected is counted with its reason in `data/examples/report.md`. No clean example → the lesson shows only
+the checked standard picture and "Diese Woche kein klares Beispiel gefunden".
+
+**No look-ahead.** Tests cut the source series right after the confirmation candle: the detector must already report
+the example there. The Replay link (`pause=1`) stops on the candle **before** the confirmation; the trade page loads
+nothing after that candle until the user steps on.
+
+**Storage.** `data/examples/<family>-<id>/<date>-<long|short|both>.json` (+ `.svg` in English for the report),
+`data/examples/index.json` (current, archive, missing, "pattern of the week" with texts in 7 languages). Old
+examples stay 12 weeks ("Frühere Beispiele"), then the files are deleted. Figures in the lessons are drawn in the page
+language from the stored candles. Only `data/examples/` may change in the job; it fails closed.

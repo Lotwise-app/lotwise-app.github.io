@@ -140,7 +140,15 @@
     "freeExBtn": "تحميل مثال المهمة",
     "freeContact": "أسئلة أو رغبة لدورتك أو خطأ؟ اكتب عبر صفحة التواصل.",
     "freeContactLink": "إلى صفحة التواصل",
-    "freeNote": "Lotwise أداة تعليمية. لا يقدّم إشارات ولا توصيات."
+    "freeNote": "Lotwise أداة تعليمية. لا يقدّم إشارات ولا توصيات.",
+    "tplPat": "ابحث عن نمطين في الرسم في Replay",
+    "tplCandle": "اقرأ 3 أنماط شموع في سياقها",
+    "tplPatTitle": "أنماط الرسم: نمطان، شراء وبيع",
+    "tplPatInstr": "تقدّم شمعة شمعة في Replay مع تفعيل طبقة «الأنماط». ابحث عن نمطين. لكل نمط: الاسم، والاتجاه قبله، والخط الذي يؤكده، والشمعة التي أغلقت خلفه (أو لماذا بقي مرشحًا). اكتب خطة تعلّم بقراءة شراء وبيع معًا (دخول، وقف، هدف بارتفاع النمط). لا إشارات: أنت تصف ما تقوله بطاقة القاعدة.",
+    "tplCandleTitle": "أنماط الشموع: 3 أنماط في سياقها",
+    "tplCandleInstr": "تقدّم شمعة شمعة في Replay مع تفعيل طبقة «الأنماط» ومرشّح «الشموع». اختر 3 أنماط شموع. لكل نمط: الاسم، والاتجاه قبله (السياق)، وهل تلاه إغلاق خلف قمته أو قاعه خلال 3 شموع. دوّن حالة واحدة عنى فيها الشكل نفسه شيئًا آخر في سياق آخر. لا إشارات.",
+    "exTeachTitle": "أمثلة حقيقية حالية كمهمة",
+    "exTeachLead": "اكتُشفت تلقائيًا هذا الأسبوع بنفس كواشف الرسم – تُعرض كل النتائج (هدف، وقف، مفتوح). أرسل واحدًا كمهمة Replay."
   },
   "es": {
     "navTeacher": "Para profesores",
@@ -283,7 +291,15 @@
     "freeExBtn": "Cargar tarea de ejemplo",
     "freeContact": "¿Preguntas, un deseo para tu curso o un error? Escribe desde la página de contacto.",
     "freeContactLink": "Ir a contacto",
-    "freeNote": "Lotwise es una herramienta de aprendizaje. No da señales ni recomendaciones."
+    "freeNote": "Lotwise es una herramienta de aprendizaje. No da señales ni recomendaciones.",
+    "tplPat": "Encuentra 2 patrones de gráfico en Replay",
+    "tplCandle": "Lee 3 patrones de velas en contexto",
+    "tplPatTitle": "Patrones de gráfico: 2 patrones, Long y Short",
+    "tplPatInstr": "Avanza vela a vela en Replay con la capa «Patrones» activada. Encuentra 2 patrones de gráfico. Para cada uno: nombre, tendencia previa, la línea que lo confirma y la vela que cerró más allá (o por qué siguió siendo candidato). Escribe un plan de aprendizaje con lectura Long Y Short (entrada, stop, objetivo por altura). Sin señales: describes lo que dice la ficha de reglas.",
+    "tplCandleTitle": "Patrones de velas: 3 patrones en contexto",
+    "tplCandleInstr": "Avanza vela a vela en Replay con la capa «Patrones» y el filtro «Velas» activados. Elige 3 patrones de velas. Para cada uno: nombre, tendencia previa (contexto) y si en 3 velas hubo un cierre más allá de su máximo o mínimo. Anota un caso en que la misma forma significó otra cosa en otro contexto. Sin señales.",
+    "exTeachTitle": "Ejemplos reales actuales como tarea",
+    "exTeachLead": "Encontrados automáticamente esta semana con los mismos detectores que el gráfico – se muestra cada resultado (objetivo, stop, abierto). Envía uno como tarea de Replay."
   },
   "ru": {
     "navTeacher": "Для преподавателей",
@@ -426,7 +442,15 @@
     "freeExBtn": "Загрузить пример задания",
     "freeContact": "Вопросы, пожелание для вашего курса или ошибка? Напишите через страницу контактов.",
     "freeContactLink": "К контактам",
-    "freeNote": "Lotwise – учебный инструмент. Он не даёт сигналов и рекомендаций."
+    "freeNote": "Lotwise – учебный инструмент. Он не даёт сигналов и рекомендаций.",
+    "tplPat": "Найди 2 графических паттерна в Replay",
+    "tplCandle": "Прочитай 3 свечных паттерна в контексте",
+    "tplPatTitle": "Графические паттерны: 2 паттерна, Long и Short",
+    "tplPatInstr": "Иди по свечам в Replay со включённым слоем «Паттерны». Найди 2 графических паттерна. Для каждого: название, тренд до него, линия подтверждения и свеча, закрывшаяся за ней (или почему он остался кандидатом). Составь учебный план с прочтением Long И Short (вход, стоп, цель по высоте). Без сигналов: ты описываешь, что говорит карточка правил.",
+    "tplCandleTitle": "Свечные паттерны: 3 паттерна в контексте",
+    "tplCandleInstr": "Иди по свечам в Replay со включёнными слоем «Паттерны» и фильтром «Свечи». Выбери 3 свечных паттерна. Для каждого: название, тренд до него (контекст) и было ли в течение 3 свечей закрытие за его максимумом или минимумом. Отметь случай, когда та же форма в другом контексте значила другое. Без сигналов.",
+    "exTeachTitle": "Актуальные реальные примеры как задание",
+    "exTeachLead": "Найдены автоматически на этой неделе теми же детекторами, что и на графике – показан каждый результат (цель, стоп, открыт). Отправь один как задание в Replay."
   },
   "pt": {
     "navTeacher": "Para professores",
@@ -569,6 +593,14 @@
     "freeExBtn": "Carregar tarefa de exemplo",
     "freeContact": "Dúvidas, um pedido para o seu curso ou um erro? Escreva pela página de contato.",
     "freeContactLink": "Ir para contato",
-    "freeNote": "O Lotwise é uma ferramenta de aprendizado. Não dá sinais nem recomendações."
+    "freeNote": "O Lotwise é uma ferramenta de aprendizado. Não dá sinais nem recomendações.",
+    "tplPat": "Encontre 2 padrões gráficos no Replay",
+    "tplCandle": "Leia 3 padrões de candles no contexto",
+    "tplPatTitle": "Padrões gráficos: 2 padrões, Long e Short",
+    "tplPatInstr": "Avance candle a candle no Replay com a camada «Padrões» ligada. Encontre 2 padrões gráficos. Para cada um: nome, tendência anterior, a linha que o confirma e o candle que fechou além dela (ou por que ficou candidato). Escreva um plano de aprendizagem com leitura Long E Short (entrada, stop, alvo pela altura). Sem sinais: você descreve o que diz a ficha de regras.",
+    "tplCandleTitle": "Padrões de candles: 3 padrões no contexto",
+    "tplCandleInstr": "Avance candle a candle no Replay com a camada «Padrões» e o filtro «Candles» ligados. Escolha 3 padrões de candles. Para cada um: nome, tendência anterior (contexto) e se houve fechamento além da máxima ou mínima em até 3 candles. Anote um caso em que a mesma forma significou outra coisa em outro contexto. Sem sinais.",
+    "exTeachTitle": "Exemplos reais atuais como tarefa",
+    "exTeachLead": "Encontrados automaticamente nesta semana com os mesmos detectores do gráfico – todo resultado é mostrado (alvo, stop, aberto). Envie um como tarefa de Replay."
   }
 }

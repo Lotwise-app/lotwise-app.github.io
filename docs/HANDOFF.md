@@ -73,19 +73,13 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 |---|---|---|---|
 | v3.6.1 Werkzeugleiste + CI-Rennen | 3.6.1 | #36 | ✅ fertig, live gewesen |
 | A – SMC-Upgrade, Chartlesen, Ordertypen | 3.7.0 | #37 | ✅ fertig, live gewesen |
-| B – Wachstum messbar + Teilen | 3.8.0 | #38 | ✅ fertig, **live (aktuelle Live-Version 3.8.0)** |
-| C – Order Flow, Optionen, Makro, Quant | 3.9.0 | #39 | ⚠️ **gemergt, aber NICHT live** (siehe 4.) |
-| D – Chart- & Kerzenmuster + Zusatz | 4.0.0 | – | 🔧 in Arbeit, Branch `claude/v4.0.0-patterns` (gepusht, noch kein PR) |
+| B – Wachstum messbar + Teilen | 3.8.0 | #38 | ✅ fertig, live gewesen |
+| C – Order Flow, Optionen, Makro, Quant | 3.9.0 | #39 (+ #40) | ✅ fertig, **live (aktuelle Live-Version 3.9.0)**, Live-Smoke 30/30 OK |
+| D – Chart- & Kerzenmuster + Zusatz + Zusatz 2 (aktuelle Beispiele) | 4.0.0 | – | 🔧 fertig auf Branch `claude/v4.0.0-patterns`, PR / Merge / Live-Smoke offen |
 | E – alle handelbaren Coins + CoinGecko | 4.1.0 (geplant) | – | ⏳ Auftrag erhalten, **nicht begonnen** |
 
-### C (v3.9.0) – offen
-- Pages-Deploy für main `282bbcc3` ist gescheitert (GitHub: „Deployment failed, try again later“, 3 Versuche + 1 geplanter Versuch). Live ist deshalb noch 3.8.0.
-  → Erneut auslösen: `gh api -X POST repos/Lotwise-app/lotwise-app.github.io/actions/runs/49157509136/rerun-failed-jobs`, oder ein neuer Push auf main (der News-Job pusht alle 30 Min).
-- Das CI auf main für `282bbcc3` ist **rot** wegen 1 wackeligen Browser-Test: „timeframes: live 1m update builds the current 3m candle“. Der Test hängt an der echten Uhr (Minutengrenze); im PR-CI war er grün.
-  → Fix: im Test eine feste Uhr bzw. Kerzenzeit benutzen, dann neu laufen lassen. Erst danach gilt main als grün.
-- Danach:
-  - Live-Smoke-Test 3.9.0 (`live_smoke.py`);
-  - deutscher v3.9-Bericht mit CI-Link https://github.com/Lotwise-app/lotwise-app.github.io/actions/runs/49155277660 (PR-CI grün), Lighthouse `/` 99/100/96/100, de/trade 79, de/journal 86, de/learn 75, Screenshots.
+### C (v3.9.0) – erledigt
+- PR #40 (HANDOFF + Fix des wackeligen 3m-Tests) gemergt → main `977dd08b`; Pages-Deploy lief durch; v3.9.0 ist live; Live-Smoke (Startseite, Rechner, Üben, Lernen, Pro × de/tr/ar × Desktop/Handy) 30/30 OK.
 
 ### D (v4.0.0) – erledigt auf dem Branch
 - Detektoren `src/chart-patterns.js`, `src/candle-patterns.js`:
@@ -118,23 +112,15 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
   - pattern_i18n 1830, pattern_lib 225, pattern_lib_ui 1043, pattern_practice 507;
   - learn_course 17638, teacher_core 115, macro 20; chart/candle-Tests grün.
 
-### D – noch offen (in dieser Reihenfolge)
-1. `tests/macro_test.mjs`: Tests für `parseBlsIcs` / `easternToUtc` ergänzen:
-   - CPI 08:30 ET im Januar → 13:30Z, im Juli → 12:30Z, DST-Grenze;
-   - Ganztags-Eintrag ignorieren;
-   - kaputte Datei → [];
-   - Validator lehnt fremde Keys ab.
-2. Browser-Tests (Abschnitt „v4.0.0 patterns“ in tests/browser_test.py erweitern):
-   - /learn/10/ Karten + Quiz;
-   - /learn/patterns/ (Spickzettel 85 Muster, 50er-Runde, PNG);
-   - Replay-Übergabe mit `at` + `pat`;
-   - Lehrer-Vorlagen;
-   - Handy 390×844;
-   - ar RTL.
-3. Performance prüfen: Detektoren < 150 ms auf 1 000 Kerzen; keine Label-Überlappung.
-4. Version 4.0.0 überall, CHANGELOG, QA_REPORT (v4.0-Abschnitt), translation-review.md, docs/muster_methodik.md ergänzen (Spickzettel / Übung / BLS).
-5. PR erstellen, CI grün, Lighthouse vergleichen, Merge, Live-Smoke.
-6. Deutscher Bericht mit Screenshots: 3 Chart- und 3 Kerzenmuster live, Spickzettel, Übungsmodus.
+### D – Zusatz 2 „Aktuelle echte Beispielbilder“ – erledigt auf dem Branch
+- Wochen-Job `.github/workflows/examples.yml` (Mo 05:23 UTC + manuell) → `scripts/examples/scan-examples.mjs` → `data/examples/` (index.json, je Beispiel JSON + SVG, report.md), 12 Wochen Archiv, danach gelöscht. Prüfung `scripts/examples/validate-examples.mjs` (Detektor auf den gespeicherten Kerzen = gezeichnete Werte).
+- Anzeige `src/learn/examples-ui.js`: Lektionen 4.x, 5.2/5.5, 9.1/9.2, jede Karte in Stufe 10; „Muster der Woche“ (Start + Lernen); Lehrer „Als Aufgabe verschicken“; Replay `pause=1`.
+- Tests: `tests/examples_test.mjs` (1110 Prüfungen), Browser-Abschnitt „v4.0.0 examples“.
+- **Erst nach dem Merge:** Workflow „Current pattern examples“ einmal manuell starten (`gh api -X POST repos/Lotwise-app/lotwise-app.github.io/actions/workflows/examples.yml/dispatches -f ref=main`). Bis dahin zeigen die Seiten ehrlich „Daten gerade nicht verfügbar“. Quellen (data-api.binance.vision, api.hyperliquid.xyz) sind in der Sandbox gesperrt → nur im Job testbar.
+
+### D – noch offen
+1. PR erstellen, CI grün, Lighthouse vergleichen, Merge, Live-Smoke, Beispiel-Job starten und Ergebnis (report.md) prüfen.
+2. Deutscher Bericht mit Screenshots: 3 Chart- und 3 Kerzenmuster live, Spickzettel, Übungsmodus, aktuelles Beispiel.
 
 ### E (Teil E) – noch nicht begonnen. Auftrag in Kurzform
 1. **Paarliste**
@@ -168,8 +154,7 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 
 ## 4. Bekannte Probleme
 
-- **GitHub Pages „Deployment failed, try again later“** (Lauf 49157509136, Job „deploy“). Ein GitHub-Problem, nicht unser Code (Build grün). Erneut auslösen oder auf den nächsten Push warten. Erst danach den Live-Smoke-Test machen.
-- **Wackeliger Test** „timeframes: live 1m update builds the current 3m candle“ (main-CI rot). Fixen, siehe 3.C.
+- **GitHub Pages „Deployment failed, try again later“** trat bei v3.9 auf (Lauf 49157509136). Beim nächsten Push lief der Deploy durch. Falls es wieder passiert: erneut auslösen oder auf den nächsten Push warten, erst danach Live-Smoke.
 - „v3.1.0 brokers“, icmarkets XAUUSD: unter Volllast gelegentlich ein Timeout; einzeln PASS.
 - `data/macro.json` ist noch leer (`generatedAt: null`): Der Makro-Job läuft erst täglich auf main (cron 06:17 UTC). Bis dahin zeigen Pro und News ehrlich „nicht verfügbar“.
 - Workflow „Deploy Pages“ (Actions-Deploy) ist vorbereitet, wird aber übersprungen, solange Pages noch „Deploy from branch“ nutzt.
@@ -189,6 +174,5 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 
 ## 6. Offene PRs / Branches
 
-- PR #40 `claude/handoff`: diese Datei + Fix des wackeligen 3m-Tests (Selbst-Merge nach grünem CI).
-- Branch `claude/v4.0.0-patterns`: Teil D, gepusht, enthält v3.9 und alle D-Commits. PR noch nicht erstellt.
-- Letzter Merge auf main: PR #39 (v3.9.0) → `282bbcc3`.
+- Branch `claude/v4.0.0-patterns`: Teil D inkl. Zusatz 2, gepusht, main eingemischt. PR folgt.
+- Letzter Merge auf main: PR #40 → `977dd08b` (v3.9.0 live).
