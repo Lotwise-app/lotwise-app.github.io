@@ -119,9 +119,11 @@ def run_v340(pw, BASE, check, route_apis, candle, NOW, FAKE_WS, art_dir=None, hy
     pg.wait_for_function("chart.tf === 180000 && chart.data.length > 5", timeout=15000)
     pg.wait_for_timeout(200)
     last_t = pg.evaluate("chart.data[chart.data.length-1].t")
-    # send the update and read the candle in the same task, so a mock stream tick cannot overwrite the close in between
+    # send the update and read the candle in the same task, so a mock stream tick cannot overwrite the close in between.
+    # The update is the LAST minute of the 3m bucket: an earlier minute would (rightly) not set the close if the mock
+    # stream already sent a later minute of the same bucket – that made the test depend on the wall clock.
     lc = pg.evaluate("""(() => { const w = window.__ws[window.__ws.length-1]; const b = Math.floor(Date.now() / 180000) * 180000;
-        w.onmessage({ data: JSON.stringify({ channel: 'futures.candlesticks', event: 'update', result: [{ t: (b + 60000) / 1000, o: '1', h: '99999', l: '1', c: '123.45', a: '1' }] }) });
+        w.onmessage({ data: JSON.stringify({ channel: 'futures.candlesticks', event: 'update', result: [{ t: (b + 120000) / 1000, o: '1', h: '99999', l: '1', c: '123.45', a: '1' }] }) });
         const c = chart.data[chart.data.length-1]; return { t: c.t, h: +c.h, c: +c.c }; })()""")
     check(lc["t"] % 180000 == 0 and lc["t"] >= last_t and lc["h"] == 99999 and lc["c"] == 123.45,
           f"timeframes: live 1m update builds the current 3m candle ({lc})")
