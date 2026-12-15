@@ -1,5 +1,123 @@
 {
   "version": 1,
-  "generatedAt": null,
-  "series": []
+  "generatedAt": "2026-12-15T02:02:27.373Z",
+  "series": [
+    {
+      "id": "fedfunds",
+      "unit": "pct",
+      "freq": "daily",
+      "source": "FRED (St. Louis Fed)",
+      "sourceUrl": "https://fred.stlouisfed.org/series/DFF",
+      "yoy": false,
+      "date": "2026-12-11",
+      "value": 4.14,
+      "prevDate": "2026-12-10",
+      "prev": 4.14,
+      "fetchedAt": "2026-12-15T02:02:27.373Z"
+    },
+    {
+      "id": "us2y",
+      "unit": "pct",
+      "freq": "daily",
+      "source": "FRED (St. Louis Fed)",
+      "sourceUrl": "https://fred.stlouisfed.org/series/DGS2",
+      "yoy": false,
+      "date": "2026-12-11",
+      "value": 4.74,
+      "prevDate": "2026-12-10",
+      "prev": 4.78,
+      "fetchedAt": "2026-12-15T02:02:27.373Z"
+    },
+    {
+      "id": "us10y",
+      "unit": "pct",
+      "freq": "daily",
+      "source": "FRED (St. Louis Fed)",
+      "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
+      "yoy": false,
+      "date": "2026-12-11",
+      "value": 4.88,
+      "prevDate": "2026-12-10",
+      "prev": 4.93,
+      "fetchedAt": "2026-12-15T02:02:27.373Z"
+    },
+    {
+      "id": "spread10y2y",
+      "unit": "pp",
+      "freq": "daily",
+      "source": "FRED (St. Louis Fed)",
+      "sourceUrl": "https://fred.stlouisfed.org/series/T10Y2Y",
+      "yoy": false,
+      "date": "2026-12-14",
+      "value": 0.14,
+      "prevDate": "2026-12-11",
+      "prev": 0.14,
+      "fetchedAt": "2026-12-15T02:02:27.373Z"
+    },
+    {
+      "id": "uscpi",
+      "unit": "pct",
+      "freq": "monthly",
+      "source": "FRED (St. Louis Fed)",
+      "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCSL",
+      "yoy": true,
+      "date": "2026-11-01",
+      "value": 3.73,
+      "prevDate": "2026-09-01",
+      "prev": 3.72,
+      "fetchedAt": "2026-12-15T02:02:27.373Z"
+    },
+    {
+      "id": "usunemp",
+      "unit": "pct",
+      "freq": "monthly",
+      "source": "FRED (St. Louis Fed)",
+      "sourceUrl": "https://fred.stlouisfed.org/series/UNRATE",
+      "yoy": false,
+      "date": "2026-11-01",
+      "value": 4,
+      "prevDate": "2026-10-01",
+      "prev": 4.1,
+      "fetchedAt": "2026-12-15T02:02:27.373Z"
+    },
+    {
+      "id": "usdindex",
+      "unit": "index",
+      "freq": "daily",
+      "source": "FRED (St. Louis Fed)",
+      "sourceUrl": "https://fred.stlouisfed.org/series/DTWEXBGS",
+      "yoy": false,
+      "date": "2026-12-11",
+      "value": 125.1602,
+      "prevDate": "2026-12-10",
+      "prev": 125.2032,
+      "fetchedAt": "2026-12-15T02:02:27.373Z"
+    },
+    {
+      "id": "vix",
+      "unit": "index",
+      "freq": "daily",
+      "source": "FRED (St. Louis Fed)",
+      "sourceUrl": "https://fred.stlouisfed.org/series/VIXCLS",
+      "yoy": false,
+      "date": "2026-12-11",
+      "value": 23.25,
+      "prevDate": "2026-12-10",
+      "prev": 26.23,
+      "fetchedAt": "2026-12-15T02:02:27.373Z"
+    },
+    {
+      "id": "ecbdfr",
+      "unit": "pct",
+      "freq": "event",
+      "source": "ECB Data Portal",
+      "sourceUrl": "https://data.ecb.europa.eu/data/datasets/FM/FM.B.U2.EUR.4F.KR.DFR.LEV",
+      "yoy": false,
+      "date": "2026-09-16",
+      "value": 2.5,
+      "prevDate": "2026-06-17",
+      "prev": 2.25,
+      "fetchedAt": "2026-12-15T02:02:27.373Z"
+    }
+  ]
 }
