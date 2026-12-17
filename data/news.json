@@ -1,7 +1,129 @@
 {
-  "fetchedAt": "2026-12-17T20:23:31.580Z",
+  "fetchedAt": "2026-12-17T23:46:00.442Z",
   "count": 100,
   "items": [
+    {
+      "title": "In 2016, Billionaire Stanley Druckenmiller Said Gold Was His Largest Currency Bet. $100,000 in Gold Then Nearly Tripled and Held Up in the 2020 and 2022 Selloffs",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/17/in-2016-billionaire-stanley-druckenmiller-said-gold-was-his-largest-currency-bet-100000-in-gold-then-nearly-tripled-and-held-up-in-the-2020-and-2022-selloffs/?.tsrc=rss",
+      "publishedAt": "2026-12-17T23:38:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Los ETF de bitcoin sufren otra ola de retiros institucionales",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/etf-bitcoin-sufren-otra-ola-retiros-institucionales",
+      "publishedAt": "2026-12-17T23:30:29.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Ledger Customer Data Exposed Again, This Time Through Bitcoin Wallet Maker’s Reviews Vendor",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/385337/ledger-customer-data-exposed-bitcoin-wallet-yotpo-breach",
+      "publishedAt": "2026-12-17T22:59:41.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Seis semanas después del hackeo, Mercado Bitcoin reabre los retiros de criptomonedas",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/seis-semanas-despues-hackeo-mercado-bitcoin-reabre-retiros",
+      "publishedAt": "2026-12-17T22:26:08.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "iFOREX Launches Gold Market Experience as \"Gold Price\" Searches Almost Double Since 2024",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/iforex-launches-gold-market-experience-221800543.html?.tsrc=rss",
+      "publishedAt": "2026-12-17T22:18:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Base forms quantum security group with Coinbase, Ledger and Uniswap",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/base-forms-quantum-security-group-with-coinbase-ledger-and-uniswap?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-17T21:44:08.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Paramount Gold Achieves Historic Permitting Milestone at the Grassy Mountain Gold Project",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/paramount-gold-achieves-historic-permitting-213500878.html?.tsrc=rss",
+      "publishedAt": "2026-12-17T21:35:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Gold Terra Resource Reports New Drilling Results from Con Mine Tailings Project in Yellowknife",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-terra-reports-drilling-results-210459805.html?.tsrc=rss",
+      "publishedAt": "2026-12-17T21:04:59.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "JPMorgan: Bitcoin’de Düşüş Beklentisi Rekor Kırdı, Kuantum Kaygısı Neden Dinmiyor?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/jpmorgan-bitcoinde-dusus-beklentisi-rekor-kirdi-kuantum-kaygisi-neden-dinmiyor-295405.html",
+      "publishedAt": "2026-12-17T20:30:41.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Silver’s Fed-Driven Selloff Exposes US Dollar’s Grip Despite Softer Real Yields",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/silvers-feddriven-selloff-exposes-us-dollars-grip-despite-softer-real-yields-200693803",
+      "publishedAt": "2026-12-17T20:29:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "macro"
+      ]
+    },
+    {
+      "title": "La defensa cuántica de Bitcoin reabre la guerra de bloques, y la pagarían sus nodos",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/cuantica-bitcoin-guerra-bloques-nodos",
+      "publishedAt": "2026-12-17T20:28:20.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "JPMorgan says bitcoin positioning turns ‘extremely bearish’ amid quantum fears",
       "source": "The Block",
@@ -99,6 +221,28 @@
       "sourceId": "yahoo-gcf",
       "link": "https://finance.yahoo.com/markets/commodities/articles/resourcetec-corporation-announces-blm-bond-192600495.html?.tsrc=rss",
       "publishedAt": "2026-12-17T19:26:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Silver and Platinum Rally but Remain Range-Bound",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/silver-and-platinum-rally-but-remain-rangebound-200693800",
+      "publishedAt": "2026-12-17T19:25:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver"
+      ]
+    },
+    {
+      "title": "Uzbekistan Is Building Its Riches With a Literal Gold Rush",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://app.moby.co/home/news/news-uzbekistan-is-building-its-riches-with-a-literal-gold-rush?utm_source=yahoo_finance&utm_medium=rss&.tsrc=rss",
+      "publishedAt": "2026-12-17T19:21:35.000Z",
       "lang": "en",
       "topics": [
         "gold"
@@ -804,7 +948,7 @@
       ]
     },
     {
-      "title": "Live updates: Bitcoin reclaims $45,000 as markets go to risk-on mode on Thursday",
+      "title": "Live updates: Bitcoin reclaims $46,000 as Nasdaq rockets 4% higher",
       "source": "CoinDesk",
       "sourceId": "coindesk",
       "link": "https://www.coindesk.com/tech/2026/12/17/live-updates-bitcoin-reclaims-usd45-000-as-dollar-eases-and-tech-stocks-rally",
@@ -956,151 +1100,6 @@
       "lang": "en",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin reclaims $45K as tech stocks rally on US-China chip optimism",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-45k-tech-stocks-rally-us-china-chips?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-17T08:17:35.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Copper Quest Acquires Two Past Producing Gold-Silver Mines, Expanding Copper Quest's Flagship Gold Property to 4,987 Hectares",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/copper-quest-acquires-two-past-080000435.html?.tsrc=rss",
-      "publishedAt": "2026-12-17T08:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin’in Ocak Karnesi: Dokuz Yılın Beşinde Yükseldi, En Güçlü Ocak 2023’teydi",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoinin-ocak-karnesi-dokuz-yilin-besinde-yukseldi-en-guclu-ocak-2023teydi-295312.html",
-      "publishedAt": "2026-12-17T08:00:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gegenwind für Bitcoin: EZB vor dritter Zinserhöhung im laufenden Jahr",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/gegenwind-fuer-bitcoin-ezb-vor-dritter-zinserhoehung-im-laufenden-jahr-242663",
-      "publishedAt": "2026-12-17T07:58:48.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Goldpreis erholt sich auf 3.684 USD – heute entscheidet die EZB",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/goldpreis-heute-erholung-ezb-zinsentscheid/marktbericht-gold/263898",
-      "publishedAt": "2026-12-17T07:42:54.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "$30 Billion in Bitcoin Moves as Crypto Accelerates Post-Quantum Preparations",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://beincrypto.com/bitcoin-quantum-migration-30-billion/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-      "publishedAt": "2026-12-17T07:33:27.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Solana’nın Kuantum Planında İlk Hedef Belli: Kesinleşmiş Bloklar Korunursa Üretim Sürecek mi?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/solananin-kuantum-planinda-ilk-hedef-belli-kesinlesmis-bloklar-korunursa-uretim-surecek-mi-295314.html",
-      "publishedAt": "2026-12-17T07:28:05.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Gold Outlook: Safe-Haven Demand Meets Shifting Rate Expectations",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-outlook-safehaven-demand-meets-shifting-rate-expectations-200693742",
-      "publishedAt": "2026-12-17T07:21:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Solana’s Anatoly Yakovenko says Q1 target for post-quantum finality ‘pretty easy’",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/defi/2026-12-17-solana-anatoly-yakovenko-q1-post-quantum-finality-pretty-easy-455887",
-      "publishedAt": "2026-12-17T07:16:27.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Year in review: Horizon Gold targets Q2 2027 FID at Gum Creek",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/video/review-horizon-gold-targets-q2-065520895.html?.tsrc=rss",
-      "publishedAt": "2026-12-17T06:55:20.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin erholt sich: Strategy-CEO bekräftigt Vier-Jahres-Zyklus",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-erholt-sich-strategy-ceo-bekraeftigt-vier-jahres-zyklus-242662",
-      "publishedAt": "2026-12-17T06:50:28.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "SEC уточнила статус DeFi-кредитования по законам о ценных бумагах",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/sec-utochnila-status-defi-kreditovaniya-po-zakonam-o-tsennyh-bumagah",
-      "publishedAt": "2026-12-17T06:48:31.000Z",
-      "lang": "ru",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Gold Outlook: BOJ Rate Decision and Central Bank Buying in Focus",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-outlook-boj-rate-decision-and-central-bank-buying-in-focus-200693740",
-      "publishedAt": "2026-12-17T06:35:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
       ]
     },
     {
