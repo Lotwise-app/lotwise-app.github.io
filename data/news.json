@@ -1,7 +1,164 @@
 {
-  "fetchedAt": "2026-12-16T22:29:35.588Z",
+  "fetchedAt": "2026-12-17T02:44:46.664Z",
   "count": 100,
   "items": [
+    {
+      "title": "Gold edges higher, but stronger dollar and Fed hike bets limit upside",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-edges-higher-stronger-dollar-022859606.html?.tsrc=rss",
+      "publishedAt": "2026-12-17T02:28:59.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "A 65-Year-Old Retiree Has $250,000 in Gold. Her Fund Charges $1,000 a Year, and Over Gold’s Last 20 Years a Cheaper Fund Would Have Left Her $86,000 More",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/16/a-65-year-old-retiree-has-250000-in-gold-her-fund-charges-1000-a-year-and-over-golds-last-20-years-a-cheaper-fund-would-have-left-her-86000-more/?.tsrc=rss",
+      "publishedAt": "2026-12-17T01:41:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "SEC staff says certain DeFi lending activities don’t require registration",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/sec-staff-says-certain-defi-lending-activities-dont-require-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-17T00:44:15.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Bybit en alerta por filtración de datos personales de usuarios de sus tarjetas",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/bybit-alerta-filtracion-datos-personales-usuarios-sus-tarjetas",
+      "publishedAt": "2026-12-17T00:29:10.000Z",
+      "lang": "es",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Binance 7.000 BTC Çalınmadan 24 Gün Önce Saldırı İzlerini Görmüştü: Eski Çalışan Anlattı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/binance-7-000-btc-calinmadan-24-gun-once-saldiri-izlerini-gormustu-eski-calisan-anlatti-295270.html",
+      "publishedAt": "2026-12-17T00:09:01.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "On Aug. 15, 1971, Gold’s Official Price Was $35 an Ounce. A 22-Year-Old Ray Dalio Was on the Stock Exchange Floor the Next Morning. Gold Has Since Risen More Than 100 Times",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/16/on-aug-15-1971-golds-official-price-was-35-an-ounce-a-22-year-old-ray-dalio-was-on-the-stock-exchange-floor-the-next-morning-gold-has-since-risen-more-than-100-times/?.tsrc=rss",
+      "publishedAt": "2026-12-17T00:08:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Interest rate vote on knife-edge ahead of decision",
+      "source": "BBC News (Economy)",
+      "sourceId": "bbc-economy",
+      "link": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-17T00:07:29.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "AuMEGA Metals targets gold growth with 7,500-metre Newfoundland drill campaign",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103711/aumega-metals-targets-gold-growth-with-7-500-metre-newfoundland-drill-campaign-1103711.html?.tsrc=rss",
+      "publishedAt": "2026-12-16T23:36:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "OKX Spot Piyasada 7 Yeni Listeleme Yapıyor: İşlemler Başlıyor",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/okx-spot-piyasada-7-yeni-listeleme-yapiyor-islemler-basliyor-295266.html",
+      "publishedAt": "2026-12-16T23:33:59.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "BNB, Solana y Cardano preparan nuevas defensas contra amenazas digitales",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/bnb-solana-cardano-preparan-nuevas-defensas-contra-amenazas",
+      "publishedAt": "2026-12-16T23:24:09.000Z",
+      "lang": "es",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Peter Schiff warns Bitcoin could crash to $25,000",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.thestreet.com/crypto/bitcoin/2008-crypto-crisis-predictor-warns-bitcoin-could-crash-to-25000?.tsrc=rss",
+      "publishedAt": "2026-12-16T23:23:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Novo Resources gears up for Pilbara gold drilling as Wyloo delivers high-grade antimony results",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103709/novo-resources-gears-up-for-pilbara-gold-drilling-as-wyloo-delivers-high-grade-antimony-results-1103709.html?.tsrc=rss",
+      "publishedAt": "2026-12-16T23:13:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "SEC clarifies certain lending pools fall outside securities registration requirements",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/regulation/2026-12-16-sec-clarifies-certain-lending-pools-fall-outside-securities-registration-requirements-455866",
+      "publishedAt": "2026-12-16T22:35:09.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "¿Bitcoin rumbo a USD 30.000? CryptoQuant plantea su peor escenario",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bitcoin-rumbo-usd-30000-cryptoquant-plantea-peor-escenario",
+      "publishedAt": "2026-12-16T22:29:49.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Tus bitcoin frente a la alerta de la IA, qué hacer hoy y qué no",
       "source": "CriptoNoticias",
@@ -42,6 +199,17 @@
       "link": "https://cointelegraph.com/interview/bitcoin-mining-comeback-ai-economics-shift-schwab-strategist?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "publishedAt": "2026-12-16T21:44:46.000Z",
       "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "La fortuna de Elon Musk ya es mayor que todo el mercado de bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/comunidad/fortuna-elon-musk-ya-es-mayor-todo-mercado-bitcoin",
+      "publishedAt": "2026-12-16T21:40:00.000Z",
+      "lang": "es",
       "topics": [
         "btc"
       ]
@@ -933,172 +1101,6 @@
       "lang": "ru",
       "topics": [
         "eth"
-      ]
-    },
-    {
-      "title": "Kraken предупредила о задержках ввода и вывода средств",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/kraken-predupredila-o-zaderzhkah-vvoda-i-vyvoda-sredstv",
-      "publishedAt": "2026-12-16T08:30:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Chainlink und NYSE: Warum tokenisierte Aktien jetzt Echtzeitkurse bekommen",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/chainlink-und-nyse-warum-tokenisierte-aktien-jetzt-echtzeitkurse-bekommen-242594",
-      "publishedAt": "2026-12-16T08:11:21.000Z",
-      "lang": "de",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Goldpreis erneut unter 3.700 USD – das Wechselspiel geht weiter",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/goldpreis-heute-wechselspiel-us-konsumdaten/marktbericht-gold/263863",
-      "publishedAt": "2026-12-16T08:00:31.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Ölpreis auf Viermonatstief: Hilft das Bitcoin-Anlegern gegen steigende Zinsen?",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/oelpreis-auf-viermonatstief-hilft-das-bitcoin-anlegern-gegen-steigende-zinsen-242587",
-      "publishedAt": "2026-12-16T07:25:28.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Silver Tests $42.28 Support as the December 27 Cycle Window Approaches",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/silver-tests-4228-support-as-the-december-27-cycle-window-approaches-200693637",
-      "publishedAt": "2026-12-16T07:11:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver"
-      ]
-    },
-    {
-      "title": "Ark Invest buys Coinbase and Circle shares as both hit fresh 52-week lows",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-16-ark-buys-coinbase-circle-fresh-52-week-lows-455746",
-      "publishedAt": "2026-12-16T06:34:54.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (16 Aralık 2026)",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-16-aralik-2026-295183.html",
-      "publishedAt": "2026-12-16T06:15:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin losses point to worst bear market since 2015, senators scrutinize WLFI’s bank charter, and more",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/newsletters/the-daily/2026-12-16-bitcoin-worst-bear-market-since-2015-senators-scrutinize-wlfis-bank-charter-more-crypto-news-455704",
-      "publishedAt": "2026-12-16T05:40:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Binance’den 2 Adet Delist Geldi: Bu Altcoinlerin Pariteleri Kaldırılacak!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/binanceden-2-adet-delist-geldi-bu-altcoinlerin-pariteleri-kaldirilacak-295175.html",
-      "publishedAt": "2026-12-16T05:03:35.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Gold VC PMI Outlook — Why $3,720 Is the First Test for a Rebound",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-vc-pmi-outlook--why-3720-is-the-first-test-for-a-rebound-200693638",
-      "publishedAt": "2026-12-16T04:57:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Strategy’nin Bitcoin Eşiği 16 Bin Dolara İndi: Piyasa Fiyatıyla Aradaki Fark Neden Daraldı?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/strategynin-bitcoin-esigi-16-bin-dolara-indi-piyasa-fiyatiyla-aradaki-fark-neden-daraldi-295171.html",
-      "publishedAt": "2026-12-16T04:54:28.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold, Miners and a Dangerous Stock Market",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-miners-and-a-dangerous-stock-market-200693635",
-      "publishedAt": "2026-12-16T04:46:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "US court schedules Jan. 8 oral ruling on Tornado Cash developer Roman Storm’s motion for acquittal",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/regulation/2026-12-15-us-court-jan-8-oral-ruling-tornado-cash-roman-storm-455725",
-      "publishedAt": "2026-12-16T04:23:00.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "What Followed When Gold Ignored US Dollar’s New Highs",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/what-followed-when-gold-ignored-us-dollars-new-highs-200693634",
-      "publishedAt": "2026-12-16T04:23:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Kalshi agrees to pay $150,000 to settle Michigan contempt motion as sports betting lawsuit continues",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/regulation/2026-12-15-kalshi-settles-michigan-contempt-motion-455716",
-      "publishedAt": "2026-12-16T03:49:09.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
       ]
     },
     {
