@@ -1,7 +1,130 @@
 {
-  "fetchedAt": "2026-12-17T23:46:00.442Z",
+  "fetchedAt": "2026-12-18T03:53:04.233Z",
   "count": 100,
   "items": [
+    {
+      "title": "Coinbase’ten Yapay Zekâ Hamlesi: Ajanların Kendi Hesaplarını Açması Planlanıyor",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/coinbaseten-yapay-zeka-hamlesi-ajanlarin-kendi-hesaplarini-acmasi-planlaniyor-295422.html",
+      "publishedAt": "2026-12-18T03:08:19.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "i-80 Gold Announces Feasibility Study Results for the Cove Underground Project in Nevada, Establishing High-Grade Maiden Reserves and Future Refractory Feed for the Lone Tree Autoclave",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/80-gold-announces-feasibility-study-024100675.html?.tsrc=rss",
+      "publishedAt": "2026-12-18T02:41:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "i-80 Gold: 3 Key Takeaways for Long-Term Investors",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.fool.com/earnings/takeaways/2026/12/17/i-80-gold-3-key-takeaways-for-long-term-investors/?.tsrc=rss",
+      "publishedAt": "2026-12-18T02:40:33.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "‘No longer just a crypto company’: Coinbase CEO Brian Armstrong declares agentic finance as new strategy focus",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/business/2026-12-17-coinbase-ceo-brian-armstrong-declares-agentic-finance-456043",
+      "publishedAt": "2026-12-18T02:36:49.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Gold prices hold gains as dollar rally stalls, tech stocks revive risk appetite",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-prices-hold-gains-dollar-020949289.html?.tsrc=rss",
+      "publishedAt": "2026-12-18T02:09:49.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Ethereum Balinası 12 Bin ETH’yi Coinbase Prime’a Taşıdı: Pozisyonu 96,7 Milyon Dolar Ekside",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/ethereum-balinasi-12-bin-ethyi-coinbase-primea-tasidi-pozisyonu-967-milyon-dolar-ekside-295418.html",
+      "publishedAt": "2026-12-18T02:07:23.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Hedge Fund Manager Mark Yusko Calls Bitcoin “Screaming Buy Zone”",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://beincrypto.com/mark-yusko-bitcoin-screaming-buy-zone/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+      "publishedAt": "2026-12-18T02:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Coinbase joins OKX in offering retail perpetual futures in Australia",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/coinbase-joins-okx-in-offering-retail-perpetual-futures-in-australia?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-18T01:45:14.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitcoin ya no sube como antes y el mercado debe moderar sus expectativas",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bitcoin-ya-no-sube-como-antes-mercado-debe",
+      "publishedAt": "2026-12-18T00:44:20.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Un anuncio en The Wall Street Journal sale en defensa de la seguridad de Bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/comunidad/anuncio-the-wall-street-journal-sale-defensa-seguridad",
+      "publishedAt": "2026-12-18T00:09:28.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Waraba Gold Files Technical Reports and Provides Corporate Update",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/waraba-gold-files-technical-reports-233900044.html?.tsrc=rss",
+      "publishedAt": "2026-12-17T23:39:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "In 2016, Billionaire Stanley Druckenmiller Said Gold Was His Largest Currency Bet. $100,000 in Gold Then Nearly Tripled and Held Up in the 2020 and 2022 Selloffs",
       "source": "Yahoo Finance GC=F",
@@ -978,128 +1101,6 @@
       "lang": "tr",
       "topics": [
         "exchanges"
-      ]
-    },
-    {
-      "title": "Upbit Bu Altcoin’deki Uyarıyı Kaldırmadı: Süre Uzatıldı!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/upbit-bu-altcoindeki-uyariyi-kaldirmadi-sure-uzatildi-295332.html",
-      "publishedAt": "2026-12-17T10:05:03.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Bitcoin Çeyrekte Yüzde 45 Düştü: Vadeli İşlemlerde Açık Pozisyon Neden Rekorda?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-ceyrekte-yuzde-45-dustu-vadeli-islemlerde-acik-pozisyon-neden-rekorda-295328.html",
-      "publishedAt": "2026-12-17T10:04:18.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin als Anlageklasse: Sygnum-Investmentchef nennt Gründe für den Wandel",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/investmentchef-gibt-einblicke-bei-bitcoin-und-banken-242626",
-      "publishedAt": "2026-12-17T10:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Kraken parent Payward tokenizes 88 Hong Kong-listed equities via xStocks, eyes South Korea next",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/web3/2026-12-17-kraken-payward-hong-kong-equities-xstocks-455896",
-      "publishedAt": "2026-12-17T09:56:37.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bithumb Bu Altcoin’i Delist Ediyor: Son İşlem Tarihi Belli Oldu!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bithumb-bu-altcoini-delist-ediyor-son-islem-tarihi-belli-oldu-295324.html",
-      "publishedAt": "2026-12-17T09:42:15.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Gold anonym kaufen: Kommt die 3.000-Euro-Grenze doch nicht?",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/gold-anonym-kaufen-kommt-die-3-000-euro-grenze-doch-nicht/handel/263904",
-      "publishedAt": "2026-12-17T09:40:08.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Nobody is leaving bitcoin futures even at bear market depths. Here's why that matters",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/17/nobody-is-leaving-bitcoin-futures-even-at-bear-market-depths-here-s-why-that-matters",
-      "publishedAt": "2026-12-17T09:38:54.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Scroll’dan DeFi Kullanıcılarına Uyarı: Varlıkların 1 Ocak’tan Önce Ethereum’a Taşınması İsteniyor",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/scrolldan-defi-kullanicilarina-uyari-varliklarin-1-ocaktan-once-ethereuma-tasinmasi-isteniyor-295320.html",
-      "publishedAt": "2026-12-17T09:36:51.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Gold Rebounds From a 2-Week Low - Is Real Demand Returning?",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-rebounds-from-a-2week-low--is-real-demand-returning-200693755",
-      "publishedAt": "2026-12-17T09:25:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Zcash activa sus defensas postcuánticas mientras Solana y Ethereum preparan las suyas",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/zcash-activa-defensas-postcuanticas-solana-ethereum-preparan",
-      "publishedAt": "2026-12-17T09:23:29.000Z",
-      "lang": "es",
-      "topics": [
-        "eth",
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Vantage Markets Indonesia Launches Vantage Moments with 2027 Gold Outlook",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/vantage-markets-indonesia-launches-vantage-083400381.html?.tsrc=rss",
-      "publishedAt": "2026-12-17T08:34:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
       ]
     },
     {
