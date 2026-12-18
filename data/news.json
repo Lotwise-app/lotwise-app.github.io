@@ -1,7 +1,362 @@
 {
-  "fetchedAt": "2026-12-18T03:53:04.233Z",
+  "fetchedAt": "2026-12-18T10:19:16.416Z",
   "count": 100,
   "items": [
+    {
+      "title": "Satoshis 1,1 Millionen Bitcoin akut bedroht? “Keine bekannte Rettung”",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/satoshis-bitcoin-bedroht-keine-bekannte-rettung-242671",
+      "publishedAt": "2026-12-18T10:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin developers unveil ‘Waystone’ to protect BTC from quantum theft",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/bitcoin-developers-controversial-quantum-security-plan-waystone?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-18T09:54:19.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Why Is Gold Falling and Who’s Selling While Central Banks Buy?",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/why-is-gold-falling-and-whos-selling-while-central-banks-buy-200693854",
+      "publishedAt": "2026-12-18T09:52:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Binance Vadeli İşlemlerde 4 Yeni Listeleme Yapıyor: İşlemler 21 Aralık’ta Başlıyor",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/binance-vadeli-islemlerde-4-yeni-listeleme-yapiyor-islemler-21-aralikta-basliyor-295462.html",
+      "publishedAt": "2026-12-18T09:51:25.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Waystone: Bitcoin tiene nueva estrategia para enfrentar la amenaza cuántica",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/waystone-bitcoin-nueva-estrategia-amenaza-cuantica",
+      "publishedAt": "2026-12-18T09:46:59.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "La semana de bitcoin: Japón sube las tasas, los ETF pierden capital y el miedo persiste",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/semana-bitcoin-japon-sube-tasas-etf-miedo",
+      "publishedAt": "2026-12-18T09:31:57.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Japonya Merkez Bankası Faizi 31 Yılın Zirvesine Çıkardı: Bitcoin’i Nasıl Etkiler?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/japonya-merkez-bankasi-faizi-31-yilin-zirvesine-cikardi-bitcoini-nasil-etkiler-295454.html",
+      "publishedAt": "2026-12-18T09:12:36.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Güney Kore Mahkemesi Memecoin Dolandırıcısının 4 Yıl Hapis Cezasını Onadı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/guney-kore-mahkemesi-memecoin-dolandiricisinin-4-yil-hapis-cezasini-onadi-295450.html",
+      "publishedAt": "2026-12-18T08:40:04.000Z",
+      "lang": "tr",
+      "topics": [
+        "memecoins"
+      ]
+    },
+    {
+      "title": "Circle предложила расширить поддержку постквантовых подписей в Ethereum",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/news/circle-predlozhila-rasshirit-podderzhku-postkvantovyh-podpisej-v-ethereum",
+      "publishedAt": "2026-12-18T08:28:55.000Z",
+      "lang": "ru",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "964 Millionen US-Dollar: US-Justiz geht gegen Bitcoin-Konzern von Jack Dorsey vor",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/964-millionen-us-dollar-us-justiz-geht-gegen-bitcoin-konzern-von-jack-dorsey-vor-242741",
+      "publishedAt": "2026-12-18T08:12:37.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Mercado Bitcoin возобновила вывод криптовалют через полтора месяца после взлома",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/mercado-bitcoin-vozobnovila-vyvod-kriptovalyut-cherez-poltora-mesyatsa-posle-vzloma",
+      "publishedAt": "2026-12-18T08:00:00.000Z",
+      "lang": "ru",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bank of Japan lifts rates to 31-year high as global tightening picks up. Bitcoin barely budges.",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/18/bank-of-japan-lift-rates-to-31-year-high-as-global-tightening-continues-bitcoin-barely-budges",
+      "publishedAt": "2026-12-18T07:52:10.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin geliştiricileri, topluluk tepkisi sonrası kuantum yükseltme taslağını yeniledi",
+      "source": "BTC Haber",
+      "sourceId": "btchaber",
+      "link": "https://www.btchaber.com/bitcoin-gelistiricileri-topluluk-tepkisi-sonrasi-kuantum-yukseltme-taslagini-yeniledi",
+      "publishedAt": "2026-12-18T07:49:20.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Upbit Bu Altcoin’in İşlem Desteğini Sonlandırıyor: Tarih Açıklandı!",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/upbit-bu-altcoinin-islem-destegini-sonlandiriyor-tarih-aciklandi-12-295444.html",
+      "publishedAt": "2026-12-18T07:35:17.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Upbit Bu Altcoin’in İşlem Desteğini Sonlandırıyor: İşlemler 18 Ocak 2027’de Sona Eriyor!",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/upbit-bu-altcoinin-islem-destegini-sonlandiriyor-islemler-18-ocak-2027de-sona-eriyor-295442.html",
+      "publishedAt": "2026-12-18T07:35:15.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Goldpreis fällt auf 3.669 USD – die Achterbahnfahrt geht weiter",
+      "source": "Goldreporter",
+      "sourceId": "goldreporter",
+      "link": "https://www.goldreporter.de/goldpreis-heute-achterbahnfahrt-verfallstag/marktbericht-gold/263942",
+      "publishedAt": "2026-12-18T07:34:42.000Z",
+      "lang": "de",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Ether reclaims No. 2 spot from USDT as Bitcoin slips below $45K",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-18T07:24:15.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "Gold Outlook: Rising Yields and Inflation Concerns Keep Pressure on Bullion",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-outlook-rising-yields-and-inflation-concerns-keep-pressure-on-bullion-200693834",
+      "publishedAt": "2026-12-18T07:04:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Bithumb’dan 2 Altcoin İçin Kritik Karar: İşlemler Sona Eriyor!",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bithumbdan-2-altcoin-icin-kritik-karar-islemler-sona-eriyor-5-295438.html",
+      "publishedAt": "2026-12-18T07:02:38.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Japan hebt Leitzins auf 31-Jahres-Hoch: Bitcoin ETFs mit Abflüssen",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/japan-hebt-leitzins-auf-31-jahres-hoch-bitcoin-etfs-mit-abfluessen-242740",
+      "publishedAt": "2026-12-18T06:58:54.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (18 Aralık 2026)",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-18-aralik-2026-295434.html",
+      "publishedAt": "2026-12-18T06:15:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "S&P Dört Blokzinciri İnceledi: Ethereum En Düşük Risk Puanını Neden Aldı?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/sp-dort-blokzinciri-inceledi-ethereum-en-dusuk-risk-puanini-neden-aldi-295430.html",
+      "publishedAt": "2026-12-18T05:49:38.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "JPMorgan says quantum fears turn bitcoin traders ‘extremely bearish’, Justin Drake warns of a more serious cryptographic attack, and more",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/newsletters/the-daily/2026-12-18-jpmorgan-quantum-bitcoin-traders-extremely-bearish-justin-drake-warns-more-serious-cryptographic-attack-crypto-news-456033",
+      "publishedAt": "2026-12-18T05:40:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin developers pitch 'Waystone' to guard against quantum computers",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers",
+      "publishedAt": "2026-12-18T05:30:56.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Orezone Gold (TSX:ORE) Stock May Be Undervalued After Casa Berardi Drill Results",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/orezone-gold-tsx-ore-stock-051510578.html?.tsrc=rss",
+      "publishedAt": "2026-12-18T05:15:10.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin’in Kuantum Taslağı İtiraz Üzerine Değişti: Hangi Kural Çıkarıldı?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinin-kuantum-taslagi-itiraz-uzerine-degisti-hangi-kural-cikarildi-295426.html",
+      "publishedAt": "2026-12-18T05:09:32.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Fidelity's Timmer Says Bitcoin and Bonds Have Swapped Places in 3-Month Returns",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://beincrypto.com/bitcoin-bonds-swap-places-timmer-ranking/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+      "publishedAt": "2026-12-18T05:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin developers publish revised ‘Waystone’ quantum upgrade proposal following community pushback",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-17-bitcoin-developers-revise-post-quantum-upgrade-proposal-456053",
+      "publishedAt": "2026-12-18T04:44:13.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Crypto firms make case for flexibility in Ethereum’s quantum upgrade",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/crypto-firms-make-case-for-flexibility-in-ethereums-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-18T04:43:46.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Her Father Kept 40 Gold Coins in a Coffee Can After Buying Them for About $42,000. She Sold Them at 71 for $149,000, and the Gain From His Lifetime Was Never Taxed",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/17/her-father-kept-40-gold-coins-in-a-coffee-can-after-buying-them-for-about-42000-she-sold-them-at-71-for-149000-and-the-gain-from-his-lifetime-was-never-taxed/?.tsrc=rss",
+      "publishedAt": "2026-12-18T04:27:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bellevue Gold (ASX:BGL) Shares May Look Rich After Refinancing Update",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/bellevue-gold-asx-bgl-shares-042409970.html?.tsrc=rss",
+      "publishedAt": "2026-12-18T04:24:09.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "US Dollar Price Forecast: BoJ Hikes to 1.5%, DXY Holds 105.72 as EUR/USD, GBP/USD Rise",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-boj-034635668.html?.tsrc=rss",
+      "publishedAt": "2026-12-18T03:46:35.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
     {
       "title": "Coinbase’ten Yapay Zekâ Hamlesi: Ajanların Kendi Hesaplarını Açması Planlanıyor",
       "source": "Koin Bülteni",
@@ -47,7 +402,7 @@
       ]
     },
     {
-      "title": "Gold prices hold gains as dollar rally stalls, tech stocks revive risk appetite",
+      "title": "Gold heads for second weekly loss as Fed rate hike bets weigh on bullion",
       "source": "Yahoo Finance GC=F",
       "sourceId": "yahoo-gcf",
       "link": "https://finance.yahoo.com/markets/commodities/articles/gold-prices-hold-gains-dollar-020949289.html?.tsrc=rss",
@@ -747,360 +1102,6 @@
       "lang": "en",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "EZB erhöht Leitzins auf 2,75 Prozent – Inflation bleibt hartnäckig",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/ezb-erhoeht-leitzins-inflation-bleibt-hartnaeckig/ezb/263925",
-      "publishedAt": "2026-12-17T15:25:42.000Z",
-      "lang": "de",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Buscan corroborar el hallazgo de IA que encendió las alarmas en Bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/buscan-corroborar-hallazgo-ia-zhang-alarmas-bitcoin",
-      "publishedAt": "2026-12-17T15:23:06.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "KuCoin Global to challenge EU transaction ban over Russia sanctions, urges affected users to withdraw funds",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/regulation/2026-12-17-kucoin-global-challenge-eu-transaction-ban-russia-sanctions-urges-users-withdraw-funds-455938",
-      "publishedAt": "2026-12-17T15:17:39.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Kraken parent Payward launches xPO to tokenize shares in private companies",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-17-kraken-payward-xpo-tokenized-private-company-shares-455937",
-      "publishedAt": "2026-12-17T15:09:30.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "2022 Broke the Rule That Bonds Protect You When Stocks Fall. Here’s What Gold Did That Year.",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/17/2022-broke-the-rule-that-bonds-protect-you-when-stocks-fall-heres-what-gold-did-that-year/?.tsrc=rss",
-      "publishedAt": "2026-12-17T15:00:58.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "BC-Gold Futures",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-futures-150025144.html?.tsrc=rss",
-      "publishedAt": "2026-12-17T15:00:25.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "В Avalanche начали тестировать защиту кошельков с мультиподписью от квантовых атак",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/v-avalanche-testirovat-zashhitu-koshelkov-s-multipodpisyu-ot-kvantovyh-atak",
-      "publishedAt": "2026-12-17T15:00:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Bitcoin-Kurs nach dem EZB-Zinsentscheid: So reagiert der Markt auf die Erhöhung",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-kurs-nach-dem-ezb-zinsentscheid-so-reagiert-der-markt-auf-die-erhoehung-242706",
-      "publishedAt": "2026-12-17T14:57:49.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Pound Slides, Bitcoin and Gold Whipsaw After Bank of England Breaks From the Fed",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://beincrypto.com/pound-bitcoin-gold-bank-england-hold/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-      "publishedAt": "2026-12-17T14:40:30.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Gold Prices Today: What Investors Need to Know About Gold’s Latest Move",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/investing/2026/12/17/gold-prices-today-what-investors-need-to-know-about-golds-latest-move-3/?.tsrc=rss",
-      "publishedAt": "2026-12-17T14:25:09.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Guinea proposes doubling precious metals extraction tax to 10% at $4,000 gold price",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "http://www.intellinews.com/guinea-proposes-doubling-precious-metals-extraction-tax-to-10-at-4000-gold-price/?.tsrc=rss",
-      "publishedAt": "2026-12-17T14:22:30.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Greenland Mines Appoints Sedgman as Process Engineering Advisor for the Skaergaard Palladium-Platinum-Gold Project",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/greenland-mines-appoints-sedgman-process-140000125.html?.tsrc=rss",
-      "publishedAt": "2026-12-17T14:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Avalanche unveils Quill to bring post-quantum security to multisig wallets",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/ecosystems/2026-12-17-avalanche-unveils-quill-bring-post-quantum-security-multisig-wallets-455835",
-      "publishedAt": "2026-12-17T14:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "RSP And Gold Seldom Fall Hard Together",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.trefis.com/stock/rsp/articles/635607/rsp-or-gold-in-11-of-12-big-falls-the-other-rose-or-lost-under-10/2026-12-17?.tsrc=rss",
-      "publishedAt": "2026-12-17T13:52:49.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Copper Quest expands Alpine Gold Project with mine acquisition",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.mining-technology.com/news/copper-quest-expands-alpine-gold-project/?.tsrc=rss",
-      "publishedAt": "2026-12-17T13:51:47.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Ethereum Araştırmacısından Büyük Kurumlara Fon Taşıma Çağrısı: Yeni Bulgular İnceleniyor",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/ethereum-arastirmacisindan-buyuk-kurumlara-fon-tasima-cagrisi-yeni-bulgular-inceleniyor-295353.html",
-      "publishedAt": "2026-12-17T13:40:03.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Ethereum Foundation researchers found a ‘much more devastating’ attack on elliptic curve cryptography, Justin Drake says",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926",
-      "publishedAt": "2026-12-17T13:31:40.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Kraken’in Ana Şirketinden Halka Arzsız Finansman Hamlesi: İlk Üç Arzda 1 Milyar Doları Aşan Hedef",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/krakenin-ana-sirketinden-halka-arzsiz-finansman-hamlesi-ilk-uc-arzda-1-milyar-dolari-asan-hedef-295349.html",
-      "publishedAt": "2026-12-17T13:25:03.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "U.S. GoldMining Reports Initial Mammoth Drilling Results at Whistler Gold-Copper Project in Alaska",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://investorshub.advfn.com/market-news/article/42075/u-s-goldmining-reports-initial-mammoth-drilling-results-at-whistler-gold-copper-project-in-alaska?.tsrc=rss",
-      "publishedAt": "2026-12-17T13:15:56.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "NV Gold Announces Appointment of Director and Grant of Options",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/nv-gold-announces-appointment-director-130000762.html?.tsrc=rss",
-      "publishedAt": "2026-12-17T13:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Kraken's parent bets on tokenization to help private companies raise capital without an IPO",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tokenization/2026/12/16/kraken-parent-wants-to-help-private-companies-raise-money-through-tokenization-without-going-public",
-      "publishedAt": "2026-12-17T13:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Zcash aktiviert Quanten-Upgrade: Klettert der ZEC-Kurs auf 700 Dollar?",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/zcash-aktiviert-quanten-upgrade-klettert-der-zec-kurs-auf-700-dollar-242679",
-      "publishedAt": "2026-12-17T13:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Gold prices today, Thursday, December 17, 2026: Gold prices move lower on a host of economic pressures",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-prices-today-thursday-december-17-2026-gold-prices-move-lower-on-a-host-of-economic-pressures-123256062.html?.tsrc=rss",
-      "publishedAt": "2026-12-17T12:32:56.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Scottie Resources Initiates Formal Permitting Process for Scottie Gold Mine Project",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/energy/articles/scottie-resources-initiates-formal-permitting-123000490.html?.tsrc=rss",
-      "publishedAt": "2026-12-17T12:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Galleon Gold Reports High-Grade Gold Intercepts Above Planned Zone #9 Bulk Sample Stopes",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/galleon-gold-reports-high-grade-123000522.html?.tsrc=rss",
-      "publishedAt": "2026-12-17T12:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin's scariest signal is here and it has a bullish history",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/daybook-us/2026/12/17/bitcoin-s-scariest-signal-is-here-and-it-has-a-bullish-history",
-      "publishedAt": "2026-12-17T12:22:17.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "XRP Ledger avanza en su defensa postcuántica en pleno crecimiento de Evernorth y RLUSD",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/xrp-ledger-defensa-postcuantica-evernorth-rlusd",
-      "publishedAt": "2026-12-17T11:43:34.000Z",
-      "lang": "es",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Solana co-founder eyes quantum-resistant block finality in Q1 2027",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-17T11:39:11.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Krypto-Gegner im Senat: Jetzt leitet Brown den CFTC-Ausschuss",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/krypto-gegner-im-senat-jetzt-leitet-brown-den-cftc-ausschuss-242670",
-      "publishedAt": "2026-12-17T11:11:00.000Z",
-      "lang": "de",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Live updates: Bitcoin reclaims $46,000 as Nasdaq rockets 4% higher",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/17/live-updates-bitcoin-reclaims-usd45-000-as-dollar-eases-and-tech-stocks-rally",
-      "publishedAt": "2026-12-17T11:06:15.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Виталик Бутерин заявил о приближении Ethereum 3.0",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/vitalik-buterin-zagovoril-o-poyavlenii-ethereum-3-0",
-      "publishedAt": "2026-12-17T10:45:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Kraken’in Ana Şirketi 88 Hong Kong Hissesini Tokenlaştırdı: Sırada Güney Kore Var",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/krakenin-ana-sirketi-88-hong-kong-hissesini-tokenlastirdi-sirada-guney-kore-var-295340.html",
-      "publishedAt": "2026-12-17T10:20:03.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
       ]
     },
     {
