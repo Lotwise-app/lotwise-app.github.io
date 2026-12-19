@@ -1,0 +1,14 @@
+[
+ {
+  "symbol": "TRUMPUSDT",
+  "quoteVolume": "34567890",
+  "bidPrice": "5.001",
+  "askPrice": "5.002"
+ },
+ {
+  "symbol": "NEXUSDT",
+  "quoteVolume": "54782.9",
+  "bidPrice": "0.0000004954",
+  "askPrice": "0.0000005013"
+ }
+]

@@ -186,7 +186,7 @@ footer a{color:var(--ink)}
             </select>
             <input id="exchangeOther" hidden placeholder="…" autocomplete="off">
           </label>
-          <label class="f"><span data-i18n="market">Market</span><input id="market" list="mktList" placeholder="BTC / XAU"><datalist id="mktList"></datalist></label>
+          <label class="f"><span data-i18n="market">Market</span><input id="market" list="mktList" placeholder="BTC / XAU"><datalist id="mktList"></datalist><small class="lwsym-warn" id="marketWarn" role="note" hidden></small></label>
           <label class="f"><span data-i18n="setup">Setup</span> <a id="setupLearn" class="setup-learn" href="../learn/4/#ch-4-9" title="Learn" aria-label="Learn">?</a><select id="setup"></select></label>
           <label class="f"><span data-i18n="entry">Entry</span><input id="entry" inputmode="decimal"></label>
           <label class="f"><span data-i18n="stop">Stop-loss</span><input id="stop" inputmode="decimal"></label>
@@ -299,7 +299,7 @@ footer a{color:var(--ink)}
 <footer>
   <div class="wrap">
     <div data-i18n="disclaimer">Journal data stays in this browser (localStorage). Export backups regularly. Safari may delete unused site data after 7 days – add Lotwise to your Home Screen.</div>
-    <div>Lotwise v4.0.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v4.1.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 
@@ -308,6 +308,9 @@ footer a{color:var(--ink)}
 <script src="../trade-card.js"></script>
 <script src="../migrate.js"></script>
 <script src="../journal.js"></script>
+<script src="../symbols-core.js" defer></script>
+<script src="../symbols-ui.js" defer></script>
+<script src="../symbols-journal.js" defer></script>
 <script src="../journal-dash.js"></script>
 <script src="/lotwise-guide-i18n.js"></script>
 <script src="/lotwise-guide-core.js"></script>

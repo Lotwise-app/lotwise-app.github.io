@@ -1,0 +1,19 @@
+{
+ "code": "0",
+ "data": [
+  {
+   "instId": "BTC-USDT",
+   "last": "47000",
+   "bidPx": "46999.9",
+   "askPx": "47000",
+   "volCcy24h": "812345678.9"
+  },
+  {
+   "instId": "ETH-USDC",
+   "last": "1567",
+   "bidPx": "1566.9",
+   "askPx": "1567",
+   "volCcy24h": "34567890.1"
+  }
+ ]
+}

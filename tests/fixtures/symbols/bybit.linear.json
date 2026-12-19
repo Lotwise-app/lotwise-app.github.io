@@ -1,0 +1,52 @@
+[
+ {
+  "symbol": "BTCUSDT",
+  "baseCoin": "BTC",
+  "settleCoin": "USDT",
+  "status": "Trading",
+  "contractType": "LinearPerpetual",
+  "launchTime": "1585526400000",
+  "lotSizeFilter": {
+   "qtyStep": "0.001",
+   "minOrderQty": "0.001"
+  },
+  "priceFilter": {
+   "tickSize": "0.10"
+  },
+  "leverageFilter": {
+   "maxLeverage": "100.00"
+  }
+ },
+ {
+  "symbol": "NEWCOINUSDT",
+  "baseCoin": "NEWCOIN",
+  "settleCoin": "USDT",
+  "status": "Trading",
+  "contractType": "LinearPerpetual",
+  "launchTime": "1797163200000",
+  "lotSizeFilter": {
+   "qtyStep": "10",
+   "minOrderQty": "10"
+  },
+  "priceFilter": {
+   "tickSize": "0.0001"
+  },
+  "leverageFilter": {
+   "maxLeverage": "25.00"
+  }
+ },
+ {
+  "symbol": "BTC-26DEC26",
+  "baseCoin": "BTC",
+  "settleCoin": "USDC",
+  "status": "Trading",
+  "contractType": "LinearFutures",
+  "lotSizeFilter": {
+   "qtyStep": "0.001",
+   "minOrderQty": "0.001"
+  },
+  "priceFilter": {
+   "tickSize": "0.5"
+  }
+ }
+]

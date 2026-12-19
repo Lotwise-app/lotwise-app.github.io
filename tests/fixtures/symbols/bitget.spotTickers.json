@@ -1,0 +1,17 @@
+{
+ "code": "00000",
+ "data": [
+  {
+   "symbol": "TRXUSDT",
+   "quoteVolume": "5422787.124",
+   "bidPr": "0.28298",
+   "askPr": "0.28299"
+  },
+  {
+   "symbol": "RCVCOUSDT",
+   "quoteVolume": "1200",
+   "bidPr": "10",
+   "askPr": "11"
+  }
+ ]
+}

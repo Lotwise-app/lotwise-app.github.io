@@ -1,5 +1,5 @@
 /* Lotwise service worker – cache app shell; never cache market-data APIs. */
-var CACHE = "lotwise-v4.0.0";
+var CACHE = "lotwise-v4.1.0";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -118,6 +118,10 @@ var PRECACHE = [
   "/learn/pattern-practice.js",
   "/learn/examples-core.js",
   "/learn/examples-ui.js",
+  "/symbols-core.js",
+  "/symbols-ui.js",
+  "/symbols-page.js",
+  "/symbols-journal.js",
   "/trade/patterns-i18n.js",
   "/trade/patterns-ui.js",
   "/learn-figs.js",
@@ -223,6 +227,14 @@ self.addEventListener("fetch", function (event) {
   try { origin = new URL(req.url).origin; } catch (e) { return; }
   if (origin !== self.location.origin) return; // third-party requests bypass the worker and are never cached
 
+  // v4.1.0: daily data files (pairs, coin infos, news, examples) – network first, the cached copy only offline
+  if (new URL(req.url).pathname.indexOf("/data/") === 0) {
+    event.respondWith(fetch(req).then(function (res) {
+      if (res && res.ok && res.type === "basic") { var c2 = res.clone(); caches.open(CACHE).then(function (cache) { cache.put(req, c2); }); }
+      return res;
+    }).catch(function () { return caches.match(req, { ignoreSearch: true }).then(function (m) { return m || Response.error(); }); }));
+    return;
+  }
   event.respondWith(
     caches.match(req).then(function (cached) {
       function network() {

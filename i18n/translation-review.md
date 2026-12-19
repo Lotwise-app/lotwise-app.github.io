@@ -2,6 +2,15 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v4.1.0 Pairs + coin infos
+
+| Language | Key / place | Note |
+|---|---|---|
+| all | `src/symbols-ui.js` `T` | Warning "Hohes Risiko: geringe Liquidität / neu gelistet" translated literally; no wording that reads as advice. "Perpetual" / "Spot" stay as trading terms in all languages. |
+| ar | `src/symbols-ui.js` `defNote`, `minVol` | Volume threshold written as words („مليون“); numbers use Latin digits like the rest of the app. |
+| all | `src/symbols-ui.js` `cats` | Category names (Meme, AI, Layer 1/2, DeFi, RWA, Metals, Stablecoins) follow CoinGecko usage; Latin abbreviations kept. |
+| all | coin card | Attribution "Daten von CoinGecko" is translated per language (CoinGecko terms require visible attribution + link, not a specific language). |
+
 ## v4.0.0 Patterns + current examples
 
 | Language | Key / place | Note |

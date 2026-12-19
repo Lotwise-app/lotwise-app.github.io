@@ -1,0 +1,17 @@
+{
+ "code": "00000",
+ "data": [
+  {
+   "symbol": "BTCPERP",
+   "baseCoin": "BTC",
+   "quoteCoin": "USDC",
+   "minTradeNum": "0.0001",
+   "priceEndStep": "1",
+   "pricePlace": "1",
+   "sizeMultiplier": "0.0001",
+   "symbolType": "perpetual",
+   "symbolStatus": "normal",
+   "maxLever": "125"
+  }
+ ]
+}

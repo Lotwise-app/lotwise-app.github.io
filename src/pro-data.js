@@ -35,6 +35,21 @@ var ProData = (function () {
     { id: "XAG", okx: "XAG-USDT-SWAP", uly: "XAG-USDT", spot: null, inv: null, sym: "XAGUSDT", gate: "XAG_USDT", hl: null }
   ];
   function market(id) { for (var i = 0; i < MARKETS.length; i++) if (MARKETS[i].id === id) return MARKETS[i]; return null; }
+  /* v4.1.0: add any coin from the daily pair list (LotwiseSymbols store) – instrument names come from that list,
+     a venue without the pair stays null (shown as "not available"), nothing is guessed. */
+  function addMarket(st, base) {
+    base = String(base || "").toUpperCase();
+    if (!st || !/^[A-Z0-9]{1,20}$/.test(base)) return null;
+    var have = market(base); if (have) return have;
+    var okx = st.perp("okx", base), sp = st.get("okx|spot|" + base + "-USDT");
+    var any = st.perp("binance", base) || st.perp("bybit", base) || st.perp("bitget", base);
+    var gt = st.perp("gate", base), hl = st.perp("hyperliquid", base);
+    if (!okx && !any && !gt && !hl) return null;
+    var m = { id: base, okx: okx ? okx.sym : null, uly: okx ? base + "-USDT" : null, spot: sp ? sp.sym : null, inv: null,
+      sym: any ? base + "USDT" : null, gate: gt ? gt.sym : null, hl: hl ? hl.sym : null, added: true };
+    MARKETS.push(m);
+    return m;
+  }
 
   // ------------------------------------------------------------ throttle queue
   var queues = {};
@@ -479,7 +494,7 @@ var ProData = (function () {
   }
 
   return {
-    MIN_GAP: MIN_GAP, EXCHANGES: EXCHANGES, EX_NAMES: EX_NAMES, MARKETS: MARKETS, market: market,
+    MIN_GAP: MIN_GAP, EXCHANGES: EXCHANGES, EX_NAMES: EX_NAMES, MARKETS: MARKETS, market: market, addMarket: addMarket,
     throttle: throttle, fetchJson: fetchJson, cached: cached, peek: peek,
     funding: funding, fundingHistory: fundingHistory, gateStats: gateStats, openInterest: openInterest, longShort: longShort,
     liquidations: liquidations, basis: basis, candles: candles, candlesRange: candlesRange, requestLog: requestLog, clearCache: clearCache
