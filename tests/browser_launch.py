@@ -255,3 +255,59 @@ def run_clean_5m(pw, BASE, check, route_apis, FAKE_WS):
         check(not errs, f"clean {dev}: no page errors ({errs[:2]})")
         ctx.close()
     b.close()
+
+
+def run_user_data(pw, BASE, check, route_apis, FAKE_WS):
+    """Point 9: my data – export → delete everything → import gives back the same trades (journal + practice account),
+    through the real "My data" dialog on a phone. (Data of v3.1.0 surviving the update: browser_v320.)"""
+    import json
+    import tempfile
+    b = pw.chromium.launch()
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, service_workers="block", accept_downloads=True)
+    route_apis(ctx)
+    ctx.add_init_script(FAKE_WS)
+    pg = ctx.new_page()
+    errs = []
+    pg.on("pageerror", lambda e: errs.append(str(e)[:140]))
+    pg.on("dialog", lambda d: d.accept())
+    # one practice trade with stop-loss, closed, saved to the journal
+    pg.goto(f"{BASE}/de/trade/?ex=binance&sym=BTC", wait_until="load")
+    pg.wait_for_function("typeof chart !== 'undefined' && chart.data.length > 5", timeout=15000)
+    last = pg.evaluate("chart.data[chart.data.length-1].c")
+    pg.fill("#osl", f"{last * 0.98:.2f}")
+    pg.click("#osize"); pg.click("#oplace")
+    pg.wait_for_selector("#pclose"); pg.click("#pclose")
+    pg.wait_for_selector("[data-lwg-tojournal]"); pg.click("[data-lwg-tojournal]")
+    pg.wait_for_url("**/journal/?draft=1*"); pg.wait_for_selector("#saveBtn"); pg.click("#saveBtn")
+    pg.wait_for_function("(() => { try { return JSON.parse(localStorage.getItem('lw_journal')).trades.length === 1; } catch (e) { return false; } })()", timeout=5000)
+    before = pg.evaluate("({ j: JSON.parse(localStorage.getItem('lw_journal')).trades, a: JSON.parse(localStorage.getItem('lw_acc_live')).trades })")
+    check(len(before["j"]) == 1 and len(before["a"]) == 1, f"my data: 1 journal trade + 1 practice trade before export ({len(before['j'])}, {len(before['a'])})")
+    # export
+    pg.click("#lwgDataBtn")
+    with pg.expect_download() as dl:
+        pg.click("#lwgExport")
+    path = tempfile.mktemp(suffix=".json")
+    dl.value.save_as(path)
+    data = json.loads(open(path, encoding="utf-8").read())
+    check("lw_journal" in json.dumps(data) and "lw_acc_live" in json.dumps(data), "my data: export file holds journal and practice account")
+    # delete everything
+    pg.click("#lwgMdDelete")
+    pg.wait_for_load_state("load")
+    pg.wait_for_timeout(1300)
+    gone = pg.evaluate("[localStorage.getItem('lw_journal'), localStorage.getItem('lw_acc_live')]")
+    check(gone == [None, None] or (gone[0] is None or json.loads(gone[0]).get("trades") == []), f"my data: delete removes the trades ({[g and g[:40] for g in gone]})")
+    # import the file again
+    pg.click("#lwgDataBtn")
+    pg.set_input_files("#lwgImportFile", path)
+    pg.wait_for_timeout(1500)
+    pg.wait_for_load_state("load")
+    after = pg.evaluate("({ j: JSON.parse(localStorage.getItem('lw_journal') || '{}').trades || [], a: (JSON.parse(localStorage.getItem('lw_acc_live') || '{}').trades) || [] })")
+    check(after["j"] == before["j"], "my data: import gives back the same journal trade (stop-loss included)")
+    check(after["a"] == before["a"], "my data: import gives back the same practice trade")
+    pg.goto(f"{BASE}/de/journal/", wait_until="load")
+    pg.click("[data-tab=list]")
+    check("BTC" in pg.inner_text("main"), "my data: the trade is listed in the journal after import")
+    check(not errs, f"my data: no page errors ({errs[:2]})")
+    os.remove(path)
+    ctx.close()
+    b.close()

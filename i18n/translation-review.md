@@ -2,6 +2,13 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v4.3.1 Launch check (texts only)
+
+| Language | Key / place | Note |
+|---|---|---|
+| all | `scripts/chrome.mjs` `footNote` | New footer line "Learning aid, not a signal: no buy or sell recommendation, no investment advice." – de "Lernhilfe, kein Signal …", ar "أداة تعلّم وليست إشارة …", tr "Öğrenme aracıdır, sinyal değildir …"; pt follows pt-BR ("consultoria de investimento"). Not legally reviewed. |
+| all | `lotwise-guide-i18n.js` `tp4p` | Tour step "Place an order" rewritten as 3 numbered steps that quote the real button label of each language (`sizeBtn`); a test checks the quote. |
+
 ## v4.3.0 Clean chart, templates, volume plausibility, order flow feeds
 
 | Language | Key / place | Note |
