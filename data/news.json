@@ -1,7 +1,122 @@
 {
-  "fetchedAt": "2026-12-19T11:28:38.740Z",
+  "fetchedAt": "2026-12-19T16:01:07.033Z",
   "count": 100,
   "items": [
+    {
+      "title": "La Ventana: Carta de Bitcoin al Espíritu de la Navidad",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/opinion/carta-bitcoin-espiritu-navidad",
+      "publishedAt": "2026-12-19T15:30:00.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Silver Is Gold’s Wilder Sibling. What That Means for a Retiree Holding Both",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/19/silver-is-golds-wilder-sibling-what-that-means-for-a-retiree-holding-both/?.tsrc=rss",
+      "publishedAt": "2026-12-19T15:00:55.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "EtherSnake convierte contratos inteligentes de Ethereum en herramienta de ciberataques",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/ethersnake-convierte-contratos-inteligentes-ethereum-herramienta-ciberataques",
+      "publishedAt": "2026-12-19T14:50:57.000Z",
+      "lang": "es",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "SDE ep. 60: ¿Pueden robar tu bitcoin con la cuántica?",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/podcasts/sde-ep-60-pueden-robar-tu-bitcoin-cuantica",
+      "publishedAt": "2026-12-19T14:40:19.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin ve Altın Düşerken USDT Rezervleri Gündemde: Tether’dan 20 Milyar Dolarlık Portföy Açıklaması",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-ve-altin-duserken-usdt-rezervleri-gundemde-tetherdan-20-milyar-dolarlik-portfoy-aciklamasi-295544.html",
+      "publishedAt": "2026-12-19T13:29:38.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "gold"
+      ]
+    },
+    {
+      "title": "Ether ETF’lerinde 11 Haftalık Çıkış Serisi Bitti: Son İki Seansta 92,2 Milyon Dolar Girdi",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/ether-etflerinde-11-haftalik-cikis-serisi-bitti-son-iki-seansta-922-milyon-dolar-girdi-295540.html",
+      "publishedAt": "2026-12-19T13:14:38.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scrutiny",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny",
+      "publishedAt": "2026-12-19T13:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts",
+      "publishedAt": "2026-12-19T12:39:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "400.000 US-Dollar mit Krypto-Wette auf Polymarket: US-Soldat wegen Betrugs verurteilt",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/400-000-us-dollar-mit-krypto-wette-auf-polymarket-us-soldat-wegen-betrugs-verurteilt-242801",
+      "publishedAt": "2026-12-19T12:30:00.000Z",
+      "lang": "de",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin-Boden bei 40.000 US-Dollar? CryptoQuant-CEO hält auch 30.000 für möglich",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-boden-bei-40-000-us-dollar-cryptoquant-ceo-haelt-auch-30-000-fuer-moeglich-242793",
+      "publishedAt": "2026-12-19T11:30:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
     {
       "title": "Goldpreis vor neuer Rally? US-Banker sieht aufgestauten Kaufbedarf",
       "source": "Goldreporter",
@@ -22,6 +137,17 @@
       "lang": "ar",
       "topics": [
         "regulation"
+      ]
+    },
+    {
+      "title": "Gold ETFs pulled in $50 billion from U.S. investors in 2025, while bar and coin demand fell 25%",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-etfs-pulled-50-billion-105000133.html?.tsrc=rss",
+      "publishedAt": "2026-12-19T10:50:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
       ]
     },
     {
@@ -990,127 +1116,6 @@
       "lang": "ru",
       "topics": [
         "altcoins"
-      ]
-    },
-    {
-      "title": "OKX credits regulated derivatives for its European volume surge",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/perps-okx-22x-surge-europe-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-18T11:03:17.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Dört Uyuyan Bitcoin Adresi 92 Milyon Dolarlık Transfer Yaptı: Hepsine Mesaj Gelmişti",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/dort-uyuyan-bitcoin-adresi-92-milyon-dolarlik-transfer-yapti-hepsine-mesaj-gelmisti-295470.html",
-      "publishedAt": "2026-12-18T10:56:47.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Wallets de Bitcoin: qué cambia en Electrum, Phoenix, ZEUS, Bull Bitcoin, Alby y otras",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/wallets-bitcoin-cambia-electrum-phoenix-zeus-bullbitcoin",
-      "publishedAt": "2026-12-18T10:54:28.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Four dormant Bitcoin addresses move nearly $92 million in BTC for the first time in over a decade",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/markets/2026-12-18-four-dormant-bitcoin-addresses-move-nearly-92-million-in-btc-for-the-first-time-in-over-a-decade-456093",
-      "publishedAt": "2026-12-18T10:42:08.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Live updates: Bitcoin pulls off worst levels as stocks move higher",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/18/live-updates-bitcoin-slips-to-usd44-000-as-tech-stocks-hold-most-of-thursday-s-gains",
-      "publishedAt": "2026-12-18T10:37:46.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "En Büyük Solana Hazine Şirketi Zorunlu SOL Satış Riskini Azaltmak İçin Borç Yeniledi",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/en-buyuk-solana-hazine-sirketi-zorunlu-sol-satis-riskini-azaltmak-icin-borc-yeniledi-295466.html",
-      "publishedAt": "2026-12-18T10:32:25.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Binance fija plazos para su defensa postcuántica",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/seguridad-bitcoin/binance-fija-plazos-defensa-postcuantica",
-      "publishedAt": "2026-12-18T10:19:01.000Z",
-      "lang": "es",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Satoshis 1,1 Millionen Bitcoin akut bedroht? “Keine bekannte Rettung”",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/satoshis-bitcoin-bedroht-keine-bekannte-rettung-242671",
-      "publishedAt": "2026-12-18T10:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin developers unveil ‘Waystone’ to protect BTC from quantum theft",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/bitcoin-developers-controversial-quantum-security-plan-waystone?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-18T09:54:19.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Why Is Gold Falling and Who’s Selling While Central Banks Buy?",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/why-is-gold-falling-and-whos-selling-while-central-banks-buy-200693854",
-      "publishedAt": "2026-12-18T09:52:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Binance Vadeli İşlemlerde 4 Yeni Listeleme Yapıyor: İşlemler 21 Aralık’ta Başlıyor",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/binance-vadeli-islemlerde-4-yeni-listeleme-yapiyor-islemler-21-aralikta-basliyor-295462.html",
-      "publishedAt": "2026-12-18T09:51:25.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
       ]
     },
     {
