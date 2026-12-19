@@ -403,7 +403,8 @@ def run_v340(pw, BASE, check, route_apis, candle, NOW, FAKE_WS, art_dir=None, hy
             return route.continue_()
         items = data.get("items") if isinstance(data, dict) else None
         if isinstance(items, list) and items:
-            for it in items[:3]:
+            # every item: the page filters by language and age, so the first items may not be shown at all
+            for it in items:
                 it["title"] = XSS + " " + str(it.get("title", ""))
                 if "summary" in it:
                     it["summary"] = XSS
