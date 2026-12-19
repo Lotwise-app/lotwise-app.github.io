@@ -33,3 +33,17 @@
   background: #2A3630;
   border-radius: 8px;
 }
+
+/* v5.0.0 launch check: every control is at least 44 × 44 px to tap on phones / touch screens
+   (iPhone SE, iPhone 15, small Android). Text links inside running text are excluded (WCAG 2.5.8 exception). */
+@media (pointer: coarse), (max-width: 700px) {
+  button, select, summary, [role="button"], [role="tab"], a.btn, .lwg-icon,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="color"]) {
+    min-height: 44px !important;
+  }
+  button, [role="button"], [role="tab"], .lwg-icon, .qbtn, .hbtn { min-width: 44px !important; }
+  button.lwg-tojournal, button.lw-card-btn { min-height: 44px !important; }
+  label.lw-check { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+  .qbtn, .hbtn { display: inline-flex !important; align-items: center; justify-content: center; }
+  nav a, .toc a, .trust-nav a { min-height: 44px; display: inline-flex; align-items: center; }
+}

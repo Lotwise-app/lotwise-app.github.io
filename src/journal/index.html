@@ -75,6 +75,7 @@ header{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#10
 .checks label{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips label{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--muted)}
+@media (pointer: coarse), (max-width: 700px){.chips label{min-height:44px;display:inline-flex;align-items:center;gap:6px}}
 .chips input{accent-color:var(--accent)}
 .list{display:grid;gap:10px}
 .item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}

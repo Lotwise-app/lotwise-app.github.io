@@ -28,6 +28,7 @@ from browser_v410 import run_v410  # noqa: E402
 from browser_v420 import run_v420  # noqa: E402
 from browser_v430 import run_v430  # noqa: E402
 from browser_console import run_console  # noqa: E402
+from browser_launch import run_launch  # noqa: E402
 
 # Repo root = parent of tests/; serve built pages via a tiny local server
 ROOT = Path(__file__).resolve().parents[1]
@@ -3058,6 +3059,7 @@ with sync_playwright() as _pw:
     if _want("v4.2.0 fixes"): print("=== v4.2.0 fixes"); _safe(lambda: run_v420(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v4.3.0 clean chart"): print("=== v4.3.0 clean chart"); _safe(lambda: run_v430(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v4.3.0 console"): print("=== v4.3.0 console"); _safe(lambda: run_console(_pw, BASE, check, route_apis, FAKE_WS))
+    if _want("v5.0.0 launch"): print("=== v5.0.0 launch"); _safe(lambda: run_launch(_pw, BASE, check, route_apis, FAKE_WS))
     if _want("v3.7.0 SMC"): print("=== v3.7.0 SMC"); _safe(lambda: run_v370_smc(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR, NOW))
     if _want("v3.7.0 orders"): print("=== v3.7.0 orders"); _safe(lambda: run_v370_orders(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if os.environ.get("LW_BEFORE_DIR") and ART_DIR:  # report only: before/after zone counts + screenshots
