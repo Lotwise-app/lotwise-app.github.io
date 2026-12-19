@@ -170,6 +170,11 @@ var Paper = (function() {
     if (!p) return null;
     return { tick: p.tick, step: p.step, minQty: p.minQty, minNotional: null, contract: p.contract, maxLev: p.maxLev, source: "list" };
   }
+  function hlCoin(base) {
+    var LS = typeof LotwiseSymbols !== "undefined" ? LotwiseSymbols : null;
+    var st = LS && LS.current && LS.current(), p = st && st.perp("hyperliquid", base);
+    return p && p.sym ? p.sym : base;
+  }
   function num(x) {
     return String(x);
   }
@@ -639,7 +644,7 @@ var Paper = (function() {
       wsBinary: null,
       defaultFees: { taker: "0.035", maker: "0.01" },
       symbol: function(base) {
-        return base;
+        return hlCoin(base);
       },
       tfs: TF_LIST.slice(),
       bar: { "1m": "1m", "3m": "3m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "1h", "2h": "2h", "4h": "4h", "1d": "1d", "1w": "1w" },
@@ -650,7 +655,7 @@ var Paper = (function() {
           url: "https://api.hyperliquid.xyz/info",
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ type: "candleSnapshot", req: { coin: base, interval: this.bar[tf] || "5m", startTime: start, endTime: end } })
+          body: JSON.stringify({ type: "candleSnapshot", req: { coin: hlCoin(base), interval: this.bar[tf] || "5m", startTime: start, endTime: end } })
         };
       },
       klinesUrl: function(base, tf, opt) {
@@ -668,7 +673,7 @@ var Paper = (function() {
         return "wss://api.hyperliquid.xyz/ws";
       },
       wsSubscribe: function(base, tf) {
-        return JSON.stringify({ method: "subscribe", subscription: { type: "candle", coin: base, interval: this.bar[tf] || "5m" } });
+        return JSON.stringify({ method: "subscribe", subscription: { type: "candle", coin: hlCoin(base), interval: this.bar[tf] || "5m" } });
       },
       parseWs: function(msg) {
         if (!msg || msg.channel !== "candle" || !msg.data) return null;
@@ -684,7 +689,7 @@ var Paper = (function() {
       parseSpec: function(json, base) {
         var uni = json && json.universe || [];
         var s = null;
-        for (var i = 0; i < uni.length; i++) if (uni[i].name === base) {
+        for (var i = 0; i < uni.length; i++) if (uni[i].name === hlCoin(base)) {
           s = uni[i];
           break;
         }
@@ -705,7 +710,7 @@ var Paper = (function() {
         var ctx = json && json[1];
         if (!uni || !ctx) throw new Error("BAD_DATA");
         var idx = -1;
-        for (var i = 0; i < uni.length; i++) if (uni[i].name === base) {
+        for (var i = 0; i < uni.length; i++) if (uni[i].name === hlCoin(base)) {
           idx = i;
           break;
         }

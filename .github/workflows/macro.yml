@@ -23,7 +23,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "20"
-      # Keyless public sources (FRED CSV download, ECB Data Portal). No API key in code or browser.
+      # Keyless public sources (FRED CSV download, ECB Data Portal; alternatives: U.S. Treasury, NY Fed, Cboe, BLS API v1).
+      # No API key in code or browser.
       # Every step fails closed: on any error nothing is committed.
       - name: Fetch macro series
         run: node scripts/macro/fetch-macro.mjs

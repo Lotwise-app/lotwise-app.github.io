@@ -1,5 +1,6 @@
 /**
- * Lotwise macro data – keyless public sources only (FRED CSV download, ECB Data Portal CSV).
+ * Lotwise macro data – keyless public sources only (FRED CSV download, ECB Data Portal CSV; v4.3.0 alternatives when
+ * FRED refuses: U.S. Treasury yield-curve CSV, New York Fed EFFR, Cboe VIX history, BLS public API v1).
  * Pure functions: parse → build → validate. No API keys anywhere.
  * The page shows every value with its source, observation date and fetch time; no interpretation.
  */
@@ -16,7 +17,82 @@ export const SERIES = [
   { id: "ecbdfr", src: "ecb", code: "FM/B.U2.EUR.4F.KR.DFR.LEV", unit: "pct", freq: "event", url: "https://data.ecb.europa.eu/data/datasets/FM/FM.B.U2.EUR.4F.KR.DFR.LEV" }
 ];
 
-export const SOURCE_NAMES = { fred: "FRED (St. Louis Fed)", ecb: "ECB Data Portal" };
+export const SOURCE_NAMES = { fred: "FRED (St. Louis Fed)", ecb: "ECB Data Portal", treasury: "U.S. Treasury", nyfed: "New York Fed", cboe: "Cboe", bls: "BLS (U.S. Bureau of Labor Statistics)" };
+
+/* v4.3.0: keyless alternatives when FRED refuses the job (HTTP 403 seen in the Action logs).
+   Same economic series, other official publisher; the entry then names that publisher as its source. */
+export const ALT = {
+  fedfunds: { src: "nyfed", code: "effr", url: "https://www.newyorkfed.org/markets/reference-rates/effr" },
+  us2y: { src: "treasury", code: "2 Yr", url: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" },
+  us10y: { src: "treasury", code: "10 Yr", url: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" },
+  spread10y2y: { src: "treasury", code: "10 Yr-2 Yr", url: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve" },
+  uscpi: { src: "bls", code: "CUSR0000SA0", url: "https://data.bls.gov/timeseries/CUSR0000SA0" },
+  usunemp: { src: "bls", code: "LNS14000000", url: "https://data.bls.gov/timeseries/LNS14000000" },
+  vix: { src: "cboe", code: "VIX", url: "https://www.cboe.com/tradable_products/vix/vix_historical_data/" }
+};
+/** fetch URLs of an alternative (Treasury: this year and the year before, for early January) */
+export function altUrls(a, now) {
+  const y = new Date(now || Date.now()).getUTCFullYear();
+  if (a.src === "treasury") return [y, y - 1].map((yr) => "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/" + yr + "/all?type=daily_treasury_yield_curve&field_tdr_date_value=" + yr + "&page&_format=csv");
+  if (a.src === "nyfed") return ["https://markets.newyorkfed.org/api/rates/unsecured/effr/last/10.json"];
+  if (a.src === "cboe") return ["https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"];
+  if (a.src === "bls") return ["https://api.bls.gov/publicAPI/v1/timeseries/data/" + a.code];
+  throw new Error("unknown alternative " + a.src);
+}
+function usDate(s) { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(s || "").trim()); return m ? m[3] + "-" + m[1] + "-" + m[2] : null; }
+/** Treasury daily par yield curve CSV: "Date,1 Mo,…,2 Yr,…,10 Yr,…" (MM/DD/YYYY). code "10 Yr-2 Yr" = spread in pp. */
+export function parseTreasuryCsv(texts, code) {
+  const by = new Map();
+  for (const text of [].concat(texts)) {
+    const lines = String(text || "").replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim());
+    if (lines.length < 2) continue;
+    const head = splitCsvLine(lines[0]);
+    if (!/date/i.test(head[0])) throw new Error("Treasury: unexpected header");
+    const [a, b] = code.split("-"), ia = head.indexOf(a), ib = b ? head.indexOf(b) : -1;
+    if (ia < 0 || (b && ib < 0)) throw new Error("Treasury: column missing");
+    for (let i = 1; i < lines.length; i++) {
+      const c = splitCsvLine(lines[i]), d = usDate(c[0]);
+      const va = Number(c[ia]), vb = b ? Number(c[ib]) : 0;
+      if (!d || c[ia] === "" || (b && c[ib] === "") || !Number.isFinite(va) || !Number.isFinite(vb)) continue;
+      by.set(d, round(va - vb, 4));
+    }
+  }
+  return [...by.entries()].map(([date, value]) => ({ date, value })).sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0));
+}
+/** New York Fed reference rates JSON: { refRates: [{ effectiveDate, percentRate }] } */
+export function parseNyFed(text) {
+  const j = JSON.parse(text);
+  if (!j || !Array.isArray(j.refRates)) throw new Error("NY Fed: unexpected JSON");
+  return j.refRates.filter((r) => DATE_RE.test(r.effectiveDate || "") && Number.isFinite(Number(r.percentRate)))
+    .map((r) => ({ date: r.effectiveDate, value: Number(r.percentRate) })).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+}
+/** Cboe VIX_History.csv: "DATE,OPEN,HIGH,LOW,CLOSE" (MM/DD/YYYY) → close */
+export function parseCboeCsv(text) {
+  const lines = String(text || "").replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim());
+  if (lines.length < 2) return [];
+  const head = splitCsvLine(lines[0]).map((h) => h.toUpperCase()), ic = head.indexOf("CLOSE");
+  if (head[0] !== "DATE" || ic < 0) throw new Error("Cboe: unexpected header");
+  const rows = [];
+  for (let i = Math.max(1, lines.length - 400); i < lines.length; i++) {
+    const c = splitCsvLine(lines[i]), d = usDate(c[0]), v = Number(c[ic]);
+    if (d && c[ic] !== "" && Number.isFinite(v)) rows.push({ date: d, value: v });
+  }
+  return rows.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+}
+/** BLS public API v1 (keyless): Results.series[0].data [{ year, period "M01".."M12", value }] → monthly rows "YYYY-MM-01" */
+export function parseBlsApi(text) {
+  const j = JSON.parse(text);
+  if (!j || j.status !== "REQUEST_SUCCEEDED" || !j.Results || !Array.isArray(j.Results.series) || !j.Results.series[0]) throw new Error("BLS: " + (j && j.status));
+  return (j.Results.series[0].data || []).filter((r) => /^M(0[1-9]|1[0-2])$/.test(r.period) && /^\d{4}$/.test(r.year) && Number.isFinite(Number(r.value)))
+    .map((r) => ({ date: r.year + "-" + r.period.slice(1) + "-01", value: Number(r.value) })).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+}
+export function parseAlt(a, texts) {
+  if (a.src === "treasury") return parseTreasuryCsv(texts, a.code);
+  if (a.src === "nyfed") return parseNyFed(texts[0]);
+  if (a.src === "cboe") return parseCboeCsv(texts[0]);
+  if (a.src === "bls") return parseBlsApi(texts[0]);
+  throw new Error("unknown alternative " + a.src);
+}
 
 export function fetchUrl(s) {
   if (s.src === "fred") return "https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + encodeURIComponent(s.code);
@@ -86,12 +162,12 @@ export function yoy(rows) {
 }
 
 /** One series entry: latest observation + the one before (no interpretation, no "good/bad"). */
-export function buildEntry(def, rows, fetchedAt) {
+export function buildEntry(def, rows, fetchedAt, alt) {
   const r = def.yoy ? yoy(rows) : rows;
   if (!r.length) return null;
   const last = r[r.length - 1], prev = r.length > 1 ? r[r.length - 2] : null;
   return {
-    id: def.id, unit: def.unit, freq: def.freq, source: SOURCE_NAMES[def.src], sourceUrl: def.url,
+    id: def.id, unit: def.unit, freq: def.freq, source: SOURCE_NAMES[(alt || def).src], sourceUrl: (alt || def).url,
     yoy: !!def.yoy, date: last.date, value: round(last.value, 4),
     prevDate: prev ? prev.date : null, prev: prev ? round(prev.value, 4) : null, fetchedAt
   };
@@ -178,7 +254,9 @@ export function validateMacro(j) {
     if (!IDS.includes(s.id) || seen.has(s.id)) throw new Error("series id " + s.id);
     seen.add(s.id);
     const def = SERIES.find((d) => d.id === s.id);
-    if (s.unit !== def.unit || s.freq !== def.freq || s.source !== SOURCE_NAMES[def.src] || s.sourceUrl !== def.url || s.yoy !== !!def.yoy) throw new Error("series meta " + s.id);
+    const alt = ALT[s.id], fromAlt = !!alt && s.source === SOURCE_NAMES[alt.src] && s.sourceUrl === alt.url;
+    if (s.unit !== def.unit || s.freq !== def.freq || s.yoy !== !!def.yoy) throw new Error("series meta " + s.id);
+    if (!fromAlt && (s.source !== SOURCE_NAMES[def.src] || s.sourceUrl !== def.url)) throw new Error("series source " + s.id);
     if (!DATE_RE.test(s.date) || !Number.isFinite(s.value) || Math.abs(s.value) > 1e6) throw new Error("value " + s.id);
     if (s.prev !== null && (!Number.isFinite(s.prev) || !DATE_RE.test(s.prevDate))) throw new Error("prev " + s.id);
     if (s.prev === null && s.prevDate !== null) throw new Error("prevDate " + s.id);

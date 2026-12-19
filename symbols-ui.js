@@ -29,6 +29,7 @@ var LotwiseSymbolsUI = (function() {
       star: "Favourite",
       pick: "Choose",
       wHigh: "High risk:",
+      volBad: "volume implausible (hidden)",
       lowVol: "low liquidity",
       noVol: "volume unknown",
       spread: "large spread",
@@ -67,7 +68,7 @@ var LotwiseSymbolsUI = (function() {
       open: "Open in Practice",
       calc: "Calculator",
       perpOnly: "Practice uses perpetual data – this spot pair has no perpetual on {ex}.",
-      cats: { metals: "Precious metals", stable: "Stablecoins", l1: "Layer 1", l2: "Layer 2", meme: "Meme", defi: "DeFi", ai: "AI", gaming: "Gaming", rwa: "Real-world assets", exchange: "Exchange tokens", other: "Other", unknown: "Without category" }
+      cats: { metals: "Precious metals", stable: "Stablecoins", l1: "Layer 1", l2: "Layer 2", meme: "Meme", defi: "DeFi", ai: "AI", gaming: "Gaming", rwa: "Real-world assets", stocks: "Tokenized stocks", exchange: "Exchange tokens", other: "Other", unknown: "Without category" }
     },
     de: {
       allPairs: "Alle Paare",
@@ -95,6 +96,7 @@ var LotwiseSymbolsUI = (function() {
       star: "Favorit",
       pick: "Wählen",
       wHigh: "Hohes Risiko:",
+      volBad: "Volumen unplausibel (ausgeblendet)",
       lowVol: "geringe Liquidität",
       noVol: "Volumen unbekannt",
       spread: "großer Spread",
@@ -133,7 +135,7 @@ var LotwiseSymbolsUI = (function() {
       open: "Im Üben öffnen",
       calc: "Rechner",
       perpOnly: "Üben nutzt Perpetual-Daten – zu diesem Spot-Paar gibt es auf {ex} kein Perpetual.",
-      cats: { metals: "Edelmetalle", stable: "Stablecoins", l1: "Layer 1", l2: "Layer 2", meme: "Meme", defi: "DeFi", ai: "KI", gaming: "Gaming", rwa: "Reale Vermögenswerte", exchange: "Börsen-Token", other: "Sonstige", unknown: "Ohne Kategorie" }
+      cats: { metals: "Edelmetalle", stable: "Stablecoins", l1: "Layer 1", l2: "Layer 2", meme: "Meme", defi: "DeFi", ai: "KI", gaming: "Gaming", rwa: "Reale Vermögenswerte", stocks: "Tokenisierte Aktien", exchange: "Börsen-Token", other: "Sonstige", unknown: "Ohne Kategorie" }
     },
     tr: {
       allPairs: "Tüm pariteler",
@@ -161,6 +163,7 @@ var LotwiseSymbolsUI = (function() {
       star: "Favori",
       pick: "Seç",
       wHigh: "Yüksek risk:",
+      volBad: "hacim makul değil (gizlendi)",
       lowVol: "düşük likidite",
       noVol: "hacim bilinmiyor",
       spread: "geniş spread",
@@ -199,7 +202,7 @@ var LotwiseSymbolsUI = (function() {
       open: "Pratikte aç",
       calc: "Hesaplayıcı",
       perpOnly: "Pratik perpetual verisi kullanır – bu spot paritenin {ex} üzerinde perpetual karşılığı yok.",
-      cats: { metals: "Değerli metaller", stable: "Stablecoinler", l1: "Katman 1", l2: "Katman 2", meme: "Meme", defi: "DeFi", ai: "Yapay zekâ", gaming: "Oyun", rwa: "Gerçek dünya varlıkları", exchange: "Borsa tokenleri", other: "Diğer", unknown: "Kategorisiz" }
+      cats: { metals: "Değerli metaller", stable: "Stablecoinler", l1: "Katman 1", l2: "Katman 2", meme: "Meme", defi: "DeFi", ai: "Yapay zekâ", gaming: "Oyun", rwa: "Gerçek dünya varlıkları", stocks: "Tokenize hisseler", exchange: "Borsa tokenleri", other: "Diğer", unknown: "Kategorisiz" }
     },
     ar: {
       allPairs: "كل الأزواج",
@@ -227,6 +230,7 @@ var LotwiseSymbolsUI = (function() {
       star: "مفضلة",
       pick: "اختيار",
       wHigh: "مخاطرة عالية:",
+      volBad: "الحجم غير منطقي (مخفي)",
       lowVol: "سيولة منخفضة",
       noVol: "الحجم غير معروف",
       spread: "فارق سعري كبير",
@@ -265,7 +269,7 @@ var LotwiseSymbolsUI = (function() {
       open: "افتح في التدريب",
       calc: "الحاسبة",
       perpOnly: "التدريب يستخدم بيانات العقود الدائمة – لا يوجد عقد دائم لهذا الزوج الفوري على {ex}.",
-      cats: { metals: "معادن ثمينة", stable: "عملات مستقرة", l1: "الطبقة 1", l2: "الطبقة 2", meme: "ميم", defi: "تمويل لامركزي", ai: "ذكاء اصطناعي", gaming: "ألعاب", rwa: "أصول حقيقية", exchange: "رموز المنصات", other: "أخرى", unknown: "بدون فئة" }
+      cats: { metals: "معادن ثمينة", stable: "عملات مستقرة", l1: "الطبقة 1", l2: "الطبقة 2", meme: "ميم", defi: "تمويل لامركزي", ai: "ذكاء اصطناعي", gaming: "ألعاب", rwa: "أصول حقيقية", stocks: "أسهم مرمّزة", exchange: "رموز المنصات", other: "أخرى", unknown: "بدون فئة" }
     },
     es: {
       allPairs: "Todos los pares",
@@ -293,6 +297,7 @@ var LotwiseSymbolsUI = (function() {
       star: "Favorito",
       pick: "Elegir",
       wHigh: "Riesgo alto:",
+      volBad: "volumen no plausible (oculto)",
       lowVol: "poca liquidez",
       noVol: "volumen desconocido",
       spread: "spread amplio",
@@ -331,7 +336,7 @@ var LotwiseSymbolsUI = (function() {
       open: "Abrir en Práctica",
       calc: "Calculadora",
       perpOnly: "La práctica usa datos de perpetuos – este par spot no tiene perpetuo en {ex}.",
-      cats: { metals: "Metales preciosos", stable: "Stablecoins", l1: "Capa 1", l2: "Capa 2", meme: "Meme", defi: "DeFi", ai: "IA", gaming: "Juegos", rwa: "Activos reales", exchange: "Tokens de exchange", other: "Otros", unknown: "Sin categoría" }
+      cats: { metals: "Metales preciosos", stable: "Stablecoins", l1: "Capa 1", l2: "Capa 2", meme: "Meme", defi: "DeFi", ai: "IA", gaming: "Juegos", rwa: "Activos reales", stocks: "Acciones tokenizadas", exchange: "Tokens de exchange", other: "Otros", unknown: "Sin categoría" }
     },
     ru: {
       allPairs: "Все пары",
@@ -359,6 +364,7 @@ var LotwiseSymbolsUI = (function() {
       star: "Избранное",
       pick: "Выбрать",
       wHigh: "Высокий риск:",
+      volBad: "объём неправдоподобен (скрыт)",
       lowVol: "низкая ликвидность",
       noVol: "объём неизвестен",
       spread: "большой спред",
@@ -397,7 +403,7 @@ var LotwiseSymbolsUI = (function() {
       open: "Открыть в тренировке",
       calc: "Калькулятор",
       perpOnly: "Тренировка использует данные бессрочных контрактов – у этой спот-пары нет бессрочного контракта на {ex}.",
-      cats: { metals: "Драгметаллы", stable: "Стейблкоины", l1: "Уровень 1", l2: "Уровень 2", meme: "Мем", defi: "DeFi", ai: "ИИ", gaming: "Игры", rwa: "Реальные активы", exchange: "Биржевые токены", other: "Другое", unknown: "Без категории" }
+      cats: { metals: "Драгметаллы", stable: "Стейблкоины", l1: "Уровень 1", l2: "Уровень 2", meme: "Мем", defi: "DeFi", ai: "ИИ", gaming: "Игры", rwa: "Реальные активы", stocks: "Токенизированные акции", exchange: "Биржевые токены", other: "Другое", unknown: "Без категории" }
     },
     pt: {
       allPairs: "Todos os pares",
@@ -425,6 +431,7 @@ var LotwiseSymbolsUI = (function() {
       star: "Favorito",
       pick: "Escolher",
       wHigh: "Risco alto:",
+      volBad: "volume implausível (oculto)",
       lowVol: "baixa liquidez",
       noVol: "volume desconhecido",
       spread: "spread alto",
@@ -463,7 +470,7 @@ var LotwiseSymbolsUI = (function() {
       open: "Abrir no Treino",
       calc: "Calculadora",
       perpOnly: "O treino usa dados de perpétuos – este par spot não tem perpétuo na {ex}.",
-      cats: { metals: "Metais preciosos", stable: "Stablecoins", l1: "Camada 1", l2: "Camada 2", meme: "Meme", defi: "DeFi", ai: "IA", gaming: "Games", rwa: "Ativos reais", exchange: "Tokens de corretora", other: "Outros", unknown: "Sem categoria" }
+      cats: { metals: "Metais preciosos", stable: "Stablecoins", l1: "Camada 1", l2: "Camada 2", meme: "Meme", defi: "DeFi", ai: "IA", gaming: "Games", rwa: "Ativos reais", stocks: "Ações tokenizadas", exchange: "Tokens de corretora", other: "Outros", unknown: "Sem categoria" }
     }
   };
   var VOLS = [0, 1e5, 1e6, 1e7, 1e8];

@@ -139,22 +139,27 @@
     }
     if (lq) h.push(sw(C.liq, t("lgLiq"), true));
     if (im) h.push(sw(C.idm, t("lgIdm"), true));
+    var CU = window.LotwiseCleanUI;
     if (pdOn) {
-      h.push(sw(C.premium, t("lgPremium")));
-      h.push(sw(C.discount, t("lgDiscount")));
-      h.push(sw(C.eq, t("lgEq"), true));
-      h.push(sw(C.ote, t("lgOte"), true));
+      h.push(sw(C.eq, CU ? CU.t("lgPd") : t("lgEq"), true));
+      h.push('<span class="lr-lg"><i class="lr-strip" style="--c:' + C.ote + '" aria-hidden="true"></i>' + esc(CU ? CU.t("lgOte") : t("lgOte")) + "</span>");
     }
-    if (s) h.push('<span class="lr-lg"><i class="lr-tri" aria-hidden="true">▲▼</i>' + esc(t("lgSwing")) + "</span>");
+    if (s) h.push('<span class="lr-lg"><i class="lr-txt" aria-hidden="true">HH</i>' + esc(CU ? CU.t("lgStruct") : t("lgSwing")) + "</span>");
+    if (CU) h = h.concat(CU.legendItems());
     legend.hidden = !h.length;
-    row2.hidden = !baseOn() && !st;
+    row2.hidden = !baseOn() && !st && !(CU && CU.anyOther());
     if (!h.length) {
       legend.innerHTML = "";
       return;
     }
-    var extra = f || o || d || br ? '<span class="lr-lg lr-mute">' + esc(t("lgArrow")) + "</span>" + (f ? '<span class="lr-lg lr-mute">' + esc(t("lgPartial")) + "</span>" : "") + (cfg.h ? '<span class="lr-lg lr-mute">' + esc(t("lgHist")) + "</span>" : "") : "";
-    legend.innerHTML = '<b class="lr-lgt">' + esc(t("lgTitle")) + "</b>" + h.join("") + extra + '<span class="lr-lg lr-mute">' + esc(t("lgTap")) + '</span><span class="lr-lg lr-mute">' + esc(t("noSignal")) + '</span><a class="learn-link lr-method" id="lrMethod" href="../learn/smc/">' + esc(t("method")) + "</a>";
+    var merged = (f || o || d || br) && CU ? '<span class="lr-lg lr-mute">' + esc(CU.t("lgMerged")) + "</span>" : "";
+    var extra = merged + (f || o || d || br ? '<span class="lr-lg lr-mute">' + esc(t("lgArrow")) + "</span>" + (f ? '<span class="lr-lg lr-mute">' + esc(t("lgPartial")) + "</span>" : "") + (cfg.h ? '<span class="lr-lg lr-mute">' + esc(t("lgHist")) + "</span>" : "") : "");
+    var fold = window.innerWidth < 700;
+    legend.innerHTML = (fold ? '<details class="lr-fold"><summary class="lr-lgt">' + esc(t("lgTitle")) + " (" + h.length + ")</summary>" : '<b class="lr-lgt">' + esc(t("lgTitle")) + "</b>") + h.join("") + extra + '<span class="lr-lg lr-mute">' + esc(t("lgTap")) + '</span><span class="lr-lg lr-mute">' + esc(t("noSignal")) + '</span><a class="learn-link lr-method" id="lrMethod" href="../learn/smc/">' + esc(t("method")) + "</a>" + (fold ? "</details>" : "");
   }
+  window.LotwiseLegend = { render: function() {
+    renderLegend();
+  } };
   function redraw() {
     chart._lrKey = null;
     chart._sdKey = null;

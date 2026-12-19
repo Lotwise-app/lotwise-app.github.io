@@ -70,5 +70,31 @@ throws(() => validateMacro({ version: 1, generatedAt: null, series: [], events: 
 import fs from "node:fs";
 ok(validateMacro(JSON.parse(fs.readFileSync(new URL("../data/macro.json", import.meta.url), "utf8"))) === true, "committed data/macro.json valid");
 
+/* v4.3.0: keyless alternatives when FRED refuses (403 in the Action logs) */
+{
+  const L = await import("../scripts/macro/macro-lib.mjs");
+  const tcsv = "Date,1 Mo,2 Yr,10 Yr,30 Yr\n12/18/2026,4.30,4.81,4.95,5.10\n12/17/2026,4.31,4.71,4.90,5.05\n";
+  const t2 = L.parseTreasuryCsv([tcsv], "2 Yr"), ts = L.parseTreasuryCsv([tcsv, "Date,2 Yr,10 Yr\n12/31/2025,4.2,4.5\n"], "10 Yr-2 Yr");
+  ok(t2.length === 2 && t2[1].date === "2026-12-18" && t2[1].value === 4.81, "Treasury CSV: 2 Yr, US dates → ISO, sorted");
+  ok(ts.length === 3 && ts[0].date === "2025-12-31" && Math.abs(ts[2].value - 0.14) < 1e-9, "Treasury: spread 10 Yr − 2 Yr over two yearly files");
+  const ny = L.parseNyFed(JSON.stringify({ refRates: [{ effectiveDate: "2026-12-18", type: "EFFR", percentRate: 4.33 }, { effectiveDate: "2026-12-17", percentRate: 4.32 }] }));
+  ok(ny.length === 2 && ny[1].value === 4.33, "NY Fed EFFR JSON");
+  const vx = L.parseCboeCsv("DATE,OPEN,HIGH,LOW,CLOSE\n12/17/2026,15,16,14,15.5\n12/18/2026,15.5,17,15,16.2\n");
+  ok(vx.length === 2 && vx[1].date === "2026-12-18" && vx[1].value === 16.2, "Cboe VIX history → close");
+  const bl = L.parseBlsApi(JSON.stringify({ status: "REQUEST_SUCCEEDED", Results: { series: [{ seriesID: "LNS14000000", data: [{ year: "2026", period: "M11", value: "4.4" }, { year: "2026", period: "M13", value: "9" }, { year: "2026", period: "M10", value: "4.3" }] }] } }));
+  ok(bl.length === 2 && bl[1].date === "2026-11-01" && bl[1].value === 4.4, "BLS API v1: monthly rows, annual M13 dropped");
+  let threw = false; try { L.parseBlsApi(JSON.stringify({ status: "REQUEST_NOT_PROCESSED" })); } catch (e) { threw = true; }
+  ok(threw, "BLS API refusal → error (series left out, never stale)");
+  const def = L.SERIES.find((x) => x.id === "us2y"), alt = L.ALT.us2y;
+  const e = L.buildEntry(def, t2, "2026-12-19T06:17:00.000Z", alt);
+  ok(e.source === "U.S. Treasury" && e.sourceUrl === alt.url && e.value === 4.81, "entry from the alternative names its real source");
+  ok(validateMacro({ version: 1, generatedAt: "2026-12-19T06:17:00.000Z", series: [e] }) === true, "alternative source passes the strict schema");
+  throws(() => validateMacro({ version: 1, generatedAt: "2026-12-19T06:17:00.000Z", series: [Object.assign({}, e, { source: "Cboe" })] }), "a source not defined for the series is rejected");
+  ok(L.altUrls(L.ALT.us10y, Date.UTC(2027, 0, 2)).length === 2 && /2027/.test(L.altUrls(L.ALT.us10y, Date.UTC(2027, 0, 2))[0]), "Treasury: this year + last year (early January)");
+  ok(Object.keys(L.ALT).every((k) => L.SERIES.some((x) => x.id === k)) && !L.ALT.usdindex, "alternatives only for known series; dollar index has none (honestly left out)");
+  const all = Object.values(L.ALT).flatMap((a) => L.altUrls(a, Date.now())).join(" ");
+  ok(!/api_?key|token=|registrationkey/i.test(all), "alternatives need no key");
+}
+
 console.log(pass + " passed, " + fail + " failed");
 if (fail) process.exit(1);

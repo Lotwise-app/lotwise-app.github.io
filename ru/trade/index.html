@@ -3,7 +3,7 @@
 <html lang="ru" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-K5TVT3g2tosEaoVcXL8HQjJDVlBifu5vBeSlyvckyLs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-m27S8K8o9WvhrtCsg9PIXiB4QP1GpeKqPCYY1tVmYMw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -92,6 +92,7 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .learn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:13px}
 .learn-toggles{display:inline-flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .learn-toggle{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);cursor:pointer}
+.learn-toggle.is-off{color:var(--muted);cursor:not-allowed;font-weight:500}
 .learn-more-ov{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .learn-more-ov>summary{cursor:pointer;font-weight:600;color:var(--accent,#7FE0B0);list-style:none;padding:2px 8px;border:1px solid var(--line);border-radius:999px;min-height:28px;display:inline-flex;align-items:center}
 .learn-more-ov>summary::-webkit-details-marker{display:none}
@@ -108,6 +109,15 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .lr-lgt{font-size:12.5px}.lr-lg{display:inline-flex;align-items:center;gap:6px}.lr-mute{color:var(--mute,#94A3B8)}
 .lr-sq{display:inline-block;width:14px;height:10px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 25%,transparent);border-radius:2px}
 .lr-ln{display:inline-block;width:18px;border-top:2px dashed var(--c)}.lr-tri{font-style:normal;font-size:10px;color:#A1AAA3}
+/* v4.3 legend symbols = chart symbols; template select; hidden-marks note */
+.lr-ln.lr-solid{border-top-style:solid}.lr-tri2{font-style:normal;font-size:10px;color:var(--c)}
+.lr-vl{display:inline-block;height:14px;border-left:2px dashed var(--c)}
+.lr-band{display:inline-block;width:18px;height:4px;background:var(--c);border-radius:1px}
+.lr-strip{display:inline-block;width:5px;height:14px;background:var(--c);opacity:.7}
+.lr-vp{display:inline-block;width:16px;height:12px;background:linear-gradient(90deg,var(--c) 70%,transparent 70%) top/100% 3px no-repeat,linear-gradient(90deg,var(--c) 40%,transparent 40%) 0 4px/100% 3px no-repeat,linear-gradient(90deg,var(--c) 90%,transparent 90%) 0 8px/100% 3px no-repeat;opacity:.8}
+.lr-txt{font-style:normal;font:600 11px ui-monospace,Menlo,monospace;color:#C9CFCB;background:rgba(11,15,13,.82);padding:0 3px}
+.cl-tpl{display:inline-flex;align-items:center;gap:6px;font-size:13px}.cl-tpl select{min-height:36px}
+.cl-info{margin:4px 2px 0;font-size:12.5px}.lr-fold{width:100%}.lr-fold>summary{cursor:pointer;min-height:36px;display:flex;align-items:center}.lr-fold .lr-lg{margin:0 12px 4px 0}.cl-info[hidden]{display:none}
 .lr-card{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px;line-height:1.5}
 .lr-card[hidden]{display:none}
 .lr-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
@@ -352,15 +362,15 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Симуляция для обучения. Без сигналов и инвестиционных советов. Реальное исполнение, комиссии и правила ликвидации различаются по биржам. Публичные рыночные данные Binance, OKX, Bybit и других бирж.</p>
-    <p>Lotwise v4.2.0 · <a href="../calculator/" data-i18n="navCalc">Калькулятор</a> · <a href="../trade/" data-i18n="navTrade">Практика</a> · <a href="../journal/" data-i18n="navJournal">Журнал</a> · <a href="../learn/" data-i18n="navLearn">Обучение</a> · <a href="../markets/" data-i18n="navMarkets">Рынки сегодня</a> · <a href="../news/" data-i18n="navNews">Новости</a> · <a href="../pro/" data-i18n="navPro">Pro-данные</a> · <a href="../knowledge/" data-foot="knowledge">База знаний</a> · <a href="../brokers/" data-foot="brokers">Брокеры и биржи</a> · <a href="../about/" data-foot="about">О Lotwise</a> · <a href="../faq/" data-foot="faq">Вопросы и ответы</a> · <a href="../storage/" data-foot="storage">Ваши данные</a> · <a href="../legal/" data-foot="legal">Правовая информация</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Для преподавателей</a> · <a href="../kontakt/" data-i18n="navContact">Контакты</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Конфиденциальность</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Сообщить об ошибке</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Сообщить о проблеме с переводом</a></p>
+    <p>Lotwise v4.3.0 · <a href="../calculator/" data-i18n="navCalc">Калькулятор</a> · <a href="../trade/" data-i18n="navTrade">Практика</a> · <a href="../journal/" data-i18n="navJournal">Журнал</a> · <a href="../learn/" data-i18n="navLearn">Обучение</a> · <a href="../markets/" data-i18n="navMarkets">Рынки сегодня</a> · <a href="../news/" data-i18n="navNews">Новости</a> · <a href="../pro/" data-i18n="navPro">Pro-данные</a> · <a href="../knowledge/" data-foot="knowledge">База знаний</a> · <a href="../brokers/" data-foot="brokers">Брокеры и биржи</a> · <a href="../about/" data-foot="about">О Lotwise</a> · <a href="../faq/" data-foot="faq">Вопросы и ответы</a> · <a href="../storage/" data-foot="storage">Ваши данные</a> · <a href="../legal/" data-foot="legal">Правовая информация</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Для преподавателей</a> · <a href="../kontakt/" data-i18n="navContact">Контакты</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Конфиденциальность</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Сообщить об ошибке</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Сообщить о проблеме с переводом</a></p>
   </div>
 </footer>
 
 <script src="../../lotwise-state.js?v=6b73d495"></script>
 <script src="../../engine.js?v=c8d100cb"></script>
-<script src="../../paper.js?v=5ab3c8d9"></script>
-<script src="../../symbols-core.js?v=08c81ec3"></script>
-<script src="../../symbols-ui.js?v=34359fcd"></script>
+<script src="../../paper.js?v=26843dbc"></script>
+<script src="../../symbols-core.js?v=e4cb1cbb"></script>
+<script src="../../symbols-ui.js?v=bbd4d88b"></script>
 <script src="../../trade-card.js?v=e48ceff1"></script>
 <script src="../../brokers-data.js?v=bf4ec672"></script>
 <script src="../../cfd-math.js?v=1268b85a"></script>
@@ -370,7 +380,8 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <script src="../../migrate.js?v=76c3bda3"></script>
 <script src="../../learn-math.js?v=9f8d3fe2"></script>
 <script src="../../smc.js?v=86024c67"></script>
-<script src="../../chart-read.js?v=9142b43b"></script>
+<script src="../../chart-read.js?v=434228cf"></script>
+<script src="../../chart-clean.js?v=235024fc"></script>
 <script src="../../chart-touch.js?v=3cb0e6a7"></script>
 <script src="/trade/orders-i18n.js?v=9e2a9114"></script>
 <script>
@@ -1852,7 +1863,9 @@ function Chart(canvas, legend) {
     self.zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
   }, { passive: false });
   const tdist = (e) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  let tap0 = null, tapTimer = 0;
   canvas.addEventListener("touchstart", (e) => {
+    tap0 = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() } : null;
     if (e.touches.length === 1 && self.tools && self.tools.down(pt(e.touches[0].clientX, e.touches[0].clientY), e)) {
       toolDrag = true;
       drag = null;
@@ -1866,6 +1879,7 @@ function Chart(canvas, legend) {
   }, { passive: true });
   canvas.addEventListener("touchmove", (e) => {
     e.preventDefault();
+    if (tap0 && e.touches[0] && Math.hypot(e.touches[0].clientX - tap0.x, e.touches[0].clientY - tap0.y) > 8) tap0 = null;
     if (toolDrag && e.touches.length === 1) {
       self.tools.move(pt(e.touches[0].clientX, e.touches[0].clientY), true);
       self.draw();
@@ -1888,6 +1902,16 @@ function Chart(canvas, legend) {
     toolDrag = false;
     drag = null;
     pinch = null;
+    if (tap0 && Date.now() - tap0.t < 450) {
+      self.tapAt = pt(tap0.x, tap0.y);
+      self.draw();
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => {
+        self.tapAt = null;
+        self.draw();
+      }, 4e3);
+    }
+    tap0 = null;
   });
   canvas.addEventListener("dblclick", () => {
     self.offset = 0;
@@ -1896,7 +1920,7 @@ function Chart(canvas, legend) {
   window.addEventListener("resize", () => self.draw());
 }
 Chart.prototype.plotW = function() {
-  return this.W - 70;
+  return this.W - 70 - (this.sideCol || 0);
 };
 Chart.prototype.rightPad = function() {
   return this.bw * 3;
@@ -1948,7 +1972,7 @@ Chart.prototype.draw = function() {
   const g = this.ctx;
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, W, H);
-  const pw = this.plotW(), ph = H - 22, volH = ph * 0.16, n = this.data.length;
+  const pw = this.plotW(), axX = pw + (this.sideCol || 0), ph = H - 22, volH = ph * 0.16, n = this.data.length;
   g.font = "11px ui-monospace,Menlo,monospace";
   g.textBaseline = "middle";
   if (!n) {
@@ -1991,7 +2015,7 @@ Chart.prototype.draw = function() {
     g.moveTo(0, yy);
     g.lineTo(pw, yy);
     g.stroke();
-    g.fillText(p.toFixed(dec), pw + 6, yy);
+    g.fillText(p.toFixed(dec), axX + 6, yy);
   }
   const every = Math.max(1, Math.round(90 / this.bw)), day = this.tf >= 864e5;
   g.textAlign = "center";
@@ -2017,13 +2041,71 @@ Chart.prototype.draw = function() {
     const yo = y(c.o), yc = y(c.c);
     g.fillRect(xx - bwid / 2, Math.min(yo, yc), bwid, Math.max(1, Math.abs(yc - yo)));
   }
-  const learnAny = !!(this.learnStruct || this.learnFvg || this.learnOb || this.learnSd || this.learnBrk || this.learnLiq || this.learnPd || this.learnIdm || this.lrStep);
-  if (!learnAny) {
-    this._sdRects = [];
-    this._lrHits = [];
-    this._lrLabels = [];
-  }
   const priceBottom = ph - volH;
+  g.strokeStyle = "#2A3630";
+  g.beginPath();
+  g.moveTo(0, Math.round(priceBottom) + 0.5);
+  g.lineTo(pw, Math.round(priceBottom) + 0.5);
+  g.stroke();
+  const CL = typeof LotwiseClean !== "undefined" ? LotwiseClean : null;
+  const level = this.lrDensity || "normal";
+  const BUD = CL ? CL.budget(level, pw < 560) : { labels: 99, zones: 99 };
+  const fs = CL ? CL.fontSize(pw) : 11, lh = fs + 5, LFONT = "600 " + fs + "px ui-monospace,Menlo,monospace";
+  const frame = { labels: [], zonesUsed: 0, zoneBoxes: [] };
+  this._frame = frame;
+  const addLabel = (o) => {
+    g.save();
+    g.font = LFONT;
+    o.w = Math.ceil(g.measureText(o.text).width) + 8;
+    g.restore();
+    o.h = lh;
+    if (o.bx == null) o.bx = (o.ax || 0) - o.w / 2;
+    if (o.by == null) o.by = (o.ay || 0) + (o.dir > 0 ? 4 : -lh - 4);
+    frame.labels.push(o);
+    return o;
+  };
+  const clipBox = (b) => {
+    const x0 = Math.max(0, b.x), y0 = Math.max(0, b.y), x1 = Math.min(pw, b.x + b.w), y1 = Math.min(priceBottom, b.y + b.h);
+    return { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0), label: b.label };
+  };
+  const zoneSlot = () => {
+    if (frame.zonesUsed >= BUD.zones) return false;
+    frame.zonesUsed++;
+    return true;
+  };
+  const geo = this.geo = {
+    xOf,
+    y,
+    hi,
+    lo,
+    top,
+    h,
+    pw,
+    ph,
+    volH,
+    priceBottom,
+    n,
+    first,
+    last,
+    dec,
+    W,
+    H,
+    axX,
+    side: this.sideCol || 0,
+    fs,
+    lh,
+    font: LFONT,
+    label: addLabel,
+    zoneSlot,
+    clipBox,
+    colors: CL ? CL.COLORS : {},
+    budget: BUD
+  };
+  const learnAny = !!(this.learnStruct || this.learnFvg || this.learnOb || this.learnSd || this.learnBrk || this.learnLiq || this.learnPd || this.learnIdm || this.lrStep);
+  this._sdRects = [];
+  this._lrHits = [];
+  this._lrLabels = [];
+  this._swLabeled = null;
   g.save();
   g.beginPath();
   g.rect(0, 0, pw, priceBottom);
@@ -2039,6 +2121,7 @@ Chart.prototype.draw = function() {
       const an = this._learnCache;
       const lastI = Math.min(asOf, n - 1);
       const CR = typeof LotwiseChartRead !== "undefined" ? LotwiseChartRead : null;
+      const COL = CL ? CL.COLORS : CR ? { struct: "#C9CFCB", bos: CR.COLORS.bos, choch: CR.COLORS.choch, liq: CR.COLORS.liq, idm: CR.COLORS.idm, pd: CR.COLORS.eq, ote: CR.COLORS.ote } : {};
       const step2 = this.lrStep || null;
       const on = step2 ? {
         swings: step2 === "swings" || step2 === "struct" || step2 === "liq" || step2 === "pd",
@@ -2062,14 +2145,10 @@ Chart.prototype.draw = function() {
         sd: !!this.learnSd
       };
       const small = pw < 560;
-      const fs = small ? 12 : 11, lh = fs + 5;
-      g.font = "600 " + fs + "px ui-monospace,Menlo,monospace";
-      const reqs = [];
-      const label = (txt, x, yy, col, prio, dir, hit) => {
-        reqs.push({ text: txt, w: Math.ceil(g.measureText(txt).width) + 8, h: lh, x, y: yy, dir: dir || -1, prio, col, hit: hit || null });
+      const hits = this._lrHits;
+      const hitLabel = (hit) => (box) => {
+        if (hit) hits.push({ kind: hit.kind, id: hit.id, z: hit.z, ev: hit.ev, x: box.x, y: box.y, w: box.w, h: box.h, label: true });
       };
-      const hits = [];
-      this._sdRects = [];
       const hl = this.lrHighlight;
       if (hl && hl.idx && hl.idx.length) {
         g.fillStyle = "rgba(250,204,21,.13)";
@@ -2083,71 +2162,84 @@ Chart.prototype.draw = function() {
         });
         g.lineWidth = 1;
       }
-      const dens = this.lrDensity || "normal";
+      const dens = level;
       if (CR && on.pd && CR.premiumDiscount) {
         const p = CR.premiumDiscount(this.data, asOf);
         this._lrPd = p;
         if (p) {
           const x0 = Math.max(0, xOf(Math.min(p.hiI, p.loI)) - bwid / 2), x1 = xOf(lastI) + bwid / 2;
           const yH = y(p.hi), yE = y(p.eq), yL = y(p.lo);
-          g.fillStyle = "rgba(239,68,68,.07)";
-          g.fillRect(x0, yH, x1 - x0, yE - yH);
-          g.fillStyle = "rgba(53,201,130,.07)";
-          g.fillRect(x0, yE, x1 - x0, yL - yE);
-          g.strokeStyle = "rgba(201,207,203,.75)";
+          g.strokeStyle = "rgba(201,207,203,.7)";
           g.setLineDash([6, 4]);
           g.beginPath();
           g.moveTo(x0, Math.round(yE) + 0.5);
           g.lineTo(x1, Math.round(yE) + 0.5);
           g.stroke();
-          const o0 = y(p.ote[0]), o1 = y(p.ote[1]);
-          g.strokeStyle = "rgba(253,230,138,.7)";
-          g.setLineDash([2, 3]);
-          g.strokeRect(x0, Math.min(o0, o1), x1 - x0, Math.abs(o1 - o0));
           g.setLineDash([]);
-          const hit = { kind: "pd", id: p.id, z: { type: "pd", dir: p.dir, src: p }, x: x0, y: Math.min(yH, yL), w: x1 - x0, h: Math.abs(yL - yH), pd: true };
+          const o0 = y(p.ote[0]), o1 = y(p.ote[1]);
+          g.fillStyle = "rgba(" + (CL ? CL.RGB.ote : "253,186,116") + ",.55)";
+          g.fillRect(pw - 6, Math.min(o0, o1), 5, Math.max(2, Math.abs(o1 - o0)));
+          const hit = { kind: "pd", id: p.id, z: { type: "pd", dir: p.dir, src: p }, x: x0, y: yE - 7, w: x1 - x0, h: 14, pd: true };
           hits.push(hit);
-          const tw = g.measureText("50 %").width + 8;
-          label("50 %", Math.max(4, x1 - tw - 4), yE - lh - 2, CR.COLORS.eq, 3, -1, hit);
-          label("P", Math.max(4, x1 - 20), yH + 2, CR.COLORS.premium, 2, 1, hit);
-          label("D", Math.max(4, x1 - 20), yL - lh - 2, CR.COLORS.discount, 2, -1, hit);
+          hits.push({ kind: "pd", id: p.id, z: hit.z, x: pw - 10, y: Math.min(o0, o1), w: 10, h: Math.max(8, Math.abs(o1 - o0)), pd: true });
+          addLabel({ text: "50 %", bx: Math.max(4, x1 - 60), by: yE - lh - 2, ax: x1 - 30, ay: yE, dir: -1, prio: 3, order: lastI, col: COL.pd, cat: "pd", onPlace: hitLabel(hit) });
         }
       } else this._lrPd = null;
       if (CR && (on.fvg || on.ob || on.brk || on.sd)) {
-        const zk = [asOf, n, this.data[asOf].t, on.fvg, on.ob, on.brk, on.sd, dens, !!this.lrHistory].join(":");
+        const zk = [asOf, n, this.data[asOf].t, on.fvg, on.ob, on.brk, on.sd, dens, !!this.lrHistory, BUD.zones].join(":");
         if (this._lrKey !== zk) {
-          this._lrZones = CR.zones(this.data, asOf, { fvg: on.fvg, ob: on.ob, brk: on.brk, sd: on.sd, density: dens, history: !!this.lrHistory });
+          const raw = CR.zones(this.data, asOf, { fvg: on.fvg, ob: on.ob, brk: on.brk, sd: on.sd, density: "all", history: !!this.lrHistory });
+          const merged = CL ? CL.mergeZones(raw) : raw.map((z) => Object.assign({ members: [z], label: CR.shortLabel(z), lead: z }, z));
+          this._lrZones = CL ? CL.pickZones(merged, this.data[asOf].c, BUD.zones) : merged;
           this._lrKey = zk;
         }
-        (this._lrZones || []).forEach((z) => {
+        (this._lrZones || []).forEach((z, k) => {
           const x0 = xOf(z.start) - bwid / 2;
           const x1 = (z.end >= asOf ? xOf(lastI) : xOf(z.end)) + bwid / 2;
           if (x1 < 0 || x0 > pw) return;
           const topY = y(z.top), botY = y(z.bottom), yy0 = Math.min(topY, botY), hh = Math.max(2, Math.abs(botY - topY));
-          const w = Math.max(this.bw, x1 - x0), col = CR.colorOf(z);
+          const vis = clipBox({ x: x0, y: yy0, w: Math.max(this.bw, Math.min(pw, x1) - x0), h: hh });
+          if (vis.w < 1 || vis.h < 1) return;
+          if (!zoneSlot()) return;
+          const lead = z.lead || z;
+          const w = Math.max(this.bw, Math.min(pw, x1) - x0), col = CR.colorOf(lead);
           const rgb = CR.rgbOf ? CR.rgbOf(col) : "201,207,203";
-          const sel = this.lrSel && this.lrSel === z.id;
-          const fa = !z.active ? ".06" : sel ? ".30" : z.status === "partial" ? ".09" : ".17";
-          g.fillStyle = "rgba(" + rgb + "," + fa + ")";
+          const sel = this.lrSel && (z.members || [lead]).some((m) => m.id === this.lrSel);
+          g.fillStyle = "rgba(" + rgb + "," + (!z.active ? ".03" : sel ? ".22" : ".08") + ")";
           g.fillRect(x0, yy0, w, hh);
-          g.strokeStyle = "rgba(" + rgb + "," + (z.active ? ".8" : ".4") + ")";
+          g.strokeStyle = "rgba(" + rgb + "," + (z.active ? ".6" : ".3") + ")";
           g.lineWidth = sel ? 2 : 1;
           if (!z.active) g.setLineDash([3, 3]);
-          g.strokeRect(x0, yy0, w, hh);
+          g.strokeRect(Math.round(x0) + 0.5, Math.round(yy0) + 0.5, Math.round(w), Math.round(hh));
           g.setLineDash([]);
           g.lineWidth = 1;
-          const hit = { kind: z.type, id: z.id, z, x: x0, y: yy0, w, h: hh };
+          frame.zoneBoxes.push(clipBox({ x: x0, y: yy0, w, h: hh, label: z.label }));
+          const hit = { kind: lead.type, id: lead.id, z: lead, x: x0, y: yy0, w, h: hh };
           hits.push(hit);
-          if (z.type === "sd") this._sdRects.push({ z: z.src, x: x0, y: yy0, w, h: hh });
-          const lx = Math.max(4, x0 + 2), txt = CR.shortLabel(z) + (z.members && z.members.length > 1 ? " ×" + z.members.length : "");
-          const pr = z.active ? z.type === "sd" ? 6 : z.type === "ob" || z.type === "brk" ? 5 : 4 : 1;
-          if (z.dir === "up") label(txt, lx, Math.max(topY, botY) + 2, col, pr, 1, hit);
-          else label(txt, lx, yy0 - lh - 2, col, pr, -1, hit);
+          (z.members || [lead]).forEach((m) => {
+            if (m.type === "sd") this._sdRects.push({ z: m.src, x: x0, y: yy0, w, h: hh });
+          });
+          const txt = z.label || CR.shortLabel(lead);
+          const prio = !z.active ? 5 : k < 2 ? 1 : 2;
+          const up = lead.dir === "up";
+          addLabel({
+            text: txt,
+            bx: Math.max(4, x0 + 2),
+            by: up ? Math.max(topY, botY) + 2 : yy0 - lh - 2,
+            ax: Math.max(2, x0 + 4),
+            ay: up ? Math.max(topY, botY) : yy0,
+            dir: up ? 1 : -1,
+            prio,
+            order: z.end,
+            col,
+            cat: "zone",
+            onPlace: hitLabel(hit)
+          });
         });
       }
       if (CR && on.liq && CR.liquidity) {
         CR.liquidity(this.data, asOf, { density: dens, history: !!this.lrHistory }).forEach((z) => {
-          const col = CR.COLORS.liq, yy = Math.round(y(z.level)) + 0.5;
+          const col = COL.liq, yy = Math.round(y(z.level)) + 0.5;
           if (z.sub === "SWP") {
             const xx = xOf(z.end), wy = y(z.src.wick);
             if (xx < -10 || xx > pw + 10) return;
@@ -2168,59 +2260,68 @@ Chart.prototype.draw = function() {
             g.setLineDash([]);
             const hit2 = { kind: "liq", id: z.id, z, x: xx - 8, y: Math.min(wy, yy) - 8, w: 16, h: Math.abs(wy - yy) + 16 };
             hits.push(hit2);
-            const tw2 = g.measureText("SWP").width + 8;
-            label("SWP", xx - tw2 / 2, z.dir === "down" ? wy - lh - 6 : wy + 6, col, 6, z.dir === "down" ? -1 : 1, hit2);
+            addLabel({ text: "SWP", ax: xx, ay: wy, dir: z.dir === "down" ? -1 : 1, by: z.dir === "down" ? wy - lh - 6 : wy + 6, prio: 2, order: z.end, col, cat: "liq", onPlace: hitLabel(hit2) });
             return;
           }
           const x0 = xOf(z.start), x1 = z.end >= asOf ? xOf(lastI) + bwid / 2 : xOf(z.end);
           if (x1 < 0 || x0 > pw) return;
-          g.strokeStyle = "rgba(34,211,238," + (z.active ? ".9" : ".4") + ")";
+          g.strokeStyle = "rgba(" + (CL ? CL.RGB.liq : "34,211,238") + "," + (z.active ? ".8" : ".35") + ")";
           g.setLineDash([4, 3]);
-          g.lineWidth = 1.5;
+          g.lineWidth = 1;
           g.beginPath();
           g.moveTo(x0, yy);
           g.lineTo(x1, yy);
           g.stroke();
           g.setLineDash([]);
-          g.lineWidth = 1;
           const hit = { kind: "liq", id: z.id, z, x: Math.min(x0, x1), y: yy - 7, w: Math.abs(x1 - x0) + 4, h: 14 };
           hits.push(hit);
-          const tw = g.measureText(z.sub).width + 8;
-          label(z.sub, Math.min(pw - tw - 4, Math.max(4, x1 - tw - 2)), z.sub === "EQH" ? yy - lh - 2 : yy + 2, col, z.active ? 7 : 1, z.sub === "EQH" ? -1 : 1, hit);
+          const eqh = z.sub === "EQH";
+          addLabel({
+            text: z.sub,
+            bx: Math.min(pw - 40, Math.max(4, x1 - 40)),
+            by: eqh ? yy - lh - 2 : yy + 2,
+            ax: x1,
+            ay: yy,
+            dir: eqh ? -1 : 1,
+            prio: z.active ? 2 : 5,
+            order: z.end,
+            col,
+            cat: "liq",
+            onPlace: hitLabel(hit)
+          });
         });
       }
       if (CR && on.idm && CR.inducements) {
         CR.inducements(this.data, asOf, { density: dens }).forEach((d) => {
           const xx = xOf(d.end), yy = Math.round(y(d.level)) + 0.5, x0 = xOf(d.start);
           if (xx < -10 || x0 > pw + 10) return;
-          const col = CR.COLORS.idm;
+          const col = COL.idm;
           g.strokeStyle = col;
           g.setLineDash([1, 3]);
-          g.lineWidth = 1.5;
+          g.lineWidth = 1;
           g.beginPath();
           g.moveTo(x0, yy);
           g.lineTo(xx, yy);
           g.stroke();
           g.setLineDash([]);
-          g.lineWidth = 1;
           g.fillStyle = col;
           g.beginPath();
-          g.arc(xx, yy, 3, 0, 6.3);
+          g.arc(xx, yy, 2.5, 0, 6.3);
           g.fill();
           const hit = { kind: "idm", id: d.id, z: d, x: Math.min(x0, xx), y: yy - 7, w: Math.abs(xx - x0) + 4, h: 14 };
           hits.push(hit);
-          const tw = g.measureText("IDM").width + 8;
-          label("IDM", Math.max(4, xx - tw / 2), d.dir === "up" ? yy + 3 : yy - lh - 3, col, 5, d.dir === "up" ? 1 : -1, hit);
+          addLabel({ text: "IDM", ax: xx, ay: yy, dir: d.dir === "up" ? 1 : -1, by: d.dir === "up" ? yy + 3 : yy - lh - 3, prio: 3, order: d.end, col, cat: "idm", onPlace: hitLabel(hit) });
         });
       }
       if (on.breaks) {
-        (an.breaks || []).slice(small ? -2 : -4).forEach((ev) => {
+        const brs = (an.breaks || []).slice(small ? -2 : -4);
+        brs.forEach((ev, k) => {
           if (ev.i < first - 5 || ev.swingI > last + 5) return;
           const x0 = xOf(ev.swingI), x1 = xOf(ev.i), yy = Math.round(y(ev.level)) + 0.5;
-          const col = ev.type === "BOS" ? CR ? CR.COLORS.bos : "#F59E0B" : CR ? CR.COLORS.choch : "#E4E8E5";
+          const col = ev.type === "BOS" ? COL.bos : COL.choch;
           g.strokeStyle = col;
           g.setLineDash([5, 3]);
-          g.lineWidth = 1.5;
+          g.lineWidth = 1.2;
           g.beginPath();
           g.moveTo(x0, yy);
           g.lineTo(x1, yy);
@@ -2229,74 +2330,27 @@ Chart.prototype.draw = function() {
           g.lineWidth = 1;
           g.fillStyle = col;
           g.beginPath();
-          g.arc(x1, yy, 3, 0, 6.3);
+          g.arc(x1, yy, 2.5, 0, 6.3);
           g.fill();
           const hit = { kind: ev.type === "BOS" ? "bos" : "choch", id: ev.type + ":" + ev.i, ev, x: Math.min(x0, x1), y: yy - 7, w: Math.abs(x1 - x0) + 4, h: 14 };
           hits.push(hit);
-          const tw = g.measureText(ev.type).width + 8;
-          const lx = Math.min(pw - tw - 4, Math.max(4, (x0 + x1) / 2 - tw / 2));
-          label(ev.type + (ev.dir === "up" ? " ↑" : " ↓"), lx, ev.dir === "up" ? yy - lh - 3 : yy + 3, col, 8, ev.dir === "up" ? -1 : 1, hit);
+          const up = ev.dir === "up", txt = ev.type + (up ? " ↑" : " ↓");
+          addLabel({ text: txt, ax: (x0 + x1) / 2, ay: yy, dir: up ? -1 : 1, by: up ? yy - lh - 3 : yy + 3, prio: k === brs.length - 1 ? 1 : 2, order: ev.i, col, cat: "break", onPlace: hitLabel(hit) });
         });
       }
       if (on.swings) {
-        const lastHs = {}, lastLs = {};
         const shownSw = typeof LotwiseChartRead !== "undefined" && LotwiseChartRead.lastSwings ? LotwiseChartRead.lastSwings(an) : { highs: (an.swings || []).filter((s) => s.type === "high").slice(-3), lows: (an.swings || []).filter((s) => s.type === "low").slice(-3) };
-        shownSw.highs.forEach((s) => {
-          lastHs[s.i] = 1;
-        });
-        shownSw.lows.forEach((s) => {
-          lastLs[s.i] = 1;
-        });
         this._swLabeled = { highs: shownSw.highs.filter((s) => s.label && s.ref).map((s) => s.price), lows: shownSw.lows.filter((s) => s.label && s.ref).map((s) => s.price) };
-        (an.swings || []).forEach((s) => {
-          if (s.i < first - 2 || s.i > last + 2) return;
-          const xx = xOf(s.i), yy = y(s.price);
-          g.fillStyle = s.type === "high" ? "#7FE0B0" : "#FCA5A5";
+        shownSw.highs.concat(shownSw.lows).forEach((s) => {
+          if (!(s.label && s.ref) || s.i < first - 2 || s.i > last + 2) return;
+          const xx = xOf(s.i), yy = y(s.price), hiS = s.type === "high";
+          g.fillStyle = COL.struct;
           g.beginPath();
-          if (s.type === "high") {
-            g.moveTo(xx, yy - 6);
-            g.lineTo(xx - 4, yy);
-            g.lineTo(xx + 4, yy);
-          } else {
-            g.moveTo(xx, yy + 6);
-            g.lineTo(xx - 4, yy);
-            g.lineTo(xx + 4, yy);
-          }
-          g.closePath();
+          g.arc(xx, yy + (hiS ? -2 : 2), 2, 0, 6.3);
           g.fill();
-          if (s.label && s.ref && (s.type === "high" ? lastHs[s.i] : lastLs[s.i])) {
-            const tw = g.measureText(s.label).width + 8;
-            label(s.label, xx - tw / 2, s.type === "high" ? yy - 8 - lh : yy + 8, "#C9CFCB", s.i > asOf - 40 ? 3 : 2, s.type === "high" ? -1 : 1);
-          }
+          addLabel({ text: s.label, ax: xx, ay: yy, dir: hiS ? -1 : 1, by: hiS ? yy - 6 - lh : yy + 6, prio: s.i > asOf - 40 ? 2 : 3, order: s.i, col: COL.struct, cat: "swing" });
         });
       }
-      const avoid = [];
-      try {
-        const cr = this.cv.getBoundingClientRect();
-        ["legend", "chartFs"].forEach((id) => {
-          const el = document.getElementById(id);
-          if (!el || el.hidden || !el.offsetParent) return;
-          const r = el.getBoundingClientRect();
-          if (r.width && r.height) avoid.push({ x: r.left - cr.left - 2, y: r.top - cr.top - 2, w: r.width + 4, h: r.height + 4 });
-        });
-      } catch (e) {
-      }
-      this._lrAvoid = avoid;
-      const lay = CR ? CR.layoutLabels(reqs, { w: pw, h: priceBottom }, avoid) : { placed: [], dropped: reqs.length };
-      lay.placed.forEach((p) => {
-        g.fillStyle = "rgba(11,15,13,.82)";
-        g.fillRect(p.x, p.y, p.w, p.h);
-        g.fillStyle = p.col;
-        g.textBaseline = "middle";
-        g.fillText(p.text, p.x + 4, p.y + p.h / 2 + 0.5);
-        g.textBaseline = "alphabetic";
-        if (p.hit) hits.push({ kind: p.hit.kind, id: p.hit.id, z: p.hit.z, ev: p.hit.ev, x: p.x, y: p.y, w: p.w, h: p.h, label: true });
-      });
-      this._lrHits = hits;
-      this._lrLabels = lay.placed.map((p) => ({ text: p.text, x: p.x, y: p.y, w: p.w, h: p.h, fs }));
-      this._lrDropped = lay.dropped;
-      this._learnLabels = lay.placed.length;
-      g.font = "11px ui-monospace,Menlo,monospace";
     }
   }
   g.restore();
@@ -2350,9 +2404,9 @@ Chart.prototype.draw = function() {
     g.stroke();
     g.setLineDash([]);
     g.fillStyle = l.color;
-    g.fillRect(pw, yy - 9, 70, 18);
+    g.fillRect(axX, yy - 9, 70, 18);
     g.fillStyle = "#101412";
-    g.fillText(l.price.toFixed(dec), pw + 4, yy);
+    g.fillText(l.price.toFixed(dec), axX + 4, yy);
     if (l.label) {
       g.fillStyle = l.color;
       g.textAlign = "right";
@@ -2360,13 +2414,13 @@ Chart.prototype.draw = function() {
       g.textAlign = "left";
     }
   });
-  this.geo = { xOf, y, hi, lo, top, h, pw, ph, volH, priceBottom, n, first, last, dec, W, H };
   if (this.layers) for (const f of this.layers) {
     try {
       f(g, this.geo);
     } catch (e) {
     }
   }
+  this._layoutLabels(g, geo);
   if (this.afterDraw) {
     try {
       this.afterDraw(g, this.geo);
@@ -2386,12 +2440,105 @@ Chart.prototype.draw = function() {
     g.setLineDash([]);
     const hp = hi - (this.hover.y - top) / h * (hi - lo);
     g.fillStyle = "#2A3630";
-    g.fillRect(pw, this.hover.y - 9, 70, 18);
+    g.fillRect(axX, this.hover.y - 9, 70, 18);
     g.fillStyle = "#E4E8E5";
-    g.fillText(hp.toFixed(dec), pw + 4, this.hover.y);
+    g.fillText(hp.toFixed(dec), axX + 4, this.hover.y);
     if (this.hover.i >= 0 && this.hover.i < n) hc = this.data[this.hover.i];
   }
   this.legend.innerHTML = (this.title ? esc(this.title) + "<br>" : "") + esc(fmtTime(hc.t, true)) + " &nbsp;O <b>" + hc.o + "</b> H <b>" + hc.h + "</b> L <b>" + hc.l + "</b> C <b>" + hc.c + "</b>" + (this.legendExtra ? "<br>" + this.legendExtra : "");
+};
+Chart.prototype._layoutLabels = function(g, geo) {
+  const F = this._frame, CL = typeof LotwiseClean !== "undefined" ? LotwiseClean : null;
+  if (!F) return;
+  const pw = geo.pw, pb = geo.priceBottom, n = this.data.length, bw = this.bw, bwid = Math.max(1, bw * 0.7);
+  const avoid = [];
+  try {
+    const cr = this.cv.getBoundingClientRect();
+    ["legend", "chartFs"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el || el.hidden || !el.offsetParent) return;
+      const r = el.getBoundingClientRect();
+      if (r.width && r.height) avoid.push({ x: r.left - cr.left - 2, y: r.top - cr.top - 2, w: r.width + 4, h: r.height + 4 });
+    });
+  } catch (e) {
+  }
+  this._lrAvoid = avoid;
+  const iAt = (x) => n - 1 - this.offset - (pw - this.rightPad() - x) / bw;
+  const bodyHit = (box) => {
+    const i0 = Math.max(geo.first, Math.ceil(iAt(box.x - bwid / 2))), i1 = Math.min(geo.last, n - 1, Math.floor(iAt(box.x + box.w + bwid / 2)));
+    for (let i = i0; i <= i1; i++) {
+      const c = this.data[i];
+      if (!c) continue;
+      const a = geo.y(Math.max(c.o, c.c)), b = geo.y(Math.min(c.o, c.c));
+      if (box.y < b + 1 && box.y + box.h > a - 1) return true;
+    }
+    return false;
+  };
+  const max = geo.budget ? geo.budget.labels : 99;
+  const lay = CL ? CL.layout(F.labels, { w: pw, h: pb }, avoid, max, bodyHit) : { placed: F.labels.map((l) => Object.assign({ x: l.bx, y: l.by }, l)), hidden: [] };
+  g.save();
+  g.beginPath();
+  g.rect(0, 0, pw, pb);
+  g.clip();
+  g.font = geo.font;
+  g.textBaseline = "middle";
+  const paint = (p, ghost) => {
+    if (p.leader) {
+      g.strokeStyle = p.col;
+      g.globalAlpha = 0.55;
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(p.leader.x0, p.leader.y0);
+      g.lineTo(p.leader.x1, p.leader.y1);
+      g.stroke();
+      g.globalAlpha = 1;
+    }
+    g.fillStyle = ghost ? "rgba(11,15,13,.95)" : "rgba(11,15,13,.82)";
+    g.fillRect(p.x, p.y, p.w, p.h);
+    if (ghost) {
+      g.strokeStyle = p.col;
+      g.setLineDash([2, 2]);
+      g.strokeRect(p.x + 0.5, p.y + 0.5, p.w - 1, p.h - 1);
+      g.setLineDash([]);
+    }
+    g.fillStyle = p.col;
+    g.fillText(p.text, p.x + 4, p.y + p.h / 2 + 0.5);
+  };
+  lay.placed.forEach((p) => {
+    paint(p);
+    if (p.onPlace) {
+      try {
+        p.onPlace({ x: p.x, y: p.y, w: p.w, h: p.h });
+      } catch (e) {
+      }
+    }
+  });
+  const pt = this.hover || this.tapAt;
+  let shownHidden = [];
+  if (pt && CL && lay.hidden.length) {
+    shownHidden = CL.nearHidden(lay.hidden, pt.x, pt.y, 30, 3);
+    shownHidden.forEach((r, k) => paint({ text: r.text, col: r.col, w: r.w, h: r.h, x: Math.max(2, Math.min(pw - r.w - 2, pt.x + 10)), y: Math.max(1, Math.min(pb - r.h - 1, pt.y + 10 + k * (r.h + 2))) }, true));
+  }
+  g.restore();
+  g.textBaseline = "middle";
+  g.font = "11px ui-monospace,Menlo,monospace";
+  this._lrLabels = lay.placed.filter((p) => p.cat !== "pattern" && p.cat !== "day" && p.cat !== "of").map((p) => ({ text: p.text, x: p.x, y: p.y, w: p.w, h: p.h, fs: geo.fs }));
+  this._learnLabels = this._lrLabels.length;
+  this._lrDropped = lay.hidden.length;
+  this._clean = {
+    level: this.lrDensity || "normal",
+    budget: geo.budget,
+    font: geo.fs,
+    labels: lay.placed.map((p) => ({ text: p.text, cat: p.cat, prio: p.prio, x: p.x, y: p.y, w: p.w, h: p.h, leader: !!p.leader })),
+    hidden: lay.hidden.map((r) => ({ text: r.text, cat: r.cat, prio: r.prio })),
+    revealed: shownHidden.length,
+    zones: F.zoneBoxes.slice(),
+    pw,
+    priceBottom: pb,
+    ph: geo.ph,
+    side: geo.side,
+    axX: geo.axX
+  };
 };
 function niceStep(x) {
   const p = Math.pow(10, Math.floor(Math.log10(x || 1))), m = x / p;
@@ -4655,17 +4802,20 @@ else setMode("live");
 <script src="/trade/sd-exercise.js?v=9e80934a"></script>
 <script src="/trade/sd-overlay.js?v=d6fc4941"></script>
 <script src="/trade/chart-read-i18n.js?v=d18297ea"></script>
-<script src="/trade/chart-read-ui.js?v=40444c7c"></script>
+<script src="/trade/chart-read-ui.js?v=66c78559"></script>
 <script src="../../orderflow.js?v=a5c8ef81"></script>
-<script src="/trade/orderflow-i18n.js?v=c62bd85c"></script>
-<script src="/trade/orderflow-ui.js?v=1fe82324"></script>
+<script src="../../orderflow-feeds.js?v=10ead5c1"></script>
+<script src="/trade/orderflow-i18n.js?v=7a28dad3"></script>
+<script src="/trade/orderflow-ui.js?v=ae93933a"></script>
 <script src="../../candle-patterns.js?v=9536393a"></script>
 <script src="../../chart-patterns.js?v=086874ef"></script>
 <script src="../../daytrade.js?v=ca8d07fa"></script>
 <script src="../../candle-rules-i18n.js?v=e750daf0"></script>
 <script src="../../pattern-i18n.js?v=84715639"></script>
-<script src="/trade/patterns-i18n.js?v=3409ad1d"></script>
-<script src="/trade/patterns-ui.js?v=5b24f3fa"></script>
+<script src="/trade/patterns-i18n.js?v=03f1ea52"></script>
+<script src="/trade/patterns-ui.js?v=af35b776"></script>
+<script src="/trade/chart-clean-i18n.js?v=9d25c77c"></script>
+<script src="/trade/chart-clean-ui.js?v=bf717f29"></script>
 <script src="../../teacher-core.js?v=757d52ce"></script>
 <script src="/trade/task-mode.js?v=8c1d1d91"></script>
 
@@ -4674,7 +4824,7 @@ else setMode("live");
 <script src="../../lotwise-native.js?v=08a0483f"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
-<script src="../../knowledge-terms.js?v=f83a15c8"></script>
+<script src="../../knowledge-terms.js?v=cab9f625"></script>
 <script src="../../lotwise-terms.js?v=528a3fba"></script>
 <script src="../../help-data.js?v=60a59695"></script>
 <script src="../../lotwise-chat.js?v=84b84c43"></script>
@@ -4682,7 +4832,7 @@ else setMode("live");
 <script src="/lotwise-guide-i18n.js?v=700a6853"></script>
 <script src="/lotwise-guide-core.js?v=9de85344"></script>
 <script src="/search-data.js?v=e0109a02"></script>
-<script src="/lotwise-guide.js?v=1e6950f9"></script>
+<script src="/lotwise-guide.js?v=99975bee"></script>
 <script src="/lotwise-stats.js?v=179190e7" data-gc=""></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>

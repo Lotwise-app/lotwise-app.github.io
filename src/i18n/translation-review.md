@@ -2,6 +2,15 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v4.3.0 Clean chart, templates, volume plausibility, order flow feeds
+
+| Language | Key / place | Note |
+|---|---|---|
+| all | `src/trade/chart-clean-i18n.js` | Template names (Anfänger, SMC, Supply & Demand, Muster, Daytrading, Order Flow, Alles (aufgeräumt)) and legend texts written per language; SMC / OTE / VWAP / ORB stay English as in the course. |
+| all | `symbols-ui.js` `cats.stocks`, `volBad` | "Tokenized stocks" / "volume implausible (hidden)" – ar "أسهم مرمّزة" and ru "Токенизированные акции" follow exchange usage; native review welcome. |
+| all | `orderflow-i18n.js` `feedNone`, `contractUnknown` | Exchange names kept in Latin script in every language (also ar). |
+| all | `patterns-i18n.js` `newsOff` | Literal UI text "Makro-Daten gerade nicht verfügbar" translated; tone kept neutral (no rating). |
+
 ## v4.2.0 Fixes + lessons 9.5–9.12, 10.7–10.28
 
 | Language | Key / place | Note |

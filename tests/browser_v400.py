@@ -110,12 +110,14 @@ def run_v400(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
         check("Kontext" in ctxt and "Gemessene Werte" in ctxt, f"{label}: tap on a candle symbol → name, context, measured values")
         shot(pg, f"v400_{label}_candle_card", "#patWhy")
         # day-trading tools
-        for k in ["day", "ses", "orb", "liq", "news", "mtf", "cost"]:
+        # v4.3: without a release calendar the news switch is disabled with an honest note (not silently empty)
+        pg.wait_for_function("document.getElementById('pat_news').disabled", timeout=6000)
+        for k in ["day", "ses", "orb", "liq", "mtf", "cost"]:
             pg.check(f"#pat_{k}")
         pg.wait_for_timeout(400)
         msg = pg.inner_text("#patMsg")
         check("ORB 30 Min braucht Kerzen von 30 Min oder kürzer" in msg, f"{label}: ORB on 1h candles refused honestly")
-        check("News: Daten gerade nicht verfügbar" in msg, f"{label}: no news data → 'Daten gerade nicht verfügbar'")
+        check("Makro-Daten gerade nicht verfügbar" in pg.inner_text("#pat_newsL") and not pg.is_checked("#pat_news"), f"{label}: no news data → switch off with 'Makro-Daten gerade nicht verfügbar'")
         check("Höherer Zeitrahmen (4h)" in msg, f"{label}: higher-timeframe trend shown (4h from closed 1h candles)")
         check(pg.is_visible("#patLiq svg") and pg.locator("#patLiq rect").count() == 24, f"{label}: liquidity window with 24 hours")
         check(overflow(pg) <= 1, f"{label}: no horizontal overflow")

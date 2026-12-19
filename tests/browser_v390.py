@@ -111,14 +111,40 @@ def run_v390(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
     flow("desktop", 1366, False)
     flow("phone", 390, True)
 
-    # other exchange: honest note instead of data
+    # v4.3.0: OKX order flow over the public OKX WebSocket (trades + books), contract size from data/symbols.json
     ctx, pg, errs = new_page(init="try{localStorage.setItem('lw_of', JSON.stringify({fp:true,cvd:true,book:true}));}catch(e){}")
     ready(pg, f"{BASE}/de/trade/")
     pg.select_option("#ex", "okx")
     pg.wait_for_function("document.getElementById('status').textContent.indexOf('Live · OKX') === 0", timeout=10000)
-    pg.evaluate("LotwiseOFUI.sync()")
-    check("Binance-Futures" in pg.inner_text("#ofMsg") and sock(pg, "@aggTrade") == 0 or pg.evaluate("!LotwiseOFUI.streams.trade"), "OKX: honest note, no Binance trade stream")
+    sub_js = "(ch) => (window.__ws || []).filter(w => String(w.url).indexOf('ws.okx.com') >= 0 && (w.sent || []).some(m => String(m).indexOf('\"channel\":\"' + ch + '\"') >= 0))"
+    try:
+        pg.wait_for_function(f"({sub_js})('trades').length > 0 && ({sub_js})('books').length > 0", timeout=8000)
+        subbed = True
+    except Exception:
+        subbed = False
+    check(subbed, "OKX: public trades + books subscriptions sent (no key, no login)")
+    feeds = pg.evaluate("[LotwiseOFUI.streams.trade && LotwiseOFUI.streams.trade.__feed, LotwiseOFUI.streams.depth && LotwiseOFUI.streams.depth.__feed, String(LotwiseOFUI.streams.trade && LotwiseOFUI.streams.trade.url)]")
+    check(feeds[0] == "OKX" and feeds[1] == "OKX" and "ws.okx.com" in feeds[2], f"OKX: open streams are OKX's, not Binance's ({feeds})")
+    ct = pg.evaluate("(() => { const s = LotwiseSymbols.current(); const p = s && s.perp('okx', document.getElementById('sym').value); return p ? Number(p.contract) : null; })()")
+    check(ct and ct > 0, f"OKX: contract size known from the pair list ({ct})")
+    px = pg.evaluate("chart.data[chart.data.length-1].c")
+    now = pg.evaluate("Date.now()")
+    msg_t = {"arg": {"channel": "trades", "instId": "BTC-USDT-SWAP"}, "data": [{"px": str(px), "sz": "300", "side": "buy", "ts": str(now)}, {"px": str(px), "sz": "100", "side": "sell", "ts": str(now + 1)}]}
+    msg_b = {"arg": {"channel": "books", "instId": "BTC-USDT-SWAP"}, "action": "snapshot", "data": [{"bids": [[str(px * (1 - i * 0.0005)), "500", "0", "1"] for i in range(1, 21)], "asks": [[str(px * (1 + i * 0.0005)), "400", "0", "1"] for i in range(1, 21)]}]}
+    pg.evaluate("([js, t, b]) => { const f = eval(js); const w1 = f('trades').pop(), w2 = f('books').pop(); w1.onmessage({ data: JSON.stringify(t) }); w2.onmessage({ data: JSON.stringify(b) }); }", [sub_js, msg_t, msg_b])
+    pg.wait_for_timeout(300)
+    d = pg.evaluate("(() => { const fp = LotwiseOFUI.fp(), c = fp ? fp.cvd() : []; return { n: c.length, delta: c.length ? c[c.length-1].delta : null, book: !!LotwiseOFUI.book(), src: document.getElementById('ofSrc_cvd').textContent, src2: document.getElementById('ofSrc_book').textContent, msg: document.getElementById('ofMsg').textContent }; })()")
+    check(d["n"] >= 1 and abs(d["delta"] - (300 - 100) * ct) < 1e-9, f"OKX: delta in coins = (300 − 100) contracts × {ct} ({d})")
+    check(d["book"] and "OKX" in d["src"] and "OKX" in d["src2"] and "Quelle" in d["src"], f"OKX: CVD + order book panes with source OKX and time ({d['src']} / {d['src2']})")
+    check(not d["msg"], f"OKX: no 'not available' note ({d['msg']})")
+    shot(pg, "v430_okx_orderflow", ".chartbox")
     check(not errs, f"OKX: no page errors {errs[:2]}")
+    # MEXC: no usable public stream (compressed frames) → honest note, no stream
+    pg.select_option("#ex", "mexc")
+    pg.wait_for_function("document.getElementById('status').textContent.indexOf('Live · MEXC') === 0", timeout=10000)
+    pg.evaluate("LotwiseOFUI.sync()")
+    note = pg.inner_text("#ofMsg")
+    check("MEXC" in note and "nicht verfügbar" in note and not pg.evaluate("LotwiseOFUI.streams.trade"), f"MEXC: honest note, no stream ({note[:90]})")
     ctx.close()
 
     # 7 languages

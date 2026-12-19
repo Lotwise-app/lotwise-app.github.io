@@ -1,4 +1,4 @@
-/* Lotwise v4.2.0 – "All tradable pairs & coin info" on the markets page. Loads the pair list only when the section
+/* Lotwise v4.3.0 – "All tradable pairs & coin info" on the markets page. Loads the pair list only when the section
    comes into view (or is linked with #pairs / ?pair=). No candles are loaded here. */
 (function () {
   "use strict";

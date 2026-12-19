@@ -1,4 +1,4 @@
-/* Lotwise v4.2.0 – names and short rules of the chart and candle patterns (7 languages: en de tr ar es ru pt).
+/* Lotwise v4.3.0 – names and short rules of the chart and candle patterns (7 languages: en de tr ar es ru pt).
    Shared by the chart overlay, the course, the cheat sheet, the practice modes and the lexicon.
    Own wording; rules = docs/muster_methodik.md. Learning aid – a model's reading, never a signal. */
 var LotwisePatI18n = (function () {
