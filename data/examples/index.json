@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-14T22:59:18.804Z",
+ "generatedAt": "2026-12-19T16:55:26.463Z",
  "lookbackDays": 30,
  "keepDays": 84,
  "markets": [
@@ -20,71 +20,71 @@
   "1d"
  ],
  "featured": {
-  "key": "sd:RBR",
-  "side": "long",
-  "file": "sd-RBR/2026-12-14-long.json",
-  "market": "BTC/USDT",
+  "key": "chart:roundingTop",
+  "side": "short",
+  "file": "chart-roundingTop/2026-12-19-short.json",
+  "market": "SOL/USDT",
   "exchange": "Binance",
-  "tf": "15m",
-  "at": 1795958100000,
-  "result": "stop",
-  "lesson": "/learn/5/#ch-5-2",
-  "ch": "5.2",
+  "tf": "5m",
+  "at": 1797627900000,
+  "result": "fakeout",
+  "lesson": "/learn/10/#pat-roundingTop",
+  "ch": "10.2",
   "text": {
    "en": {
     "potw": "Pattern of the week",
-    "name": "RBR – demand zone",
-    "result": "stop hit",
+    "name": "Rounding top",
+    "result": "fakeout – closed back inside",
     "auto": "Real chart – detected automatically",
-    "side": "Long reading",
+    "side": "Short reading",
     "note": "Learning aid – a model's reading, not a signal. One example says nothing about the future."
    },
    "de": {
     "potw": "Muster der Woche",
-    "name": "RBR – Nachfragezone",
-    "result": "Stopp getroffen",
+    "name": "Runde Spitze",
+    "result": "Fakeout – zurück ins Muster geschlossen",
     "auto": "Echter Chart – automatisch erkannt",
-    "side": "Long-Lesart",
+    "side": "Short-Lesart",
     "note": "Lernhilfe – Lesart eines Modells, kein Signal. Ein einzelnes Beispiel sagt nichts über die Zukunft."
    },
    "tr": {
     "potw": "Haftanın formasyonu",
-    "name": "RBR – talep bölgesi",
-    "result": "stop oldu",
+    "name": "Yuvarlak tepe",
+    "result": "fakeout – formasyonun içine geri kapandı",
     "auto": "Gerçek grafik – otomatik tespit",
-    "side": "Long okuması",
+    "side": "Short okuması",
     "note": "Öğrenme yardımı – bir modelin okuması, sinyal değil. Tek bir örnek gelecek hakkında bir şey söylemez."
    },
    "ar": {
     "potw": "نمط الأسبوع",
-    "name": "RBR – منطقة طلب",
-    "result": "ضُرب الوقف",
+    "name": "القمة المستديرة",
+    "result": "اختراق كاذب – أغلق داخل النمط مجددًا",
     "auto": "رسم حقيقي – اكتُشف تلقائيًا",
-    "side": "قراءة Long",
+    "side": "قراءة Short",
     "note": "أداة تعلّم – قراءة نموذج، ليست إشارة. مثال واحد لا يقول شيئًا عن المستقبل."
    },
    "es": {
     "potw": "Patrón de la semana",
-    "name": "RBR – zona de demanda",
-    "result": "stop tocado",
+    "name": "Techo redondeado",
+    "result": "fakeout – cerró de nuevo dentro",
     "auto": "Gráfico real – detectado automáticamente",
-    "side": "lectura Long",
+    "side": "lectura Short",
     "note": "Ayuda de aprendizaje – lectura de un modelo, no una señal. Un solo ejemplo no dice nada del futuro."
    },
    "ru": {
     "potw": "Паттерн недели",
-    "name": "RBR – зона спроса",
-    "result": "сработал стоп",
+    "name": "Закруглённая вершина",
+    "result": "фейкаут – закрытие снова внутри",
     "auto": "Реальный график – найден автоматически",
-    "side": "прочтение Long",
+    "side": "прочтение Short",
     "note": "Учебная помощь – прочтение модели, не сигнал. Один пример ничего не говорит о будущем."
    },
    "pt": {
     "potw": "Padrão da semana",
-    "name": "RBR – zona de demanda",
-    "result": "stop atingido",
+    "name": "Topo arredondado",
+    "result": "fakeout – fechou de volta dentro",
     "auto": "Gráfico real – detectado automaticamente",
-    "side": "leitura Long",
+    "side": "leitura Short",
     "note": "Ajuda de aprendizagem – leitura de um modelo, não um sinal. Um único exemplo não diz nada sobre o futuro."
    }
   }
@@ -92,6 +92,20 @@
  "items": {
   "chart:doubleBottom": {
    "current": [
+    {
+     "side": "long",
+     "file": "chart-doubleBottom/2026-12-19-long.json",
+     "svg": "chart-doubleBottom/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797111600000,
+     "result": "fakeout",
+     "market": "SOL/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0.771
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "chart-doubleBottom/2026-12-14-long.json",
@@ -104,11 +118,24 @@
      "tf": "5m",
      "score": 0.771
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:doubleTop": {
    "current": [
+    {
+     "side": "short",
+     "file": "chart-doubleTop/2026-12-19-short.json",
+     "svg": "chart-doubleTop/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797156300000,
+     "result": "fakeout",
+     "market": "ETH/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0.914
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "chart-doubleTop/2026-12-14-short.json",
@@ -121,11 +148,24 @@
      "tf": "5m",
      "score": 0.914
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:tripleBottom": {
    "current": [
+    {
+     "side": "long",
+     "file": "chart-tripleBottom/2026-12-19-long.json",
+     "svg": "chart-tripleBottom/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1795493700000,
+     "result": "fakeout",
+     "market": "XRP/USDT",
+     "exchange": "Binance",
+     "tf": "15m",
+     "score": 0.686
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "chart-tripleBottom/2026-12-14-long.json",
@@ -138,11 +178,24 @@
      "tf": "15m",
      "score": 0.686
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:tripleTop": {
    "current": [
+    {
+     "side": "short",
+     "file": "chart-tripleTop/2026-12-19-short.json",
+     "svg": "chart-tripleTop/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1795705200000,
+     "result": "target",
+     "market": "BTC/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0.743
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "chart-tripleTop/2026-12-14-short.json",
@@ -155,11 +208,24 @@
      "tf": "5m",
      "score": 0.743
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:inverseHeadShoulders": {
    "current": [
+    {
+     "side": "long",
+     "file": "chart-inverseHeadShoulders/2026-12-19-long.json",
+     "svg": "chart-inverseHeadShoulders/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796695500000,
+     "result": "target",
+     "market": "SOL/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0.943
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "chart-inverseHeadShoulders/2026-12-14-long.json",
@@ -172,11 +238,24 @@
      "tf": "5m",
      "score": 0.943
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:headShoulders": {
    "current": [
+    {
+     "side": "short",
+     "file": "chart-headShoulders/2026-12-19-short.json",
+     "svg": "chart-headShoulders/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1795983300000,
+     "result": "target",
+     "market": "XRP/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0.971
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "chart-headShoulders/2026-12-14-short.json",
@@ -189,8 +268,7 @@
      "tf": "5m",
      "score": 0.971
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:roundingBottom": {
    "current": [],
@@ -198,6 +276,20 @@
   },
   "chart:roundingTop": {
    "current": [
+    {
+     "side": "short",
+     "file": "chart-roundingTop/2026-12-19-short.json",
+     "svg": "chart-roundingTop/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797627900000,
+     "result": "fakeout",
+     "market": "SOL/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0.971
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "chart-roundingTop/2026-12-14-short.json",
@@ -210,11 +302,24 @@
      "tf": "5m",
      "score": 0.829
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:fallingWedge": {
    "current": [
+    {
+     "side": "long",
+     "file": "chart-fallingWedge/2026-12-19-long.json",
+     "svg": "chart-fallingWedge/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797445800000,
+     "result": "target",
+     "market": "XRP/USDT",
+     "exchange": "Binance",
+     "tf": "15m",
+     "score": 0.971
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "chart-fallingWedge/2026-12-14-long.json",
@@ -227,11 +332,24 @@
      "tf": "15m",
      "score": 0.971
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:risingWedge": {
    "current": [
+    {
+     "side": "short",
+     "file": "chart-risingWedge/2026-12-19-short.json",
+     "svg": "chart-risingWedge/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797143100000,
+     "result": "target",
+     "market": "XAG/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "5m",
+     "score": 0.971
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "chart-risingWedge/2026-12-14-short.json",
@@ -244,11 +362,24 @@
      "tf": "5m",
      "score": 0.971
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:bullFlag": {
    "current": [
+    {
+     "side": "long",
+     "file": "chart-bullFlag/2026-12-19-long.json",
+     "svg": "chart-bullFlag/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1795253100000,
+     "result": "fakeout",
+     "market": "ETH/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0.971
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "chart-bullFlag/2026-12-14-long.json",
@@ -261,11 +392,24 @@
      "tf": "5m",
      "score": 0.971
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:bearFlag": {
    "current": [
+    {
+     "side": "short",
+     "file": "chart-bearFlag/2026-12-19-short.json",
+     "svg": "chart-bearFlag/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796924100000,
+     "result": "fakeout",
+     "market": "SOL/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0.914
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "chart-bearFlag/2026-12-14-short.json",
@@ -278,15 +422,41 @@
      "tf": "5m",
      "score": 0.914
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:bullPennant": {
-   "current": [],
+   "current": [
+    {
+     "side": "long",
+     "file": "chart-bullPennant/2026-12-19-long.json",
+     "svg": "chart-bullPennant/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797639000000,
+     "result": "fakeout",
+     "market": "XAG/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "5m",
+     "score": 0.686
+    }
+   ],
    "archive": []
   },
   "chart:bearPennant": {
    "current": [
+    {
+     "side": "short",
+     "file": "chart-bearPennant/2026-12-19-short.json",
+     "svg": "chart-bearPennant/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796899500000,
+     "result": "fakeout",
+     "market": "XRP/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0.943
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "chart-bearPennant/2026-12-14-short.json",
@@ -299,11 +469,24 @@
      "tf": "5m",
      "score": 0.943
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:cupHandle": {
    "current": [
+    {
+     "side": "long",
+     "file": "chart-cupHandle/2026-12-19-long.json",
+     "svg": "chart-cupHandle/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796520600000,
+     "result": "fakeout",
+     "market": "ETH/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0.971
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "chart-cupHandle/2026-12-14-long.json",
@@ -316,11 +499,24 @@
      "tf": "5m",
      "score": 0.971
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:inverseCupHandle": {
    "current": [
+    {
+     "side": "short",
+     "file": "chart-inverseCupHandle/2026-12-19-short.json",
+     "svg": "chart-inverseCupHandle/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796644800000,
+     "result": "target",
+     "market": "BTC/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0.629
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "chart-inverseCupHandle/2026-12-14-short.json",
@@ -333,11 +529,36 @@
      "tf": "5m",
      "score": 0.629
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:rectangle": {
    "current": [
+    {
+     "side": "long",
+     "file": "chart-rectangle/2026-12-19-long.json",
+     "svg": "chart-rectangle/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1795703400000,
+     "result": "fakeout",
+     "market": "XAG/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "15m",
+     "score": -0.135
+    },
+    {
+     "side": "short",
+     "file": "chart-rectangle/2026-12-19-short.json",
+     "svg": "chart-rectangle/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796250600000,
+     "result": "fakeout",
+     "market": "XRP/USDT",
+     "exchange": "Binance",
+     "tf": "15m",
+     "score": 0.364
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "chart-rectangle/2026-12-14-long.json",
@@ -362,11 +583,36 @@
      "tf": "15m",
      "score": 0.364
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:ascTriangle": {
    "current": [
+    {
+     "side": "long",
+     "file": "chart-ascTriangle/2026-12-19-long.json",
+     "svg": "chart-ascTriangle/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796855400000,
+     "result": "fakeout",
+     "market": "SOL/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 7.058
+    },
+    {
+     "side": "short",
+     "file": "chart-ascTriangle/2026-12-19-short.json",
+     "svg": "chart-ascTriangle/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1795113900000,
+     "result": "target",
+     "market": "ETH/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 12.759
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "chart-ascTriangle/2026-12-14-long.json",
@@ -391,11 +637,36 @@
      "tf": "5m",
      "score": 12.759
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:descTriangle": {
    "current": [
+    {
+     "side": "long",
+     "file": "chart-descTriangle/2026-12-19-long.json",
+     "svg": "chart-descTriangle/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796355300000,
+     "result": "fakeout",
+     "market": "XRP/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 13.466
+    },
+    {
+     "side": "short",
+     "file": "chart-descTriangle/2026-12-19-short.json",
+     "svg": "chart-descTriangle/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796299500000,
+     "result": "fakeout",
+     "market": "XRP/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 11.197
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "chart-descTriangle/2026-12-14-long.json",
@@ -420,11 +691,36 @@
      "tf": "5m",
      "score": 11.197
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:symTriangle": {
    "current": [
+    {
+     "side": "long",
+     "file": "chart-symTriangle/2026-12-19-long.json",
+     "svg": "chart-symTriangle/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796516100000,
+     "result": "fakeout",
+     "market": "ETH/USDT",
+     "exchange": "Binance",
+     "tf": "15m",
+     "score": 3.535
+    },
+    {
+     "side": "short",
+     "file": "chart-symTriangle/2026-12-19-short.json",
+     "svg": "chart-symTriangle/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796741100000,
+     "result": "target",
+     "market": "BTC/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 2.986
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "chart-symTriangle/2026-12-14-long.json",
@@ -449,11 +745,36 @@
      "tf": "5m",
      "score": 2.986
     }
-   ],
-   "archive": []
+   ]
   },
   "chart:expTriangle": {
    "current": [
+    {
+     "side": "long",
+     "file": "chart-expTriangle/2026-12-19-long.json",
+     "svg": "chart-expTriangle/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796573400000,
+     "result": "target",
+     "market": "XAU/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "5m",
+     "score": 0.8
+    },
+    {
+     "side": "short",
+     "file": "chart-expTriangle/2026-12-19-short.json",
+     "svg": "chart-expTriangle/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796394600000,
+     "result": "target",
+     "market": "SOL/USDT",
+     "exchange": "Binance",
+     "tf": "15m",
+     "score": 0.695
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "chart-expTriangle/2026-12-14-long.json",
@@ -478,11 +799,24 @@
      "tf": "15m",
      "score": 0.695
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:hammer": {
    "current": [
+    {
+     "side": "long",
+     "file": "candle-hammer/2026-12-19-long.json",
+     "svg": "candle-hammer/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796773200000,
+     "result": "stop",
+     "market": "XAU/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "5m",
+     "score": -0.008
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "candle-hammer/2026-12-14-long.json",
@@ -495,11 +829,24 @@
      "tf": "5m",
      "score": -0.008
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:hangingMan": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-hangingMan/2026-12-19-short.json",
+     "svg": "candle-hangingMan/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796305500000,
+     "result": "target",
+     "market": "XAU/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "15m",
+     "score": -0.126
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-hangingMan/2026-12-14-short.json",
@@ -512,11 +859,24 @@
      "tf": "15m",
      "score": -0.126
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:invertedHammer": {
    "current": [
+    {
+     "side": "long",
+     "file": "candle-invertedHammer/2026-12-19-long.json",
+     "svg": "candle-invertedHammer/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796654400000,
+     "result": "target",
+     "market": "ETH/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.001
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "candle-invertedHammer/2026-12-14-long.json",
@@ -529,11 +889,24 @@
      "tf": "5m",
      "score": -0.001
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:shootingStar": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-shootingStar/2026-12-19-short.json",
+     "svg": "candle-shootingStar/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796466300000,
+     "result": "target",
+     "market": "ETH/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.002
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-shootingStar/2026-12-14-short.json",
@@ -546,11 +919,24 @@
      "tf": "5m",
      "score": -0.002
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:bullMarubozu": {
    "current": [
+    {
+     "side": "long",
+     "file": "candle-bullMarubozu/2026-12-19-long.json",
+     "svg": "candle-bullMarubozu/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797388800000,
+     "result": "target",
+     "market": "BTC/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "candle-bullMarubozu/2026-12-14-long.json",
@@ -563,11 +949,24 @@
      "tf": "15m",
      "score": -0.003
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:bearMarubozu": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-bearMarubozu/2026-12-19-short.json",
+     "svg": "candle-bearMarubozu/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796118900000,
+     "result": "stop",
+     "market": "BNB/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.003
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-bearMarubozu/2026-12-14-short.json",
@@ -580,11 +979,24 @@
      "tf": "5m",
      "score": -0.002
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:bullBeltHold": {
    "current": [
+    {
+     "side": "long",
+     "file": "candle-bullBeltHold/2026-12-19-long.json",
+     "svg": "candle-bullBeltHold/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796427000000,
+     "result": "stop",
+     "market": "SOL/USDT",
+     "exchange": "Binance",
+     "tf": "15m",
+     "score": -0.001
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "candle-bullBeltHold/2026-12-14-long.json",
@@ -597,11 +1009,24 @@
      "tf": "15m",
      "score": -0.001
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:bearBeltHold": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-bearBeltHold/2026-12-19-short.json",
+     "svg": "candle-bearBeltHold/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797156000000,
+     "result": "target",
+     "market": "BTC/USDT",
+     "exchange": "Binance",
+     "tf": "1h",
+     "score": 0
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-bearBeltHold/2026-12-14-short.json",
@@ -614,11 +1039,24 @@
      "tf": "1h",
      "score": 0
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:bullEngulfing": {
    "current": [
+    {
+     "side": "long",
+     "file": "candle-bullEngulfing/2026-12-19-long.json",
+     "svg": "candle-bullEngulfing/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797589800000,
+     "result": "target",
+     "market": "XRP/USDT",
+     "exchange": "Binance",
+     "tf": "15m",
+     "score": -0.001
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "candle-bullEngulfing/2026-12-14-long.json",
@@ -631,11 +1069,24 @@
      "tf": "5m",
      "score": -0.001
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:bearEngulfing": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-bearEngulfing/2026-12-19-short.json",
+     "svg": "candle-bearEngulfing/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796718000000,
+     "result": "stop",
+     "market": "BNB/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-bearEngulfing/2026-12-14-short.json",
@@ -648,11 +1099,24 @@
      "tf": "5m",
      "score": 0
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:bullHarami": {
    "current": [
+    {
+     "side": "long",
+     "file": "candle-bullHarami/2026-12-19-long.json",
+     "svg": "candle-bullHarami/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797335100000,
+     "result": "target",
+     "market": "XAU/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "5m",
+     "score": -0.001
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "candle-bullHarami/2026-12-14-long.json",
@@ -665,11 +1129,24 @@
      "tf": "5m",
      "score": -0.003
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:bearHarami": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-bearHarami/2026-12-19-short.json",
+     "svg": "candle-bearHarami/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797691800000,
+     "result": "stop",
+     "market": "BNB/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.023
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-bearHarami/2026-12-14-short.json",
@@ -682,11 +1159,24 @@
      "tf": "5m",
      "score": -0.024
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:bullHaramiCross": {
    "current": [
+    {
+     "side": "long",
+     "file": "candle-bullHaramiCross/2026-12-19-long.json",
+     "svg": "candle-bullHaramiCross/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797223800000,
+     "result": "target",
+     "market": "BNB/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.034
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "candle-bullHaramiCross/2026-12-14-long.json",
@@ -699,11 +1189,24 @@
      "tf": "5m",
      "score": -0.028
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:bearHaramiCross": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-bearHaramiCross/2026-12-19-short.json",
+     "svg": "candle-bearHaramiCross/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1795635600000,
+     "result": "stop",
+     "market": "BNB/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.012
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-bearHaramiCross/2026-12-14-short.json",
@@ -716,11 +1219,24 @@
      "tf": "5m",
      "score": -0.012
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:piercingLine": {
    "current": [
+    {
+     "side": "long",
+     "file": "candle-piercingLine/2026-12-19-long.json",
+     "svg": "candle-piercingLine/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797002100000,
+     "result": "target",
+     "market": "BTC/USDT",
+     "exchange": "Binance",
+     "tf": "15m",
+     "score": -0.006
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "candle-piercingLine/2026-12-14-long.json",
@@ -733,11 +1249,24 @@
      "tf": "15m",
      "score": -0.006
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:darkCloudCover": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-darkCloudCover/2026-12-19-short.json",
+     "svg": "candle-darkCloudCover/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796036400000,
+     "result": "target",
+     "market": "XRP/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.005
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-darkCloudCover/2026-12-14-short.json",
@@ -750,11 +1279,24 @@
      "tf": "5m",
      "score": -0.005
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:tweezerBottom": {
    "current": [
+    {
+     "side": "long",
+     "file": "candle-tweezerBottom/2026-12-19-long.json",
+     "svg": "candle-tweezerBottom/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796667300000,
+     "result": "target",
+     "market": "XAG/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "15m",
+     "score": -0.001
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "candle-tweezerBottom/2026-12-14-long.json",
@@ -767,11 +1309,24 @@
      "tf": "15m",
      "score": -0.001
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:tweezerTop": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-tweezerTop/2026-12-19-short.json",
+     "svg": "candle-tweezerTop/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1795747200000,
+     "result": "stop",
+     "market": "BTC/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.001
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-tweezerTop/2026-12-14-short.json",
@@ -784,8 +1339,7 @@
      "tf": "5m",
      "score": -0.001
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:bullKicker": {
    "current": [],
@@ -799,6 +1353,20 @@
    "current": [
     {
      "side": "long",
+     "file": "candle-matchingLow/2026-12-19-long.json",
+     "svg": "candle-matchingLow/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797444000000,
+     "result": "target",
+     "market": "BNB/USDT",
+     "exchange": "Binance",
+     "tf": "1h",
+     "score": -0.089
+    }
+   ],
+   "archive": [
+    {
+     "side": "long",
      "file": "candle-matchingLow/2026-12-14-long.json",
      "svg": "candle-matchingLow/2026-12-14-long.svg",
      "found": "2026-12-14T22:59:18.804Z",
@@ -809,8 +1377,7 @@
      "tf": "5m",
      "score": -0.098
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:onNeck": {
    "current": [],
@@ -824,6 +1391,20 @@
    "current": [
     {
      "side": "long",
+     "file": "candle-bullSeparatingLines/2026-12-19-long.json",
+     "svg": "candle-bullSeparatingLines/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796480700000,
+     "result": "stop",
+     "market": "XAG/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "5m",
+     "score": -0.019
+    }
+   ],
+   "archive": [
+    {
+     "side": "long",
      "file": "candle-bullSeparatingLines/2026-12-14-long.json",
      "svg": "candle-bullSeparatingLines/2026-12-14-long.svg",
      "found": "2026-12-14T22:59:18.804Z",
@@ -834,11 +1415,24 @@
      "tf": "5m",
      "score": -0.019
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:bearSeparatingLines": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-bearSeparatingLines/2026-12-19-short.json",
+     "svg": "candle-bearSeparatingLines/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797285600000,
+     "result": "target",
+     "market": "XRP/USDT",
+     "exchange": "Binance",
+     "tf": "1h",
+     "score": -0.001
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-bearSeparatingLines/2026-12-14-short.json",
@@ -851,11 +1445,24 @@
      "tf": "5m",
      "score": -0.006
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:morningStar": {
    "current": [
+    {
+     "side": "long",
+     "file": "candle-morningStar/2026-12-19-long.json",
+     "svg": "candle-morningStar/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796976000000,
+     "result": "stop",
+     "market": "XAG/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "4h",
+     "score": -0.051
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "candle-morningStar/2026-12-14-long.json",
@@ -868,11 +1475,24 @@
      "tf": "5m",
      "score": -0.014
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:eveningStar": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-eveningStar/2026-12-19-short.json",
+     "svg": "candle-eveningStar/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796309100000,
+     "result": "stop",
+     "market": "XRP/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.074
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-eveningStar/2026-12-14-short.json",
@@ -885,11 +1505,24 @@
      "tf": "5m",
      "score": -0.074
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:morningDojiStar": {
    "current": [
+    {
+     "side": "long",
+     "file": "candle-morningDojiStar/2026-12-19-long.json",
+     "svg": "candle-morningDojiStar/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797179400000,
+     "result": "stop",
+     "market": "XAU/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "5m",
+     "score": -0.001
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "candle-morningDojiStar/2026-12-14-long.json",
@@ -902,11 +1535,24 @@
      "tf": "5m",
      "score": -0.001
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:eveningDojiStar": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-eveningDojiStar/2026-12-19-short.json",
+     "svg": "candle-eveningDojiStar/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797475800000,
+     "result": "stop",
+     "market": "XAU/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "5m",
+     "score": -0.011
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-eveningDojiStar/2026-12-14-short.json",
@@ -919,8 +1565,7 @@
      "tf": "5m",
      "score": -0.013
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:bullAbandonedBaby": {
    "current": [],
@@ -934,6 +1579,20 @@
    "current": [
     {
      "side": "long",
+     "file": "candle-threeWhiteSoldiers/2026-12-19-long.json",
+     "svg": "candle-threeWhiteSoldiers/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796789400000,
+     "result": "target",
+     "market": "BNB/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.699
+    }
+   ],
+   "archive": [
+    {
+     "side": "long",
      "file": "candle-threeWhiteSoldiers/2026-12-14-long.json",
      "svg": "candle-threeWhiteSoldiers/2026-12-14-long.svg",
      "found": "2026-12-14T22:59:18.804Z",
@@ -944,11 +1603,24 @@
      "tf": "5m",
      "score": -0.699
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:threeBlackCrows": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-threeBlackCrows/2026-12-19-short.json",
+     "svg": "candle-threeBlackCrows/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797352500000,
+     "result": "stop",
+     "market": "XAG/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "5m",
+     "score": -0.107
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-threeBlackCrows/2026-12-14-short.json",
@@ -961,11 +1633,24 @@
      "tf": "5m",
      "score": -0.512
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:identicalThreeCrows": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-identicalThreeCrows/2026-12-19-short.json",
+     "svg": "candle-identicalThreeCrows/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796964600000,
+     "result": "target",
+     "market": "BNB/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.512
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-identicalThreeCrows/2026-12-14-short.json",
@@ -978,11 +1663,24 @@
      "tf": "5m",
      "score": -0.512
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:threeInsideUp": {
    "current": [
+    {
+     "side": "long",
+     "file": "candle-threeInsideUp/2026-12-19-long.json",
+     "svg": "candle-threeInsideUp/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797224400000,
+     "result": "target",
+     "market": "BNB/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.094
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "candle-threeInsideUp/2026-12-14-long.json",
@@ -995,11 +1693,24 @@
      "tf": "15m",
      "score": -0.019
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:threeInsideDown": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-threeInsideDown/2026-12-19-short.json",
+     "svg": "candle-threeInsideDown/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797475800000,
+     "result": "stop",
+     "market": "XAU/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "5m",
+     "score": -0.011
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-threeInsideDown/2026-12-14-short.json",
@@ -1012,11 +1723,24 @@
      "tf": "5m",
      "score": -0.029
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:threeOutsideUp": {
    "current": [
+    {
+     "side": "long",
+     "file": "candle-threeOutsideUp/2026-12-19-long.json",
+     "svg": "candle-threeOutsideUp/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797272100000,
+     "result": "stop",
+     "market": "XAU/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "15m",
+     "score": 0
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "candle-threeOutsideUp/2026-12-14-long.json",
@@ -1029,11 +1753,24 @@
      "tf": "15m",
      "score": 0
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:threeOutsideDown": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-threeOutsideDown/2026-12-19-short.json",
+     "svg": "candle-threeOutsideDown/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797548400000,
+     "result": "target",
+     "market": "XAU/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "1h",
+     "score": 0
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-threeOutsideDown/2026-12-14-short.json",
@@ -1046,8 +1783,7 @@
      "tf": "5m",
      "score": -0.001
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:bullThreeLineStrike": {
    "current": [],
@@ -1061,6 +1797,20 @@
    "current": [
     {
      "side": "long",
+     "file": "candle-risingThreeMethods/2026-12-19-long.json",
+     "svg": "candle-risingThreeMethods/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796829000000,
+     "result": "stop",
+     "market": "XAG/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "5m",
+     "score": -0.925
+    }
+   ],
+   "archive": [
+    {
+     "side": "long",
      "file": "candle-risingThreeMethods/2026-12-14-long.json",
      "svg": "candle-risingThreeMethods/2026-12-14-long.svg",
      "found": "2026-12-14T22:59:18.804Z",
@@ -1071,11 +1821,24 @@
      "tf": "15m",
      "score": -0.125
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:fallingThreeMethods": {
    "current": [
+    {
+     "side": "short",
+     "file": "candle-fallingThreeMethods/2026-12-19-short.json",
+     "svg": "candle-fallingThreeMethods/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797543300000,
+     "result": "target",
+     "market": "XAU/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "5m",
+     "score": -0.52
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "candle-fallingThreeMethods/2026-12-14-short.json",
@@ -1088,8 +1851,7 @@
      "tf": "5m",
      "score": -2.602
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:matHold": {
    "current": [],
@@ -1115,6 +1877,20 @@
    "current": [
     {
      "side": "short",
+     "file": "candle-advanceBlock/2026-12-19-short.json",
+     "svg": "candle-advanceBlock/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797621600000,
+     "result": "target",
+     "market": "SOL/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.155
+    }
+   ],
+   "archive": [
+    {
+     "side": "short",
      "file": "candle-advanceBlock/2026-12-14-short.json",
      "svg": "candle-advanceBlock/2026-12-14-short.svg",
      "found": "2026-12-14T22:59:18.804Z",
@@ -1125,8 +1901,7 @@
      "tf": "1h",
      "score": -0.26
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:deliberation": {
    "current": [],
@@ -1134,6 +1909,20 @@
   },
   "candle:stickSandwich": {
    "current": [
+    {
+     "side": "long",
+     "file": "candle-stickSandwich/2026-12-19-long.json",
+     "svg": "candle-stickSandwich/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797499800000,
+     "result": "target",
+     "market": "BNB/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.001
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "candle-stickSandwich/2026-12-14-long.json",
@@ -1146,8 +1935,7 @@
      "tf": "5m",
      "score": -0.063
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:bullTriStar": {
    "current": [],
@@ -1169,6 +1957,20 @@
    "current": [
     {
      "side": "long",
+     "file": "candle-homingPigeon/2026-12-19-long.json",
+     "svg": "candle-homingPigeon/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796335200000,
+     "result": "stop",
+     "market": "XAU/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "5m",
+     "score": -0.04
+    }
+   ],
+   "archive": [
+    {
+     "side": "long",
      "file": "candle-homingPigeon/2026-12-14-long.json",
      "svg": "candle-homingPigeon/2026-12-14-long.svg",
      "found": "2026-12-14T22:59:18.804Z",
@@ -1179,8 +1981,7 @@
      "tf": "5m",
      "score": -0.04
     }
-   ],
-   "archive": []
+   ]
   },
   "candle:upsideGapTwoCrows": {
    "current": [],
@@ -1200,6 +2001,32 @@
   },
   "smc:BOS": {
    "current": [
+    {
+     "side": "long",
+     "file": "smc-BOS/2026-12-19-long.json",
+     "svg": "smc-BOS/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797471000000,
+     "result": "info",
+     "market": "XRP/USDT",
+     "exchange": "Binance",
+     "tf": "15m",
+     "score": 0
+    },
+    {
+     "side": "short",
+     "file": "smc-BOS/2026-12-19-short.json",
+     "svg": "smc-BOS/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797686100000,
+     "result": "info",
+     "market": "XAU/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "15m",
+     "score": 0
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "smc-BOS/2026-12-14-long.json",
@@ -1224,11 +2051,36 @@
      "tf": "5m",
      "score": 0
     }
-   ],
-   "archive": []
+   ]
   },
   "smc:CHoCH": {
    "current": [
+    {
+     "side": "long",
+     "file": "smc-CHoCH/2026-12-19-long.json",
+     "svg": "smc-CHoCH/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797529500000,
+     "result": "info",
+     "market": "XAG/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "15m",
+     "score": 0
+    },
+    {
+     "side": "short",
+     "file": "smc-CHoCH/2026-12-19-short.json",
+     "svg": "smc-CHoCH/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797675300000,
+     "result": "info",
+     "market": "SOL/USDT",
+     "exchange": "Binance",
+     "tf": "15m",
+     "score": 0
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "smc-CHoCH/2026-12-14-long.json",
@@ -1253,11 +2105,36 @@
      "tf": "15m",
      "score": 0
     }
-   ],
-   "archive": []
+   ]
   },
   "smc:SWP": {
    "current": [
+    {
+     "side": "long",
+     "file": "smc-SWP/2026-12-19-long.json",
+     "svg": "smc-SWP/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797654900000,
+     "result": "info",
+     "market": "ETH/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0
+    },
+    {
+     "side": "short",
+     "file": "smc-SWP/2026-12-19-short.json",
+     "svg": "smc-SWP/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797691500000,
+     "result": "info",
+     "market": "SOL/USDT",
+     "exchange": "Binance",
+     "tf": "15m",
+     "score": 0
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "smc-SWP/2026-12-14-long.json",
@@ -1282,11 +2159,36 @@
      "tf": "5m",
      "score": 0
     }
-   ],
-   "archive": []
+   ]
   },
   "smc:DISP": {
    "current": [
+    {
+     "side": "long",
+     "file": "smc-DISP/2026-12-19-long.json",
+     "svg": "smc-DISP/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796091300000,
+     "result": "info",
+     "market": "SOL/USDT",
+     "exchange": "Binance",
+     "tf": "15m",
+     "score": -0.002
+    },
+    {
+     "side": "short",
+     "file": "smc-DISP/2026-12-19-short.json",
+     "svg": "smc-DISP/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797463500000,
+     "result": "info",
+     "market": "XAU/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "5m",
+     "score": 0
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "smc-DISP/2026-12-14-long.json",
@@ -1311,11 +2213,36 @@
      "tf": "5m",
      "score": -0.001
     }
-   ],
-   "archive": []
+   ]
   },
   "smc:FVG": {
    "current": [
+    {
+     "side": "long",
+     "file": "smc-FVG/2026-12-19-long.json",
+     "svg": "smc-FVG/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1795637700000,
+     "result": "target",
+     "market": "XAU/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "15m",
+     "score": 0
+    },
+    {
+     "side": "short",
+     "file": "smc-FVG/2026-12-19-short.json",
+     "svg": "smc-FVG/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796506500000,
+     "result": "stop",
+     "market": "XAG/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "5m",
+     "score": 0
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "smc-FVG/2026-12-14-long.json",
@@ -1340,11 +2267,36 @@
      "tf": "5m",
      "score": 0
     }
-   ],
-   "archive": []
+   ]
   },
   "smc:OB": {
    "current": [
+    {
+     "side": "long",
+     "file": "smc-OB/2026-12-19-long.json",
+     "svg": "smc-OB/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797406800000,
+     "result": "stop",
+     "market": "BTC/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.001
+    },
+    {
+     "side": "short",
+     "file": "smc-OB/2026-12-19-short.json",
+     "svg": "smc-OB/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797078900000,
+     "result": "stop",
+     "market": "BNB/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": -0.001
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "smc-OB/2026-12-14-long.json",
@@ -1369,11 +2321,36 @@
      "tf": "5m",
      "score": -0.001
     }
-   ],
-   "archive": []
+   ]
   },
   "smc:BRK": {
    "current": [
+    {
+     "side": "long",
+     "file": "smc-BRK/2026-12-19-long.json",
+     "svg": "smc-BRK/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796799900000,
+     "result": "target",
+     "market": "XRP/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0
+    },
+    {
+     "side": "short",
+     "file": "smc-BRK/2026-12-19-short.json",
+     "svg": "smc-BRK/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1795399200000,
+     "result": "stop",
+     "market": "XAG/USD",
+     "exchange": "Hyperliquid xyz",
+     "tf": "15m",
+     "score": -0.003
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "smc-BRK/2026-12-14-long.json",
@@ -1398,11 +2375,24 @@
      "tf": "15m",
      "score": -0.003
     }
-   ],
-   "archive": []
+   ]
   },
   "sd:RBR": {
    "current": [
+    {
+     "side": "long",
+     "file": "sd-RBR/2026-12-19-long.json",
+     "svg": "sd-RBR/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1795958100000,
+     "result": "stop",
+     "market": "BTC/USDT",
+     "exchange": "Binance",
+     "tf": "15m",
+     "score": 1
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "sd-RBR/2026-12-14-long.json",
@@ -1415,11 +2405,24 @@
      "tf": "15m",
      "score": 1
     }
-   ],
-   "archive": []
+   ]
   },
   "sd:DBR": {
    "current": [
+    {
+     "side": "long",
+     "file": "sd-DBR/2026-12-19-long.json",
+     "svg": "sd-DBR/2026-12-19-long.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796805000000,
+     "result": "open",
+     "market": "BTC/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0.997
+    }
+   ],
+   "archive": [
     {
      "side": "long",
      "file": "sd-DBR/2026-12-14-long.json",
@@ -1432,11 +2435,24 @@
      "tf": "5m",
      "score": 0.997
     }
-   ],
-   "archive": []
+   ]
   },
   "sd:RBD": {
    "current": [
+    {
+     "side": "short",
+     "file": "sd-RBD/2026-12-19-short.json",
+     "svg": "sd-RBD/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1795947300000,
+     "result": "stop",
+     "market": "BNB/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0.996
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "sd-RBD/2026-12-14-short.json",
@@ -1449,11 +2465,24 @@
      "tf": "5m",
      "score": 0.996
     }
-   ],
-   "archive": []
+   ]
   },
   "sd:DBD": {
    "current": [
+    {
+     "side": "short",
+     "file": "sd-DBD/2026-12-19-short.json",
+     "svg": "sd-DBD/2026-12-19-short.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1796975100000,
+     "result": "stop",
+     "market": "SOL/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0.996
+    }
+   ],
+   "archive": [
     {
      "side": "short",
      "file": "sd-DBD/2026-12-14-short.json",
@@ -1466,11 +2495,24 @@
      "tf": "5m",
      "score": 0.996
     }
-   ],
-   "archive": []
+   ]
   },
   "of:vp": {
    "current": [
+    {
+     "side": "both",
+     "file": "of-vp/2026-12-19-both.json",
+     "svg": "of-vp/2026-12-19-both.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797697800000,
+     "result": "desc",
+     "market": "ETH/USDT",
+     "exchange": "Binance",
+     "tf": "15m",
+     "score": 0.147
+    }
+   ],
+   "archive": [
     {
      "side": "both",
      "file": "of-vp/2026-12-14-both.json",
@@ -1483,11 +2525,24 @@
      "tf": "15m",
      "score": 0.159
     }
-   ],
-   "archive": []
+   ]
   },
   "of:vwap": {
    "current": [
+    {
+     "side": "both",
+     "file": "of-vwap/2026-12-19-both.json",
+     "svg": "of-vwap/2026-12-19-both.svg",
+     "found": "2026-12-19T16:55:26.463Z",
+     "at": 1797699000000,
+     "result": "desc",
+     "market": "BTC/USDT",
+     "exchange": "Binance",
+     "tf": "5m",
+     "score": 0.99
+    }
+   ],
+   "archive": [
     {
      "side": "both",
      "file": "of-vwap/2026-12-14-both.json",
@@ -1500,13 +2555,11 @@
      "tf": "5m",
      "score": 0.99
     }
-   ],
-   "archive": []
+   ]
   }
  },
  "missing": [
   "chart:roundingBottom",
-  "chart:bullPennant",
   "candle:bullKicker",
   "candle:bearKicker",
   "candle:onNeck",
