@@ -306,7 +306,7 @@
   }
   function hline(g, geo, p, x0, x1, col, dash, lbl) {
     var y = Math.round(geo.y(p)) + 0.5;
-    if (y < 0 || y > geo.ph) return;
+    if (y < 0 || y > geo.ph || x1 < 0 || x0 > geo.pw) return;
     g.save();
     g.strokeStyle = col;
     g.setLineDash(dash || [4, 4]);
@@ -319,8 +319,11 @@
       g.setLineDash([]);
       g.fillStyle = col;
       g.font = "10px ui-monospace,Menlo,monospace";
-      var w = g.measureText(lbl).width;
-      g.fillText(lbl, Math.min(geo.pw - w - 4, Math.max(4, x0 + 4)), y - 3);
+      var w = g.measureText(lbl).width, lx = Math.min(geo.pw - w - 4, Math.max(4, x0 + 4));
+      var onHead = legendBoxes().some(function(r) {
+        return lx < r.x + r.w && lx + w > r.x && y - 13 < r.y + r.h && y > r.y;
+      });
+      if (!onHead) g.fillText(lbl, lx, y - 3);
     }
     g.restore();
   }
@@ -518,6 +521,20 @@
       return p.status === "candidate" || p.status === "confirmed";
     }).length > 2) say(t("maxNote"));
   }
+  function legendBoxes() {
+    var out = [];
+    try {
+      var cv2 = document.getElementById("chart"), cr = cv2.getBoundingClientRect();
+      ["legend", "chartFs"].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (!el || el.hidden || !el.offsetParent) return;
+        var r = el.getBoundingClientRect();
+        if (r.width && r.height) out.push({ x: r.left - cr.left - 2, y: r.top - cr.top - 2, w: r.width + 4, h: r.height + 4 });
+      });
+    } catch (e) {
+    }
+    return out;
+  }
   function drawOne(g, geo, C, p, endI, small, done) {
     {
       var col = STATUS_COL[p.status] || "#E2E8F0";
@@ -543,9 +560,31 @@
       var w = g.measureText(txt).width + 10, h = small ? 20 : 18;
       lx = Math.max(2, Math.min(geo.pw - w - 2, lx));
       ly = Math.max(h + 2, Math.min((geo.priceBottom || geo.ph) - 4, ly));
-      hits.forEach(function(o) {
-        if (o.kind === "chart" && lx < o.x + o.w && lx + w > o.x && ly - h < o.y + 2 && ly > o.y - o.h - 2) ly = o.y - o.h - 4;
-      });
+      var obst = legendBoxes().concat(hits.filter(function(o) {
+        return o.kind === "chart";
+      }).map(function(o) {
+        return { x: o.x, y: o.y - o.h, w: o.w, h: o.h };
+      }));
+      var free = function(yy) {
+        var r = { x: lx, y: yy - h + 4, w, h };
+        return yy - h + 4 >= 0 && yy + 4 <= (geo.priceBottom || geo.ph) && !obst.some(function(o) {
+          return r.x < o.x + o.w && r.x + r.w > o.x && r.y < o.y + o.h + 2 && r.y + r.h + 2 > o.y;
+        });
+      };
+      if (!free(ly)) {
+        var cands = obst.map(function(o) {
+          return o.y + o.h + h - 2;
+        }).concat(obst.map(function(o) {
+          return o.y - 6;
+        }));
+        cands.sort(function(a, b) {
+          return Math.abs(a - ly) - Math.abs(b - ly);
+        });
+        for (var ci = 0; ci < cands.length; ci++) if (free(cands[ci])) {
+          ly = cands[ci];
+          break;
+        }
+      }
       g.fillStyle = "rgba(15,23,42,.88)";
       g.fillRect(lx, ly - h + 4, w, h);
       g.strokeStyle = col;
@@ -553,6 +592,7 @@
       g.fillStyle = col;
       g.fillText(txt, lx + 5, ly - 2);
       hits.push({ kind: "chart", x: lx, y: ly + 4, w, h, p });
+      chart._patDrawn[chart._patDrawn.length - 1].lab = { x: lx, y: ly - h + 4, w, h };
     }
   }
   function drawCandles(g, geo, C) {

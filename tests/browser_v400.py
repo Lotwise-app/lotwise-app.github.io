@@ -178,7 +178,8 @@ def run_v400(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
         pg.wait_for_selector(".pl-card", timeout=15000)
         n = pg.evaluate("document.querySelectorAll('.pl-card').length")
         check(n >= 80, f"learn 10 {label}: pattern library cards ({n})")
-        card = pg.query_selector(".pl-card")
+        # v4.2.0: chart pattern cards sit in their own lessons (10.7+) – the first chart card is the one checked here
+        card = pg.query_selector('.pl-card[data-kind="chart"]')
         card.scroll_into_view_if_needed(); card.query_selector("summary").click()
         pg.wait_for_function("document.querySelector('.pl-card[open] svg')", timeout=5000)
         body = pg.inner_text(".pl-card[open]")
