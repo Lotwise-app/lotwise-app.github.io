@@ -3463,8 +3463,28 @@ function symSearchRun() {
     return `<button type="button" role="option" data-kind="${r.kind}" data-id="${esc(r.id)}"><span>${esc(label)}</span><small>${esc(sub)}</small></button>`;
   }).join("") : `<span class="none">${esc(ct("searchNone"))}</span>`;
   box.hidden = false;
+  // v4.2: the symbol search also finds every perpetual of the pair list (data/symbols.json), loaded on first use
+  if (lwsymOk && q.trim().length >= 2) lwsymReady().then(st => {
+    if (!st || $("#symSearch").value !== q) return;
+    const have = {}; res.forEach(r => { have[r.id] = 1; });
+    const extra = [];
+    st.search(q, { type: "perp", limit: 40 }).forEach(p => { if (!have[p.base] && extra.length < 8) { have[p.base] = 1; extra.push(p); } });
+    if (!extra.length) return;
+    const none = box.querySelector(".none"); if (none) none.remove();
+    box.insertAdjacentHTML("beforeend", extra.map(p => {
+      const n = st.exchangesFor(p.base).filter(id => lwgHasOpt("#ex", id)).length;
+      return `<button type="button" role="option" data-kind="pair" data-id="${esc(p.base)}" data-key="${esc(p.key)}"><span>${esc(p.base + "/" + p.quote + (p.name ? " – " + p.name : ""))}</span><small>${esc(ct("searchCrypto", { n: String(n) }))}</small></button>`;
+    }).join(""));
+    box.hidden = false;
+  });
 }
-function symSearchPick(kind, id) {
+function symSearchPick(kind, id, key) {
+  if (kind === "pair") {
+    $("#symResults").hidden = true; $("#symSearch").value = "";
+    const st = LotwiseSymbols.current(), p = st && key ? st.get(key) : null;
+    if (p) lwsymPick(p);
+    return;
+  }
   $("#symResults").hidden = true; $("#symSearch").value = "";
   if ($("#ex").disabled) { showExNote(t("err").POSITION_OPEN || ""); return; }
   let exId = $("#ex").value;
@@ -3553,11 +3573,11 @@ lwsymTexts();
 $("#symSearch").addEventListener("input", symSearchRun);
 $("#symSearch").addEventListener("keydown", e => {
   if (e.key === "Escape") { $("#symResults").hidden = true; return; }
-  if (e.key === "Enter") { e.preventDefault(); const b = $("#symResults button"); if (b) symSearchPick(b.dataset.kind, b.dataset.id); }
+  if (e.key === "Enter") { e.preventDefault(); const b = $("#symResults button"); if (b) symSearchPick(b.dataset.kind, b.dataset.id, b.dataset.key); }
   if (e.key === "ArrowDown") { const b = $("#symResults button"); if (b) { e.preventDefault(); b.focus(); } }
 });
 $("#symResults").addEventListener("click", e => {
-  const b = e.target.closest("button[data-id]"); if (b) symSearchPick(b.dataset.kind, b.dataset.id);
+  const b = e.target.closest("button[data-id]"); if (b) symSearchPick(b.dataset.kind, b.dataset.id, b.dataset.key);
 });
 document.addEventListener("click", e => { if (!e.target.closest(".sym-search")) $("#symResults").hidden = true; });$("#rload").addEventListener("click", loadReplay);
 $("#rstep").addEventListener("click", () => { stopPlay(); replayStep(); });

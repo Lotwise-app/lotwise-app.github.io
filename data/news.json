@@ -1,7 +1,120 @@
 {
-  "fetchedAt": "2026-12-19T05:35:07.714Z",
+  "fetchedAt": "2026-12-19T11:28:38.740Z",
   "count": 100,
   "items": [
+    {
+      "title": "Goldpreis vor neuer Rally? US-Banker sieht aufgestauten Kaufbedarf",
+      "source": "Goldreporter",
+      "sourceId": "goldreporter",
+      "link": "https://www.goldreporter.de/goldpreis-2027-aufgestauter-kaufbedarf/banken/263984",
+      "publishedAt": "2026-12-19T11:16:17.000Z",
+      "lang": "de",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "هيئة SEC تسمح بتحويل الأسهم الأمريكية إلى رموز رقمية (توكنات) على البلوكشين دون تسجيل جديد",
+      "source": "Arab BTC",
+      "sourceId": "arab-btc",
+      "link": "https://arab-btc.net/sec-no-action-equiniti-bullish-tokenized-shares",
+      "publishedAt": "2026-12-19T11:16:01.000Z",
+      "lang": "ar",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Bitcoin verschenken: Warum BTC dieses Jahr ein besonders günstiges Weihnachtsgeschenk ist",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/so-verschenkst-du-bitcoin-an-weihnachten-242781",
+      "publishedAt": "2026-12-19T10:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Ethereum recebe nota 1 da S&P Global e supera Solana, Arbitrum e Base em teste de risco",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/ethereum-recebe-nota-1-da-sp-global-e-supera-solana-arbitrum-e-base-em-teste-de-risco",
+      "publishedAt": "2026-12-19T09:21:06.000Z",
+      "lang": "pt",
+      "topics": [
+        "eth",
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Bitcoin-Entwickler streichen umstrittene Tripwire-Regel aus Quanten-Upgrade",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-entwickler-streichen-umstrittene-tripwire-regel-aus-quanten-upgrade-242796",
+      "publishedAt": "2026-12-19T09:19:27.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Binance’te En Çok Kazanan Trader’lar Bu Hafta Hangi Altcoinlerde Pozisyon Taşıyor?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/binancete-en-cok-kazanan-traderlar-bu-hafta-hangi-altcoinlerde-pozisyon-tasiyor-295536.html",
+      "publishedAt": "2026-12-19T09:00:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitcoin steigt auf 47.000 US-Dollar, Ethereum springt um 10 Prozent: Das steckt dahinter",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-steigt-auf-47-100-us-dollar-das-steckt-dahinter-242794",
+      "publishedAt": "2026-12-19T08:14:29.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "eth",
+        "macro"
+      ]
+    },
+    {
+      "title": "Binance Vadelilerinde INIT’in Açık Pozisyon Değeri Yüzde 82 Arttı: Hesaplar Hangi Yönde?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/binance-vadelilerinde-initin-acik-pozisyon-degeri-yuzde-82-artti-hesaplar-hangi-yonde-295532.html",
+      "publishedAt": "2026-12-19T08:00:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Coinbase отказалась от услуг Au10tix после утечки данных клиентов",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/coinbase-otkazalas-ot-uslug-au10tix-posle-utechki-dannyh-klientov",
+      "publishedAt": "2026-12-19T07:40:00.000Z",
+      "lang": "ru",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (19 Aralık 2026)",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-19-aralik-2026-295528.html",
+      "publishedAt": "2026-12-19T06:15:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Bitcoin’s ‘Waystone’ quantum plan drops Tripwire, old BTC wallets move $92 million, and more",
       "source": "The Block",
@@ -998,117 +1111,6 @@
       "lang": "tr",
       "topics": [
         "exchanges"
-      ]
-    },
-    {
-      "title": "Waystone: Bitcoin tiene nueva estrategia para enfrentar la amenaza cuántica",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/waystone-bitcoin-nueva-estrategia-amenaza-cuantica",
-      "publishedAt": "2026-12-18T09:46:59.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "La semana de bitcoin: Japón sube las tasas, los ETF pierden capital y el miedo persiste",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/semana-bitcoin-japon-sube-tasas-etf-miedo",
-      "publishedAt": "2026-12-18T09:31:57.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Japonya Merkez Bankası Faizi 31 Yılın Zirvesine Çıkardı: Bitcoin’i Nasıl Etkiler?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/japonya-merkez-bankasi-faizi-31-yilin-zirvesine-cikardi-bitcoini-nasil-etkiler-295454.html",
-      "publishedAt": "2026-12-18T09:12:36.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Güney Kore Mahkemesi Memecoin Dolandırıcısının 4 Yıl Hapis Cezasını Onadı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/guney-kore-mahkemesi-memecoin-dolandiricisinin-4-yil-hapis-cezasini-onadi-295450.html",
-      "publishedAt": "2026-12-18T08:40:04.000Z",
-      "lang": "tr",
-      "topics": [
-        "memecoins"
-      ]
-    },
-    {
-      "title": "Circle предложила расширить поддержку постквантовых подписей в Ethereum",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/circle-predlozhila-rasshirit-podderzhku-postkvantovyh-podpisej-v-ethereum",
-      "publishedAt": "2026-12-18T08:28:55.000Z",
-      "lang": "ru",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "964 Millionen US-Dollar: US-Justiz geht gegen Bitcoin-Konzern von Jack Dorsey vor",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/964-millionen-us-dollar-us-justiz-geht-gegen-bitcoin-konzern-von-jack-dorsey-vor-242741",
-      "publishedAt": "2026-12-18T08:12:37.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Mercado Bitcoin возобновила вывод криптовалют через полтора месяца после взлома",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/mercado-bitcoin-vozobnovila-vyvod-kriptovalyut-cherez-poltora-mesyatsa-posle-vzloma",
-      "publishedAt": "2026-12-18T08:00:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin geliştiricileri, topluluk tepkisi sonrası kuantum yükseltme taslağını yeniledi",
-      "source": "BTC Haber",
-      "sourceId": "btchaber",
-      "link": "https://www.btchaber.com/bitcoin-gelistiricileri-topluluk-tepkisi-sonrasi-kuantum-yukseltme-taslagini-yeniledi",
-      "publishedAt": "2026-12-18T07:49:20.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Upbit Bu Altcoin’in İşlem Desteğini Sonlandırıyor: Tarih Açıklandı!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/upbit-bu-altcoinin-islem-destegini-sonlandiriyor-tarih-aciklandi-12-295444.html",
-      "publishedAt": "2026-12-18T07:35:17.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Upbit Bu Altcoin’in İşlem Desteğini Sonlandırıyor: İşlemler 18 Ocak 2027’de Sona Eriyor!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/upbit-bu-altcoinin-islem-destegini-sonlandiriyor-islemler-18-ocak-2027de-sona-eriyor-295442.html",
-      "publishedAt": "2026-12-18T07:35:15.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
       ]
     },
     {

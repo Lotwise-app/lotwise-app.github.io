@@ -647,19 +647,30 @@ var LotwiseSymbolsUI = (function() {
         if (opt.onPick) opt.onPick(p);
       }
     });
+    var liveP = null;
+    function live() {
+      if (!liveP && store && S) liveP = S.refreshStale().then(function() {
+        store = S.current();
+        render();
+        renderStatus();
+        return store;
+      });
+      return liveP || Promise.resolve(store);
+    }
+    ["focusin", "input", "change", "click"].forEach(function(ev) {
+      root.addEventListener(ev, function() {
+        live();
+      });
+    });
     var api = {
       el: root,
       input: q,
+      live,
       ready: (S ? S.load() : Promise.reject(new Error("NO_CORE"))).then(function(s) {
         store = s;
         render();
         renderStatus();
-        return S.refreshStale().then(function() {
-          store = S.current();
-          render();
-          renderStatus();
-          return store;
-        });
+        return store;
       }, function() {
         list.innerHTML = '<p class="lw-state lw-state-error" role="status">' + esc(t.unavailable) + "</p>";
         return null;

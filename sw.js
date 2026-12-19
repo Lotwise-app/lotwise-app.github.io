@@ -119,7 +119,7 @@ var PRECACHE = [
   "/learn/examples-core.js",
   "/learn/examples-ui.js",
   "/symbols-core.js?v=08c81ec3",
-  "/symbols-ui.js?v=3483ffd2",
+  "/symbols-ui.js?v=09deb6c0",
   "/symbols-page.js?v=4fe9b05c",
   "/symbols-journal.js?v=896c6b76",
   "/trade/patterns-i18n.js",
@@ -240,22 +240,7 @@ self.addEventListener("fetch", function(event) {
     return;
   }
   if (origin !== self.location.origin) return;
-  if (new URL(req.url).pathname.indexOf("/data/") === 0) {
-    event.respondWith(fetch(req).then(function(res) {
-      if (res && res.ok && res.type === "basic") {
-        var c2 = res.clone();
-        caches.open(CACHE).then(function(cache) {
-          cache.put(req, c2);
-        });
-      }
-      return res;
-    }).catch(function() {
-      return caches.match(req, { ignoreSearch: true }).then(function(m) {
-        return m || Response.error();
-      });
-    }));
-    return;
-  }
+  if (new URL(req.url).pathname.indexOf("/data/") === 0) return;
   event.respondWith(
     caches.match(req).then(function(cached) {
       function network() {

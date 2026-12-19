@@ -212,11 +212,19 @@ var LotwiseSymbolsUI = (function () {
       if (e.target.closest(".lwsym-star")) { S.toggleFav(p.key); render(); return; }
       if (e.target.closest(".lwsym-pick")) { S.touch(p.key); if (opt.onPick) opt.onPick(p); }
     });
+    // Parts the daily job could not load (e.g. an exchange that blocks GitHub runners) are fetched live in the browser –
+    // but only once someone actually uses the search, never on a plain page view (no needless requests to exchanges).
+    var liveP = null;
+    function live() {
+      if (!liveP && store && S) liveP = S.refreshStale().then(function () { store = S.current(); render(); renderStatus(); return store; });
+      return liveP || Promise.resolve(store);
+    }
+    ["focusin", "input", "change", "click"].forEach(function (ev) { root.addEventListener(ev, function () { live(); }); });
     var api = {
-      el: root, input: q,
+      el: root, input: q, live: live,
       ready: (S ? S.load() : Promise.reject(new Error("NO_CORE"))).then(function (s) {
         store = s; render(); renderStatus();
-        return S.refreshStale().then(function () { store = S.current(); render(); renderStatus(); return store; });
+        return store;
       }, function () {
         list.innerHTML = '<p class="lw-state lw-state-error" role="status">' + esc(t.unavailable) + "</p>";
         return null;
