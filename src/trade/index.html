@@ -220,11 +220,18 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
       <div class="sym-results" id="symResults" role="listbox" hidden></div></div>
     <label><span data-i18n="exchange">Exchange</span><select id="ex"></select></label>
     <label><span data-i18n="symbol">Market</span><select id="sym"></select></label>
+    <button type="button" class="btn lwsym-btn" id="allPairsBtn" aria-expanded="false" aria-controls="allPairsPop">All pairs</button>
     <label><span data-i18n="tf">Timeframe</span><select id="tf"><option>1m</option><option>3m</option><option selected>5m</option><option>15m</option><option>30m</option><option>1h</option><option>2h</option><option>4h</option><option>1d</option><option>1w</option></select></label>
     <label class="ronly" hidden><span data-i18n="start">Start time</span><input id="rstart" type="datetime-local"></label>
     <button class="btn primary ronly" id="rload" hidden data-i18n="load">Load</button>
     <span class="status" id="status" aria-live="polite"></span>
   </div>
+  <div class="lwsym-pop" id="allPairsPop" role="dialog" aria-labelledby="allPairsTitle" hidden>
+    <div class="lwsym-pop-head"><h2 id="allPairsTitle">All pairs</h2><button type="button" class="btn ghost" id="allPairsClose">Close</button></div>
+    <div id="allPairsBox"></div>
+    <p class="lwsym-msg" id="allPairsMsg" role="status" hidden></p>
+  </div>
+  <div class="lwcoin-line" id="coinHead" hidden></div>
   <div class="cfd-bar" id="cfdBar" hidden>
     <label class="f cfd-acct"><span id="cfdAcctLabel">Account type</span><select id="cfdAcct"></select></label>
     <label class="f cfd-spread"><span id="cfdSpreadLabel">Your spread</span><input id="cfdSpread" type="text" inputmode="decimal" autocomplete="off"></label>
@@ -341,6 +348,8 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <script src="../lotwise-state.js"></script>
 <script src="../engine.js"></script>
 <script src="../paper.js"></script>
+<script src="../symbols-core.js"></script>
+<script src="../symbols-ui.js"></script>
 <script src="../trade-card.js"></script>
 <script src="../brokers-data.js"></script>
 <script src="../cfd-math.js"></script>
@@ -2409,6 +2418,7 @@ async function loadSpec() {
     loadCfdRates().catch(() => {});
     return;
   }
+  if (lwsymNeedsList()) await lwsymReady();
   try {
     if (E.specUrl && E.specUrl(base())) {
       const raw = await getJSON(E.specUrl(base()));
@@ -3327,6 +3337,7 @@ function syncExchangeForSymbol() {
   return false;
 }
 function renderTexts() {
+  lwsymTexts();
   fillExchangeSelect();
   document.documentElement.lang = (lang === "pt" ? "pt-BR" : lang);
   if (lang === "ar") document.documentElement.dir = "rtl";
@@ -3463,6 +3474,74 @@ function symSearchPick(kind, id) {
     $("#sym").dispatchEvent(new Event("change"));
   }
 }
+/* —— v4.1.0: all pairs of all exchanges (data/symbols.json) – any USDT perpetual can be practised —— */
+var lwsymOk = typeof LotwiseSymbols !== "undefined" && typeof LotwiseSymbolsUI !== "undefined";
+var lwsymPicker = null, lwsymLoaded = null, lwsymLang = null;
+function lwsymReady() {
+  if (!lwsymOk) return Promise.resolve(null);
+  if (!lwsymLoaded) lwsymLoaded = LotwiseSymbols.load().then(st => { lwsymRegister(st); return st; }, () => { lwsymLoaded = null; return null; });
+  return Promise.race([lwsymLoaded, new Promise(r => setTimeout(() => r(null), 4000))]);
+}
+function lwsymNeedsList() {
+  if (!lwsymOk || isCfdEx($("#ex").value)) return false;
+  const E = ex(), m = Paper.marketById(base());
+  return !(E.specUrl && E.specUrl(base())) || $("#ex").value === "hyperliquid" || !!(m && m.added) || !!LotwiseSymbols.current();
+}
+/* favourites + recently used perpetuals appear in the market list (memory only) */
+function lwsymRegister(st) {
+  if (!st) return;
+  LotwiseSymbols.favourites().concat(LotwiseSymbols.recent()).forEach(k => {
+    const p = st.get(k); if (!p) return;
+    const exs = st.exchangesFor(p.base); if (exs.length) Paper.addMarket(p.base, exs, p.cat);
+  });
+}
+function lwsymMsg(text) { const m = $("#allPairsMsg"); m.textContent = text || ""; m.hidden = !text; }
+function lwsymTexts() {
+  if (typeof LotwiseSymbolsUI === "undefined" || typeof LotwiseSymbols === "undefined") { $("#allPairsBtn").hidden = true; return; }
+  if (lwsymLang && lwsymLang !== lang && lwsymPicker) { lwsymPicker = null; $("#allPairsBox").innerHTML = ""; }
+  const T2 = LotwiseSymbolsUI.L(lang);
+  $("#allPairsBtn").textContent = T2.allPairs; $("#allPairsTitle").textContent = T2.allPairs; $("#allPairsClose").textContent = T2.close;
+  $("#allPairsBtn").hidden = isCfdEx($("#ex").value);
+}
+function lwsymToggle(open) {
+  const pop = $("#allPairsPop");
+  open = open == null ? pop.hidden : open;
+  pop.hidden = !open; $("#allPairsBtn").setAttribute("aria-expanded", String(open));
+  if (!open) return;
+  lwsymMsg("");
+  if (!lwsymPicker) {
+    lwsymLang = lang;
+    lwsymPicker = LotwiseSymbolsUI.picker($("#allPairsBox"), { lang, onPick: lwsymPick, idPrefix: "tradesym" });
+    lwsymPicker.ready.then(st => { if (st) { lwsymLoaded = Promise.resolve(st); lwsymRegister(st); } });
+  }
+  setTimeout(() => lwsymPicker && lwsymPicker.input.focus(), 0);
+}
+function lwsymPick(p) {
+  const st = LotwiseSymbols.current(); if (!st) return;
+  if ($("#ex").disabled) { lwsymMsg(t("err").POSITION_OPEN || ""); return; }
+  const exs = st.exchangesFor(p.base).filter(id => lwgHasOpt("#ex", id));
+  if (!exs.length) { lwsymMsg(LotwiseSymbolsUI.L(lang).perpOnly.replace("{ex}", p.exName)); return; }
+  Paper.addMarket(p.base, exs, p.cat);
+  const exId = exs.indexOf(p.ex) >= 0 ? p.ex : exs[0];
+  lwsymToggle(false);
+  if ($("#ex").value !== exId) { $("#ex").value = exId; $("#ex").dispatchEvent(new Event("change")); }
+  fillSymbols(p.base);
+  if ($("#sym").value === p.base) $("#sym").dispatchEvent(new Event("change"));
+}
+function lwsymHead() {
+  if (!lwsymOk || isCfdEx($("#ex").value) || !LotwiseSymbols.current()) { $("#coinHead").hidden = true; return; }
+  LotwiseSymbolsUI.chartHead($("#coinHead"), $("#ex").value, base(), { lang });
+}
+if (lwsymOk) {
+  $("#allPairsBtn").addEventListener("click", () => lwsymToggle());
+  $("#allPairsClose").addEventListener("click", () => { lwsymToggle(false); $("#allPairsBtn").focus(); });
+  $("#allPairsPop").addEventListener("keydown", e => { if (e.key === "Escape") { lwsymToggle(false); $("#allPairsBtn").focus(); } });
+  $("#ex").addEventListener("change", () => { lwsymTexts(); lwsymHead(); });
+  $("#sym").addEventListener("change", lwsymHead);
+  // coin info in the chart head: list loaded only after the page is idle (no candles, no extra work at start)
+  window.addEventListener("load", () => setTimeout(() => lwsymReady().then(lwsymHead), 3500));
+}
+lwsymTexts();
 $("#symSearch").addEventListener("input", symSearchRun);
 $("#symSearch").addEventListener("keydown", e => {
   if (e.key === "Escape") { $("#symResults").hidden = true; return; }
@@ -3546,6 +3625,21 @@ function lwgSelectMarket(exId, sym) {
   updateReplayAvailability(); updateMetalNote();
 }
 window.lwgTrade = { from: lwgQ.from || "", entry: lwgNum(lwgQ.entry), exSwapped: "" };
+/* v4.1.0: ?sym= of a pair from the full list (e.g. from the coin info page) – add it as a market, then select it */
+if (lwgQ.sym && /^[A-Za-z0-9]{1,20}$/.test(lwgQ.sym) && !Paper.marketById(String(lwgQ.sym).toUpperCase()) && lwsymOk &&
+    !(typeof LotwiseBrokers !== "undefined" && LotwiseBrokers.symbol(lwgQ.sym))) {
+  lwsymReady().then(st => {
+    if (!st) return;
+    const b = String(lwgQ.sym).toUpperCase();
+    const exs = st.exchangesFor(b).filter(id => lwgHasOpt("#ex", id));
+    if (!exs.length) return;
+    Paper.addMarket(b, exs);
+    const exId = exs.indexOf(lwgQ.ex) >= 0 ? lwgQ.ex : exs[0];
+    if ($("#ex").value !== exId) { $("#ex").value = exId; $("#ex").dispatchEvent(new Event("change")); }
+    fillSymbols(b);
+    if ($("#sym").value === b) $("#sym").dispatchEvent(new Event("change"));
+  });
+}
 if (lwgQ.from === "calc" || lwgQ.from === "markets" || lwgQ.from === "pro" || (!lwgQ.from && (lwgQ.ex || lwgQ.sym))) {
   lwgSelectMarket(lwgQ.ex, lwgQ.sym);
   if (lwgQ.side === "LONG" || lwgQ.side === "SHORT") {

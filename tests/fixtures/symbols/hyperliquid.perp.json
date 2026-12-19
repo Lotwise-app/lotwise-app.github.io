@@ -1,0 +1,44 @@
+[
+ {
+  "universe": [
+   {
+    "szDecimals": 5,
+    "name": "BTC",
+    "maxLeverage": 40
+   },
+   {
+    "szDecimals": 0,
+    "name": "kPEPE",
+    "maxLeverage": 10
+   },
+   {
+    "szDecimals": 2,
+    "name": "OLDX",
+    "maxLeverage": 3,
+    "isDelisted": true
+   }
+  ]
+ },
+ [
+  {
+   "dayNtlVlm": "3751173693.6",
+   "markPx": "47006.0",
+   "impactPxs": [
+    "47005.0",
+    "47006.0"
+   ]
+  },
+  {
+   "dayNtlVlm": "12345678.9",
+   "markPx": "0.010567",
+   "impactPxs": [
+    "0.010566",
+    "0.010568"
+   ]
+  },
+  {
+   "dayNtlVlm": "0",
+   "markPx": "1"
+  }
+ ]
+]

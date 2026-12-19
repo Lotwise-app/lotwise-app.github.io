@@ -1,0 +1,14 @@
+[
+ {
+  "currency_pair": "ALEPH_USDT",
+  "quote_volume": "53352.2",
+  "highest_bid": "0.08239",
+  "lowest_ask": "0.08245"
+ },
+ {
+  "currency_pair": "TRUMP_USDT",
+  "quote_volume": "2500000",
+  "highest_bid": "1.0",
+  "lowest_ask": "1.001"
+ }
+]

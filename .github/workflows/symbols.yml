@@ -42,7 +42,7 @@ jobs:
           changed="$(git status --porcelain --untracked-files=all | awk '{print $2}' | grep -v '^data/symbols.json$' || true)"
           if [ -n "$changed" ]; then echo "Unexpected changes:"; echo "$changed"; exit 1; fi
       - name: Commit if changed
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/claude/v4.1.0-pairs'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -1,0 +1,14 @@
+[
+ {
+  "contract": "BTC_USDT",
+  "volume_24h_quote": "2345678901",
+  "highest_bid": "46999.9",
+  "lowest_ask": "47000"
+ },
+ {
+  "contract": "DUSK_USDT",
+  "volume_24h_quote": "13969",
+  "highest_bid": "0.05835",
+  "lowest_ask": "0.05857"
+ }
+]

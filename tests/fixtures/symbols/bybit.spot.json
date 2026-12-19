@@ -1,0 +1,15 @@
+[
+ {
+  "symbol": "BTCUSDT",
+  "baseCoin": "BTC",
+  "quoteCoin": "USDT",
+  "status": "Trading",
+  "lotSizeFilter": {
+   "basePrecision": "0.000001",
+   "minOrderQty": "0.000048"
+  },
+  "priceFilter": {
+   "tickSize": "0.1"
+  }
+ }
+]

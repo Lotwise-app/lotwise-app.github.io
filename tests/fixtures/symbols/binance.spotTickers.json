@@ -1,0 +1,14 @@
+[
+ {
+  "symbol": "BTCUSDT",
+  "quoteVolume": "1234567890.12",
+  "bidPrice": "46999.99",
+  "askPrice": "47000.00"
+ },
+ {
+  "symbol": "SHIBUSDT",
+  "quoteVolume": "23456789",
+  "bidPrice": "0.00000851",
+  "askPrice": "0.00000852"
+ }
+]

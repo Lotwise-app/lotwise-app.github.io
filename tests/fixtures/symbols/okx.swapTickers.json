@@ -1,0 +1,19 @@
+{
+ "code": "0",
+ "data": [
+  {
+   "instId": "BTC-USDT-SWAP",
+   "last": "47000",
+   "bidPx": "46999.9",
+   "askPx": "47000",
+   "volCcy24h": "60000"
+  },
+  {
+   "instId": "XAU-USDT-SWAP",
+   "last": "3660",
+   "bidPx": "3659.9",
+   "askPx": "3660.1",
+   "volCcy24h": "9000"
+  }
+ ]
+}

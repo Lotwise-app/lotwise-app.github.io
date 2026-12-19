@@ -1,0 +1,18 @@
+{
+ "success": true,
+ "code": 0,
+ "data": [
+  {
+   "symbol": "BTC_USDT",
+   "amount24": 3735052264,
+   "bid1": 47004.3,
+   "ask1": 47004.4
+  },
+  {
+   "symbol": "SHIB_USDT",
+   "amount24": 12345678.9,
+   "bid1": 0.00000851,
+   "ask1": 0.000008511
+  }
+ ]
+}

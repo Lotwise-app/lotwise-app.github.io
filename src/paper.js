@@ -163,6 +163,30 @@ var Paper = (function () {
     return null;
   }
 
+  /* v4.1.0: any USDT perpetual of the daily pair list (data/symbols.json) can be added as a market. Only the markets
+     above are built in; added ones live in memory (favourites / recent / the opened pair) – user data is not touched. */
+  var MARKET_ID = /^[A-Z0-9]{1,20}$/;
+  function addMarket(id, exchanges, category) {
+    id = String(id || "").toUpperCase();
+    if (!MARKET_ID.test(id)) return null;
+    var ex = (exchanges || []).filter(function (e) { return EXCHANGE_ORDER_ALL.indexOf(e) >= 0; });
+    if (!ex.length) return null;
+    var m = marketById(id);
+    if (m) { ex.forEach(function (e) { if (m.exchanges.indexOf(e) < 0) m.exchanges.push(e); }); return m; }
+    m = { id: id, category: category === "metals" ? "metals" : "crypto", exchanges: ex, added: true };
+    MARKETS.push(m);
+    return m;
+  }
+  var EXCHANGE_ORDER_ALL = ["binance", "okx", "bybit", "bitget", "gate", "mexc", "bingx", "hyperliquid"];
+  /* Real pair rules from the daily list (LotwiseSymbols) – tick, step (coins), min size, contract size. */
+  function listSpec(exId, base) {
+    var LS = typeof LotwiseSymbols !== "undefined" ? LotwiseSymbols : null;
+    var st = LS && LS.current && LS.current();
+    var p = st && st.perp(exId, base);
+    if (!p) return null;
+    return { tick: p.tick, step: p.step, minQty: p.minQty, minNotional: null, contract: p.contract, maxLev: p.maxLev, source: "list" };
+  }
+
   function num(x) { return String(x); }
 
   var EXCHANGES = {
@@ -295,8 +319,10 @@ var Paper = (function () {
       },
       specUrl: function () { return null; },
       parseSpec: function (json, base) {
+        var ls = listSpec("bybit", base);
+        if (ls) return ls;
         var tick = (this.defaultTicks && this.defaultTicks[base]) || "0.01";
-        return { tick: tick, step: "0.001", minQty: "0.001", minNotional: "5" };
+        return { tick: tick, step: "0.001", minQty: "0.001", minNotional: "5", placeholder: true };
       },
       fundingNowUrl: function () { return null; },
       parseFundingNow: function () { return null; },
@@ -345,7 +371,10 @@ var Paper = (function () {
         var s = null;
         for (var i = 0; i < rows.length; i++) if (rows[i].symbol === base + "USDT") { s = rows[i]; break; }
         if (!s) throw new Error("NO_SYMBOL");
-        return { tick: s.pricePlace != null ? String(Math.pow(10, -Number(s.pricePlace))) : (s.tickSize || null),
+        // v4.1.0: tick = priceEndStep × 10^-pricePlace, exact (no "1e-7" strings)
+        var pp = Number(s.pricePlace);
+        var unit = pp >= 0 ? (pp === 0 ? "1" : "0." + new Array(pp).join("0") + "1") : null;
+        return { tick: unit ? Dd(s.priceEndStep && Number(s.priceEndStep) > 0 ? s.priceEndStep : "1").mul(unit).toPlain() : (s.tickSize || null),
           step: s.sizeMultiplier || s.minTradeNum || "0.001",
           minQty: s.minTradeNum || null,
           minNotional: s.minTradeUSDT || null };
@@ -407,7 +436,10 @@ var Paper = (function () {
       specUrl: function (base) { return "https://api.gateio.ws/api/v4/futures/usdt/contracts/" + base + "_USDT"; },
       parseSpec: function (json) {
         if (!json || json.name == null) throw new Error("NO_SYMBOL");
-        return { tick: json.order_price_round || json.mark_price_round || null, step: json.order_size_min != null ? String(json.order_size_min) : null, minQty: json.order_size_min != null ? String(json.order_size_min) : null, minNotional: null };
+        // v4.1.0: orders are whole contracts of quanto_multiplier coins (BTC: 0.0001) – the step is in coins
+        var qm = json.quanto_multiplier != null && Number(json.quanto_multiplier) > 0 ? String(json.quanto_multiplier) : "1";
+        var mn = json.order_size_min != null ? String(json.order_size_min) : "1";
+        return { tick: json.order_price_round || json.mark_price_round || null, step: Dd(qm).toPlain(), minQty: Dd(qm).mul(mn).toPlain(), minNotional: null, contract: Dd(qm).toPlain() };
       },
       fundingNowUrl: function (base) { return "https://api.gateio.ws/api/v4/futures/usdt/contracts/" + base + "_USDT"; },
       parseFundingNow: function (json) {
@@ -452,8 +484,10 @@ var Paper = (function () {
       },
       specUrl: function () { return null; },
       parseSpec: function (json, base) {
+        var ls = listSpec("mexc", base);
+        if (ls) return ls;
         var tick = (this.defaultTicks && this.defaultTicks[base]) || "0.01";
-        return { tick: tick, step: "0.001", minQty: "0.001", minNotional: "5" };
+        return { tick: tick, step: "0.001", minQty: "0.001", minNotional: "5", placeholder: true };
       },
       fundingNowUrl: function () { return null; },
       parseFundingNow: function () { return null; },
@@ -485,8 +519,10 @@ var Paper = (function () {
       },
       specUrl: function () { return null; },
       parseSpec: function (json, base) {
+        var ls = listSpec("bingx", base);
+        if (ls) return ls;
         var tick = (this.defaultTicks && this.defaultTicks[base]) || "0.01";
-        return { tick: tick, step: "0.001", minQty: "0.001", minNotional: "5" };
+        return { tick: tick, step: "0.001", minQty: "0.001", minNotional: "5", placeholder: true };
       },
       fundingNowUrl: function () { return null; },
       parseFundingNow: function () { return null; },
@@ -540,8 +576,9 @@ var Paper = (function () {
         for (var i = 0; i < uni.length; i++) if (uni[i].name === base) { s = uni[i]; break; }
         if (!s) throw new Error("NO_SYMBOL");
         var dp = Number(s.szDecimals != null ? s.szDecimals : 3);
-        var step = String(Math.pow(10, -dp));
-        return { tick: "0.1", step: step, minQty: step, minNotional: null };
+        var step = dp === 0 ? "1" : "0." + new Array(dp).join("0") + "1";
+        var ls = listSpec("hyperliquid", base); // real tick (5 significant figures) from the daily list
+        return { tick: ls ? ls.tick : "0.1", step: step, minQty: step, minNotional: null };
       },
       fundingNowReq: function () {
         return { url: "https://api.hyperliquid.xyz/info", method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "metaAndAssetCtxs" }) };
@@ -1179,7 +1216,7 @@ var Paper = (function () {
   return { TF_MS: TF_MS, TF_LIST: TF_LIST, TF_BUILD: TF_BUILD, tfFloor: tfFloor, aggregateCandles: aggregateCandles,
     nativeTfs: nativeTfs, tfPlan: tfPlan, loadKlines: loadKlines, liveAggregator: liveAggregator, SYMBOLS: SYMBOLS, MARKETS: MARKETS, EXCHANGES: EXCHANGES, EXCHANGE_ORDER: EXCHANGE_ORDER,
     FALLBACK_EX: FALLBACK_EX, DEFAULT_SETTINGS: DEFAULT_SETTINGS,
-    marketsForExchange: marketsForExchange, symbolsForExchange: symbolsForExchange, marketById: marketById,
+    marketsForExchange: marketsForExchange, symbolsForExchange: symbolsForExchange, marketById: marketById, addMarket: addMarket, listSpec: listSpec,
     newAccount: newAccount, liqPrice: liqPrice, checkOrder: checkOrder, marketOrder: marketOrder, limitOrder: limitOrder, stopOrder: stopOrder, setTrail: setTrail, moveTrail: moveTrail, trailStop: trailStop,
     closePart: closePart, partQty: partQty,
     cancelOrder: cancelOrder, setStops: setStops, closePosition: closePosition, applyFunding: applyFunding,

@@ -1,0 +1,26 @@
+{
+ "symbols": [
+  {
+   "symbol": "TRUMPUSDT",
+   "status": "1",
+   "baseAsset": "TRUMP",
+   "quoteAsset": "USDT",
+   "quotePrecision": 3,
+   "baseAssetPrecision": 2,
+   "baseSizePrecision": "0.01",
+   "isSpotTradingAllowed": true,
+   "fullName": "OFFICIAL TRUMP"
+  },
+  {
+   "symbol": "NEXUSDT",
+   "status": "1",
+   "baseAsset": "NEX",
+   "quoteAsset": "USDT",
+   "quotePrecision": 10,
+   "baseAssetPrecision": 0,
+   "baseSizePrecision": "0",
+   "isSpotTradingAllowed": true,
+   "fullName": "Nex"
+  }
+ ]
+}

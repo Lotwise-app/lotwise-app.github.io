@@ -340,3 +340,51 @@ footer a:hover { color: var(--lw-green-soft); }
 .potw-k{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--lw-green)}
 .potw-n{font-size:17px}.potw-m,.potw-a{font-size:13px}
 .ex-tlist{list-style:none;padding:0;margin:8px 0}.ex-tlist li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--lw-border)}
+
+/* v4.1.0 – all pairs: search, filters, risk warnings, coin info */
+.lwsym{display:flex;flex-direction:column;gap:8px}
+.lwsym-q input{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--lw-border-strong);background:var(--lw-surface-1);color:var(--lw-text)}
+.lwsym-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.lwsym-tabs button{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--lw-border);background:transparent;color:var(--lw-text);cursor:pointer;font:inherit;font-size:14px}
+.lwsym-tabs button[aria-selected="true"]{background:var(--lw-emerald);border-color:var(--lw-green);color:var(--lw-white)}
+.lwsym-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.lwsym-filters label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--lw-text-dim)}
+.lwsym-filters select{min-height:40px;font-size:14px}
+.lwsym-def{margin:0;font-size:12px;color:var(--lw-text-dim)}
+.lwsym-list{display:flex;flex-direction:column;gap:4px;max-height:min(60vh,460px);overflow:auto;overscroll-behavior:contain}
+.lwsym-row{display:flex;align-items:stretch;gap:4px;border:1px solid var(--lw-border);border-radius:10px;background:var(--lw-surface-2)}
+.lwsym-row.warn{border-color:rgba(245,158,11,.55)}
+.lwsym-star{min-width:44px;border:0;background:transparent;color:var(--lw-amber);font-size:20px;cursor:pointer;border-radius:10px}
+.lwsym-pick{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 10px 8px 0;border:0;background:transparent;color:var(--lw-text);text-align:start;cursor:pointer;font:inherit;min-height:44px;border-radius:10px}
+.lwsym-pick:hover,.lwsym-pick:focus-visible{background:var(--lw-surface-3)}
+.lwsym-pair small{color:var(--lw-text-dim);font-weight:400}
+.lwsym-tags{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--lw-text-dim)}
+.lwsym-ex,.lwsym-type{padding:1px 7px;border-radius:999px;border:1px solid var(--lw-border-strong)}
+.lwsym-type.perp{border-color:var(--lw-green-press);color:var(--lw-green-soft)}
+.lwsym-warn{font-size:12px;color:var(--lw-amber);font-weight:600}
+.lwsym-none,.lwsym-more,.lwsym-status{font-size:13px;color:var(--lw-text-dim);margin:4px 0}
+.lwsym-pop{margin:8px 0 12px;padding:14px;border:1px solid var(--lw-border-strong);border-radius:14px;background:var(--lw-surface-1)}
+.lwsym-pop-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.lwsym-pop-head h2{margin:0;font-size:18px}
+.lwsym-msg{color:var(--lw-amber);font-size:14px}
+.lwcoin-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:13px;color:var(--lw-text-dim);margin:2px 0 8px}
+.lwcoin-line img{border-radius:50%}
+.lwcoin-line b{color:var(--lw-text)}
+.lwcoin-line a,.lwcoin-src a,.lwcoin-none a{color:var(--lw-green-soft)}
+.lwcoin{border:1px solid var(--lw-border);border-radius:14px;padding:14px;background:var(--lw-surface-2)}
+.lwcoin-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lwcoin-head img{border-radius:50%}
+.lwcoin-head h3{margin:0;font-size:20px}
+.lwcoin-head span{color:var(--lw-text-dim);font-size:14px}
+.lwcoin h4{margin:14px 0 6px;font-size:15px}
+.lwcoin dl{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,1.2fr);gap:4px 12px;margin:0;font-size:14px}
+.lwcoin dt{color:var(--lw-text-dim)}
+.lwcoin dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+[dir="rtl"] .lwcoin dd{text-align:end}
+.lwcoin .neg{color:var(--lw-red-soft)}
+.lwcoin-src,.lwcoin-model,.lwcoin-none,.lwcoin-note{font-size:12px;color:var(--lw-text-dim);margin:8px 0 0}
+.lwcoin-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lwsym .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lwsym-btn{align-self:flex-end;min-height:40px}
+.lwsym-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.lwsym-grid{grid-template-columns:1fr}}

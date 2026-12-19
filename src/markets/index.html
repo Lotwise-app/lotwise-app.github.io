@@ -137,6 +137,11 @@ footer a{color:var(--ink)}
     <article class="mcard" data-market="XAG"><h2>XAG/USDT</h2><div class="m-body"><p class="lw-state lw-state-loading" role="status"><span class="lw-spin" aria-hidden="true"></span><span data-i18n="loading">Loading…</span></p></div></article>
   </div>
 
+  <section class="cal lwsym-sec" id="pairs" aria-labelledby="pairsHeading">
+    <h2 id="pairsHeading">All tradable pairs &amp; coin info</h2>
+    <div class="lwsym-grid"><div id="pairsBox"><p class="lw-state lw-state-loading" role="status"><span class="lw-spin" aria-hidden="true"></span></p></div><div id="coinBox" class="lwcoin" hidden></div></div>
+  </section>
+
   <section class="ref-sec" aria-labelledby="refHeading">
     <h2 id="refHeading" data-i18n="refTitle">Forex &amp; indices (reference prices)</h2>
     <p class="cal-note" data-i18n="refLead">Neutral reference prices from public sources – not your broker's feed. Past values, not a forecast.</p>
@@ -898,6 +903,9 @@ window.LOTWISE_MARKETS_I18N = T;
 <script src="../refdata.js"></script>
 <script src="../chart-touch.js"></script>
 <script src="../markets.js"></script>
+<script src="../symbols-core.js" defer></script>
+<script src="../symbols-ui.js" defer></script>
+<script src="../symbols-page.js" defer></script>
 <script src="../lotwise-lang.js"></script>
 <script src="../migrate.js"></script>
 <script src="../lotwise-pwa.js"></script>
