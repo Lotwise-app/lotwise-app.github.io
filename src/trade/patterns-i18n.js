@@ -1,4 +1,4 @@
-/* Lotwise v4.1.0 – texts of the "Patterns & day trading" menu, overlay and "Why?" card on /trade/ (7 languages).
+/* Lotwise v4.2.0 – texts of the "Patterns & day trading" menu, overlay and "Why?" card on /trade/ (7 languages).
    Learning aid – a model's reading, never a signal, no recommendation, no promised hit rate. */
 (function (root) {
   "use strict";

@@ -1,3 +1,27 @@
+## v4.2.0 – Fixes from the live review of v4.0.0 + more lessons
+
+- **"Chart lesen": structure from the same swings** (`src/chart-read.js`): the structure text is computed from the
+  last confirmed swings that the list and the chart labels show (`lastSwings`, `swingTrend`): LH + LL = down,
+  HH + HL = up, otherwise "mixed / sideways". The chart labels use the same `lastSwings`, so a marked LL is always in
+  the list. Unit tests for all four combinations, the reported BTC 5m case and a consistency test on real candles
+  (chart labels = summary).
+- **Chart patterns: lines end with the pattern** (`src/trade/patterns-ui.js`): finished patterns (target reached,
+  stop hit, invalid, or older than 60 candles) no longer draw stop / target / boundary lines to the right edge; they
+  are hidden, or – with the new "History" switch – drawn faintly and cut at the end of the pattern. Line labels sit
+  next to the pattern instead of at the chart edge.
+- **Zones and patterns stay above the volume pane**: FVG / OB / S&D zones, day lines, ORB and chart / candle patterns
+  are clipped to the price area; labels are laid out only there.
+- **Learn start page: "Stufen 1 → 10"** in all 7 languages (Arabic said 1 → 7) + test that the stage count is the same
+  everywhere (`tests/stage_count_test.mjs`).
+- **"Muster der Woche" is current or honest**: the weekly job only features an example from the last 7 days; the tile
+  shows the date of the last scan and, if there is no fresh clear example, "Diese Woche kein klares Beispiel".
+- **Stage 9 expanded (4 → 12 lessons)**: delta & CVD divergence, imbalance, absorption, order book walls and spoofing
+  suspicion, liquidations, options basics, macro dates, honest backtesting – each with Long AND Short reading, picture
+  and quiz, in 7 languages.
+- **Stage 10 expanded (6 → 28 lessons)**: one lesson per chart pattern (10.7–10.17) and per important candle pattern
+  (10.18–10.28) – rule card, Long AND Short picture, quiz and Replay exercise; the overview chapters link to them.
+- Includes v4.1.0 (all tradable pairs + coin infos).
+
 ## v4.1.0 – All tradable pairs + coin infos (CoinGecko)
 
 No signals, no recommendations: the pair list and the coin infos are **context data**. Every figure shows its source

@@ -3,6 +3,8 @@ var LotwisePatLibI18n = (function() {
   "use strict";
   var T = {
     en: {
+      lessons: "Lessons in this part",
+      moreCards: "More patterns (cards)",
       recog: "How do you recognise it?",
       confirm: "When is it confirmed?",
       invalid: "When is it invalid?",
@@ -73,6 +75,8 @@ var LotwisePatLibI18n = (function() {
       oneSide: "This pattern exists in one direction only; the other picture shows the same real candles mirrored."
     },
     de: {
+      lessons: "Lektionen in diesem Teil",
+      moreCards: "Weitere Muster (Karten)",
       recog: "Woran erkennst du es?",
       confirm: "Wann ist es best\xE4tigt?",
       invalid: "Wann ist es ung\xFCltig?",
@@ -143,6 +147,8 @@ var LotwisePatLibI18n = (function() {
       oneSide: "Dieses Muster gibt es nur in einer Richtung; das andere Bild zeigt dieselben echten Kerzen gespiegelt."
     },
     tr: {
+      lessons: "Bu b\xF6l\xFCmdeki dersler",
+      moreCards: "Di\u011Fer formasyonlar (kartlar)",
       recog: "Nas\u0131l tan\u0131rs\u0131n?",
       confirm: "Ne zaman onaylan\u0131r?",
       invalid: "Ne zaman ge\xE7ersiz olur?",
@@ -213,6 +219,8 @@ var LotwisePatLibI18n = (function() {
       oneSide: "Bu formasyon tek y\xF6nde vard\u0131r; di\u011Fer resim ayn\u0131 ger\xE7ek mumlar\u0131 aynalanm\u0131\u015F g\xF6sterir."
     },
     ar: {
+      lessons: "\u0627\u0644\u062F\u0631\u0648\u0633 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u062C\u0632\u0621",
+      moreCards: "\u0623\u0646\u0645\u0627\u0637 \u0623\u062E\u0631\u0649 (\u0628\u0637\u0627\u0642\u0627\u062A)",
       recog: "\u0643\u064A\u0641 \u062A\u062A\u0639\u0631\u0651\u0641 \u0639\u0644\u064A\u0647\u061F",
       confirm: "\u0645\u062A\u0649 \u064A\u062A\u0623\u0643\u062F\u061F",
       invalid: "\u0645\u062A\u0649 \u064A\u0628\u0637\u0644\u061F",
@@ -283,6 +291,8 @@ var LotwisePatLibI18n = (function() {
       oneSide: "\u0647\u0630\u0627 \u0627\u0644\u0646\u0645\u0648\u0630\u062C \u0645\u0648\u062C\u0648\u062F \u0641\u064A \u0627\u062A\u062C\u0627\u0647 \u0648\u0627\u062D\u062F \u0641\u0642\u0637\u061B \u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u0623\u062E\u0631\u0649 \u062A\u064F\u0638\u0647\u0631 \u0627\u0644\u0634\u0645\u0648\u0639 \u0627\u0644\u062D\u0642\u064A\u0642\u064A\u0629 \u0646\u0641\u0633\u0647\u0627 \u0645\u0639\u0643\u0648\u0633\u0629."
     },
     es: {
+      lessons: "Lecciones de esta parte",
+      moreCards: "M\xE1s patrones (tarjetas)",
       recog: "\xBFC\xF3mo lo reconoces?",
       confirm: "\xBFCu\xE1ndo se confirma?",
       invalid: "\xBFCu\xE1ndo deja de valer?",
@@ -353,6 +363,8 @@ var LotwisePatLibI18n = (function() {
       oneSide: "Este patr\xF3n solo existe en una direcci\xF3n; la otra imagen muestra las mismas velas reales reflejadas."
     },
     ru: {
+      lessons: "\u0423\u0440\u043E\u043A\u0438 \u044D\u0442\u043E\u0439 \u0447\u0430\u0441\u0442\u0438",
+      moreCards: "\u0414\u0440\u0443\u0433\u0438\u0435 \u043F\u0430\u0442\u0442\u0435\u0440\u043D\u044B (\u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0438)",
       recog: "\u041A\u0430\u043A \u0435\u0433\u043E \u0443\u0437\u043D\u0430\u0442\u044C?",
       confirm: "\u041A\u043E\u0433\u0434\u0430 \u043E\u043D \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D?",
       invalid: "\u041A\u043E\u0433\u0434\u0430 \u043E\u043D \u043D\u0435\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043B\u0435\u043D?",
@@ -423,6 +435,8 @@ var LotwisePatLibI18n = (function() {
       oneSide: "\u042D\u0442\u043E\u0442 \u043F\u0430\u0442\u0442\u0435\u0440\u043D \u0431\u044B\u0432\u0430\u0435\u0442 \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u043E\u0434\u043D\u0443 \u0441\u0442\u043E\u0440\u043E\u043D\u0443; \u0432\u0442\u043E\u0440\u0430\u044F \u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0430 \u2013 \u0442\u0435 \u0436\u0435 \u0440\u0435\u0430\u043B\u044C\u043D\u044B\u0435 \u0441\u0432\u0435\u0447\u0438, \u043E\u0442\u0440\u0430\u0436\u0451\u043D\u043D\u044B\u0435 \u0437\u0435\u0440\u043A\u0430\u043B\u044C\u043D\u043E."
     },
     pt: {
+      lessons: "Li\xE7\xF5es desta parte",
+      moreCards: "Mais padr\xF5es (cart\xF5es)",
       recog: "Como reconhecer?",
       confirm: "Quando \xE9 confirmado?",
       invalid: "Quando deixa de valer?",

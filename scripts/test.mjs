@@ -70,6 +70,7 @@ const BUILT = [
   "candle-rules-i18n.js",
   "pattern-i18n.js",
   path.join("learn", "pattern-lib-i18n.js"),
+  path.join("learn", "pattern-lessons.js"),
   path.join("learn", "pattern-lib.js"),
   path.join("learn", "pattern-lib-data.js"),
   path.join("learn", "10", "index.html"),

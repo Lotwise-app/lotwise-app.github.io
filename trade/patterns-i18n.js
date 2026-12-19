@@ -96,6 +96,8 @@
       values: "Measured values",
       rule: "Rule",
       context: "Context",
+      hist: "History (finished patterns)",
+      older: "older than {n} candles",
       maxNote: "At most 2 chart patterns are shown (confirmed first, newest first).",
       disclaimer: "Learning aid \u2013 a model's reading. No signal, no recommendation."
     },
@@ -193,6 +195,8 @@
       values: "Gemessene Werte",
       rule: "Regel",
       context: "Kontext",
+      hist: "Historie (abgeschlossene Muster)",
+      older: "\xE4lter als {n} Kerzen",
       maxNote: "H\xF6chstens 2 Chartmuster werden gezeigt (best\xE4tigte zuerst, neueste zuerst).",
       disclaimer: "Lernhilfe \u2013 Lesart eines Modells. Kein Signal, keine Empfehlung."
     },
@@ -290,6 +294,8 @@
       values: "\xD6l\xE7\xFClen de\u011Ferler",
       rule: "Kural",
       context: "Ba\u011Flam",
+      hist: "Ge\xE7mi\u015F (tamamlanan formasyonlar)",
+      older: "{n} mumdan eski",
       maxNote: "En fazla 2 grafik formasyonu g\xF6sterilir (\xF6nce onaylananlar, \xF6nce en yeniler).",
       disclaimer: "\xD6\u011Frenme arac\u0131 \u2013 bir modelin okumas\u0131. Sinyal yok, tavsiye yok."
     },
@@ -387,6 +393,8 @@
       values: "\u0627\u0644\u0642\u064A\u0645 \u0627\u0644\u0645\u0642\u0627\u0633\u0629",
       rule: "\u0627\u0644\u0642\u0627\u0639\u062F\u0629",
       context: "\u0627\u0644\u0633\u064A\u0627\u0642",
+      hist: "\u0627\u0644\u0633\u062C\u0644 (\u0627\u0644\u0623\u0646\u0645\u0627\u0637 \u0627\u0644\u0645\u0646\u062A\u0647\u064A\u0629)",
+      older: "\u0623\u0642\u062F\u0645 \u0645\u0646 {n} \u0634\u0645\u0639\u0629",
       maxNote: "\u064A\u064F\u0639\u0631\u0636 \u0646\u0645\u0637\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u0623\u0643\u062B\u0631 (\u0627\u0644\u0645\u0624\u0643\u064E\u0651\u062F \u0623\u0648\u0644\u064B\u0627\u060C \u0627\u0644\u0623\u062D\u062F\u062B \u0623\u0648\u0644\u064B\u0627).",
       disclaimer: "\u0623\u062F\u0627\u0629 \u062A\u0639\u0644\u0651\u0645 \u2013 \u0642\u0631\u0627\u0621\u0629 \u0646\u0645\u0648\u0630\u062C. \u0644\u0627 \u0625\u0634\u0627\u0631\u0629 \u0648\u0644\u0627 \u062A\u0648\u0635\u064A\u0629."
     },
@@ -484,6 +492,8 @@
       values: "Valores medidos",
       rule: "Regla",
       context: "Contexto",
+      hist: "Historial (patrones terminados)",
+      older: "m\xE1s de {n} velas",
       maxNote: "Se muestran como mucho 2 patrones (confirmados primero, m\xE1s recientes primero).",
       disclaimer: "Ayuda de aprendizaje \u2013 lectura de un modelo. Sin se\xF1al, sin recomendaci\xF3n."
     },
@@ -581,6 +591,8 @@
       values: "\u0418\u0437\u043C\u0435\u0440\u0435\u043D\u043D\u044B\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F",
       rule: "\u041F\u0440\u0430\u0432\u0438\u043B\u043E",
       context: "\u041A\u043E\u043D\u0442\u0435\u043A\u0441\u0442",
+      hist: "\u0418\u0441\u0442\u043E\u0440\u0438\u044F (\u0437\u0430\u0432\u0435\u0440\u0448\u0451\u043D\u043D\u044B\u0435 \u043F\u0430\u0442\u0442\u0435\u0440\u043D\u044B)",
+      older: "\u0441\u0442\u0430\u0440\u0448\u0435 {n} \u0441\u0432\u0435\u0447\u0435\u0439",
       maxNote: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u044E\u0442\u0441\u044F \u043D\u0435 \u0431\u043E\u043B\u0435\u0435 2 \u043F\u0430\u0442\u0442\u0435\u0440\u043D\u043E\u0432 (\u0441\u043D\u0430\u0447\u0430\u043B\u0430 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0435, \u0441\u043D\u0430\u0447\u0430\u043B\u0430 \u043D\u043E\u0432\u044B\u0435).",
       disclaimer: "\u0423\u0447\u0435\u0431\u043D\u0430\u044F \u043F\u043E\u043C\u043E\u0449\u044C \u2013 \u043F\u0440\u043E\u0447\u0442\u0435\u043D\u0438\u0435 \u043C\u043E\u0434\u0435\u043B\u0438. \u041D\u0435 \u0441\u0438\u0433\u043D\u0430\u043B, \u043D\u0435 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u044F."
     },
@@ -678,6 +690,8 @@
       values: "Valores medidos",
       rule: "Regra",
       context: "Contexto",
+      hist: "Hist\xF3rico (padr\xF5es encerrados)",
+      older: "mais de {n} candles",
       maxNote: "No m\xE1ximo 2 padr\xF5es s\xE3o mostrados (confirmados primeiro, mais novos primeiro).",
       disclaimer: "Ajuda de aprendizado \u2013 leitura de um modelo. Sem sinal, sem recomenda\xE7\xE3o."
     }

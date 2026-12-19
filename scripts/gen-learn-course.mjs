@@ -8,6 +8,8 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+// v4.2: stage 10 pattern lessons (shared list with the pattern library on /learn/10/)
+const PAT_LESSONS = (await import("node:module")).createRequire(import.meta.url)(path.join(__dirname, "..", "src", "learn", "pattern-lessons.js"));
 const OUT = path.join(__dirname, "..", "src", "learn", "course-data.js");
 const LANGS = ["en", "de", "tr", "ar", "es", "ru", "pt"];
 
@@ -562,15 +564,15 @@ const STAGES = [
       pt: "Order flow e volume",
     },
     {
-      en: "Volume profile, VWAP, footprint and delta, order book and options data – what they show and where they stop.",
-      de: "Volumenprofil, VWAP, Footprint und Delta, Orderbuch und Optionsdaten – was sie zeigen und wo ihre Grenzen liegen.",
-      tr: "Hacim profili, VWAP, footprint ve delta, emir defteri ve opsiyon verileri – ne gösterirler, sınırları nerede.",
-      ar: "ملف الحجم وVWAP وFootprint والدلتا ودفتر الأوامر وبيانات الخيارات – ماذا تُظهر وأين تنتهي حدودها.",
-      es: "Perfil de volumen, VWAP, footprint y delta, libro de órdenes y datos de opciones: qué muestran y dónde están sus límites.",
-      ru: "Профиль объёма, VWAP, футпринт и дельта, стакан и данные опционов – что они показывают и где их пределы.",
-      pt: "Perfil de volume, VWAP, footprint e delta, livro de ofertas e dados de opções – o que mostram e onde param.",
+      en: "Volume profile, VWAP, footprint, delta & CVD, imbalance, absorption, order book and spoofing suspicion, liquidations, options basics, macro dates and honest backtesting – what they show and where they stop.",
+      de: "Volumenprofil, VWAP, Footprint, Delta & CVD, Imbalance, Absorption, Orderbuch und Spoofing-Verdacht, Liquidationen, Optionen-Grundlagen, Makro-Termine und ehrliches Backtesten – was sie zeigen und wo ihre Grenzen liegen.",
+      tr: "Hacim profili, VWAP, footprint, delta ve CVD, dengesizlik, emilim, emir defteri ve spoofing şüphesi, likidasyonlar, opsiyon temelleri, makro tarihler ve dürüst backtest – ne gösterirler, sınırları nerede.",
+      ar: "ملف الحجم وVWAP وFootprint والدلتا وCVD وعدم التوازن والامتصاص ودفتر الأوامر والاشتباه في الـSpoofing والتصفيات وأساسيات الخيارات والمواعيد الاقتصادية والاختبار الرجعي الصادق – ماذا تُظهر وأين تنتهي حدودها.",
+      es: "Perfil de volumen, VWAP, footprint, delta y CVD, desequilibrio, absorción, libro de órdenes y sospecha de spoofing, liquidaciones, opciones básicas, fechas macro y backtesting honesto: qué muestran y dónde están sus límites.",
+      ru: "Профиль объёма, VWAP, футпринт, дельта и CVD, дисбаланс, поглощение, стакан и подозрение на спуфинг, ликвидации, основы опционов, макро-даты и честный бэктест – что они показывают и где их пределы.",
+      pt: "Perfil de volume, VWAP, footprint, delta e CVD, desequilíbrio, absorção, livro de ofertas e suspeita de spoofing, liquidações, opções básicas, datas macro e backtest honesto – o que mostram e onde param.",
     },
-    ["9.1", "9.2", "9.3", "9.4"]
+    ["9.1", "9.2", "9.3", "9.4", "9.5", "9.6", "9.7", "9.8", "9.9", "9.10", "9.11", "9.12"]
   ),
   stageMeta(
     10,
@@ -584,15 +586,15 @@ const STAGES = [
       pt: "Padrões gráficos e de candles",
     },
     {
-      en: "Part 1: chart patterns (10.1–10.3). Part 2: candle patterns and day trading (10.4–10.6). Every picture from real candles, checked by the same detectors as the chart.",
-      de: "Teil 1: Chartmuster (10.1–10.3). Teil 2: Kerzenmuster und Daytrading (10.4–10.6). Jedes Bild aus echten Kerzen, geprüft mit denselben Detektoren wie im Chart.",
-      tr: "Bölüm 1: grafik formasyonları (10.1–10.3). Bölüm 2: mum formasyonları ve gün içi işlem (10.4–10.6). Her resim gerçek mumlardan, grafikteki aynı dedektörlerle kontrol edildi.",
-      ar: "الجزء 1: أنماط الرسم (10.1–10.3). الجزء 2: أنماط الشموع والتداول اليومي (10.4–10.6). كل صورة من شموع حقيقية، فُحصت بالكواشف نفسها كما في الرسم.",
-      es: "Parte 1: patrones de gráfico (10.1–10.3). Parte 2: patrones de velas y day trading (10.4–10.6). Cada imagen sale de velas reales, revisada con los mismos detectores que el gráfico.",
-      ru: "Часть 1: графические паттерны (10.1–10.3). Часть 2: свечные паттерны и дейтрейдинг (10.4–10.6). Каждая картинка из реальных свечей, проверена теми же детекторами, что и график.",
-      pt: "Parte 1: padrões gráficos (10.1–10.3). Parte 2: padrões de candles e day trade (10.4–10.6). Cada imagem vem de candles reais, conferida pelos mesmos detectores do gráfico.",
+      en: "Overview and rules (10.1–10.6), then one lesson per chart pattern (10.7–10.17) and per important candle pattern (10.18–10.28) – each with a rule card, a Long AND a Short picture from real candles, a quiz and a Replay exercise.",
+      de: "Überblick und Regeln (10.1–10.6), dann eine eigene Lektion je Chartmuster (10.7–10.17) und je wichtigem Kerzenmuster (10.18–10.28) – jede mit Regelkarte, Long- UND Short-Bild aus echten Kerzen, Quiz und Replay-Übung.",
+      tr: "Genel bakış ve kurallar (10.1–10.6), ardından her grafik formasyonu (10.7–10.17) ve her önemli mum formasyonu (10.18–10.28) için ayrı bir ders – her biri kural kartı, gerçek mumlardan Long VE Short resmi, test ve Replay alıştırmasıyla.",
+      ar: "نظرة عامة وقواعد (10.1–10.6)، ثم درس مستقل لكل نمط رسم (10.7–10.17) ولكل نمط شموع مهم (10.18–10.28) – لكل منها بطاقة قواعد وصورة Long وصورة Short من شموع حقيقية واختبار وتمرين في Replay.",
+      es: "Visión general y reglas (10.1–10.6), luego una lección propia por cada patrón de gráfico (10.7–10.17) y por cada patrón de velas importante (10.18–10.28), cada una con tarjeta de reglas, imagen long Y short de velas reales, test y ejercicio en Replay.",
+      ru: "Обзор и правила (10.1–10.6), затем отдельный урок для каждого графического паттерна (10.7–10.17) и каждого важного свечного паттерна (10.18–10.28) – с карточкой правил, картинкой лонг И шорт из реальных свечей, тестом и упражнением в Replay.",
+      pt: "Visão geral e regras (10.1–10.6), depois uma lição própria para cada padrão gráfico (10.7–10.17) e cada padrão de candle importante (10.18–10.28) – cada uma com cartão de regras, imagem long E short de candles reais, teste e exercício no Replay.",
     },
-    ["10.1", "10.2", "10.3", "10.4", "10.5", "10.6"]
+    ["10.1", "10.2", "10.3", "10.4", "10.5", "10.6"].concat(PAT_LESSONS.ids)
   ),
 ];
 

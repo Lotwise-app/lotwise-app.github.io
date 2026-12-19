@@ -1,5 +1,5 @@
 /**
- * Lotwise v4.1.0 – all tradable USDT / USDC pairs of the supported exchanges (spot + perpetual).
+ * Lotwise v4.2.0 – all tradable USDT / USDC pairs of the supported exchanges (spot + perpetual).
  * ONE module for the daily GitHub job (scripts/symbols/fetch-symbols.mjs) AND the browser:
  * - parsers for the public (keyless) instrument lists of OKX, Binance, Bybit, Bitget, Gate, MEXC, BingX, Hyperliquid
  * - compact rows (data/symbols.json), search index (< 50 ms on a phone), filters, risk warnings

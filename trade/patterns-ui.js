@@ -9,7 +9,7 @@
   var wrapEl = cv && cv.parentNode;
   if (!cv || !box || !wrapEl) return;
   var KEYS = ["chart", "candle", "day", "ses", "orb", "mtf", "liq", "news", "cost"];
-  var cfg = { chart: false, candle: false, cfilter: "zones", day: false, ses: false, orb: false, orbM: 30, mtf: false, liq: false, news: false, cost: false, fee: 0.1, slip: 0.05 };
+  var cfg = { chart: false, phist: false, candle: false, cfilter: "zones", day: false, ses: false, orb: false, orbM: 30, mtf: false, liq: false, news: false, cost: false, fee: 0.1, slip: 0.05 };
   try {
     var raw = JSON.parse(localStorage.getItem("lw_pat") || "null");
     if (raw && typeof raw === "object") Object.keys(cfg).forEach(function(k) {
@@ -103,7 +103,7 @@
   menu.className = "of-menu pat-menu";
   menu.id = "patMenu";
   menu.innerHTML = '<summary id="patMenuL"></summary><div class="of-list">' + KEYS.map(function(k) {
-    var extra = k === "candle" ? ' <select id="pat_cfilter" aria-labelledby="pat_candleL"><option value="zones"></option><option value="reversal"></option><option value="continuation"></option><option value="all"></option></select>' : k === "orb" ? ' <select id="pat_orbM" aria-labelledby="pat_orbL"><option value="15">15</option><option value="30">30</option><option value="60">60</option></select>' : "";
+    var extra = k === "chart" ? ' <label class="learn-toggle pat-hist"><input type="checkbox" id="pat_phist"> <span id="pat_phistL"></span></label>' : k === "candle" ? ' <select id="pat_cfilter" aria-labelledby="pat_candleL"><option value="zones"></option><option value="reversal"></option><option value="continuation"></option><option value="all"></option></select>' : k === "orb" ? ' <select id="pat_orbM" aria-labelledby="pat_orbL"><option value="15">15</option><option value="30">30</option><option value="60">60</option></select>' : "";
     return '<span class="pat-row"><label class="learn-toggle"><input type="checkbox" id="pat_' + k + '" data-pat="' + k + '"> <span id="pat_' + k + 'L"></span></label>' + extra + "</span>";
   }).join("") + '<span class="pat-row pat-costs" id="patCosts"><label><span id="patFeeL"></span> <input id="pat_fee" type="number" step="0.01" min="0" max="5" inputmode="decimal"></label> <label><span id="patSlipL"></span> <input id="pat_slip" type="number" step="0.01" min="0" max="5" inputmode="decimal"></label></span><p class="hint of-note" id="patNote"></p></div>';
   var anchor = document.getElementById("ofMenu") || document.querySelector(".learn-bar");
@@ -138,6 +138,7 @@
     document.getElementById("patFeeL").textContent = t("feeL");
     document.getElementById("patSlipL").textContent = t("slipL");
     document.getElementById("patNote").textContent = t("note");
+    document.getElementById("pat_phistL").textContent = t("hist");
   }
   KEYS.forEach(function(k) {
     var el = document.getElementById("pat_" + k);
@@ -150,6 +151,13 @@
       if (!cfg.chart) closeWhy();
       chart.draw();
     });
+  });
+  var ph = document.getElementById("pat_phist");
+  ph.checked = !!cfg.phist;
+  ph.addEventListener("change", function() {
+    cfg.phist = ph.checked;
+    save();
+    chart.draw();
   });
   var cf = document.getElementById("pat_cfilter");
   cf.value = cfg.cfilter;
@@ -312,7 +320,7 @@
       g.fillStyle = col;
       g.font = "10px ui-monospace,Menlo,monospace";
       var w = g.measureText(lbl).width;
-      g.fillText(lbl, Math.min(geo.pw - w - 4, Math.max(4, x1 - w - 4)), y - 3);
+      g.fillText(lbl, Math.min(geo.pw - w - 4, Math.max(4, x0 + 4)), y - 3);
     }
     g.restore();
   }
@@ -338,19 +346,24 @@
     var C = compute();
     if (!C) return;
     var d = chart.data, e = C.e, notes = [];
+    var pb = geo.priceBottom || geo.ph - (geo.volH || 0);
     g.save();
     g.beginPath();
     g.rect(0, 0, geo.pw, geo.ph);
     g.clip();
     if (cfg.ses) drawSessions(g, geo, d, e);
-    if (cfg.day) drawDayLines(g, geo, C, d, e);
-    if (cfg.orb) {
-      var on = drawOrb(g, geo, d, e);
-      if (on) notes.push(on);
-    }
     if (cfg.news) {
       var nn = drawNews(g, geo, d, e);
       if (nn) notes.push(nn);
+    }
+    g.save();
+    g.beginPath();
+    g.rect(0, 0, geo.pw, pb);
+    g.clip();
+    if (cfg.day) drawDayLines(g, geo, C, d, e);
+    if (cfg.orb) {
+      var on = drawOrb(g, geo, d, e);
+      if (on) notes.unshift(on);
     }
     if (cfg.chart) drawPatterns(g, geo, C);
     if (cfg.candle) {
@@ -358,6 +371,7 @@
       if (!C.gaps) notes.push(t("gapNote"));
       notes.push(t("candleTap"));
     }
+    g.restore();
     if (cfg.mtf && C.htf) notes.push(t("htf", { tf: C.htf.tf }) + ": " + t(C.htf.trend === "up" ? "up" : C.htf.trend === "down" ? "down" : "side"));
     g.restore();
     if (cfg.liq) drawLiq(C);
@@ -462,10 +476,52 @@
     if (w.near.length) return t("newsSoon", { when: when(w.near[0].t), name: w.near[0].name });
     return w.next ? t("newsNext", { name: w.next.name, when: when(w.next.t) }) : "";
   }
+  var OLD_BARS = 60;
+  function endOf(p, e) {
+    if (p.endedAt != null) return p.endedAt;
+    if (p.status === "confirmed" && p.confirmedAt != null && e - p.confirmedAt > OLD_BARS) return p.confirmedAt + OLD_BARS;
+    return null;
+  }
   function drawPatterns(g, geo, C) {
-    var act = CP.pickActive(C.pats, 2), small = geo.pw < 560;
+    var small = geo.pw < 560;
+    var fresh = C.pats.filter(function(p) {
+      return endOf(p, C.e) == null;
+    });
+    var act = CP.pickActive(fresh, 2);
+    chart._patDrawn = [];
+    if (cfg.phist) {
+      var done = C.pats.filter(function(p) {
+        return endOf(p, C.e) != null && p.confirmedAt != null && endOf(p, C.e) >= geo.first;
+      });
+      done.sort(function(a, b) {
+        return endOf(b, C.e) - endOf(a, C.e);
+      });
+      var hist = [];
+      done.forEach(function(p) {
+        if (hist.length >= (small ? 2 : 4)) return;
+        if (act.concat(hist).some(function(q) {
+          return !(p.last < q.from || p.from > q.last);
+        })) return;
+        hist.push(p);
+      });
+      g.save();
+      g.globalAlpha = 0.6;
+      hist.forEach(function(p) {
+        drawOne(g, geo, C, p, endOf(p, C.e), small, true);
+      });
+      g.restore();
+    }
     act.forEach(function(p) {
+      drawOne(g, geo, C, p, null, small, false);
+    });
+    if (fresh.filter(function(p) {
+      return p.status === "candidate" || p.status === "confirmed";
+    }).length > 2) say(t("maxNote"));
+  }
+  function drawOne(g, geo, C, p, endI, small, done) {
+    {
       var col = STATUS_COL[p.status] || "#E2E8F0";
+      if (p.status === "confirmed" && endI != null) col = STATUS_COL.expired;
       if (p.upper) line(g, geo, p.upper.a, p.upper.b, col, null, 1.6);
       if (p.lower) line(g, geo, p.lower.a, p.lower.b, col, null, 1.6);
       p.points.forEach(function(q) {
@@ -474,17 +530,19 @@
         g.arc(geo.xOf(q.i), geo.y(q.p), 3, 0, 6.3);
         g.fill();
       });
-      var xe = geo.xOf(Math.min(C.e + 1, chart.data.length - 1)) + chart.bw;
+      var xe = endI != null ? geo.xOf(Math.min(endI, chart.data.length - 1)) + chart.bw / 2 : geo.xOf(Math.min(C.e + 1, chart.data.length - 1)) + chart.bw;
+      chart._patDrawn.push({ id: p.id, status: p.status, done: !!done, endI, xe, x0: geo.xOf(p.confirmedAt != null ? p.confirmedAt : p.from) });
       if (p.target != null) hline(g, geo, p.target, geo.xOf(p.confirmedAt), xe, "#7FE0B0", [2, 3], t("tgt") + " " + fx(p.target));
       if (p.stop != null && p.confirmedAt != null) hline(g, geo, p.stop, geo.xOf(p.confirmedAt), xe, "#FCA5A5", [2, 3], t("stop") + " " + fx(p.stop));
       var top = Math.max.apply(null, p.points.map(function(q) {
         return q.p;
       })), lx = geo.xOf(p.points[0].i), ly = geo.y(top) - 10;
-      var txt = N.chartName(p.id, L()) + " \xB7 " + t(p.reason === "fakeout" ? "fakeout" : p.status) + " \xB7 " + t("why");
+      var stTxt = p.status === "confirmed" && endI != null ? t("older", { n: OLD_BARS }) : t(p.reason === "fakeout" ? "fakeout" : p.status);
+      var txt = N.chartName(p.id, L()) + " \xB7 " + stTxt + " \xB7 " + t("why");
       g.font = "600 " + (small ? 12 : 11) + "px ui-monospace,Menlo,monospace";
       var w = g.measureText(txt).width + 10, h = small ? 20 : 18;
       lx = Math.max(2, Math.min(geo.pw - w - 2, lx));
-      ly = Math.max(h + 2, Math.min(geo.ph - 4, ly));
+      ly = Math.max(h + 2, Math.min((geo.priceBottom || geo.ph) - 4, ly));
       hits.forEach(function(o) {
         if (o.kind === "chart" && lx < o.x + o.w && lx + w > o.x && ly - h < o.y + 2 && ly > o.y - o.h - 2) ly = o.y - o.h - 4;
       });
@@ -495,10 +553,7 @@
       g.fillStyle = col;
       g.fillText(txt, lx + 5, ly - 2);
       hits.push({ kind: "chart", x: lx, y: ly + 4, w, h, p });
-    });
-    if (C.pats.filter(function(p) {
-      return p.status === "candidate" || p.status === "confirmed";
-    }).length > 2) say(t("maxNote"));
+    }
   }
   function drawCandles(g, geo, C) {
     var cs = C.cs, shown = C.candles.filter(function(p) {

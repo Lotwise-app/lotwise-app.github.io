@@ -76,7 +76,8 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 | B – Wachstum messbar + Teilen | 3.8.0 | #38 | ✅ fertig, live gewesen |
 | C – Order Flow, Optionen, Makro, Quant | 3.9.0 | #39 (+ #40) | ✅ fertig, live gewesen |
 | D – Chart- & Kerzenmuster + Zusatz + Zusatz 2 (aktuelle Beispiele) | 4.0.0 | – | ✅ fertig, live gewesen |
-| E – alle handelbaren Coins + CoinGecko | 4.1.0 | – | 🔧 fertig auf Branch `claude/v4.1.0-pairs`, PR / Merge / Live-Smoke siehe unten |
+| E – alle handelbaren Coins + CoinGecko | 4.1.0 | #42 | ✅ fertig (PR #42) |
+| Prüfbericht v4.0.0 (Punkte 1–6: Chart lesen, Musterlinien, Volumen-Clip, Stufen 1→10, Muster der Woche, Stufe 9 + 10) | 4.2.0 | – | ✅ fertig auf Branch `claude/v4.2.0-fixes` |
 
 ### C (v3.9.0) – erledigt
 - PR #40 (HANDOFF + Fix des wackeligen 3m-Tests) gemergt → main `977dd08b`; Pages-Deploy lief durch; v3.9.0 ist live; Live-Smoke (Startseite, Rechner, Üben, Lernen, Pro × de/tr/ar × Desktop/Handy) 30/30 OK.
@@ -163,5 +164,7 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 ## 6. Offene PRs / Branches
 
 - Branch `claude/v4.0.0-patterns`: Teil D, gemergt.
-- Branch `claude/v4.1.0-pairs`: Teil E (v4.1.0).
+- Branch `claude/v4.1.0-pairs`: Teil E (v4.1.0), PR #42.
+- Branch `claude/v4.2.0-fixes`: Prüfbericht-Fixes + Stufe 9 (12 Lektionen) + Stufe 10 (28 Lektionen), v4.2.0.
+  Neue Kerndateien: `src/learn/pattern-lessons.js`, `scripts/learn-content/stage9-more.mjs`, `scripts/learn-content/stage10-patterns.mjs`, `tests/stage_count_test.mjs`.
 - main vor Teil E: `09ec33bc` (v4.0.0 live).

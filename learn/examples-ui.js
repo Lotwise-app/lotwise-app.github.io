@@ -162,13 +162,40 @@ var LotwiseExamplesUI = (function(root) {
     ru: "\u041F\u0430\u0442\u0442\u0435\u0440\u043D \u043D\u0435\u0434\u0435\u043B\u0438: \u0434\u0430\u043D\u043D\u044B\u0435 \u0441\u0435\u0439\u0447\u0430\u0441 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B.",
     pt: "Padr\xE3o da semana: dados indispon\xEDveis no momento."
   };
-  function potw(el, l) {
+  var POTW_NONE = {
+    en: "Pattern of the week: no clear example this week.",
+    de: "Muster der Woche: Diese Woche kein klares Beispiel.",
+    tr: "Haftan\u0131n formasyonu: bu hafta net bir \xF6rnek yok.",
+    ar: "\u0646\u0645\u0637 \u0627\u0644\u0623\u0633\u0628\u0648\u0639: \u0644\u0627 \u064A\u0648\u062C\u062F \u0645\u062B\u0627\u0644 \u0648\u0627\u0636\u062D \u0647\u0630\u0627 \u0627\u0644\u0623\u0633\u0628\u0648\u0639.",
+    es: "Patr\xF3n de la semana: esta semana no hay un ejemplo claro.",
+    ru: "\u041F\u0430\u0442\u0442\u0435\u0440\u043D \u043D\u0435\u0434\u0435\u043B\u0438: \u043D\u0430 \u044D\u0442\u043E\u0439 \u043D\u0435\u0434\u0435\u043B\u0435 \u043D\u0435\u0442 \u0447\u0451\u0442\u043A\u043E\u0433\u043E \u043F\u0440\u0438\u043C\u0435\u0440\u0430.",
+    pt: "Padr\xE3o da semana: nenhum exemplo claro esta semana."
+  };
+  var POTW_ASOF = { en: "Last scan: {d}", de: "Letzter Scan: {d}", tr: "Son tarama: {d}", ar: "\u0622\u062E\u0631 \u0641\u062D\u0635: {d}", es: "\xDAltimo an\xE1lisis: {d}", ru: "\u041F\u043E\u0441\u043B\u0435\u0434\u043D\u044F\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430: {d}", pt: "\xDAltima an\xE1lise: {d}" };
+  var WEEK = 7 * 864e5;
+  function potwFresh(ix, now) {
+    var f = ix && ix.featured, g = ix && Date.parse(ix.generatedAt);
+    return !!(f && isFinite(f.at) && isFinite(g) && now - g <= 9 * 864e5 && g - f.at <= WEEK && now - f.at <= WEEK + 2 * 864e5);
+  }
+  function potw(el, l, nowMs) {
     if (!el) return Promise.resolve();
     var L = POTW_NA[l] ? l : "en";
     return index().then(function(ix) {
-      var f = ix && ix.featured, tx = f && f.text && (f.text[L] || f.text.en);
-      if (!tx) {
+      var now = nowMs || Date.now();
+      if (!ix) {
         el.innerHTML = '<p class="muted">' + esc(POTW_NA[L]) + "</p>";
+        el.hidden = false;
+        return;
+      }
+      var asof = "";
+      try {
+        asof = new Date(Date.parse(ix.generatedAt)).toLocaleDateString(L === "pt" ? "pt-BR" : L, { year: "numeric", month: "2-digit", day: "2-digit" });
+      } catch (e) {
+        asof = String(ix.generatedAt).slice(0, 10);
+      }
+      var f = potwFresh(ix, now) ? ix.featured : null, tx = f && f.text && (f.text[L] || f.text.en);
+      if (!tx) {
+        el.innerHTML = '<p class="muted potw-none">' + esc(POTW_NONE[L]) + ' <span class="potw-asof">' + esc(POTW_ASOF[L].replace("{d}", asof)) + "</span></p>";
         el.hidden = false;
         return;
       }
@@ -179,7 +206,7 @@ var LotwiseExamplesUI = (function(root) {
         when = new Date(f.at).toISOString();
       }
       var href = /^\/learn\/\d+\/(#[\w-]+)?$/.test(f.lesson) ? f.lesson : "/learn/";
-      el.innerHTML = '<a class="potw-card" href="' + esc(href) + '"><span class="potw-k">' + esc(tx.potw) + '</span><strong class="potw-n">' + esc(tx.name) + '</strong><span class="potw-m">' + esc(f.market + " \xB7 " + f.exchange + " \xB7 " + f.tf + " \xB7 " + when) + '</span><span class="potw-r">' + esc((tx.side ? tx.side + " \xB7 " : "") + tx.result) + '</span><span class="potw-a muted">' + esc(tx.auto) + "</span></a>";
+      el.innerHTML = '<a class="potw-card" href="' + esc(href) + '"><span class="potw-k">' + esc(tx.potw) + '</span><strong class="potw-n">' + esc(tx.name) + '</strong><span class="potw-m">' + esc(f.market + " \xB7 " + f.exchange + " \xB7 " + f.tf + " \xB7 " + when) + '</span><span class="potw-r">' + esc((tx.side ? tx.side + " \xB7 " : "") + tx.result) + '</span><span class="potw-a muted">' + esc(tx.auto) + " \xB7 " + esc(POTW_ASOF[L].replace("{d}", asof)) + "</span></a>";
       el.hidden = false;
     });
   }
@@ -228,6 +255,6 @@ var LotwiseExamplesUI = (function(root) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
     else boot();
   }
-  return { BASE, index, load, slotHtml, chapterHtml, fill, fillAll, potw, teacher, exCard };
+  return { BASE, index, load, slotHtml, chapterHtml, fill, fillAll, potw, potwFresh, teacher, exCard };
 })(typeof window !== "undefined" ? window : globalThis);
 if (typeof module !== "undefined" && module.exports) module.exports = LotwiseExamplesUI;

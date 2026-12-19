@@ -1,5 +1,5 @@
 /**
- * Lotwise v4.1.0 – day-trading tools (pure functions, browser + Node). Each tool is switchable in the chart menu; all off by default.
+ * Lotwise v4.2.0 – day-trading tools (pure functions, browser + Node). Each tool is switchable in the chart menu; all off by default.
  * Times are computed in UTC and shown in the learner's local time by the page. Sessions use the real local hours of the
  * exchanges with their own daylight-saving rules (Intl time zones) – no fixed UTC hours.
  * Only candles ≤ asOf are read (no look-ahead). Learning aid: shows where things are, not what to do.

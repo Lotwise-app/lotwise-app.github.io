@@ -2,6 +2,16 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v4.2.0 Fixes + lessons 9.5–9.12, 10.7–10.28
+
+| Language | Key / place | Note |
+|---|---|---|
+| all | `scripts/learn-content/stage9-more.mjs` | New stage 9 lessons written per language; trading terms (CVD, delta, footprint, spoofing, call/put, CPI/NFP, backtest, look-ahead) kept as used in each language's trading community. "Daten gerade nicht verfügbar" is quoted as the literal UI text. |
+| all | `scripts/learn-content/stage10-patterns.mjs` | Lessons 10.7–10.28 reuse the reviewed pattern names, rules and mistake texts; only short frame sentences (`W` table) are new. |
+| all | `src/trade/chart-read-i18n.js` `tSide` | "mixed / sideways" explains that highs and lows do not point the same way – no rating word. |
+| all | `src/learn/examples-ui.js` | "Diese Woche kein klares Beispiel" / "Letzter Scan" translated literally. |
+| ar | `src/learn/academy-data.js` beginner path | Was "من 1 إلى 7", now "من 1 إلى 10". |
+
 ## v4.1.0 Pairs + coin infos
 
 | Language | Key / place | Note |

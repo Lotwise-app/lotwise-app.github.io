@@ -1,5 +1,5 @@
 /**
- * Lotwise v4.1.0 – pattern library: learning images from REAL candles (src/learn/pattern-lib-data.js), drawn with the
+ * Lotwise v4.2.0 – pattern library: learning images from REAL candles (src/learn/pattern-lib-data.js), drawn with the
  * lines and status of the SAME detectors as the chart (LotwiseChartPatterns / LotwiseCandles). Used by course stage 10,
  * the cheat sheet and the practice modes. Every picture: Long reading AND Short reading. Never a signal.
  */
@@ -34,6 +34,21 @@ var LotwisePatLibUI = (function (root) {
     GROUPS.candleMulti = CA.DEF.map(function (d) { return d.id; }).filter(function (k) { return !one[k]; });
   }
   var CHAPTER = { "10.2": ["chart", "chartRev"], "10.3": ["chart", "chartCont"], "10.4": ["candle", "candleOne"], "10.5": ["candle", "candleMulti"] };
+  /* v4.2: one lesson per pattern (pair) – the cards live in their own lesson (10.7 …); the overview chapters 10.2–10.5
+     link to those lessons and keep only the cards of the rarer patterns that have no lesson of their own. */
+  var PL = root.LotwisePatLessons || null, OVERVIEW = {};
+  if (PL) {
+    var inLesson = { chart: {}, candle: {} };
+    PL.LIST.forEach(function (x) {
+      GROUPS["L" + x[0]] = x[2]; CHAPTER[x[0]] = [x[1], "L" + x[0]];
+      x[2].forEach(function (id) { inLesson[x[1]][id] = x[0]; });
+    });
+    Object.keys(PL.OVERVIEW).forEach(function (ch) {
+      var g = CHAPTER[ch]; if (!g) return;
+      var rest = (GROUPS[g[1]] || []).filter(function (id) { return !inLesson[g[0]][id]; });
+      GROUPS["O" + ch] = rest; CHAPTER[ch] = [g[0], "O" + ch]; OVERVIEW[ch] = PL.OVERVIEW[ch];
+    });
+  }
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function n1(x) { return Math.round(x * 10) / 10; }
@@ -294,7 +309,14 @@ var LotwisePatLibUI = (function (root) {
   function chapterHtml(ch, l) {
     var g = CHAPTER[ch]; if (!g || !D) return "";
     var kind = g[0], ids = GROUPS[g[1]] || [];
-    return '<section class="pl-lib" data-pl-ch="' + esc(ch) + '">' + ids.map(function (id) {
+    var links = "";
+    if (OVERVIEW[ch]) {
+      links = '<nav class="pl-lessons" aria-label="' + esc(t(l, "lessons")) + '"><h4>' + esc(t(l, "lessons")) + "</h4><ul>" + OVERVIEW[ch].map(function (id) {
+        var x = PL.BY_ID[id];
+        return '<li><a href="#ch-' + id.replace(".", "-") + '">' + esc(id + " · " + x.ids.slice(0, 2).map(function (k) { return name(x.kind, k, l); }).join(" & ")) + "</a></li>";
+      }).join("") + "</ul></nav>" + (ids.length ? "<h4>" + esc(t(l, "moreCards")) + "</h4>" : "");
+    }
+    return '<section class="pl-lib" data-pl-ch="' + esc(ch) + '">' + links + ids.map(function (id) {
       var has = !!(pick(kind, id, "long") || pick(kind, id, "short"));
       return '<details class="pl-card" id="pat-' + esc(id) + '" data-kind="' + kind + '" data-id="' + esc(id) + '"><summary>' + esc(name(kind, id, l)) +
         (has ? "" : ' <small class="muted">· ' + esc(t(l, "noReal").split(".")[0]) + "</small>") + "</summary><div class=\"pl-body\"></div></details>";

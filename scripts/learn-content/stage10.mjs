@@ -1,6 +1,7 @@
 // Stage 10 – Chart & candle patterns (v4.0.0). Part 1: chart patterns (10.1–10.3). Part 2: candle patterns and day trading (10.4–10.6).
 // Every picture is drawn from real candles and checked by the same detectors as the chart. Readings – never signals.
-export default [
+import PATTERN_LESSONS from "./stage10-patterns.mjs";
+const BASE = [
   {
     id: "10.1", fig: "patlib:chart:doubleBottom", c: [1, 2],
     en: { t: "5 rules for chart patterns", l: "Part 1 · Chart patterns. A shape is only a candidate – five rules decide what it is worth.",
@@ -314,3 +315,5 @@ export default [
         ["O que a checagem de custos marca?", ["Planos com stop largo demais", "Planos às segundas-feiras", "Planos em que taxas e slippage comem mais de 20 % do movimento planejado"], "Em tempos gráficos pequenos o movimento é pequeno, então os custos levam boa parte dele."]] }
   }
 ];
+// v4.2: one lesson per chart pattern (pair) and per important candle pattern (pair) – 10.7 … 10.28
+export default BASE.concat(PATTERN_LESSONS);

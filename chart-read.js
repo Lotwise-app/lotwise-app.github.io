@@ -137,6 +137,26 @@
     });
     return list;
   }
+  var SHOW_SWINGS = 3;
+  function lastSwings(an, n) {
+    var k = n || SHOW_SWINGS, sw = an && an.swings || [];
+    return {
+      highs: sw.filter(function(s) {
+        return s.type === "high";
+      }).slice(-k),
+      lows: sw.filter(function(s) {
+        return s.type === "low";
+      }).slice(-k)
+    };
+  }
+  function swingTrend(highs, lows) {
+    if (!highs || !lows || highs.length < 2 || lows.length < 2) return "sideways";
+    var h1 = highs[highs.length - 2].price, h2 = highs[highs.length - 1].price;
+    var l1 = lows[lows.length - 2].price, l2 = lows[lows.length - 1].price;
+    if (h2 > h1 && l2 > l1) return "up";
+    if (h2 < h1 && l2 < l1) return "down";
+    return "sideways";
+  }
   function structure(candles, asOf, o) {
     var sw = [], br = [];
     snap(candles, asOf, o).forEach(function(v) {
@@ -658,12 +678,7 @@
     if (e < 6) return null;
     var price = num(candles[e].c);
     var an = structure(candles, e);
-    var hs = an.swings.filter(function(s) {
-      return s.type === "high";
-    }).slice(-2);
-    var ls = an.swings.filter(function(s) {
-      return s.type === "low";
-    }).slice(-2);
+    var shown = lastSwings(an), hs = shown.highs, ls = shown.lows;
     var lastBreak = an.breaks.length ? an.breaks[an.breaks.length - 1] : null;
     var zs = zones(candles, e, { fvg: true, ob: true, brk: true, sd: true, density: "normal", price });
     var near = function(side, dir) {
@@ -705,7 +720,8 @@
     return {
       asOf: e,
       price,
-      trend: an.trend,
+      trend: swingTrend(hs, ls),
+      breakTrend: an.trend,
       highs: hs.map(function(s) {
         return { i: s.i, price: s.price, label: s.ref ? s.label : "" };
       }),
@@ -800,6 +816,9 @@
     engine,
     snapshot: snap,
     structure,
+    lastSwings,
+    swingTrend,
+    SHOW_SWINGS,
     liquidity,
     openLiquidity,
     inducements,

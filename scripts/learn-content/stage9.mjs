@@ -1,5 +1,6 @@
 // Stage 9 – Order flow & volume (v3.9.0). Readings of data – not signals. Always a Long and a Short reading.
-export default [
+import MORE from "./stage9-more.mjs";
+const BASE = [
   {
     id: "9.1", fig: "of9vp", c: [1, 2],
     en: { t: "Volume profile: POC and value area", l: "Where was the most volume traded – at which price, not at which time?",
@@ -209,3 +210,4 @@ export default [
         ["Uma grande parede de venda some antes de o preço chegar. Qual a explicação mais provável?", ["A corretora teve um erro", "Agora o preço tem que cair", "As ordens foram canceladas – ordens visíveis não são obrigatórias"], "Ordens limitadas podem ser canceladas a qualquer momento. Esse é o principal limite de ler o livro."]] }
   }
 ];
+export default BASE.concat(MORE);

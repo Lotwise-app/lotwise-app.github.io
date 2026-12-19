@@ -555,12 +555,17 @@ var LotwiseGuideCore = (function () {
     "7.1": "calc", "7.2": "review", "7.3": "journal", "7.4": "journal", "7.5": "replay", "7.6": "journalGuide", "7.7": "calc",
     "8.1": "privacy", "8.2": "privacy", "8.3": "privacy", "8.4": "calc",
     "9.1": "practice", "9.2": "practice", "9.3": "practice", "9.4": "proOptions",
-    "10.1": "patChart", "10.2": "patChart", "10.3": "patChart", "10.4": "patCandle", "10.5": "patCandle", "10.6": "dayTools"
+    "9.5": "practice", "9.6": "practice", "9.7": "practice", "9.8": "practice", "9.9": "proLiq", "9.10": "proOptions", "9.11": "news", "9.12": "replay",
+    "10.1": "patChart", "10.2": "patChart", "10.3": "patChart", "10.4": "patCandle", "10.5": "patCandle", "10.6": "dayTools",
+    "10.7": "patChart", "10.8": "patChart", "10.9": "patChart", "10.10": "patChart", "10.11": "patChart", "10.12": "patChart", "10.13": "patChart",
+    "10.14": "patChart", "10.15": "patChart", "10.16": "patChart", "10.17": "patChart",
+    "10.18": "patCandle", "10.19": "patCandle", "10.20": "patCandle", "10.21": "patCandle", "10.22": "patCandle", "10.23": "patCandle",
+    "10.24": "patCandle", "10.25": "patCandle", "10.26": "patCandle", "10.27": "patCandle", "10.28": "patCandle"
   };
   var FEATURE_PATH = {
     calc: "calculator/", practice: "trade/", replay: "trade/#replay", chartTools: "trade/", overlay: "trade/?mode=replay&learn=1",
     sdOverlay: "trade/?from=learn&ex=okx&sym=BTC&tf=1h&ov=d&mode=replay", atr: "calculator/#pro",
-    markets: "markets/", proFunding: "pro/#funding", proCorr: "pro/#corr", proOptions: "pro/#options",
+    markets: "markets/", proFunding: "pro/#funding", proCorr: "pro/#corr", proOptions: "pro/#options", proLiq: "pro/#liq",
     patChart: "trade/?from=learn&ex=binance&sym=BTC&tf=4h&ov=none&pat=chart&mode=replay",
     patCandle: "trade/?from=learn&ex=binance&sym=BTC&tf=1h&ov=none&pat=candle&mode=replay",
     dayTools: "trade/?from=learn&ex=binance&sym=BTC&tf=15m&ov=none&pat=day&mode=replay", review: "journal/#review", journal: "journal/",
