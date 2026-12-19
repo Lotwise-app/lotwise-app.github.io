@@ -16,11 +16,11 @@
   var COLORS = {
     fvg: "#60A5FA", ob: "#C084FC", demand: "#35C982", supply: "#EF4444",
     bos: "#F59E0B", choch: "#E4E8E5", swingHigh: "#7FE0B0", swingLow: "#FCA5A5", label: "#C9CFCB",
-    brk: "#F472B6", liq: "#22D3EE", idm: "#A3E635", premium: "#EF4444", discount: "#35C982", eq: "#C9CFCB", ote: "#FDE68A"
+    brk: "#F472B6", liq: "#22D3EE", idm: "#A3E635", premium: "#EF4444", discount: "#35C982", eq: "#C9CFCB", ote: "#FDBA74"
   };
   /** rgb triplets for the canvas (fills with alpha). */
   var RGB = { "#60A5FA": "96,165,250", "#C084FC": "192,132,252", "#35C982": "53,201,130", "#EF4444": "239,68,68",
-    "#F472B6": "244,114,182", "#22D3EE": "34,211,238", "#A3E635": "163,230,53", "#FDE68A": "253,230,138", "#C9CFCB": "201,207,203" };
+    "#F472B6": "244,114,182", "#22D3EE": "34,211,238", "#A3E635": "163,230,53", "#FDE68A": "253,230,138", "#FDBA74": "253,186,116", "#C9CFCB": "201,207,203" };
   /** Lesson anchors (relative to /trade/ → ../learn/…). */
   var LESSON = { swings: "4/#ch-4-1", bos: "4/#ch-4-2", choch: "4/#ch-4-3", liq: "4/#ch-4-4", idm: "4/#ch-4-5", fvg: "4/#ch-4-6", ob: "4/#ch-4-7",
     brk: "4/#ch-4-7b", pd: "4/#ch-4-8", sd: "5/#ch-5-1", method: "smc/" };

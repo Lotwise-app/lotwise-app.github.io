@@ -1,5 +1,5 @@
 /**
- * Lotwise v4.2.0 – all tradable USDT / USDC pairs of the supported exchanges (spot + perpetual).
+ * Lotwise v4.3.0 – all tradable USDT / USDC pairs of the supported exchanges (spot + perpetual).
  * ONE module for the daily GitHub job (scripts/symbols/fetch-symbols.mjs) AND the browser:
  * - parsers for the public (keyless) instrument lists of OKX, Binance, Bybit, Bitget, Gate, MEXC, BingX, Hyperliquid
  * - compact rows (data/symbols.json), search index (< 50 ms on a phone), filters, risk warnings
@@ -158,13 +158,22 @@ var LotwiseSymbols = (function (root) {
     });
     return out;
   }
+  /** Bitget USD volume: quoteVolume (fallback usdtVolume), cross-checked with baseVolume × lastPr.
+   *  Some listings (tokenized stocks) report quoteVolume far off; when both differ by more than 3×, the smaller one is taken. */
+  function bitgetVol(t) {
+    var q = num(t.quoteVolume != null ? t.quoteVolume : t.usdtVolume), b = num(t.baseVolume), l = num(t.lastPr);
+    var c = b != null && l != null ? b * l : null;
+    if (q == null) return vol(c);
+    if (c != null && c >= 0 && q > 3 * c) return vol(c);
+    return vol(q);
+  }
   function parseBitget(r) {
     var out = [], st = byKey(r.spotTickers && r.spotTickers.data, "symbol");
     ((r.spot && r.spot.data) || []).forEach(function (s) {
       if (s.status !== "online" || !okQuote(s.quoteCoin)) return;
       var t = st[s.symbol] || {}, step = pow10(-Number(s.quantityPrecision));
       out.push(row("bitget", 0, s.baseCoin, s.quoteCoin, s.symbol, pow10(-Number(s.pricePrecision)), step, s.minTradeAmount, "1", null,
-        vol(t.quoteVolume != null ? t.quoteVolume : t.usdtVolume), spread(t.bidPr, t.askPr), ms(s.openTime)));
+        bitgetVol(t), spread(t.bidPr, t.askPr), ms(s.openTime)));
     });
     ["usdt", "usdc"].forEach(function (k) {
       var tk = byKey(r[k + "Tickers"] && r[k + "Tickers"].data, "symbol");
@@ -174,7 +183,7 @@ var LotwiseSymbols = (function (root) {
         // price step = priceEndStep × 10^-pricePlace (e.g. 5 × 0.001 = 0.005)
         var tick = mulDec(isPos(s.priceEndStep) ? s.priceEndStep : "1", pow10(-Number(s.pricePlace)));
         out.push(row("bitget", 1, s.baseCoin, s.quoteCoin, s.symbol, tick, s.sizeMultiplier, s.minTradeNum, "1", s.maxLever,
-          vol(t.quoteVolume != null ? t.quoteVolume : t.usdtVolume), spread(t.bidPr, t.askPr), ms(s.launchTime || s.openTime)));
+          bitgetVol(t), spread(t.bidPr, t.askPr), ms(s.launchTime || s.openTime)));
       });
     });
     return out;
@@ -286,7 +295,41 @@ var LotwiseSymbols = (function (root) {
   }
 
   /* ———————————————————————— pairs as objects ———————————————————————— */
-  var CATS = ["metals", "stable", "l1", "l2", "meme", "defi", "ai", "gaming", "rwa", "exchange", "other"];
+  var CATS = ["metals", "stable", "l1", "l2", "meme", "defi", "ai", "gaming", "rwa", "stocks", "exchange", "other"];
+  /* Tokenized stocks / ETFs (Binance bStocks, Bitget "Reality" R-tickers, xStocks, Ondo …): own category, not mixed into "all". */
+  var STOCK_NAME = /tokeni[sz]ed|xstocks?\b|\bbstocks\b|\(reality\)|\betf\b/i;
+  function isStock(p, c) {
+    return STOCK_NAME.test((c && c.name) || p.name || "");
+  }
+  /* Bitget lists its tokenized stocks ("Reality") as R + ticker (RAAPL, RSPY …); CoinGecko knows only part of them.
+     When CoinGecko names at least 20 such stocks on Bitget spot, the other unmapped R-tickers there count as stocks too
+     (real coins with an R are mapped via CoinGecko). */
+  function bitgetStocks(pairs) {
+    var known = pairs.filter(function (p) { return p.ex === "bitget" && p.type === "spot" && p.cat === "stocks" && /\(reality\)/i.test(p.name || ""); }).length;
+    if (known < 20) return;
+    pairs.forEach(function (p) { if (p.ex === "bitget" && p.type === "spot" && !p.coin && /^R[A-Z][A-Z0-9]{0,7}$/.test(p.base)) p.cat = "stocks"; });
+  }
+  /* Volume plausibility: per exchange + market the BTC/ETH volume is the reference. A coin above 2× of it,
+     a tokenized stock above ¼ of it, is not plausible → volume hidden (null) and marked "volBad". */
+  var VOL_MAX = 2, VOL_MAX_STOCK = 0.25;
+  function checkVolumes(pairs) {
+    var ref = {};
+    pairs.forEach(function (p) {
+      if ((p.base === "BTC" || p.base === "ETH") && p.vol > 0) { var k = p.ex + "|" + p.type; ref[k] = Math.max(ref[k] || 0, p.vol); }
+    });
+    // group check: when the tokenized stocks of one exchange + market together trade more than 2× BTC/ETH there,
+    // that exchange reports their volume in a wrong unit → all of them are not plausible
+    var sum = {};
+    pairs.forEach(function (p) { if (p.cat === "stocks" && p.vol > 0) { var k = p.ex + "|" + p.type; sum[k] = (sum[k] || 0) + p.vol; } });
+    var n = 0;
+    pairs.forEach(function (p) {
+      var k = p.ex + "|" + p.type, r = ref[k];
+      if (r && p.cat === "stocks" && p.vol != null && sum[k] > r * VOL_MAX) { p.volRaw = p.vol; p.vol = null; p.volBad = true; n++; return; }
+      if (!r || p.vol == null || p.base === "BTC" || p.base === "ETH") return;
+      if (p.vol > r * (p.cat === "stocks" ? VOL_MAX_STOCK : VOL_MAX)) { p.volRaw = p.vol; p.vol = null; p.volBad = true; n++; }
+    });
+    return n;
+  }
   var METALS = { XAU: 1, XAG: 1, PAXG: 1, XAUT: 1, XPT: 1, XPD: 1, GOLD: 1, SILVER: 1 };
   function pair(r, status, coins) {
     var ex = EXCHANGES[r[0]];
@@ -298,7 +341,7 @@ var LotwiseSymbols = (function (root) {
     p.key = ex + "|" + p.type + "|" + p.sym;
     var c = coins ? coinFor(coins, p) : null;
     p.coin = c ? c.id : null;
-    p.cat = METALS[p.base] ? "metals" : (c && c.cat) || (c ? "other" : null);
+    p.cat = METALS[p.base] ? "metals" : isStock(p, c) ? "stocks" : (c && c.cat) || (c ? "other" : null);
     if (c && c.name) p.name = c.name;
     p.search = (p.base + " " + p.quote + " " + p.sym + " " + (p.name || "") + " " + p.exName).toLowerCase();
     return p;
@@ -327,6 +370,8 @@ var LotwiseSymbols = (function (root) {
     this.generatedAt = data && data.generatedAt;
     var self = this;
     this.pairs = ((data && data.rows) || []).map(function (r) { return pair(r, self.status, self.coins); });
+    bitgetStocks(this.pairs);
+    this.volBad = checkVolumes(this.pairs);
     this.byKey = {};
     this.pairs.forEach(function (p) { self.byKey[p.key] = p; });
   }
@@ -334,7 +379,15 @@ var LotwiseSymbols = (function (root) {
   /** perpetual of base on exchange as the trade adapters name it (USDT; Hyperliquid: USDC) */
   Store.prototype.perp = function (ex, base) {
     var q = ex === "hyperliquid" ? "USDC" : "USDT";
-    return this.byKey[ex + "|perp|" + defaultSym(ex, 1, base, q)] || null;
+    var hit = this.byKey[ex + "|perp|" + defaultSym(ex, 1, base, q)];
+    if (hit) return hit;
+    // v4.3: symbols that differ from the default spelling (Hyperliquid "kPEPE" for base KPEPE) → by base + quote
+    if (!this._perpByBase) {
+      var m = this._perpByBase = {};
+      // only Hyperliquid's "k" prefix (kPEPE = 1000 PEPE); other spellings stay unknown (never guessed)
+      this.pairs.forEach(function (p) { if (p.type === "perp" && p.ex === "hyperliquid" && /^k[A-Z0-9]+$/.test(p.sym) && p.base === p.sym.toUpperCase()) { var k = p.ex + "|" + p.base + "|" + p.quote; if (!m[k]) m[k] = p; } });
+    }
+    return this._perpByBase[ex + "|" + String(base).toUpperCase() + "|" + q] || null;
   };
   Store.prototype.exchangesFor = function (base) {
     var self = this;
@@ -364,6 +417,7 @@ var LotwiseSymbols = (function (root) {
       if (exs && exs.indexOf(p.ex) < 0) continue;
       if (type && p.type !== type) continue;
       if (cat && (p.cat || "unknown") !== cat) continue;
+      if (!cat && !words.length && !only && p.cat === "stocks") continue; // tokenized stocks only via their category or a search
       if (minVol > 0 && !(p.vol >= minVol)) continue;
       var score = 0;
       if (words.length) {
@@ -379,11 +433,12 @@ var LotwiseSymbols = (function (root) {
   };
   function toSet(list) { var s = {}; (list || []).forEach(function (k) { s[k] = 1; }); return s; }
 
-  /** Risk warnings for beginners: codes lowVol, noVol, spread, new, stale. */
+  /** Risk warnings for beginners: codes volBad, lowVol, noVol, spread, new, stale. */
   function warnings(p, now) {
     now = now || Date.now();
     var w = [];
-    if (p.vol == null) w.push("noVol");
+    if (p.volBad) w.push("volBad");
+    else if (p.vol == null) w.push("noVol");
     else if (p.vol < MIN_VOL_DEFAULT) w.push("lowVol");
     if (p.spread != null && p.spread > SPREAD_WARN) w.push("spread");
     if (p.listed && now - p.listed < NEW_DAYS * DAY && now >= p.listed) w.push("new");
@@ -556,7 +611,7 @@ var LotwiseSymbols = (function (root) {
     EXCHANGES: EXCHANGES, EX_NAMES: EX_NAMES, COLS: COLS, QUOTES: QUOTES, CATS: CATS, MIN_VOL_DEFAULT: MIN_VOL_DEFAULT,
     SPREAD_WARN: SPREAD_WARN, NEW_DAYS: NEW_DAYS, MAX_AGE: MAX_AGE, PARSERS: PARSERS, LIVE: LIVE,
     dec: dec, mulDec: mulDec, addDec: addDec, subDec: subDec, cmpDec: cmpDec, floorTo: floorTo, ceilTo: ceilTo, pow10: pow10, isPos: isPos,
-    defaultSym: defaultSym, clean: clean, validate: validate, Store: Store, pair: pair, coinFor: coinFor, warnings: warnings,
+    defaultSym: defaultSym, clean: clean, validate: validate, Store: Store, pair: pair, isStock: isStock, checkVolumes: checkVolumes, bitgetVol: bitgetVol, coinFor: coinFor, warnings: warnings,
     roundQty: roundQty, roundPrice: roundPrice, sizeFor: sizeFor,
     favourites: favourites, isFav: isFav, toggleFav: toggleFav, recent: recent, touch: touch,
     partStale: partStale, load: load, refreshStale: refreshStale, current: current, _reset: _reset

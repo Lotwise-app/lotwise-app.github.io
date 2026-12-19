@@ -1,5 +1,5 @@
 /**
- * Lotwise v4.2.0 – pattern library: learning images from REAL candles (src/learn/pattern-lib-data.js), drawn with the
+ * Lotwise v4.3.0 – pattern library: learning images from REAL candles (src/learn/pattern-lib-data.js), drawn with the
  * lines and status of the SAME detectors as the chart (LotwiseChartPatterns / LotwiseCandles). Used by course stage 10,
  * the cheat sheet and the practice modes. Every picture: Long reading AND Short reading. Never a signal.
  */

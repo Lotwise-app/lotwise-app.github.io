@@ -1,5 +1,5 @@
 /**
- * Lotwise v4.2.0 – "current real examples": one module for the weekly GitHub job (scripts/examples/scan-examples.mjs)
+ * Lotwise v4.3.0 – "current real examples": one module for the weekly GitHub job (scripts/examples/scan-examples.mjs)
  * AND the browser (lessons, "Pattern of the week", teacher). It finds examples with the SAME detectors as the chart and
  * the lessons (LotwiseChartPatterns, LotwiseCandles, LotwiseSMC, LearnMath.findSDZones, LotwiseOrderflow), checks them,
  * and draws them in 7 languages.

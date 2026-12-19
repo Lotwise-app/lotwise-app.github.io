@@ -1,4 +1,4 @@
-/* Lotwise v4.2.0 – journal: market suggestions from all pairs of all exchanges (favourites + recently used first) and
+/* Lotwise v4.3.0 – journal: market suggestions from all pairs of all exchanges (favourites + recently used first) and
    the beginner risk warning for illiquid / newly listed pairs. The list loads only when the market field is used. */
 (function () {
   "use strict";

@@ -9,6 +9,7 @@ Market data: the sandbox has no exchange access, so BTCUSDT is served from a see
 """
 import json
 import random
+from clean_lib import isolate, restore
 
 QUIET = ("try{localStorage.setItem('lw_tour_calc','no');localStorage.setItem('lw_tour_practice','no');localStorage.setItem('tc_lang_chosen','1');"
          "localStorage.setItem('lw_migrate_hint_seen','1');localStorage.setItem('lw_install_dismiss_until', String(Date.now() + 864e5));"
@@ -128,10 +129,10 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
         }""")
 
     def caps_ok(pg, cap):
+        # v4.3: one shared zone budget per detail level (few 3 / normal 6 / all 10; phone two thirds) instead of N per type
         return pg.evaluate("""(cap) => {
-          const Z = LotwiseChartReadUI.zones().filter(z => z.active), c = {};
-          Z.forEach(z => { const s = z.side === 'at' ? (z.dir === 'up' ? 'below' : 'above') : z.side; const k = z.type + s; c[k] = (c[k] || 0) + 1; });
-          return Object.values(c).every(v => v <= cap) ? 'ok' : JSON.stringify(c);
+          chart.draw(); const C = chart._clean, n = C ? C.zones.length : 99, b = C ? C.budget.zones : 0;
+          return n <= b && b <= cap ? 'ok' : JSON.stringify({ n, b, cap });
         }""", cap)
 
     def click_kind(pg, kind, touch=False):
@@ -170,7 +171,7 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
     leg = pg.inner_text("#lrLegend")
     check(all(w in leg for w in ["FVG", "Order Block", "Nachfragezone", "Angebotszone", "BOS", "CHoCH"]), "v3.7 desktop: legend lists FVG, OB, demand, supply, BOS, CHoCH")
     check(pg.input_value("#lrDensity") == "normal", "v3.7 desktop: default density Normal")
-    check(caps_ok(pg, 2) == "ok", "v3.7 desktop: Normal → max 2 zones per type above and below the price (" + caps_ok(pg, 2) + ")")
+    check(caps_ok(pg, 6) == "ok", "v3.7 desktop: Normal → zones within the budget of 6 (" + caps_ok(pg, 6) + ")")
     check(pg.evaluate("LotwiseChartReadUI.zones().every(z => z.active)"), "v3.7 desktop: no filled / invalid zones without history")
     raw = pg.evaluate("(() => { const a = Math.min(chart.data.length - 2, chart.data.length - 1); return LotwiseChartRead.rawCounts(chart.data, a); })()")
     nz = pg.evaluate("LotwiseChartReadUI.zones().length")
@@ -193,8 +194,14 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
                 kinds = set(pg.evaluate("LotwiseChartReadUI.hits().map(h => h.kind)"))
                 if "choch" in kinds:
                     break
+        prev = None
+        if kind not in kinds:
+            # v4.3 budget: with every layer on a kind can be crowded out – show only this layer
+            prev = isolate(pg, kind)
+            kinds = set(pg.evaluate("LotwiseChartReadUI.hits().map(h => h.kind)"))
         if kind not in kinds:
             check(False, f"v3.7 desktop: test data has a {kind} on the chart")
+            restore(pg, prev)
             continue
         got, h = click_kind(pg, kind)
         if got is None and h == "no label":
@@ -237,6 +244,11 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
             pg.keyboard.press("Escape")
         if kind == "choch":
             check(len(pg.query_selector_all('#lrWhy .lr-row[data-k^="swing"]')) >= 2, "v3.7 desktop: CHoCH panel lists the swings involved")
+        if prev:
+            if pg.is_visible("#lrWhy"):
+                pg.click("#lrWhyClose")
+            restore(pg, prev)
+            kinds = set(pg.evaluate("LotwiseChartReadUI.hits().map(h => h.kind)"))
     pg.click("#lrWhyClose") if pg.is_visible("#lrWhy") else None
     check(pg.evaluate("chart.lrHighlight") is None, "v3.7 desktop: closing the panel removes the highlight")
     # a drawing tool keeps priority over the panel
@@ -249,7 +261,7 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
         pg.evaluate("(() => { const S = LotwiseChartTools.state; S.drawings.slice().forEach(d => LotwiseChartTools.select(d.id)); })()")
     # density + history
     pg.select_option("#lrDensity", "few"); pg.wait_for_timeout(150)
-    check(caps_ok(pg, 1) == "ok", "v3.7 desktop: Wenig → max 1 zone per type and side")
+    check(caps_ok(pg, 3) == "ok", "v3.7 desktop: Wenig → zones within the budget of 3")
     n_few = pg.evaluate("LotwiseChartReadUI.zones().length")
     pg.select_option("#lrDensity", "all"); pg.wait_for_timeout(150)
     n_all = pg.evaluate("LotwiseChartReadUI.zones().filter(z => z.active).length")
@@ -340,16 +352,26 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
     def tap_all():
         nonlocal tapped
         for kind in ["fvg", "ob", "sd", "bos", "choch"]:
-            if kind not in kinds or kind in done:
+            if kind in done:
                 continue
+            prev = None
+            if kind not in set(pg.evaluate("LotwiseChartReadUI.hits().filter(h => h.label).map(h => h.kind)")):
+                if pg.is_visible("#lrWhy"):
+                    pg.click("#lrWhyClose")
+                prev = isolate(pg, kind)
             got, h = click_kind(pg, kind, touch=True)
             if h == "no label":
+                restore(pg, prev)
                 continue
             check(got == kind, f"v3.7 phone: tap on {kind.upper()} opens the right reason (got {got})")
             done.add(kind)
             tapped += 1
             if tapped == 1:
                 shot(pg, "v370_phone_why")
+            if prev:
+                if pg.is_visible("#lrWhy"):
+                    pg.click("#lrWhyClose")
+                restore(pg, prev)
     tap_all()
     if tapped < 3 and not pg.is_checked("#lrHist"):
         # zones far outside the visible price range get no label on a narrow chart (correct): show history to reach more types

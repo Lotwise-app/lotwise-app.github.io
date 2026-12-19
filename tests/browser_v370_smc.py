@@ -6,6 +6,7 @@ Live = Replay (the replay chart shows exactly what a fresh engine fed up to that
 Market data: the seeded BTC-like series of browser_v370.py (the sandbox has no exchange access).
 """
 from browser_v370 import QUIET, TFMS, btc_route
+from clean_lib import isolate, restore
 
 SMC_ALL = ("try{localStorage.setItem('lw_learn_overlay', JSON.stringify({struct:true,fvg:true,ob:true,sd:false,brk:true,liq:true,pd:true,idm:true}));"
            "localStorage.setItem('lw_chart_read', JSON.stringify({d:'all',h:true}));}catch(e){}")
@@ -102,7 +103,7 @@ def run_v370_smc(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
         ready(pg, tf=tf)
         leg = pg.inner_text("#lrLegend")
         if tf == "1h":
-            check(all(w in leg for w in ["FVG", "Order Block", "Breaker Block", "Liquidität", "Inducement", "Premium", "Discount", "50 %-Linie", "OTE"]),
+            check(all(w in leg for w in ["FVG", "Order Block", "Breaker Block", "Liquidität", "Inducement", "Premium", "Discount", "50-%-Linie", "OTE"]),
                   "v3.7 SMC legend: all layers with fixed colours")
             check("Lernhilfe – Lesart eines Modells" in leg, "v3.7 SMC legend: note 'Lernhilfe – Lesart eines Modells'")
             check(pg.get_attribute("#lrMethod", "href") == "../learn/smc/", "v3.7 SMC legend: link 'So erkennt Lotwise'")
@@ -113,9 +114,16 @@ def run_v370_smc(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
         kinds = set(pg.evaluate("LotwiseChartReadUI.hits().map(h => h.kind)"))
         if tf == "1h":
             shot(pg, "v370smc_desktop_btc_1h_all", ".chartbox")
+        seen = set()
         for kind in ["fvg", "ob", "brk", "liq", "idm", "pd", "bos", "choch"]:
+            prev = None
             if kind not in kinds:
-                continue
+                # v4.3 budget: a kind crowded out with every layer on is shown alone
+                prev = isolate(pg, kind)
+                if kind not in set(pg.evaluate("LotwiseChartReadUI.hits().map(h => h.kind)")):
+                    restore(pg, prev)
+                    continue
+            seen.add(kind)
             got, h = tap_kind(pg, kind)
             want = {"liq": ["eqh", "eql", "swp"]}.get(kind, [kind])
             check(got in want, f"v3.7 SMC {tf}: click on {kind} opens 'Warum?' ({got})")
@@ -137,7 +145,8 @@ def run_v370_smc(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
             if tf == "1h" and kind in ("brk", "liq", "pd", "idm"):
                 shot(pg, f"v370smc_why_{kind}", "#lrWhy")
             pg.click("#lrWhyClose")
-        seen = kinds & {"fvg", "ob", "brk", "liq", "idm", "pd", "bos", "choch"}
+            restore(pg, prev)
+        seen |= kinds & {"fvg", "ob", "brk", "liq", "idm", "pd", "bos", "choch"}
         check(len(seen) >= 6, f"v3.7 SMC {tf}: at least 6 SMC types on the chart ({sorted(seen)})")
         # read box: P/D and open liquidity, long AND short
         pg.click("#lrReadBtn")
@@ -198,8 +207,12 @@ def run_v370_smc(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
     kinds = set(pg.evaluate("LotwiseChartReadUI.hits().map(h => h.kind)"))
     tapped = 0
     for kind in ["fvg", "ob", "brk", "liq", "idm", "pd"]:
+        prev = None
         if kind not in kinds:
-            continue
+            prev = isolate(pg, kind)
+            if kind not in set(pg.evaluate("LotwiseChartReadUI.hits().map(h => h.kind)")):
+                restore(pg, prev)
+                continue
         got, _ = tap_kind(pg, kind, touch=True)
         want = {"liq": ["eqh", "eql", "swp"]}.get(kind, [kind])
         check(got in want, f"v3.7 SMC phone: tap on {kind} opens 'Warum?' ({got})")
@@ -208,6 +221,7 @@ def run_v370_smc(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
         if kind in ("brk", "pd"):
             shot(pg, f"v370smc_phone_why_{kind}", "#lrWhy")
         pg.click("#lrWhyClose")
+        restore(pg, prev)
         tapped += 1
     check(tapped >= 4, f"v3.7 SMC phone: tapped {tapped} SMC types")
     pg.click("#lrStepBtn")

@@ -273,6 +273,13 @@ var LotwiseSymbols = (function(root) {
     });
     return out;
   }
+  function bitgetVol(t) {
+    var q = num(t.quoteVolume != null ? t.quoteVolume : t.usdtVolume), b = num(t.baseVolume), l = num(t.lastPr);
+    var c = b != null && l != null ? b * l : null;
+    if (q == null) return vol(c);
+    if (c != null && c >= 0 && q > 3 * c) return vol(c);
+    return vol(q);
+  }
   function parseBitget(r) {
     var out = [], st = byKey(r.spotTickers && r.spotTickers.data, "symbol");
     (r.spot && r.spot.data || []).forEach(function(s) {
@@ -289,7 +296,7 @@ var LotwiseSymbols = (function(root) {
         s.minTradeAmount,
         "1",
         null,
-        vol(t.quoteVolume != null ? t.quoteVolume : t.usdtVolume),
+        bitgetVol(t),
         spread(t.bidPr, t.askPr),
         ms(s.openTime)
       ));
@@ -311,7 +318,7 @@ var LotwiseSymbols = (function(root) {
           s.minTradeNum,
           "1",
           s.maxLever,
-          vol(t.quoteVolume != null ? t.quoteVolume : t.usdtVolume),
+          bitgetVol(t),
           spread(t.bidPr, t.askPr),
           ms(s.launchTime || s.openTime)
         ));
@@ -507,7 +514,56 @@ var LotwiseSymbols = (function(root) {
     });
     return errs;
   }
-  var CATS = ["metals", "stable", "l1", "l2", "meme", "defi", "ai", "gaming", "rwa", "exchange", "other"];
+  var CATS = ["metals", "stable", "l1", "l2", "meme", "defi", "ai", "gaming", "rwa", "stocks", "exchange", "other"];
+  var STOCK_NAME = /tokeni[sz]ed|xstocks?\b|\bbstocks\b|\(reality\)|\betf\b/i;
+  function isStock(p, c) {
+    return STOCK_NAME.test(c && c.name || p.name || "");
+  }
+  function bitgetStocks(pairs) {
+    var known = pairs.filter(function(p) {
+      return p.ex === "bitget" && p.type === "spot" && p.cat === "stocks" && /\(reality\)/i.test(p.name || "");
+    }).length;
+    if (known < 20) return;
+    pairs.forEach(function(p) {
+      if (p.ex === "bitget" && p.type === "spot" && !p.coin && /^R[A-Z][A-Z0-9]{0,7}$/.test(p.base)) p.cat = "stocks";
+    });
+  }
+  var VOL_MAX = 2, VOL_MAX_STOCK = 0.25;
+  function checkVolumes(pairs) {
+    var ref = {};
+    pairs.forEach(function(p) {
+      if ((p.base === "BTC" || p.base === "ETH") && p.vol > 0) {
+        var k = p.ex + "|" + p.type;
+        ref[k] = Math.max(ref[k] || 0, p.vol);
+      }
+    });
+    var sum = {};
+    pairs.forEach(function(p) {
+      if (p.cat === "stocks" && p.vol > 0) {
+        var k = p.ex + "|" + p.type;
+        sum[k] = (sum[k] || 0) + p.vol;
+      }
+    });
+    var n = 0;
+    pairs.forEach(function(p) {
+      var k = p.ex + "|" + p.type, r = ref[k];
+      if (r && p.cat === "stocks" && p.vol != null && sum[k] > r * VOL_MAX) {
+        p.volRaw = p.vol;
+        p.vol = null;
+        p.volBad = true;
+        n++;
+        return;
+      }
+      if (!r || p.vol == null || p.base === "BTC" || p.base === "ETH") return;
+      if (p.vol > r * (p.cat === "stocks" ? VOL_MAX_STOCK : VOL_MAX)) {
+        p.volRaw = p.vol;
+        p.vol = null;
+        p.volBad = true;
+        n++;
+      }
+    });
+    return n;
+  }
   var METALS = { XAU: 1, XAG: 1, PAXG: 1, XAUT: 1, XPT: 1, XPD: 1, GOLD: 1, SILVER: 1 };
   function pair(r, status, coins) {
     var ex = EXCHANGES[r[0]];
@@ -532,7 +588,7 @@ var LotwiseSymbols = (function(root) {
     p.key = ex + "|" + p.type + "|" + p.sym;
     var c = coins ? coinFor(coins, p) : null;
     p.coin = c ? c.id : null;
-    p.cat = METALS[p.base] ? "metals" : c && c.cat || (c ? "other" : null);
+    p.cat = METALS[p.base] ? "metals" : isStock(p, c) ? "stocks" : c && c.cat || (c ? "other" : null);
     if (c && c.name) p.name = c.name;
     p.search = (p.base + " " + p.quote + " " + p.sym + " " + (p.name || "") + " " + p.exName).toLowerCase();
     return p;
@@ -562,6 +618,8 @@ var LotwiseSymbols = (function(root) {
     this.pairs = (data && data.rows || []).map(function(r) {
       return pair(r, self.status, self.coins);
     });
+    bitgetStocks(this.pairs);
+    this.volBad = checkVolumes(this.pairs);
     this.byKey = {};
     this.pairs.forEach(function(p) {
       self.byKey[p.key] = p;
@@ -572,7 +630,18 @@ var LotwiseSymbols = (function(root) {
   };
   Store.prototype.perp = function(ex, base) {
     var q = ex === "hyperliquid" ? "USDC" : "USDT";
-    return this.byKey[ex + "|perp|" + defaultSym(ex, 1, base, q)] || null;
+    var hit = this.byKey[ex + "|perp|" + defaultSym(ex, 1, base, q)];
+    if (hit) return hit;
+    if (!this._perpByBase) {
+      var m = this._perpByBase = {};
+      this.pairs.forEach(function(p) {
+        if (p.type === "perp" && p.ex === "hyperliquid" && /^k[A-Z0-9]+$/.test(p.sym) && p.base === p.sym.toUpperCase()) {
+          var k = p.ex + "|" + p.base + "|" + p.quote;
+          if (!m[k]) m[k] = p;
+        }
+      });
+    }
+    return this._perpByBase[ex + "|" + String(base).toUpperCase() + "|" + q] || null;
   };
   Store.prototype.exchangesFor = function(base) {
     var self = this;
@@ -604,6 +673,7 @@ var LotwiseSymbols = (function(root) {
       if (exs && exs.indexOf(p.ex) < 0) continue;
       if (type && p.type !== type) continue;
       if (cat && (p.cat || "unknown") !== cat) continue;
+      if (!cat && !words.length && !only && p.cat === "stocks") continue;
       if (minVol > 0 && !(p.vol >= minVol)) continue;
       var score = 0;
       if (words.length) {
@@ -634,7 +704,8 @@ var LotwiseSymbols = (function(root) {
   function warnings(p, now) {
     now = now || Date.now();
     var w = [];
-    if (p.vol == null) w.push("noVol");
+    if (p.volBad) w.push("volBad");
+    else if (p.vol == null) w.push("noVol");
     else if (p.vol < MIN_VOL_DEFAULT) w.push("lowVol");
     if (p.spread != null && p.spread > SPREAD_WARN) w.push("spread");
     if (p.listed && now - p.listed < NEW_DAYS * DAY && now >= p.listed) w.push("new");
@@ -919,6 +990,9 @@ var LotwiseSymbols = (function(root) {
     validate,
     Store,
     pair,
+    isStock,
+    checkVolumes,
+    bitgetVol,
     coinFor,
     warnings,
     roundQty,

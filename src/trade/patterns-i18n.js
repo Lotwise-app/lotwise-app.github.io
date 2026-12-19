@@ -1,4 +1,4 @@
-/* Lotwise v4.2.0 – texts of the "Patterns & day trading" menu, overlay and "Why?" card on /trade/ (7 languages).
+/* Lotwise v4.3.0 – texts of the "Patterns & day trading" menu, overlay and "Why?" card on /trade/ (7 languages).
    Learning aid – a model's reading, never a signal, no recommendation, no promised hit rate. */
 (function (root) {
   "use strict";
@@ -21,7 +21,7 @@
       stats: "Statistics on these candles", statsLead: "Lotwise backtest of exactly these rules on the {n} loaded candles ({tf}, {from} – {to}), costs {fee} % + slippage {slip} %. Past ≠ future.",
       sFound: "found", sConf: "confirmed", sTarget: "target first", sStop: "stop", sFake: "fakeout", sAvgR: "Ø R after costs", small: "Only {n} closed – an anecdote, not a statistic (fewer than 30).",
       gapNote: "Gap patterns are off: this market trades 24/7 and has (almost) no real gaps.", orbNo: "ORB {m} min needs candles of {m} min or shorter.",
-      orbBox: "ORB {m} min", newsSoon: "News {when}: {name} – ±15 min can move fast.", newsNone: "News: data currently unavailable", newsNext: "Next: {name} {when}",
+      orbBox: "ORB {m} min", newsSoon: "News {when}: {name} – ±15 min can move fast.", newsOff: "macro data currently unavailable", newsNone: "News: data currently unavailable", newsNext: "Next: {name} {when}",
       liqTitle: "Ø volume per hour (30 days, local time)", candleTap: "Tap a symbol for rule and values.", values: "Measured values", rule: "Rule", context: "Context",
       hist: "History (finished patterns)", older: "older than {n} candles", maxNote: "At most 2 chart patterns are shown (confirmed first, newest first).", disclaimer: "Learning aid – a model's reading. No signal, no recommendation."
     },
@@ -43,7 +43,7 @@
       stats: "Statistik auf diesen Kerzen", statsLead: "Lotwise-Backtest genau dieser Regeln auf den {n} geladenen Kerzen ({tf}, {from} – {to}), Kosten {fee} % + Slippage {slip} %. Vergangenheit ≠ Zukunft.",
       sFound: "gefunden", sConf: "bestätigt", sTarget: "Ziel zuerst", sStop: "Stop", sFake: "Fakeout", sAvgR: "Ø R nach Kosten", small: "Nur {n} abgeschlossen – eine Anekdote, keine Statistik (weniger als 30).",
       gapNote: "Lückenmuster sind aus: dieser Markt handelt rund um die Uhr und hat (fast) keine echten Lücken.", orbNo: "ORB {m} Min braucht Kerzen von {m} Min oder kürzer.",
-      orbBox: "ORB {m} Min", newsSoon: "News {when}: {name} – ±15 Min kann es schnell gehen.", newsNone: "News: Daten gerade nicht verfügbar", newsNext: "Nächste: {name} {when}",
+      orbBox: "ORB {m} Min", newsSoon: "News {when}: {name} – ±15 Min kann es schnell gehen.", newsOff: "Makro-Daten gerade nicht verfügbar", newsNone: "News: Daten gerade nicht verfügbar", newsNext: "Nächste: {name} {when}",
       liqTitle: "Ø Volumen je Stunde (30 Tage, Ortszeit)", candleTap: "Tippe ein Symbol für Regel und Werte an.", values: "Gemessene Werte", rule: "Regel", context: "Kontext",
       hist: "Historie (abgeschlossene Muster)", older: "älter als {n} Kerzen", maxNote: "Höchstens 2 Chartmuster werden gezeigt (bestätigte zuerst, neueste zuerst).", disclaimer: "Lernhilfe – Lesart eines Modells. Kein Signal, keine Empfehlung."
     },
@@ -65,7 +65,7 @@
       stats: "Bu mumlardaki istatistik", statsLead: "Tam bu kuralların yüklenen {n} mumda Lotwise testi ({tf}, {from} – {to}), maliyet %{fee} + kayma %{slip}. Geçmiş ≠ gelecek.",
       sFound: "bulundu", sConf: "onaylandı", sTarget: "önce hedef", sStop: "stop", sFake: "sahte kırılım", sAvgR: "Maliyet sonrası Ø R", small: "Yalnızca {n} kapandı – bir anekdot, istatistik değil (30'dan az).",
       gapNote: "Boşluk formasyonları kapalı: bu piyasa 7/24 işlem görür ve (neredeyse) gerçek boşluğu yoktur.", orbNo: "ORB {m} dk için {m} dk veya daha kısa mumlar gerekir.",
-      orbBox: "ORB {m} dk", newsSoon: "Haber {when}: {name} – ±15 dk hızlı olabilir.", newsNone: "Haberler: veriler şu anda kullanılamıyor", newsNext: "Sıradaki: {name} {when}",
+      orbBox: "ORB {m} dk", newsSoon: "Haber {when}: {name} – ±15 dk hızlı olabilir.", newsOff: "makro veriler şu anda kullanılamıyor", newsNone: "Haberler: veriler şu anda kullanılamıyor", newsNext: "Sıradaki: {name} {when}",
       liqTitle: "Saat başına Ø hacim (30 gün, yerel saat)", candleTap: "Kural ve değerler için bir sembole dokun.", values: "Ölçülen değerler", rule: "Kural", context: "Bağlam",
       hist: "Geçmiş (tamamlanan formasyonlar)", older: "{n} mumdan eski", maxNote: "En fazla 2 grafik formasyonu gösterilir (önce onaylananlar, önce en yeniler).", disclaimer: "Öğrenme aracı – bir modelin okuması. Sinyal yok, tavsiye yok."
     },
@@ -87,7 +87,7 @@
       stats: "إحصاءات على هذه الشموع", statsLead: "اختبار Lotwise لهذه القواعد نفسها على {n} شمعة محمّلة ({tf}، {from} – {to})، تكاليف {fee}٪ + انزلاق {slip}٪. الماضي ≠ المستقبل.",
       sFound: "وُجد", sConf: "مؤكَّد", sTarget: "الهدف أولًا", sStop: "الإيقاف", sFake: "اختراق كاذب", sAvgR: "متوسط R بعد التكاليف", small: "{n} صفقة مغلقة فقط – حكاية وليست إحصاءً (أقل من 30).",
       gapNote: "أنماط الفجوات مطفأة: هذا السوق يُتداول طوال الوقت ولا توجد فيه فجوات حقيقية تقريبًا.", orbNo: "ORB {m} دقيقة يحتاج شموعًا مدتها {m} دقيقة أو أقل.",
-      orbBox: "ORB {m} د", newsSoon: "خبر {when}: {name} – قد تتحرك الأسعار بسرعة خلال ±15 دقيقة.", newsNone: "الأخبار: البيانات غير متاحة حاليًا", newsNext: "التالي: {name} {when}",
+      orbBox: "ORB {m} د", newsSoon: "خبر {when}: {name} – قد تتحرك الأسعار بسرعة خلال ±15 دقيقة.", newsOff: "بيانات الاقتصاد الكلي غير متاحة حاليًا", newsNone: "الأخبار: البيانات غير متاحة حاليًا", newsNext: "التالي: {name} {when}",
       liqTitle: "متوسط الحجم لكل ساعة (30 يومًا، بالتوقيت المحلي)", candleTap: "اضغط على رمز لرؤية القاعدة والقيم.", values: "القيم المقاسة", rule: "القاعدة", context: "السياق",
       hist: "السجل (الأنماط المنتهية)", older: "أقدم من {n} شمعة", maxNote: "يُعرض نمطان على الأكثر (المؤكَّد أولًا، الأحدث أولًا).", disclaimer: "أداة تعلّم – قراءة نموذج. لا إشارة ولا توصية."
     },
@@ -109,7 +109,7 @@
       stats: "Estadística en estas velas", statsLead: "Backtest de Lotwise de estas mismas reglas en las {n} velas cargadas ({tf}, {from} – {to}), costes {fee} % + deslizamiento {slip} %. Pasado ≠ futuro.",
       sFound: "encontrados", sConf: "confirmados", sTarget: "objetivo primero", sStop: "stop", sFake: "ruptura falsa", sAvgR: "Ø R tras costes", small: "Solo {n} cerrados – una anécdota, no una estadística (menos de 30).",
       gapNote: "Los patrones con hueco están apagados: este mercado cotiza 24/7 y (casi) no tiene huecos reales.", orbNo: "ORB {m} min necesita velas de {m} min o menos.",
-      orbBox: "ORB {m} min", newsSoon: "Noticia {when}: {name} – en ±15 min puede moverse rápido.", newsNone: "Noticias: datos no disponibles en este momento", newsNext: "Siguiente: {name} {when}",
+      orbBox: "ORB {m} min", newsSoon: "Noticia {when}: {name} – en ±15 min puede moverse rápido.", newsOff: "datos macro no disponibles ahora", newsNone: "Noticias: datos no disponibles en este momento", newsNext: "Siguiente: {name} {when}",
       liqTitle: "Ø volumen por hora (30 días, hora local)", candleTap: "Toca un símbolo para ver regla y valores.", values: "Valores medidos", rule: "Regla", context: "Contexto",
       hist: "Historial (patrones terminados)", older: "más de {n} velas", maxNote: "Se muestran como mucho 2 patrones (confirmados primero, más recientes primero).", disclaimer: "Ayuda de aprendizaje – lectura de un modelo. Sin señal, sin recomendación."
     },
@@ -131,7 +131,7 @@
       stats: "Статистика на этих свечах", statsLead: "Бэктест Lotwise именно этих правил на {n} загруженных свечах ({tf}, {from} – {to}), издержки {fee} % + проскальзывание {slip} %. Прошлое ≠ будущее.",
       sFound: "найдено", sConf: "подтверждено", sTarget: "сначала цель", sStop: "стоп", sFake: "ложный пробой", sAvgR: "Ø R после издержек", small: "Закрыто только {n} – это случай, а не статистика (меньше 30).",
       gapNote: "Паттерны с гэпом выключены: этот рынок торгуется 24/7 и (почти) не имеет настоящих гэпов.", orbNo: "Для ORB {m} мин нужны свечи {m} мин или короче.",
-      orbBox: "ORB {m} мин", newsSoon: "Новость {when}: {name} – в пределах ±15 мин движение может быть быстрым.", newsNone: "Новости: данные сейчас недоступны", newsNext: "Следующая: {name} {when}",
+      orbBox: "ORB {m} мин", newsSoon: "Новость {when}: {name} – в пределах ±15 мин движение может быть быстрым.", newsOff: "макроданные сейчас недоступны", newsNone: "Новости: данные сейчас недоступны", newsNext: "Следующая: {name} {when}",
       liqTitle: "Ø объём по часам (30 дней, местное время)", candleTap: "Нажмите на символ, чтобы увидеть правило и значения.", values: "Измеренные значения", rule: "Правило", context: "Контекст",
       hist: "История (завершённые паттерны)", older: "старше {n} свечей", maxNote: "Показываются не более 2 паттернов (сначала подтверждённые, сначала новые).", disclaimer: "Учебная помощь – прочтение модели. Не сигнал, не рекомендация."
     },
@@ -153,7 +153,7 @@
       stats: "Estatística nestes candles", statsLead: "Backtest da Lotwise exatamente destas regras nos {n} candles carregados ({tf}, {from} – {to}), custos {fee} % + slippage {slip} %. Passado ≠ futuro.",
       sFound: "encontrados", sConf: "confirmados", sTarget: "alvo primeiro", sStop: "stop", sFake: "rompimento falso", sAvgR: "Ø R após custos", small: "Só {n} fechados – uma anedota, não uma estatística (menos de 30).",
       gapNote: "Padrões com gap estão desligados: este mercado negocia 24/7 e (quase) não tem gaps reais.", orbNo: "ORB {m} min precisa de candles de {m} min ou menos.",
-      orbBox: "ORB {m} min", newsSoon: "Notícia {when}: {name} – em ±15 min pode andar rápido.", newsNone: "Notícias: dados indisponíveis no momento", newsNext: "Próxima: {name} {when}",
+      orbBox: "ORB {m} min", newsSoon: "Notícia {when}: {name} – em ±15 min pode andar rápido.", newsOff: "dados macro indisponíveis no momento", newsNone: "Notícias: dados indisponíveis no momento", newsNext: "Próxima: {name} {when}",
       liqTitle: "Ø volume por hora (30 dias, horário local)", candleTap: "Toque num símbolo para ver regra e valores.", values: "Valores medidos", rule: "Regra", context: "Contexto",
       hist: "Histórico (padrões encerrados)", older: "mais de {n} candles", maxNote: "No máximo 2 padrões são mostrados (confirmados primeiro, mais novos primeiro).", disclaimer: "Ajuda de aprendizado – leitura de um modelo. Sem sinal, sem recomendação."
     }

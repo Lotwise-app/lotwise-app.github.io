@@ -139,6 +139,7 @@
     document.getElementById("patSlipL").textContent = t("slipL");
     document.getElementById("patNote").textContent = t("note");
     document.getElementById("pat_phistL").textContent = t("hist");
+    if (typeof newsSwitch === "function") newsSwitch();
   }
   KEYS.forEach(function(k) {
     var el = document.getElementById("pat_" + k);
@@ -292,6 +293,10 @@
     });
   }
   var STATUS_COL = { candidate: "#93C5FD", confirmed: "#FBBF24", target: "#7FE0B0", invalid: "#FCA5A5", expired: "#94A3B8" };
+  var CLC = window.LotwiseClean && LotwiseClean.COLORS || { pattern: "#2DD4BF", candle: "#E879F9", day: "#94A3B8", orb: "#A5B4FC", news: "#FB7185", asia: "#60A5FA", london: "#C084FC", newyork: "#F59E0B" };
+  function addLabel(geo, o) {
+    if (geo && geo.label) geo.label(o);
+  }
   var hits = [];
   function line(g, geo, a, b, col, dash, w) {
     g.save();
@@ -304,28 +309,24 @@
     g.stroke();
     g.restore();
   }
-  function hline(g, geo, p, x0, x1, col, dash, lbl) {
-    var y = Math.round(geo.y(p)) + 0.5;
-    if (y < 0 || y > geo.ph || x1 < 0 || x0 > geo.pw) return;
+  function hline(g, geo, p, x0, x1, col, dash, lbl, opt) {
+    var y = Math.round(geo.y(p)) + 0.5, pb = geo.priceBottom || geo.ph;
+    if (y < 0 || y > pb || x1 < 0 || x0 > geo.pw) return;
+    var o = opt || {};
     g.save();
     g.strokeStyle = col;
+    g.globalAlpha = o.alpha || 0.8;
     g.setLineDash(dash || [4, 4]);
     g.lineWidth = 1;
     g.beginPath();
     g.moveTo(Math.max(0, x0), y);
     g.lineTo(Math.min(geo.pw, x1), y);
     g.stroke();
-    if (lbl) {
-      g.setLineDash([]);
-      g.fillStyle = col;
-      g.font = "10px ui-monospace,Menlo,monospace";
-      var w = g.measureText(lbl).width, lx = Math.min(geo.pw - w - 4, Math.max(4, x0 + 4));
-      var onHead = legendBoxes().some(function(r) {
-        return lx < r.x + r.w && lx + w > r.x && y - 13 < r.y + r.h && y > r.y;
-      });
-      if (!onHead) g.fillText(lbl, lx, y - 3);
-    }
     g.restore();
+    if (lbl) {
+      var xr = Math.min(geo.pw, x1);
+      addLabel(geo, o.atRight ? { text: lbl, bx: xr - 8 - lbl.length * (geo.fs || 11) * 0.62, by: y - (geo.lh || 16) - 1, ax: xr - 4, ay: y, dir: -1, prio: o.prio || 4, order: o.order || 0, col, cat: o.cat || "pattern" } : { text: lbl, bx: Math.max(4, x0 + 4), by: y - (geo.lh || 16) - 1, ax: Math.max(2, x0 + 4), ay: y, dir: -1, prio: o.prio || 4, order: o.order || 0, col, cat: o.cat || "pattern" });
+    }
   }
   function idxAt(d, tm) {
     var lo = 0, hi = d.length - 1;
@@ -350,11 +351,11 @@
     if (!C) return;
     var d = chart.data, e = C.e, notes = [];
     var pb = geo.priceBottom || geo.ph - (geo.volH || 0);
+    if (cfg.ses) drawSessions(g, geo, d, e);
     g.save();
     g.beginPath();
     g.rect(0, 0, geo.pw, geo.ph);
     g.clip();
-    if (cfg.ses) drawSessions(g, geo, d, e);
     if (cfg.news) {
       var nn = drawNews(g, geo, d, e);
       if (nn) notes.push(nn);
@@ -385,26 +386,43 @@
   function drawSessions(g, geo, d, e) {
     var first = d[Math.max(0, geo.first)], last = d[Math.min(e + 1, d.length - 1)];
     if (!first || !last || tfMs() >= 864e5) return;
+    var bands = [];
+    g.save();
+    g.beginPath();
+    g.rect(0, geo.ph, geo.pw, 6);
+    g.clip();
     for (var day = Math.floor(first.t / 864e5) * 864e5; day <= last.t; day += 864e5) {
       DT.sessionsForDay(day).forEach(function(s, k) {
         if (s.end < first.t || s.start > last.t) return;
         var i0 = idxAt(d, s.start), i1 = idxAt(d, s.end) - 1;
         if (i1 < i0) return;
         var x0 = geo.xOf(i0) - chart.bw / 2, x1 = geo.xOf(Math.min(i1, e + 1)) + chart.bw / 2;
-        var rgb = s.id === "asia" ? "96,165,250" : s.id === "london" ? "192,132,252" : "245,158,11";
-        g.fillStyle = "rgba(" + rgb + ",.06)";
-        g.fillRect(x0, 0, x1 - x0, geo.ph);
-        g.fillStyle = "rgba(" + rgb + ",.9)";
-        g.font = "10px ui-monospace,Menlo,monospace";
-        if (x1 - x0 > 40) g.fillText(t(s.id), x0 + 3, 12 + k * 12);
+        var col = CLC[s.id] || "#94A3B8";
+        var y0 = geo.ph + 1 + (s.id === "newyork" ? 2 : 0), hh = s.id === "london" || s.id === "newyork" ? 2 : 4;
+        g.globalAlpha = 0.85;
+        g.fillStyle = col;
+        g.fillRect(x0, y0, x1 - x0, hh);
+        bands.push({ id: s.id, x0, x1 });
       });
     }
+    g.restore();
+    chart._sesBands = bands;
   }
   function drawDayLines(g, geo, C, d, e) {
     DT.dayLines(C.cs, e).forEach(function(l) {
       var x0 = l.from == null ? 0 : geo.xOf(idxAt(d, l.from)) - chart.bw / 2;
-      var col = l.id === "round" ? "rgba(148,163,184,.55)" : l.id === "pdh" || l.id === "pdl" ? "#E2E8F0" : "#FDE68A";
-      hline(g, geo, l.price, x0, geo.pw, col, l.id === "round" ? [2, 6] : [6, 4], t(l.id) + " " + fx(l.price));
+      var main = l.id === "pdh" || l.id === "pdl";
+      hline(
+        g,
+        geo,
+        l.price,
+        x0,
+        geo.pw,
+        CLC.day,
+        l.id === "round" ? [1, 5] : [4, 4],
+        t(l.id) + " " + fx(l.price),
+        { atRight: true, prio: main ? 3 : 4, cat: "day", alpha: l.id === "round" ? 0.45 : 0.75, order: e }
+      );
     });
   }
   function drawOrb(g, geo, d, e) {
@@ -419,16 +437,36 @@
       if (!r.ok) return;
       var i0 = idxAt(d, s.start), x0 = geo.xOf(i0) - chart.bw / 2, x1 = geo.xOf(r.breakAt != null ? r.breakAt : e) + chart.bw / 2;
       var y0 = geo.y(r.top), y1 = geo.y(r.bottom);
+      if (x1 < 0 || x0 > geo.pw) return;
+      if (geo.clipBox) {
+        var vb = geo.clipBox({ x: x0, y: Math.min(y0, y1), w: x1 - x0, h: Math.abs(y1 - y0) });
+        if (vb.w < 1 || vb.h < 1) return;
+      }
+      if (geo.zoneSlot && !geo.zoneSlot()) return;
+      var rgb = window.LotwiseClean && LotwiseClean.RGB.orb || "165,180,252";
       g.save();
-      g.fillStyle = "rgba(34,211,238,.08)";
-      g.strokeStyle = "rgba(34,211,238,.8)";
+      g.fillStyle = "rgba(" + rgb + ",.06)";
+      g.strokeStyle = "rgba(" + rgb + ",.6)";
       g.setLineDash(r.complete ? [] : [3, 3]);
       g.fillRect(x0, y0, x1 - x0, y1 - y0);
-      g.strokeRect(x0, y0, x1 - x0, y1 - y0);
-      g.fillStyle = "#22D3EE";
-      g.font = "10px ui-monospace,Menlo,monospace";
-      g.fillText(t("orbBox", { m: cfg.orbM }) + " · " + t(s.id) + (r.dir ? " · " + t(r.dir) : ""), x0 + 3, y0 - 4);
+      g.strokeRect(Math.round(x0) + 0.5, Math.round(y0) + 0.5, Math.round(x1 - x0), Math.round(y1 - y0));
       g.restore();
+      if (chart._frame) {
+        var zb = { x: x0, y: Math.min(y0, y1), w: x1 - x0, h: Math.abs(y1 - y0), label: "ORB" };
+        chart._frame.zoneBoxes.push(geo.clipBox ? geo.clipBox(zb) : zb);
+      }
+      addLabel(geo, {
+        text: t("orbBox", { m: cfg.orbM }) + " · " + t(s.id) + (r.dir ? " · " + t(r.dir) : ""),
+        bx: Math.max(2, x0 + 2),
+        by: Math.min(y0, y1) - (geo.lh || 16) - 2,
+        ax: Math.max(2, x0 + 4),
+        ay: Math.min(y0, y1),
+        dir: -1,
+        prio: 3,
+        order: e,
+        col: CLC.orb,
+        cat: "orb"
+      });
       if (r.wicks) out = t("wicks", { n: r.wicks });
     });
     return out;
@@ -443,19 +481,36 @@
     fetch("/data/macro.json", { cache: "no-cache" }).then(function(r) {
       return r.ok ? r.json() : null;
     }).then(function(j) {
-      news = j && Array.isArray(j.events) ? j.events.filter(function(x) {
+      var fresh = j && Date.parse(j.eventsFetchedAt) > Date.now() - 10 * 864e5;
+      news = fresh && Array.isArray(j.events) ? j.events.filter(function(x) {
         return x && isFinite(Date.parse(x.time));
       }).map(function(x) {
         return { t: Date.parse(x.time), name: (x.name || x.id) + (x.source ? " · " + x.source : ""), id: x.id, source: x.source };
       }) : [];
       newsState = "done";
+      newsSwitch();
       chart.draw();
     }).catch(function() {
       news = [];
       newsState = "done";
+      newsSwitch();
       chart.draw();
     });
   }
+  function newsSwitch() {
+    var el = document.getElementById("pat_news"), lab = document.getElementById("pat_newsL");
+    if (!el || !lab) return;
+    var off = newsState === "done" && !(news && news.length);
+    el.disabled = off;
+    if (off) {
+      el.checked = false;
+      cfg.news = false;
+    }
+    lab.textContent = t("news") + (off ? " – " + t("newsOff") : "");
+    var row2 = el.closest ? el.closest("label") : null;
+    if (row2) row2.classList.toggle("is-off", off);
+  }
+  setTimeout(loadNews, 2500);
   function drawNews(g, geo, d, e) {
     if (newsState === "idle") loadNews();
     if (!news || !news.length) return newsState === "done" ? t("newsNone") : "";
@@ -463,17 +518,18 @@
     news.forEach(function(ev) {
       if (ev.t < first.t || ev.t > last.t + tfMs()) return;
       var x = geo.xOf(idxAt(d, ev.t)) - chart.bw / 2;
+      if (x < 0 || x > geo.pw) return;
       g.save();
-      g.strokeStyle = "rgba(244,114,182,.8)";
+      g.strokeStyle = CLC.news;
+      g.globalAlpha = 0.7;
       g.setLineDash([2, 3]);
       g.beginPath();
       g.moveTo(x, 0);
-      g.lineTo(x, geo.ph);
+      g.lineTo(x, geo.priceBottom || geo.ph);
       g.stroke();
-      g.fillStyle = "#F472B6";
-      g.font = "10px ui-monospace,Menlo,monospace";
-      g.fillText(ev.name, x + 3, geo.ph - 6);
       g.restore();
+      var pb = geo.priceBottom || geo.ph;
+      addLabel(geo, { text: ev.name, bx: x + 3, by: pb - (geo.lh || 16) - 3, ax: x, ay: pb - 8, dir: -1, prio: 4, order: idxAt(d, ev.t), col: CLC.news, cat: "news" });
     });
     var now = liveMode() ? Date.now() : d[e].t + tfMs(), w = DT.newsWarn(news, now, 15);
     if (w.near.length) return t("newsSoon", { when: when(w.near[0].t), name: w.near[0].name });
@@ -521,24 +577,9 @@
       return p.status === "candidate" || p.status === "confirmed";
     }).length > 2) say(t("maxNote"));
   }
-  function legendBoxes() {
-    var out = [];
-    try {
-      var cv2 = document.getElementById("chart"), cr = cv2.getBoundingClientRect();
-      ["legend", "chartFs"].forEach(function(id) {
-        var el = document.getElementById(id);
-        if (!el || el.hidden || !el.offsetParent) return;
-        var r = el.getBoundingClientRect();
-        if (r.width && r.height) out.push({ x: r.left - cr.left - 2, y: r.top - cr.top - 2, w: r.width + 4, h: r.height + 4 });
-      });
-    } catch (e) {
-    }
-    return out;
-  }
   function drawOne(g, geo, C, p, endI, small, done) {
     {
-      var col = STATUS_COL[p.status] || "#E2E8F0";
-      if (p.status === "confirmed" && endI != null) col = STATUS_COL.expired;
+      var col = CLC.pattern;
       if (p.upper) line(g, geo, p.upper.a, p.upper.b, col, null, 1.6);
       if (p.lower) line(g, geo, p.lower.a, p.lower.b, col, null, 1.6);
       p.points.forEach(function(q) {
@@ -549,62 +590,58 @@
       });
       var xe = endI != null ? geo.xOf(Math.min(endI, chart.data.length - 1)) + chart.bw / 2 : geo.xOf(Math.min(C.e + 1, chart.data.length - 1)) + chart.bw;
       chart._patDrawn.push({ id: p.id, status: p.status, done: !!done, endI, xe, x0: geo.xOf(p.confirmedAt != null ? p.confirmedAt : p.from) });
-      if (p.target != null) hline(g, geo, p.target, geo.xOf(p.confirmedAt), xe, "#7FE0B0", [2, 3], t("tgt") + " " + fx(p.target));
-      if (p.stop != null && p.confirmedAt != null) hline(g, geo, p.stop, geo.xOf(p.confirmedAt), xe, "#FCA5A5", [2, 3], t("stop") + " " + fx(p.stop));
+      if (p.target != null) hline(g, geo, p.target, geo.xOf(p.confirmedAt), xe, col, [2, 3], t("tgt") + " " + fx(p.target), { prio: done ? 5 : 4, order: p.last });
+      if (p.stop != null && p.confirmedAt != null) hline(g, geo, p.stop, geo.xOf(p.confirmedAt), xe, col, [6, 3], t("stop") + " " + fx(p.stop), { prio: done ? 5 : 4, order: p.last });
       var top = Math.max.apply(null, p.points.map(function(q) {
         return q.p;
-      })), lx = geo.xOf(p.points[0].i), ly = geo.y(top) - 10;
+      })), ax = geo.xOf(p.points[0].i), ay = geo.y(top);
       var stTxt = p.status === "confirmed" && endI != null ? t("older", { n: OLD_BARS }) : t(p.reason === "fakeout" ? "fakeout" : p.status);
-      var txt = N.chartName(p.id, L()) + " · " + stTxt + " · " + t("why");
-      g.font = "600 " + (small ? 12 : 11) + "px ui-monospace,Menlo,monospace";
-      var w = g.measureText(txt).width + 10, h = small ? 20 : 18;
-      lx = Math.max(2, Math.min(geo.pw - w - 2, lx));
-      ly = Math.max(h + 2, Math.min((geo.priceBottom || geo.ph) - 4, ly));
-      var obst = legendBoxes().concat(hits.filter(function(o) {
-        return o.kind === "chart";
-      }).map(function(o) {
-        return { x: o.x, y: o.y - o.h, w: o.w, h: o.h };
-      }));
-      var free = function(yy) {
-        var r = { x: lx, y: yy - h + 4, w, h };
-        return yy - h + 4 >= 0 && yy + 4 <= (geo.priceBottom || geo.ph) && !obst.some(function(o) {
-          return r.x < o.x + o.w && r.x + r.w > o.x && r.y < o.y + o.h + 2 && r.y + r.h + 2 > o.y;
-        });
-      };
-      if (!free(ly)) {
-        var cands = obst.map(function(o) {
-          return o.y + o.h + h - 2;
-        }).concat(obst.map(function(o) {
-          return o.y - 6;
-        }));
-        cands.sort(function(a, b) {
-          return Math.abs(a - ly) - Math.abs(b - ly);
-        });
-        for (var ci = 0; ci < cands.length; ci++) if (free(cands[ci])) {
-          ly = cands[ci];
-          break;
+      var txt = N.chartName(p.id, L()) + " · " + stTxt + (small ? "" : " · " + t("why"));
+      var rec = chart._patDrawn[chart._patDrawn.length - 1];
+      addLabel(geo, {
+        text: txt,
+        bx: Math.max(2, ax),
+        by: ay - (geo.lh || 16) - 6,
+        ax,
+        ay,
+        dir: -1,
+        prio: done ? 5 : 1,
+        order: p.last,
+        col,
+        cat: "pattern",
+        onPlace: function(box2) {
+          hits.push({ kind: "chart", x: box2.x, y: box2.y + box2.h, w: box2.w, h: box2.h, p });
+          rec.lab = box2;
         }
-      }
-      g.fillStyle = "rgba(15,23,42,.88)";
-      g.fillRect(lx, ly - h + 4, w, h);
-      g.strokeStyle = col;
-      g.strokeRect(lx + 0.5, ly - h + 4.5, w - 1, h - 1);
-      g.fillStyle = col;
-      g.fillText(txt, lx + 5, ly - 2);
-      hits.push({ kind: "chart", x: lx, y: ly + 4, w, h, p });
-      chart._patDrawn[chart._patDrawn.length - 1].lab = { x: lx, y: ly - h + 4, w, h };
+      });
     }
   }
   function drawCandles(g, geo, C) {
     var cs = C.cs, shown = C.candles.filter(function(p) {
-      return p.i >= geo.first && candleShown(p, cs, C.zones);
+      var x = geo.xOf(p.i);
+      return p.i >= geo.first && x >= 6 && x <= geo.pw - 6 && candleShown(p, cs, C.zones);
     });
-    var per = {};
+    var per = {}, idx = [];
     shown.forEach(function(p) {
-      var c = cs[p.i], k = per[p.i] = (per[p.i] || 0) + 1;
-      if (k > 2) return;
-      var x = geo.xOf(p.i), upDir = p.dir === "bull", y = upDir ? geo.y(c.l) + 10 + (k - 1) * 11 : geo.y(c.h) - 10 - (k - 1) * 11;
-      var col = p.type === "reversal" ? "#C084FC" : p.type === "continuation" ? "#22D3EE" : "#CBD5E1";
+      if (!per[p.i]) {
+        per[p.i] = p;
+        idx.push(p.i);
+      }
+    });
+    idx.sort(function(a, b) {
+      return b - a;
+    });
+    var keep = {};
+    idx.slice(0, 5).forEach(function(i) {
+      keep[i] = 1;
+    });
+    chart._candleMarks = 0;
+    idx.forEach(function(i) {
+      if (!keep[i]) return;
+      var p = per[i], c = cs[p.i];
+      chart._candleMarks++;
+      var x = geo.xOf(p.i), upDir = p.dir === "bull", y = upDir ? geo.y(c.l) + 9 : geo.y(c.h) - 9;
+      var col = CLC.candle;
       g.fillStyle = col;
       g.beginPath();
       if (p.dir == null) {
@@ -623,7 +660,7 @@
       }
       g.closePath();
       g.fill();
-      hits.push({ kind: "candle", x: x - 9, y: y + 9, w: 18, h: 18, i: p.i });
+      hits.push({ kind: "candle", x: x - 11, y: y + 11, w: 22, h: 22, i: p.i });
     });
   }
   function drawLiq(C) {

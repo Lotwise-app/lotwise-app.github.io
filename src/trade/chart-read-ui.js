@@ -89,18 +89,25 @@
     if (b) { h.push(sw(C.bos, t("lgBos"), true)); h.push(sw(C.choch, t("lgChoch"), true)); }
     if (lq) h.push(sw(C.liq, t("lgLiq"), true));
     if (im) h.push(sw(C.idm, t("lgIdm"), true));
-    if (pdOn) { h.push(sw(C.premium, t("lgPremium"))); h.push(sw(C.discount, t("lgDiscount"))); h.push(sw(C.eq, t("lgEq"), true)); h.push(sw(C.ote, t("lgOte"), true)); }
-    if (s) h.push('<span class="lr-lg"><i class="lr-tri" aria-hidden="true">▲▼</i>' + esc(t("lgSwing")) + "</span>");
+    // v4.3: the legend shows exactly what the chart draws – P/D is one 50 % line + the OTE strip, swings are the HH/HL/LH/LL labels
+    var CU = window.LotwiseCleanUI;
+    if (pdOn) { h.push(sw(C.eq, CU ? CU.t("lgPd") : t("lgEq"), true)); h.push('<span class="lr-lg"><i class="lr-strip" style="--c:' + C.ote + '" aria-hidden="true"></i>' + esc(CU ? CU.t("lgOte") : t("lgOte")) + "</span>"); }
+    if (s) h.push('<span class="lr-lg"><i class="lr-txt" aria-hidden="true">HH</i>' + esc(CU ? CU.t("lgStruct") : t("lgSwing")) + "</span>");
+    if (CU) h = h.concat(CU.legendItems());
     legend.hidden = !h.length;
-    row2.hidden = !baseOn() && !st;
+    row2.hidden = !baseOn() && !st && !(CU && CU.anyOther());
     if (!h.length) { legend.innerHTML = ""; return; }
-    var extra = (f || o || d || br) ? '<span class="lr-lg lr-mute">' + esc(t("lgArrow")) + "</span>" + (f ? '<span class="lr-lg lr-mute">' + esc(t("lgPartial")) + "</span>" : "") +
-      (cfg.h ? '<span class="lr-lg lr-mute">' + esc(t("lgHist")) + "</span>" : "") : "";
-    legend.innerHTML = '<b class="lr-lgt">' + esc(t("lgTitle")) + "</b>" + h.join("") + extra + '<span class="lr-lg lr-mute">' + esc(t("lgTap")) + "</span>" +
+    var merged = (f || o || d || br) && CU ? '<span class="lr-lg lr-mute">' + esc(CU.t("lgMerged")) + "</span>" : "";
+    var extra = merged + ((f || o || d || br) ? '<span class="lr-lg lr-mute">' + esc(t("lgArrow")) + "</span>" + (f ? '<span class="lr-lg lr-mute">' + esc(t("lgPartial")) + "</span>" : "") +
+      (cfg.h ? '<span class="lr-lg lr-mute">' + esc(t("lgHist")) + "</span>" : "") : "");
+    // v4.3: on a phone the legend is folded (title + number of entries) so the chart stays near the top
+    var fold = window.innerWidth < 700;
+    legend.innerHTML = (fold ? '<details class="lr-fold"><summary class="lr-lgt">' + esc(t("lgTitle")) + " (" + h.length + ")</summary>" : '<b class="lr-lgt">' + esc(t("lgTitle")) + "</b>") + h.join("") + extra + '<span class="lr-lg lr-mute">' + esc(t("lgTap")) + "</span>" +
       '<span class="lr-lg lr-mute">' + esc(t("noSignal")) + "</span>" +
-      '<a class="learn-link lr-method" id="lrMethod" href="../learn/smc/">' + esc(t("method")) + "</a>";
+      '<a class="learn-link lr-method" id="lrMethod" href="../learn/smc/">' + esc(t("method")) + "</a>" + (fold ? "</details>" : "");
   }
 
+  window.LotwiseLegend = { render: function () { renderLegend(); } };
   function redraw() {
     chart._lrKey = null; chart._sdKey = null;
     renderLegend();

@@ -60,7 +60,8 @@ eq([P("hyperliquid|spot|@1").base, P("hyperliquid|spot|@1").name], ["HFUN", "Hyp
 eq(P("bybit|perp|NEWCOINUSDT").listed, NOW - 5 * 864e5, "listing time kept");
 ok(store.perp("gate", "DUSK") === P("gate|perp|DUSK_USDT") && store.perp("hyperliquid", "BTC").quote === "USDC", "perp lookup in adapter format");
 eq(store.exchangesFor("BTC"), ["okx", "binance", "bybit", "bitget", "gate", "mexc", "bingx", "hyperliquid"], "BTC tradable on all 8");
-eq(store.exchangesFor("KPEPE"), [], "lower-case Hyperliquid names are not offered to the USDT adapters");
+eq(store.exchangesFor("KPEPE"), ["hyperliquid"], "v4.3: Hyperliquid kPEPE found by base (adapter asks Hyperliquid for \"kPEPE\"), no USDT exchange");
+eq(store.perp("hyperliquid", "KPEPE") && store.perp("hyperliquid", "KPEPE").sym, "kPEPE", "real Hyperliquid name kept for the adapter");
 
 /* 3 — rounding to the real step / contract size, Long AND Short, several exchanges */
 const cases = [
@@ -240,6 +241,65 @@ ok(r.status !== 0 && !fs.existsSync(path.join(tmp, "s4.json")), "all exchanges d
   ok(/grep -v '\^data\/symbols\.json\$'/.test(wf), "only data/symbols.json may change");
   const src = fs.readFileSync(path.join(ROOT, "src/symbols-core.js"), "utf8");
   ok(!/api[_-]?key|apikey|x-cg-/i.test(src), "no key in the browser module");
+}
+
+/* 10 — v4.3.0: volume always USD quote volume, plausibility against BTC/ETH, tokenized stocks own category */
+{
+  eq(S.bitgetVol({ quoteVolume: "1000", baseVolume: "10", lastPr: "100" }), 1000, "Bitget: quoteVolume when it fits base × price");
+  eq(S.bitgetVol({ quoteVolume: "78900000000", baseVolume: "1000", lastPr: "200" }), 200000, "Bitget: quoteVolume far above base × price → base × price");
+  eq(S.bitgetVol({ baseVolume: "5", lastPr: "10" }), 50, "Bitget: no quoteVolume → base × price");
+  eq(S.bitgetVol({ usdtVolume: "70" }), 70, "Bitget: usdtVolume fallback");
+  const rows = [
+    [3, 0, "BTC", "USDT", null, "0.01", "0.0001", "0.0001", "1", null, 300e6, 0.01, null, null],
+    [3, 0, "ETH", "USDT", null, "0.01", "0.001", "0.001", "1", null, 150e6, 0.01, null, null],
+    [3, 0, "DOGE", "USDT", null, "0.0001", "1", "1", "1", null, 900e6, 0.01, null, null],
+    [3, 0, "SOL", "USDT", null, "0.01", "0.01", "0.01", "1", null, 80e6, 0.01, null, null],
+    [3, 0, "RANT", "USDT", null, "0.01", "0.01", "0.01", "1", null, 78.9e9, 0.01, null, null],
+    [3, 0, "RSPY", "USDT", null, "0.01", "0.01", "0.01", "1", null, 50e6, 0.01, null, null],
+    [1, 0, "BTC", "USDT", null, "0.01", "0.0001", "0.0001", "1", null, 1e9, 0.01, null, null],
+    [1, 0, "NVDAB", "USDT", null, "0.01", "0.01", "0.01", "1", null, 20e6, 0.01, null, null],
+    ...Array.from({ length: 20 }, (_, i) => [3, 0, "RS" + String.fromCharCode(65 + i), "USDT", null, "0.01", "0.01", "0.01", "1", null, 1e6, 0.01, null, "Stock " + i + " Tokenized Stock (Reality)"]),
+    [3, 0, "RNDR", "USDT", null, "0.01", "0.01", "0.01", "1", null, 1e6, 0.01, null, null],
+    [1, 0, "NEW", "USDT", null, "0.01", "0.01", "0.01", "1", null, 5e6, 0.01, null, null]
+  ];
+  const coins = { map: { "binance|spot|NVDABUSDT": "nvdab", "bitget|spot|SOLUSDT": "solana", "binance|spot|BTCUSDT": "bitcoin" },
+    coins: { nvdab: { name: "NVIDIA (bStocks Tokenized Stock)", cat: "rwa" }, solana: { name: "Solana", cat: "l1" }, bitcoin: { name: "Bitcoin", cat: "l1" } } };
+  const st = new S.Store({ rows, status: {} }, coins);
+  const G = (k) => st.get(k);
+  eq(G("bitget|spot|RANTUSDT").cat, "stocks", "Bitget R-ticker without coin mapping = tokenized stock (Reality family known)");
+  eq(new S.Store({ rows: rows.filter((r) => !r[13]), status: {} }, coins).get("bitget|spot|RANTUSDT").cat, null, "without a known Reality family an R-ticker is not guessed as stock");
+  eq(G("binance|spot|NVDABUSDT").cat, "stocks", "bStocks by CoinGecko name = tokenized stock");
+  eq(G("bitget|spot|SOLUSDT").cat, "l1", "real coin stays in its category");
+  ok(G("bitget|spot|DOGEUSDT").vol === null && G("bitget|spot|DOGEUSDT").volBad, "coin above 2× BTC/ETH volume: hidden + marked");
+  ok(G("bitget|spot|RANTUSDT").vol === null && G("bitget|spot|RSPYUSDT").vol === null, "stock group above 2× BTC/ETH: all stock volumes hidden");
+  eq(S.warnings(G("bitget|spot|RANTUSDT"), NOW)[0], "volBad", "warning code volBad");
+  eq(G("bitget|spot|BTCUSDT").vol, 300e6, "BTC reference unchanged");
+  eq(G("binance|spot|NVDABUSDT").vol, 20e6, "plausible stock volume kept");
+  eq(G("binance|spot|NEWUSDT").vol, 5e6, "plausible coin volume kept");
+  const all = st.search("", { minVol: 0 }).map((p) => p.key);
+  ok(!all.some((k) => st.get(k).cat === "stocks"), "\"all\" without search: no tokenized stocks");
+  eq(st.search("", { cat: "stocks", minVol: 0 }).map((p) => p.key)[0], "binance|spot|NVDABUSDT", "own category lists them, plausible volume first");
+  ok(st.search("nvdab", { minVol: 0 }).length === 1, "a search still finds a tokenized stock");
+  ok(S.CATS.indexOf("stocks") >= 0, "category list has stocks");
+  // real data: nothing above 2× the BTC/ETH reference of its exchange + market
+  const real = new S.Store(JSON.parse(fs.readFileSync(path.join(ROOT, "data/symbols.json"), "utf8")), JSON.parse(fs.readFileSync(path.join(ROOT, "data/coins.json"), "utf8")));
+  const ref = {};
+  real.pairs.forEach((p) => { if ((p.base === "BTC" || p.base === "ETH") && p.vol > 0) ref[p.ex + p.type] = Math.max(ref[p.ex + p.type] || 0, p.vol); });
+  const bad = real.pairs.filter((p) => p.vol != null && ref[p.ex + p.type] && p.base !== "BTC" && p.base !== "ETH" && p.vol > 2 * ref[p.ex + p.type]);
+  eq(bad.map((p) => p.key), [], "real data: every shown volume plausible against BTC/ETH");
+  const top = real.search("", {}).slice(0, 10);
+  ok(top.every((p) => p.cat !== "stocks") && top.some((p) => p.base === "BTC"), "real data: top of \"all\" = crypto (BTC among top 10)");
+}
+
+/* 11 — v4.3.0: the Hyperliquid adapter asks for the real coin name (kPEPE), other coins unchanged */
+{
+  const real = new S.Store(JSON.parse(fs.readFileSync(path.join(ROOT, "data/symbols.json"), "utf8")));
+  globalThis.LotwiseSymbols = { current: () => real };
+  const P = require("../src/paper.js"), hl = P.EXCHANGES.hyperliquid;
+  const body = (b) => JSON.parse(hl.klinesReq(b, "5m", { end: 1, start: 0 }).body).req.coin;
+  eq([body("KPEPE"), body("BTC"), JSON.parse(hl.wsSubscribe("KPEPE", "5m")).subscription.coin], ["kPEPE", "BTC", "kPEPE"], "Hyperliquid: kPEPE in candle request + stream, BTC unchanged");
+  delete globalThis.LotwiseSymbols;
+  eq(body("KPEPE"), "KPEPE", "without the pair list the base is used as before");
 }
 
 console.log(`symbols_test: ${pass} passed, ${fail} failed`);

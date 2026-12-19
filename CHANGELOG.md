@@ -1,3 +1,49 @@
+## v4.3.0 – Clean chart (also with every switch on) + fixes from the v4.2.0 review
+
+No new features – tidying and repairs. Learning aid, a model's reading – no signals.
+
+- **One label engine for the whole chart** (`src/chart-clean.js`, `Chart.prototype._layoutLabels`): every mark
+  (SMC, structure, patterns, candles, liquidity, day lines, ORB, news, VWAP, profile) has a priority
+  (1 = structure break / zone near the price … 5 = old / far details). A fixed budget is drawn in the visible area:
+  detail level Few / Normal / All = 6 / 12 / 20 labels and 3 / 6 / 10 zones (phone: two thirds). Labels never overlap,
+  never cover candle bodies, are moved with a thin leader line or hidden; hidden marks appear on hover / tap and a
+  note under the chart says how many are hidden. One font size (11 px, 12 px on narrow charts).
+- **No doubles**: with structure labels (HH/HL/LH/LL) there are no extra swing triangles; candle patterns are one small
+  symbol, only the newest 5, by default only at zones.
+- **Zones merged**: overlapping zones (also of different types) become one zone with a combined label
+  ("OB + FVG ↓"); thin borders, very light fill; only the nearest zones above / below the price, history zones in
+  their own small share of the budget.
+- **Premium / Discount** is a thin dashed 50 % line with a small label; **OTE** a narrow strip at the right edge.
+- **Volume profile in its own column** on the right (the candle area gets narrower), never over candles; zones and
+  lines are clipped at the price area (volume pane below stays free).
+- **Sessions** are a thin colour band at the time axis instead of background areas; day lines thin and dashed,
+  labels only at the right edge.
+- **One colour per category** for all overlays; the legend shows only active elements, with the chart's own symbol
+  (on phones folded).
+- **Templates**: "Anfänger", "SMC", "Supply & Demand", "Muster", "Daytrading", "Order Flow", "Alles (aufgeräumt)" –
+  only set the existing switches, stored locally (`lw_tpl`), "Eigene Auswahl" after a manual change.
+- **Automatic cleanliness test** (`tests/browser_v430.py`, desktop + phone, BTC/ETH/SOL 1h/4h + live 5m, all switches
+  on): no overlapping label boxes, labels ≤ budget, no label on a candle body, zones ≤ budget, no zone over the volume
+  pane or the profile column; before / after screenshots.
+- **"Alle Paare": 24h volume plausible** (`src/symbols-core.js`): Bitget volume = quoteVolume cross-checked with
+  baseVolume × last price (the smaller one when they differ > 3×); plausibility check per exchange + market against
+  the BTC/ETH volume there – implausible values are hidden and marked "Volumen unplausibel" (Bitget's tokenized stocks
+  showed 78.9 bn $). OKX BTC perp 6.4 bn $ was correct (volCcy24h × last).
+- **Tokenized stocks** (Binance bStocks, Bitget "Reality" R-tickers, xStocks …) are their own category
+  "Tokenisierte Aktien" and no longer at the top of "Alle" (still found by search). 7 languages.
+- **Order flow beyond Binance** (`src/orderflow-feeds.js`): footprint, delta / CVD and order book also from the public
+  WebSockets of **OKX** (trades + books, contracts × contract size), **Bybit**, **Bitget**, **Gate** (quanto multiplier)
+  and **Hyperliquid** – no key, no login. MEXC / BingX send compressed frames → honest "not available" note.
+- **Macro data**: the Action logs showed FRED answering HTTP 403 for 7 of 8 series and BLS for the release calendar.
+  The job now retries with back-off and uses keyless official alternatives (U.S. Treasury yield curve, New York Fed
+  EFFR, Cboe VIX history, BLS API v1) – the entry names the real source. Without a current release calendar the
+  "News-Marken" switch is disabled with "Makro-Daten gerade nicht verfügbar" instead of staying silently empty.
+- **0 console errors**: new test loads all main pages × 7 languages × desktop + phone (`tests/browser_console.py`);
+  fixed a script that broke the VM script-chain test.
+- **Hyperliquid "kPEPE"** in the search now shows its exchange (was "Börsen: 0") and loads with the right coin name.
+- v4.0.0 review points re-checked (structure text = swings, finished pattern lines end, "Stufen 1 → 10", pattern of
+  the week current, stages 9 + 10 expanded) – regression tests green.
+
 ## v4.2.0 – Fixes from the live review of v4.0.0 + more lessons
 
 - **"Chart lesen": structure from the same swings** (`src/chart-read.js`): the structure text is computed from the

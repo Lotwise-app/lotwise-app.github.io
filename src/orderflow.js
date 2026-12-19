@@ -1,4 +1,4 @@
-/* Lotwise v4.2.0 – order flow, volume and quant helpers. Pure functions, no DOM, no network.
+/* Lotwise v4.3.0 – order flow, volume and quant helpers. Pure functions, no DOM, no network.
    Used by /trade/ (volume profile, VWAP, footprint, CVD, order book, strategy tester), /pro/ (options) and the course.
    Learning aid – a model's reading of public data, never a signal. Everything works on numbers already in the browser.
 
