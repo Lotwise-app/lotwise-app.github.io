@@ -410,7 +410,12 @@ def run_v340(pw, BASE, check, route_apis, candle, NOW, FAKE_WS, art_dir=None, hy
         return route.fulfill(response=resp, body=json.dumps(data))
     ctx.route("**/data/news.json*", news_json)
     pg.goto(BASE + "/news/", wait_until="load")
-    pg.wait_for_timeout(1200)
+    # wait until the (injected) titles are rendered – a fixed pause was too short on slow CI runners
+    try:
+        pg.wait_for_function("document.body.innerText.indexOf('onerror') >= 0", timeout=15000)
+    except Exception:
+        pass
+    pg.wait_for_timeout(300)
     check(pg.evaluate("!document.querySelector('img[src=x]') && !window.__xss && document.body.innerText.indexOf('onerror') >= 0"),
           "xss: news titles are shown as text (the injected markup is visible as text)")
     ctx.close()
