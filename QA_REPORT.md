@@ -575,3 +575,23 @@ and `v4.3.0 console`; full suite see row 205. Lighthouse: local, main (v4.2.0) v
 | 204 | v4.0.0 points re-checked: structure text = swings, finished pattern lines end, "Stufen 1 → 10", pattern of the week current (scan 19.12.2026), stages 9 + 10 | D P | PASS (v4.2.0) | PASS | `bt: v4.2.0 fixes`, `stage_count_test`, `examples_test` |
 | 205 | Full Playwright suite | D P | – | PASS | 3,740 checks OK; 4 first-run failures fixed and re-run green (2 version checks ran before the rebuild after the version bump; the v4.0 news test now expects the disabled switch with "Makro-Daten gerade nicht verfügbar" instead of the old silent note); 0 CSP violations, 0 page errors |
 | 206 | Lighthouse not worse than v4.2.0 (local, 2 runs each, perf/a11y/bp/seo) | D | `/` 99 · de/trade 77–79 · de/learn 87–93 · de/calculator 88 | PASS | this branch: `/` 99 · de/trade 77–79 · de/learn 90–92 · de/calculator 88–96; accessibility 100, SEO 100 everywhere |
+
+## Addendum v4.3.1 – Launch check (feature freeze)
+
+Views: D = desktop 1366 px, P = phones iPhone SE 375×667 / iPhone 15 393×852 / Android 360×640 with touch (390×844 where
+noted). `npm test`: all passed (new `launch_test.mjs` 18). Playwright: new sections `v5.0.0 launch`, `v5.0.0 clean 5m`,
+`v5.0.0 user data`, `v5.0.0 click all`. Report with ✅/❌ per point: `docs/LAUNCH_CHECK.md`.
+
+| # | Check | View | Before | After | Evidence |
+|---|---|---|---|---|---|
+| 207 | Controls ≥ 44 × 44 px on 18 pages × 3 phones (8×8 matrix cells ≥ 24 px) | P | journal 17, trust pages 6, markets 1 too small | 0 | `bt: v5.0.0 launch` |
+| 208 | No horizontal overflow, no overlapping controls, one-finger pan + double tap | P | PASS | PASS | `bt: v5.0.0 launch` |
+| 209 | Lighthouse phone (perf/a11y/bp/seo) | D | `/` 99 · trade 77–79 · learn 81–93 · calc 88–96 | `/` 98 · trade 100 · learn 98 · calc 100; a11y/seo 100, bp 96 (sandbox blocks exchange hosts) | local Lighthouse |
+| 210 | First visit: home → trade with stop-loss → journal | P | 7 steps, tour named "Größe" | 7 steps, tour names the real button (7 languages) | `bt: v5.0.0 launch`, `launch_test` |
+| 211 | Every control used once on 16 pages (de desktop, ar phone) | D P | – | 564 + 562 used, 0 page errors | `bt: v5.0.0 click all` |
+| 212 | Clean chart ETH / SOL live 5m, every switch on | D P | – | labels ≤ budget, 0 overlap, zones ≤ budget | `bt: v5.0.0 clean 5m` |
+| 213 | My data: export → delete → import | P | – | same journal + practice trade back | `bt: v5.0.0 user data` |
+| 214 | "Learning aid, not a signal" in every footer (7 languages); no dead links; footer version = app version | – | missing on 7 page types; trust footers v4.0.0 | PASS | `launch_test.mjs` |
+| 215 | Imprint complete (address + e-mail of the operator) | – | missing | **open** – operator data needed in `config/operator.json` | `docs/LAUNCH_CHECK.md` §7 |
+| 216 | Full Playwright suite | D P | – | PASS | 3,798 OK on the first run; 1 failure (Pro 8×8 matrix wider than 390 px after the 44 px rule) fixed, sections `v2.0.0 pro` + `v5.0.0 launch` re-run green |
+

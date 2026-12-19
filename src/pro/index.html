@@ -87,6 +87,8 @@ canvas.hist{height:190px}
   .corr th{padding:1px;font-size:9px;letter-spacing:-.3px}
   #corr.card{padding:12px}
   .corr td button{width:28px;height:28px;font-size:8.5px;letter-spacing:-.4px;padding:0}
+  /* v5.0.0: the 8×8 matrix is a dense data grid – 28 px cells (≥ 24 px, WCAG 2.5.8) instead of the 44 px phone rule */
+  .corr td button{min-width:0!important;min-height:0!important}
 }
 #macroTable td:first-child{white-space:normal;min-width:160px}
 #macroTable a{color:var(--muted)}

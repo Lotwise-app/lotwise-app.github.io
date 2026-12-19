@@ -10,6 +10,7 @@ import os
 import time
 
 DEVICES = (("iphone-se", 375, 667), ("iphone-15", 393, 852), ("android-small", 360, 640))
+SHOT_PAGES = {"": "start", "trade/": "trading", "learn/": "lernen", "calculator/": "rechner", "journal/": "journal"}
 PAGES = ["", "trade/", "calculator/", "learn/", "learn/1/", "pro/", "journal/", "markets/", "news/", "knowledge/", "brokers/",
          "teacher/", "storage/", "about/", "faq/", "kontakt/", "datenschutz/", "legal/"]
 
@@ -26,7 +27,9 @@ MEASURE = """() => {
     let b = r;
     if (e.type === 'checkbox' || e.type === 'radio') { const l = e.closest('label'); if (l) b = l.getBoundingClientRect(); }
     const name = e.tagName + (e.id ? '#' + e.id : '') + ' ' + (e.textContent || e.value || e.getAttribute('aria-label') || '').trim().slice(0, 18);
-    if (b.height < 43.5 || b.width < 43.5) out.small.push(name + ' ' + Math.round(b.width) + 'x' + Math.round(b.height));
+    // dense data grid (8×8 correlation matrix on Pro): cells ≥ 24 px (WCAG 2.5.8) instead of 44
+    const min = e.closest('.corr') ? 23.5 : 43.5;
+    if (b.height < min || b.width < min) out.small.push(name + ' ' + Math.round(b.width) + 'x' + Math.round(b.height));
     // fixed elements (help button, sheets) float on purpose; only controls of the page flow are compared
     let fixed = false; for (let p = e; p && p !== document.body; p = p.parentElement) { const ps = getComputedStyle(p).position; if (ps === 'fixed' || ps === 'sticky') { fixed = true; break; } }
     if (!fixed && e.type !== 'checkbox' && e.type !== 'radio') boxes.push([e, r, name]);
@@ -63,6 +66,8 @@ def run_launch(pw, BASE, check, route_apis, FAKE_WS):
             pg.goto(f"{BASE}/de/{p}", wait_until="load")
             pg.wait_for_timeout(500 if p == "trade/" else 200)
             r = pg.evaluate(MEASURE)
+            if art and dev != "iphone-15" and p in SHOT_PAGES:
+                pg.screenshot(path=f"{art}/launch-{dev}-{SHOT_PAGES[p]}.png")
             if r["overflow"] > 1:
                 over.append(f"{p or 'home'} {r['overflow']}px")
             small += [f"{p or 'home'}: {x}" for x in r["small"]]
@@ -93,6 +98,18 @@ def run_launch(pw, BASE, check, route_apis, FAKE_WS):
             touch("touchStart", [(cx, cy)]); touch("touchEnd", [])
             pg.wait_for_timeout(60)
         check(pg.evaluate("chart.offset") == 0, f"launch {dev}: double tap brings the chart back to now")
+        ctx.close()
+
+    # desktop evidence for docs/LAUNCH_CHECK.md (same fake market data as the phone shots)
+    if art:
+        ctx = b.new_context(viewport={"width": 1366, "height": 860}, service_workers="block", locale="de-DE")
+        route_apis(ctx)
+        ctx.add_init_script(FAKE_WS + ";localStorage.setItem('lw_tour_practice','no');localStorage.setItem('lw_tour_calc','no');localStorage.setItem('lw_tour_learn','no');")
+        pg = ctx.new_page()
+        for p, name in SHOT_PAGES.items():
+            pg.goto(f"{BASE}/de/{p}", wait_until="load")
+            pg.wait_for_timeout(1200 if p == "trade/" else 400)
+            pg.screenshot(path=f"{art}/launch-desktop-{name}.png")
         ctx.close()
 
     # ——————————————————— point 6: first visit, phone (iPhone SE) ———————————————————
