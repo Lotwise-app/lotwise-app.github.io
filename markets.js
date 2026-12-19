@@ -33,7 +33,7 @@
     return e.name;
   }
   function fmtNumber(n, digits) {
-    if (n == null || !isFinite(n)) return "\u2014";
+    if (n == null || !isFinite(n)) return "—";
     var d = digits != null ? digits : 2;
     var s = Number(n).toFixed(d);
     var neg = s.charAt(0) === "-";
@@ -42,25 +42,25 @@
     var i = parts[0];
     var f = parts[1] || "";
     f = f.replace(/0+$/, "");
-    var th = lang === "en" || lang === "ar" ? "," : lang === "ru" ? "\xA0" : ".";
+    var th = lang === "en" || lang === "ar" ? "," : lang === "ru" ? " " : ".";
     var dp = lang === "en" || lang === "ar" ? "." : ",";
     i = i.replace(/\B(?=(\d{3})+(?!\d))/g, th);
-    return (neg ? "\u2212" : "") + i + (f ? dp + f : "");
+    return (neg ? "−" : "") + i + (f ? dp + f : "");
   }
   function fmtPrice(n, digits) {
-    if (n == null || !isFinite(n)) return "\u2014";
+    if (n == null || !isFinite(n)) return "—";
     var d = digits != null ? digits : Math.abs(n) >= 1e3 ? 2 : Math.abs(n) >= 1 ? 4 : 6;
     var raw = Number(n).toFixed(d).replace(/\.?0+$/, "");
     var frac = raw.indexOf(".") >= 0 ? raw.split(".")[1].length : 0;
     return fmtNumber(n, frac);
   }
   function fmtPct(n) {
-    if (n == null || !isFinite(n)) return "\u2014";
+    if (n == null || !isFinite(n)) return "—";
     var sign = n > 0 ? "+" : "";
     return sign + fmtNumber(n, 2) + " %";
   }
   function fmtFunding(n) {
-    if (n == null || !isFinite(n)) return "\u2014";
+    if (n == null || !isFinite(n)) return "—";
     return fmtNumber(n * 100, 4) + " %";
   }
   function escAttr(s) {
@@ -79,7 +79,7 @@
   }
   function fmtLocal(isoOrMs) {
     var d = new Date(typeof isoOrMs === "number" ? isoOrMs : Date.parse(isoOrMs));
-    if (!isFinite(d.getTime())) return "\u2014";
+    if (!isFinite(d.getTime())) return "—";
     var locale = lang === "tr" ? "tr-TR" : lang === "de" ? "de-DE" : lang === "es" ? "es-ES" : lang === "ru" ? "ru-RU" : lang === "pt" ? "pt-BR" : lang === "ar" ? "ar" : "en-GB";
     var local;
     try {
@@ -344,10 +344,10 @@
     });
   }
   function hlRow(label, stats, thirdKind) {
-    if (!stats) return '<div class="row"><span>' + label + "</span><span>\u2014</span></div>";
+    if (!stats) return '<div class="row"><span>' + label + "</span><span>—</span></div>";
     var thirdLbl = thirdKind === "close" ? t("lblClose") : t("lblCurrent");
-    var thirdVal = stats.close != null ? fmtPrice(stats.close) : "\u2014";
-    return '<div class="row"><span>' + label + '</span><span class="num">' + t("lblHigh") + " " + fmtPrice(stats.high) + " \xB7 " + t("lblLow") + " " + fmtPrice(stats.low) + " \xB7 " + thirdLbl + " " + thirdVal + "</span></div>";
+    var thirdVal = stats.close != null ? fmtPrice(stats.close) : "—";
+    return '<div class="row"><span>' + label + '</span><span class="num">' + t("lblHigh") + " " + fmtPrice(stats.high) + " · " + t("lblLow") + " " + fmtPrice(stats.low) + " · " + thirdLbl + " " + thirdVal + "</span></div>";
   }
   function sessionBaseName(id) {
     var map = { asia: t("sessAsia"), london: t("sessLondon"), newyork: t("sessNewYork") };
@@ -362,9 +362,9 @@
       return String(h).padStart(2, "0");
     }
     try {
-      return fmtH(startH) + "\u2013" + fmtH(endH);
+      return fmtH(startH) + "–" + fmtH(endH);
     } catch (e) {
-      return String(startH).padStart(2, "0") + "\u2013" + String(endH).padStart(2, "0");
+      return String(startH).padStart(2, "0") + "–" + String(endH).padStart(2, "0");
     }
   }
   var FX = typeof LotwiseCurrency !== "undefined" ? LotwiseCurrency : null;
@@ -383,12 +383,12 @@
     var html = "";
     try {
       if (a && fxMarketsOn()) {
-        html += '<p class="fx-price num" data-fx-price>\u2248 ' + FX.moneyHtml(FX.toFiat(String(last), a.rate), a.code) + "</p>";
+        html += '<p class="fx-price num" data-fx-price>≈ ' + FX.moneyHtml(FX.toFiat(String(last), a.rate), a.code) + "</p>";
       }
       if (mkt.id === "XAU") {
         var useFiat = !!a;
         var g = FX.gramPrice(String(last), useFiat ? a.rate : null);
-        html += '<div class="fx-gram" data-fx-gram><span class="fx-gram-val num">1 g \u2248 ' + FX.moneyHtml(g, useFiat ? a.code : "USDT") + "</span><small>" + FX.esc(FX.t("gram")) + "</small></div>";
+        html += '<div class="fx-gram" data-fx-gram><span class="fx-gram-val num">1 g ≈ ' + FX.moneyHtml(g, useFiat ? a.code : "USDT") + "</span><small>" + FX.esc(FX.t("gram")) + "</small></div>";
       }
     } catch (e) {
       return "";
@@ -445,14 +445,14 @@
       var localRange = sessionLocalLabel(s.startH, s.endH);
       var name = t("sess_" + s.id + "_name") || t("sess_" + s.id);
       var label = localRange ? sessionBaseName(s.id) + " " + localRange + " " + t("yourTime") : t("sess_" + s.id);
-      var tip = "UTC " + String(s.startH).padStart(2, "0") + ":00\u2013" + String(s.endH).padStart(2, "0") + ":00";
+      var tip = "UTC " + String(s.startH).padStart(2, "0") + ":00–" + String(s.endH).padStart(2, "0") + ":00";
       var act = s.active ? " active" : "";
-      var hl = s.high != null ? t("lblHigh") + " " + fmtPrice(s.high) + " \xB7 " + t("lblLow") + " " + fmtPrice(s.low) : "\u2014";
+      var hl = s.high != null ? t("lblHigh") + " " + fmtPrice(s.high) + " · " + t("lblLow") + " " + fmtPrice(s.low) : "—";
       return '<div class="sess' + act + '" title="' + tip + '"><strong>' + label + '</strong><span class="num">' + hl + "</span>" + (s.active ? "<em>" + t("liveSession") + "</em>" : "") + "</div>";
     }).join("");
     var fundHtml = "";
     if (data.funding && (data.funding.rate != null || data.funding.next)) {
-      fundHtml = '<div class="row"><span>' + t("funding") + '</span><span class="num">' + fmtFunding(data.funding && data.funding.rate) + '</span></div><div class="row"><span>' + t("nextFunding") + "</span><span>" + (data.funding && data.funding.next ? fmtLocal(data.funding.next) : "\u2014") + "</span></div>";
+      fundHtml = '<div class="row"><span>' + t("funding") + '</span><span class="num">' + fmtFunding(data.funding && data.funding.rate) + '</span></div><div class="row"><span>' + t("nextFunding") + "</span><span>" + (data.funding && data.funding.next ? fmtLocal(data.funding.next) : "—") + "</span></div>";
     }
     var calcHref = (lang === "en" ? "/" : "/" + lang + "/") + "calculator/?pair=" + encodeURIComponent(mkt.id) + "&entry=" + encodeURIComponent(String(last));
     var practiceHref = (lang === "en" ? "/" : "/" + lang + "/") + "trade/?from=markets&sym=" + encodeURIComponent(mkt.id);
@@ -559,7 +559,7 @@
     var chgCls = chg > 0 ? "up" : chg < 0 ? "down" : "";
     var isKraken = sym && sym.ref && sym.ref.src === "kraken";
     var practiceHref = (lang === "en" ? "/" : "/" + lang + "/") + "trade/?sym=" + encodeURIComponent(r.id);
-    body.innerHTML = metaLine(refSourceName(r.id), fetchedAt, lastT) + '<div class="price-line"><span class="big num">' + fmtNumber(last, digits) + '</span><span class="chg ' + chgCls + '">' + fmtPct(chg) + " <small>" + t("sinceUtc") + '</small></span></div><p class="muted ref-note">' + (ST ? ST.esc(ST.t("refNote") + " " + ST.t(isKraken ? "refKraken" : "refHl")) : "") + "</p>" + (prev ? '<div class="row"><span>' + t("prevDay") + '</span><span class="num">' + t("lblHigh") + " " + fmtNumber(prev.high, digits) + " \xB7 " + t("lblLow") + " " + fmtNumber(prev.low, digits) + "</span></div>" : "") + '<canvas class="mini" height="140" aria-label="' + r.label + ' chart"></canvas><div class="lwg-row"><a class="btn" data-lwg="practiceChart" href="' + practiceHref + '">' + (typeof lwgT === "function" ? lwgT("practiceChart") : "") + "</a></div>";
+    body.innerHTML = metaLine(refSourceName(r.id), fetchedAt, lastT) + '<div class="price-line"><span class="big num">' + fmtNumber(last, digits) + '</span><span class="chg ' + chgCls + '">' + fmtPct(chg) + " <small>" + t("sinceUtc") + '</small></span></div><p class="muted ref-note">' + (ST ? ST.esc(ST.t("refNote") + " " + ST.t(isKraken ? "refKraken" : "refHl")) : "") + "</p>" + (prev ? '<div class="row"><span>' + t("prevDay") + '</span><span class="num">' + t("lblHigh") + " " + fmtNumber(prev.high, digits) + " · " + t("lblLow") + " " + fmtNumber(prev.low, digits) + "</span></div>" : "") + '<canvas class="mini" height="140" aria-label="' + r.label + ' chart"></canvas><div class="lwg-row"><a class="btn" data-lwg="practiceChart" href="' + practiceHref + '">' + (typeof lwgT === "function" ? lwgT("practiceChart") : "") + "</a></div>";
     drawMiniChart(body.querySelector("canvas.mini"), MathH.chartWindow(candles, fetchedAt, 3), [
       { label: t("linePrevH"), value: prev && prev.high, color: "#F59E0B" },
       { label: t("linePrevL"), value: prev && prev.low, color: "#F59E0B" }
@@ -636,7 +636,7 @@
     html += '<p class="cal-note">' + t("calDisclaimer").replace("%s", Cal.asOf) + "</p>";
     if (next) {
       var left = Date.parse(next.utc) - now;
-      html += '<div class="cal-next"><strong>' + t("nextEvent") + "</strong> " + eventLabel(next) + " \xB7 " + fmtLocal(next.utc) + " \xB7 " + countdown(left) + '<div class="explain">' + (expl[next.kind] || "") + "</div></div>";
+      html += '<div class="cal-next"><strong>' + t("nextEvent") + "</strong> " + eventLabel(next) + " · " + fmtLocal(next.utc) + " · " + countdown(left) + '<div class="explain">' + (expl[next.kind] || "") + "</div></div>";
     }
     html += "<h3>" + t("today") + "</h3>";
     html += listEvents(today, expl) || '<p class="muted">' + t("noneToday") + "</p>";
@@ -647,7 +647,7 @@
   function listEvents(list, expl) {
     if (!list || !list.length) return "";
     return '<ul class="cal-list">' + list.map(function(e) {
-      return '<li><span class="imp ' + e.importance + '">' + importanceLabel(e.importance) + "</span> <strong>" + eventLabel(e) + "</strong> \xB7 " + fmtLocal(e.utc) + ' <a href="' + escAttr(e.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escAttr(e.source) + '</a><div class="explain">' + (expl[e.kind] || "") + "</div></li>";
+      return '<li><span class="imp ' + e.importance + '">' + importanceLabel(e.importance) + "</span> <strong>" + eventLabel(e) + "</strong> · " + fmtLocal(e.utc) + ' <a href="' + escAttr(e.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escAttr(e.source) + '</a><div class="explain">' + (expl[e.kind] || "") + "</div></li>";
     }).join("") + "</ul>";
   }
   var FOLLOW_COINS = [
@@ -670,14 +670,14 @@
     if (word === "strong") return t("corrStrong");
     if (word === "medium") return t("corrMedium");
     if (word === "weak") return t("corrWeak");
-    return "\u2014";
+    return "—";
   }
   function fmtCorr(r) {
-    if (r == null || !isFinite(r)) return "\u2014";
+    if (r == null || !isFinite(r)) return "—";
     return fmtNumber(r, 2);
   }
   function fmtBeta(b) {
-    if (b == null || !isFinite(b)) return "\u2014";
+    if (b == null || !isFinite(b)) return "—";
     return fmtNumber(b, 2);
   }
   function drawScatter(canvas, points, betaVal) {
@@ -809,10 +809,10 @@
         var s302 = card.s30;
         var s902 = card.s90;
         var strength = MathH.betaStrength ? MathH.betaStrength(s302.beta) : "na";
-        var betaCopy = strength === "stronger" ? t("betaStronger") : strength === "weaker" ? t("betaWeaker") : strength === "similar" ? t("betaSimilar") : "\u2014";
-        var upLine = "BTC \xD8 " + fmtPct(s302.avgUpBtc) + " \xB7 " + card.id + " \xD8 " + fmtPct(s302.avgUp);
-        var downLine = "BTC \xD8 " + fmtPct(s302.avgDownBtc) + " \xB7 " + card.id + " \xD8 " + fmtPct(s302.avgDown);
-        html += '<article class="ccard" data-corr="' + card.id + '"><h3>' + card.id + '/USDT</h3><div class="row"><span>' + t("corr30") + "</span><span>" + corrWordLabel(s302.corrWord) + " (" + fmtCorr(s302.corr) + ')</span></div><div class="row"><span>' + t("corr90") + "</span><span>" + corrWordLabel(s902.corrWord) + " (" + fmtCorr(s902.corr) + ')</span></div><div class="row"><span>' + t("beta30") + "</span><span>" + (s302.beta == null ? "\u2014" : fmtBeta(s302.beta)) + '</span></div><p class="muted" style="margin:4px 0 8px;font-size:13px">' + betaCopy + '</p><div class="row"><span>' + t("onBtcUp") + '</span><span class="num">' + upLine + '</span></div><div class="row"><span>' + t("onBtcDown") + '</span><span class="num">' + downLine + '</span></div><div class="corr-charts"><canvas class="sc" aria-label="scatter"></canvas><canvas class="bd" aria-label="up down bars"></canvas></div><p class="muted" style="margin:6px 0 0;font-size:12px">' + t("scatterCaption") + " \xB7 " + t("barsCaption") + "</p></article>";
+        var betaCopy = strength === "stronger" ? t("betaStronger") : strength === "weaker" ? t("betaWeaker") : strength === "similar" ? t("betaSimilar") : "—";
+        var upLine = "BTC Ø " + fmtPct(s302.avgUpBtc) + " · " + card.id + " Ø " + fmtPct(s302.avgUp);
+        var downLine = "BTC Ø " + fmtPct(s302.avgDownBtc) + " · " + card.id + " Ø " + fmtPct(s302.avgDown);
+        html += '<article class="ccard" data-corr="' + card.id + '"><h3>' + card.id + '/USDT</h3><div class="row"><span>' + t("corr30") + "</span><span>" + corrWordLabel(s302.corrWord) + " (" + fmtCorr(s302.corr) + ')</span></div><div class="row"><span>' + t("corr90") + "</span><span>" + corrWordLabel(s902.corrWord) + " (" + fmtCorr(s902.corr) + ')</span></div><div class="row"><span>' + t("beta30") + "</span><span>" + (s302.beta == null ? "—" : fmtBeta(s302.beta)) + '</span></div><p class="muted" style="margin:4px 0 8px;font-size:13px">' + betaCopy + '</p><div class="row"><span>' + t("onBtcUp") + '</span><span class="num">' + upLine + '</span></div><div class="row"><span>' + t("onBtcDown") + '</span><span class="num">' + downLine + '</span></div><div class="corr-charts"><canvas class="sc" aria-label="scatter"></canvas><canvas class="bd" aria-label="up down bars"></canvas></div><p class="muted" style="margin:6px 0 0;font-size:12px">' + t("scatterCaption") + " · " + t("barsCaption") + "</p></article>";
       });
       html += "</div>";
       box.innerHTML = html;

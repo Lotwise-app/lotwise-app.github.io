@@ -10,15 +10,15 @@
       ask: "Questions?",
       askShort: "?",
       title: "Help",
-      placeholder: "Ask about risk, Replay, journal\u2026",
+      placeholder: "Ask about risk, Replay, journal…",
       send: "Ask",
       close: "Close",
       openLink: "Open",
       related: "Related",
-      empty: "I don\u2019t have an answer for that. Write to us on the Contact page.",
-      contact: "Go to Contact \u2192",
+      empty: "I don’t have an answer for that. Write to us on the Contact page.",
+      contact: "Go to Contact →",
       refuse: "Lotwise does not give trading recommendations or signals. I can explain how to calculate your risk instead.",
-      calcLink: "Open calculator \u2192",
+      calcLink: "Open calculator →",
       liveChat: "Start live chat",
       starters: [
         "How do I calculate position size?",
@@ -31,105 +31,105 @@
       ask: "Fragen?",
       askShort: "?",
       title: "Hilfe",
-      placeholder: "Frage zu Risiko, Replay, Journal\u2026",
+      placeholder: "Frage zu Risiko, Replay, Journal…",
       send: "Fragen",
-      close: "Schlie\xDFen",
-      openLink: "\xD6ffnen",
-      related: "\xC4hnlich",
-      empty: "Dazu habe ich keine Antwort. Schreib uns \xFCber die Kontaktseite.",
-      contact: "Zum Kontakt \u2192",
-      refuse: "Lotwise gibt keine Trading-Empfehlungen oder Signale. Ich kann dir aber erkl\xE4ren, wie du dein Risiko berechnest.",
-      calcLink: "Rechner \xF6ffnen \u2192",
+      close: "Schließen",
+      openLink: "Öffnen",
+      related: "Ähnlich",
+      empty: "Dazu habe ich keine Antwort. Schreib uns über die Kontaktseite.",
+      contact: "Zum Kontakt →",
+      refuse: "Lotwise gibt keine Trading-Empfehlungen oder Signale. Ich kann dir aber erklären, wie du dein Risiko berechnest.",
+      calcLink: "Rechner öffnen →",
       liveChat: "Live-Chat starten",
       starters: [
-        "Wie berechne ich die Positionsgr\xF6\xDFe?",
+        "Wie berechne ich die Positionsgröße?",
         "Was ist Liquidation?",
-        "Wie \xFCbe ich mit Replay?",
+        "Wie übe ich mit Replay?",
         "Ist das echtes Geld?"
       ]
     },
     tr: {
       ask: "Sorular?",
       askShort: "?",
-      title: "Yard\u0131m",
-      placeholder: "Risk, Replay, g\xFCnl\xFCk hakk\u0131nda sorun\u2026",
+      title: "Yardım",
+      placeholder: "Risk, Replay, günlük hakkında sorun…",
       send: "Sor",
       close: "Kapat",
-      openLink: "A\xE7",
+      openLink: "Aç",
       related: "Benzer",
-      empty: "Buna yan\u0131t\u0131m yok. Bize \u0130leti\u015Fim sayfas\u0131ndan yaz\u0131n.",
-      contact: "\u0130leti\u015Fime git \u2192",
-      refuse: "Lotwise al\u0131m-sat\u0131m \xF6nerisi veya sinyal vermez. Bunun yerine riskini nas\u0131l hesaplayaca\u011F\u0131n\u0131 anlatabilirim.",
-      calcLink: "Hesaplay\u0131c\u0131y\u0131 a\xE7 \u2192",
-      liveChat: "Canl\u0131 sohbeti ba\u015Flat",
+      empty: "Buna yanıtım yok. Bize İletişim sayfasından yazın.",
+      contact: "İletişime git →",
+      refuse: "Lotwise alım-satım önerisi veya sinyal vermez. Bunun yerine riskini nasıl hesaplayacağını anlatabilirim.",
+      calcLink: "Hesaplayıcıyı aç →",
+      liveChat: "Canlı sohbeti başlat",
       starters: [
-        "Pozisyon b\xFCy\xFCkl\xFC\u011F\xFCn\xFC nas\u0131l hesaplar\u0131m?",
+        "Pozisyon büyüklüğünü nasıl hesaplarım?",
         "Likidasyon nedir?",
-        "Replay ile nas\u0131l pratik yapar\u0131m?",
-        "Bu ger\xE7ek para m\u0131?"
+        "Replay ile nasıl pratik yaparım?",
+        "Bu gerçek para mı?"
       ]
     },
     ar: {
-      ask: "\u0623\u0633\u0626\u0644\u0629\u061F",
-      askShort: "\u061F",
-      title: "\u0627\u0644\u0645\u0633\u0627\u0639\u062F\u0629",
-      placeholder: "\u0627\u0633\u0623\u0644 \u0639\u0646 \u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0623\u0648 Replay \u0623\u0648 \u0627\u0644\u064A\u0648\u0645\u064A\u0629\u2026",
-      send: "\u0627\u0633\u0623\u0644",
-      close: "\u0625\u063A\u0644\u0627\u0642",
-      openLink: "\u0641\u062A\u062D",
-      related: "\u0630\u0627\u062A \u0635\u0644\u0629",
-      empty: "\u0644\u064A\u0633 \u0644\u062F\u064A \u0625\u062C\u0627\u0628\u0629 \u0639\u0644\u0649 \u0630\u0644\u0643. \u0631\u0627\u0633\u0644\u0646\u0627 \u0645\u0646 \u0635\u0641\u062D\u0629 \u0627\u062A\u0635\u0644 \u0628\u0646\u0627.",
-      contact: "\u0625\u0644\u0649 \u0627\u062A\u0635\u0644 \u0628\u0646\u0627 \u2190",
-      refuse: "\u0644\u0627 \u064A\u0642\u062F\u0651\u0645 Lotwise \u062A\u0648\u0635\u064A\u0627\u062A \u062A\u062F\u0627\u0648\u0644 \u0623\u0648 \u0625\u0634\u0627\u0631\u0627\u062A. \u064A\u0645\u0643\u0646\u0646\u064A \u0623\u0646 \u0623\u0634\u0631\u062D \u0643\u064A\u0641 \u062A\u062D\u0633\u0628 \u0645\u062E\u0627\u0637\u0631\u062A\u0643 \u0628\u062F\u0644\u064B\u0627 \u0645\u0646 \u0630\u0644\u0643.",
-      calcLink: "\u0627\u0641\u062A\u062D \u0627\u0644\u062D\u0627\u0633\u0628\u0629 \u2190",
-      liveChat: "\u0628\u062F\u0621 \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0629 \u0627\u0644\u0645\u0628\u0627\u0634\u0631\u0629",
+      ask: "أسئلة؟",
+      askShort: "؟",
+      title: "المساعدة",
+      placeholder: "اسأل عن المخاطرة أو Replay أو اليومية…",
+      send: "اسأل",
+      close: "إغلاق",
+      openLink: "فتح",
+      related: "ذات صلة",
+      empty: "ليس لدي إجابة على ذلك. راسلنا من صفحة اتصل بنا.",
+      contact: "إلى اتصل بنا ←",
+      refuse: "لا يقدّم Lotwise توصيات تداول أو إشارات. يمكنني أن أشرح كيف تحسب مخاطرتك بدلًا من ذلك.",
+      calcLink: "افتح الحاسبة ←",
+      liveChat: "بدء المحادثة المباشرة",
       starters: []
     },
     es: {
-      ask: "\xBFPreguntas?",
+      ask: "¿Preguntas?",
       askShort: "?",
       title: "Ayuda",
-      placeholder: "Pregunta sobre riesgo, Replay, diario\u2026",
+      placeholder: "Pregunta sobre riesgo, Replay, diario…",
       send: "Preguntar",
       close: "Cerrar",
       openLink: "Abrir",
       related: "Relacionado",
-      empty: "No tengo respuesta para eso. Escr\xEDbenos en la p\xE1gina de Contacto.",
-      contact: "Ir a Contacto \u2192",
-      refuse: "Lotwise no da recomendaciones ni se\xF1ales de trading. Puedo explicarte c\xF3mo calcular tu riesgo.",
-      calcLink: "Abrir calculadora \u2192",
+      empty: "No tengo respuesta para eso. Escríbenos en la página de Contacto.",
+      contact: "Ir a Contacto →",
+      refuse: "Lotwise no da recomendaciones ni señales de trading. Puedo explicarte cómo calcular tu riesgo.",
+      calcLink: "Abrir calculadora →",
       liveChat: "Iniciar chat en vivo",
       starters: []
     },
     ru: {
-      ask: "\u0412\u043E\u043F\u0440\u043E\u0441\u044B?",
+      ask: "Вопросы?",
       askShort: "?",
-      title: "\u0421\u043F\u0440\u0430\u0432\u043A\u0430",
-      placeholder: "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u0435 \u043E \u0440\u0438\u0441\u043A\u0435, Replay, \u0436\u0443\u0440\u043D\u0430\u043B\u0435\u2026",
-      send: "\u0421\u043F\u0440\u043E\u0441\u0438\u0442\u044C",
-      close: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C",
-      openLink: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C",
-      related: "\u041F\u043E\u0445\u043E\u0436\u0438\u0435",
-      empty: "\u0423 \u043C\u0435\u043D\u044F \u043D\u0435\u0442 \u043E\u0442\u0432\u0435\u0442\u0430 \u043D\u0430 \u044D\u0442\u043E. \u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043D\u0430\u043C \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \xAB\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u044B\xBB.",
-      contact: "\u041A \u043A\u043E\u043D\u0442\u0430\u043A\u0442\u0430\u043C \u2192",
-      refuse: "Lotwise \u043D\u0435 \u0434\u0430\u0451\u0442 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0439 \u0438 \u0441\u0438\u0433\u043D\u0430\u043B\u043E\u0432. \u041C\u043E\u0433\u0443 \u043E\u0431\u044A\u044F\u0441\u043D\u0438\u0442\u044C, \u043A\u0430\u043A \u0440\u0430\u0441\u0441\u0447\u0438\u0442\u0430\u0442\u044C \u0440\u0438\u0441\u043A.",
-      calcLink: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440 \u2192",
-      liveChat: "\u041D\u0430\u0447\u0430\u0442\u044C \u043E\u043D\u043B\u0430\u0439\u043D-\u0447\u0430\u0442",
+      title: "Справка",
+      placeholder: "Спросите о риске, Replay, журнале…",
+      send: "Спросить",
+      close: "Закрыть",
+      openLink: "Открыть",
+      related: "Похожие",
+      empty: "У меня нет ответа на это. Напишите нам на странице «Контакты».",
+      contact: "К контактам →",
+      refuse: "Lotwise не даёт торговых рекомендаций и сигналов. Могу объяснить, как рассчитать риск.",
+      calcLink: "Открыть калькулятор →",
+      liveChat: "Начать онлайн-чат",
       starters: []
     },
     pt: {
-      ask: "D\xFAvidas?",
+      ask: "Dúvidas?",
       askShort: "?",
       title: "Ajuda",
-      placeholder: "Pergunte sobre risco, Replay, di\xE1rio\u2026",
+      placeholder: "Pergunte sobre risco, Replay, diário…",
       send: "Perguntar",
       close: "Fechar",
       openLink: "Abrir",
       related: "Relacionado",
-      empty: "N\xE3o tenho resposta para isso. Escreva na p\xE1gina de Contato.",
-      contact: "Ir para Contato \u2192",
-      refuse: "O Lotwise n\xE3o d\xE1 recomenda\xE7\xF5es nem sinais de trading. Posso explicar como calcular seu risco.",
-      calcLink: "Abrir calculadora \u2192",
+      empty: "Não tenho resposta para isso. Escreva na página de Contato.",
+      contact: "Ir para Contato →",
+      refuse: "O Lotwise não dá recomendações nem sinais de trading. Posso explicar como calcular seu risco.",
+      calcLink: "Abrir calculadora →",
       liveChat: "Iniciar chat ao vivo",
       starters: []
     }
@@ -192,28 +192,28 @@
     "vai subir",
     "previsao",
     "recomendacao",
-    "\u043A\u0443\u043F\u0438\u0442\u044C",
-    "\u043A\u0443\u043F\u043B\u044E",
-    "\u043F\u0440\u043E\u0434\u0430\u0442\u044C",
-    "\u043F\u0440\u043E\u0434\u0430\u043C",
-    "\u0441\u0438\u0433\u043D\u0430\u043B",
-    "\u0441\u0438\u0433\u043D\u0430\u043B\u044B",
-    "\u043A\u0430\u043A\u0443\u044E \u043C\u043E\u043D\u0435\u0442\u0443",
-    "\u043A\u0430\u043A\u043E\u0439 \u043A\u043E\u0438\u043D",
-    "\u0432\u044B\u0440\u0430\u0441\u0442\u0435\u0442",
-    "\u043F\u0440\u043E\u0433\u043D\u043E\u0437",
-    "\u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u044F",
-    "\u0627\u0634\u062A\u0631\u064A",
-    "\u0634\u0631\u0627\u0621",
-    "\u0627\u0628\u064A\u0639",
-    "\u0628\u064A\u0639",
-    "\u0627\u0634\u0627\u0631\u0647",
-    "\u0627\u0634\u0627\u0631\u0627\u062A",
-    "\u062A\u0648\u0635\u064A\u0647",
-    "\u062A\u0648\u0635\u064A\u0627\u062A",
-    "\u062A\u0648\u0642\u0639",
-    "\u0633\u064A\u0631\u062A\u0641\u0639",
-    "\u0627\u064A \u0639\u0645\u0644\u0647"
+    "купить",
+    "куплю",
+    "продать",
+    "продам",
+    "сигнал",
+    "сигналы",
+    "какую монету",
+    "какой коин",
+    "вырастет",
+    "прогноз",
+    "рекомендация",
+    "اشتري",
+    "شراء",
+    "ابيع",
+    "بيع",
+    "اشاره",
+    "اشارات",
+    "توصيه",
+    "توصيات",
+    "توقع",
+    "سيرتفع",
+    "اي عمله"
   ].join("|") + ")(?:[^a-z0-9\\u00c0-\\u024f\\u0400-\\u04ff\\u0600-\\u06ff]|$)");
   function matchLangs() {
     var out = ["en", "de", "tr"];
@@ -221,19 +221,19 @@
     return out;
   }
   var SYN = {
-    "\u043F\u043B\u0435\u0447\u043E": "\u043A\u0440\u0435\u0434\u0438\u0442\u043D\u043E\u0435 \u043F\u043B\u0435\u0447\u043E leverage",
-    "\u043F\u043B\u0435\u0447\u0430": "\u043A\u0440\u0435\u0434\u0438\u0442\u043D\u043E\u0435 \u043F\u043B\u0435\u0447\u043E leverage",
-    "\u0441\u0442\u043E\u043F": "\u0441\u0442\u043E\u043F-\u043B\u043E\u0441\u0441 stop-loss",
-    "\u043B\u043E\u0442\u044B": "\u043B\u043E\u0442 lot",
-    "\u043B\u043E\u0442\u043E\u0432": "\u043B\u043E\u0442 lot",
-    "\u043B\u0438\u043A\u0432\u0438\u0434\u0430\u0446\u0438\u044F": "liquidation",
-    "\u043B\u0438\u043A\u0432\u0438\u0434\u0430\u0446\u0438\u0438": "liquidation",
-    "\u0436\u0443\u0440\u043D\u0430\u043B": "journal",
-    "\u0431\u044D\u043A\u0430\u043F": "\u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0430\u044F \u043A\u043E\u043F\u0438\u044F backup",
-    "\u0443\u0447\u0438\u0442\u0435\u043B\u044F": "\u0443\u0447\u0438\u0442\u0435\u043B\u044C teacher",
-    "\u0443\u0447\u0438\u0442\u0435\u043B\u0435\u0439": "\u0443\u0447\u0438\u0442\u0435\u043B\u044C teacher",
-    "\u0443\u0447\u0438\u0442\u0435\u043B\u044C": "teacher",
-    "\u043A\u043E\u043F\u0438\u044F": "\u0440\u0435\u0437\u0435\u0440\u0432\u043D\u0430\u044F \u043A\u043E\u043F\u0438\u044F backup",
+    "плечо": "кредитное плечо leverage",
+    "плеча": "кредитное плечо leverage",
+    "стоп": "стоп-лосс stop-loss",
+    "лоты": "лот lot",
+    "лотов": "лот lot",
+    "ликвидация": "liquidation",
+    "ликвидации": "liquidation",
+    "журнал": "journal",
+    "бэкап": "резервная копия backup",
+    "учителя": "учитель teacher",
+    "учителей": "учитель teacher",
+    "учитель": "teacher",
+    "копия": "резервная копия backup",
     "apalancamiento": "leverage",
     "profesor": "teacher",
     "profesores": "profesor teacher",
@@ -245,23 +245,23 @@
     "professor": "teacher",
     "professores": "professor teacher",
     "alavanca": "alavancagem leverage",
-    "\u0633\u062A\u0648\u0628": "\u0648\u0642\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629 stop-loss",
-    "\u0631\u0627\u0641\u0639\u0647": "\u0627\u0644\u0631\u0627\u0641\u0639\u0629 \u0627\u0644\u0645\u0627\u0644\u064A\u0629 leverage",
-    "\u0644\u0648\u062A": "\u0627\u0644\u0644\u0648\u062A lot",
-    "\u062A\u0635\u0641\u064A\u0647": "liquidation",
-    "\u0646\u0633\u062E\u0647": "\u0646\u0633\u062E\u0629 \u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629 backup",
-    "\u064A\u0648\u0645\u064A\u0627\u062A": "journal",
-    "\u0645\u0639\u0644\u0645": "teacher",
-    "\u0627\u0644\u0645\u0639\u0644\u0645": "teacher",
-    "\u0645\u062F\u0631\u0633": "teacher",
-    "\u0645\u0627\u0631\u062C\u0646": "\u0627\u0644\u0647\u0627\u0645\u0634 margin",
-    "\u0647\u0627\u0645\u0634": "margin"
+    "ستوب": "وقف الخسارة stop-loss",
+    "رافعه": "الرافعة المالية leverage",
+    "لوت": "اللوت lot",
+    "تصفيه": "liquidation",
+    "نسخه": "نسخة احتياطية backup",
+    "يوميات": "journal",
+    "معلم": "teacher",
+    "المعلم": "teacher",
+    "مدرس": "teacher",
+    "مارجن": "الهامش margin",
+    "هامش": "margin"
   };
   function fold(s) {
-    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/[\u064b-\u065f\u0670\u0640]/g, "").replace(/[\u0622\u0623\u0625\u0671]/g, "\u0627").replace(/\u0629/g, "\u0647").replace(/\u0649/g, "\u064A").replace(/\u0451/g, "\u0435").replace(/[^\u0030-\u0039a-z\u00c0-\u024f\u0400-\u04ff\u0600-\u06ff%:+.\s\-]/gi, " ").replace(/\s+/g, " ").trim().replace(/(^|\s)\u0627\u0644(?=[\u0600-\u06ff]{3})/g, "$1");
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/[\u064b-\u065f\u0670\u0640]/g, "").replace(/[\u0622\u0623\u0625\u0671]/g, "ا").replace(/\u0629/g, "ه").replace(/\u0649/g, "ي").replace(/\u0451/g, "е").replace(/[^\u0030-\u0039a-z\u00c0-\u024f\u0400-\u04ff\u0600-\u06ff%:+.\s\-]/gi, " ").replace(/\s+/g, " ").trim().replace(/(^|\s)\u0627\u0644(?=[\u0600-\u06ff]{3})/g, "$1");
   }
   var STOP = {};
-  "\u0627\u064A\u0646 \u0643\u064A\u0641 \u0645\u0627\u0630\u0627 \u0644\u0645\u0627\u0630\u0627 \u0645\u062A\u0649 \u0647\u0630\u0627 \u0647\u0630\u0647 \u0647\u0644 \u064A\u0645\u0643\u0646 que como donde cual por para una uno los las del mis porque puedo onde qual uma dos das meus minha meu posso \u0447\u0442\u043E \u043A\u0430\u043A \u0433\u0434\u0435 \u044D\u0442\u043E \u0434\u043B\u044F \u043C\u043E\u0439 \u043C\u043E\u0438 \u043C\u043E\u044F \u043F\u043E\u0447\u0435\u043C\u0443 \u043A\u0430\u043A\u043E\u0439 \u043A\u0430\u043A\u0430\u044F \u043C\u043E\u0436\u043D\u043E".split(" ").forEach(function(w) {
+  "اين كيف ماذا لماذا متى هذا هذه هل يمكن que como donde cual por para una uno los las del mis porque puedo onde qual uma dos das meus minha meu posso что как где это для мой мои моя почему какой какая можно".split(" ").forEach(function(w) {
     STOP[w] = 1;
   });
   function withSynonyms(q) {
@@ -394,8 +394,8 @@
     if (/\b(live[\s-]?chat|livechat)\b/.test(q)) return true;
     if (/\bchat\b/.test(q)) return true;
     if (/\bsohbet\b/.test(q)) return true;
-    if (q.indexOf("\u062F\u0631\u062F\u0634\u0629") >= 0 || String(query).indexOf("\u062F\u0631\u062F\u0634\u0629") >= 0) return true;
-    if (/\bчат\b/.test(q) || String(query).toLowerCase().indexOf("\u0447\u0430\u0442") >= 0) return true;
+    if (q.indexOf("دردشة") >= 0 || String(query).indexOf("دردشة") >= 0) return true;
+    if (/\bчат\b/.test(q) || String(query).toLowerCase().indexOf("чат") >= 0) return true;
     return false;
   }
   function isChatConfigured() {
@@ -404,24 +404,24 @@
   function chatAnswerCopy() {
     var map = {
       en: "You can start the live chat from here. It uses tawk.to and loads only after you confirm.",
-      de: "Du kannst den Live-Chat hier starten. Er nutzt tawk.to und l\xE4dt erst nach deiner Best\xE4tigung.",
-      tr: "Canl\u0131 sohbeti buradan ba\u015Flatabilirsiniz. tawk.to kullan\u0131r ve yaln\u0131zca onay\u0131n\u0131zdan sonra y\xFCklenir.",
-      ar: "\u064A\u0645\u0643\u0646\u0643 \u0628\u062F\u0621 \u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0629 \u0627\u0644\u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0646 \u0647\u0646\u0627. \u062A\u0633\u062A\u062E\u062F\u0645 tawk.to \u0648\u062A\u064F\u062D\u0645\u0651\u064E\u0644 \u0641\u0642\u0637 \u0628\u0639\u062F \u0645\u0648\u0627\u0641\u0642\u062A\u0643.",
-      es: "Puedes iniciar el chat en vivo desde aqu\xED. Usa tawk.to y solo carga despu\xE9s de confirmar.",
-      ru: "\u041E\u043D\u043B\u0430\u0439\u043D-\u0447\u0430\u0442 \u043C\u043E\u0436\u043D\u043E \u043D\u0430\u0447\u0430\u0442\u044C \u0437\u0434\u0435\u0441\u044C. \u041E\u043D \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u0442 tawk.to \u0438 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u043E\u0441\u043B\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u044F.",
-      pt: "Voc\xEA pode iniciar o chat ao vivo aqui. Ele usa o tawk.to e s\xF3 carrega depois da confirma\xE7\xE3o."
+      de: "Du kannst den Live-Chat hier starten. Er nutzt tawk.to und lädt erst nach deiner Bestätigung.",
+      tr: "Canlı sohbeti buradan başlatabilirsiniz. tawk.to kullanır ve yalnızca onayınızdan sonra yüklenir.",
+      ar: "يمكنك بدء المحادثة المباشرة من هنا. تستخدم tawk.to وتُحمَّل فقط بعد موافقتك.",
+      es: "Puedes iniciar el chat en vivo desde aquí. Usa tawk.to y solo carga después de confirmar.",
+      ru: "Онлайн-чат можно начать здесь. Он использует tawk.to и загружается только после подтверждения.",
+      pt: "Você pode iniciar o chat ao vivo aqui. Ele usa o tawk.to e só carrega depois da confirmação."
     };
     return map[lang] || map.en;
   }
   function chatUnavailableCopy() {
     var map = {
       en: "Live chat is not available right now. Write to us via GitHub or Fiverr.",
-      de: "Ein Live-Chat ist gerade nicht verf\xFCgbar. Schreib uns \xFCber GitHub oder Fiverr.",
-      tr: "Canl\u0131 sohbet \u015Fu anda kullan\u0131lam\u0131yor. Bize GitHub veya Fiverr \xFCzerinden yaz\u0131n.",
-      ar: "\u0627\u0644\u0645\u062D\u0627\u062F\u062B\u0629 \u0627\u0644\u0645\u0628\u0627\u0634\u0631\u0629 \u063A\u064A\u0631 \u0645\u062A\u0627\u062D\u0629 \u062D\u0627\u0644\u064A\u0627\u064B. \u0631\u0627\u0633\u0644\u0646\u0627 \u0639\u0628\u0631 GitHub \u0623\u0648 Fiverr.",
-      es: "El chat en vivo no est\xE1 disponible ahora. Escr\xEDbenos por GitHub o Fiverr.",
-      ru: "\u041E\u043D\u043B\u0430\u0439\u043D-\u0447\u0430\u0442 \u0441\u0435\u0439\u0447\u0430\u0441 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D. \u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043D\u0430\u043C \u0447\u0435\u0440\u0435\u0437 GitHub \u0438\u043B\u0438 Fiverr.",
-      pt: "O chat ao vivo n\xE3o est\xE1 dispon\xEDvel agora. Escreva-nos via GitHub ou Fiverr."
+      de: "Ein Live-Chat ist gerade nicht verfügbar. Schreib uns über GitHub oder Fiverr.",
+      tr: "Canlı sohbet şu anda kullanılamıyor. Bize GitHub veya Fiverr üzerinden yazın.",
+      ar: "المحادثة المباشرة غير متاحة حالياً. راسلنا عبر GitHub أو Fiverr.",
+      es: "El chat en vivo no está disponible ahora. Escríbenos por GitHub o Fiverr.",
+      ru: "Онлайн-чат сейчас недоступен. Напишите нам через GitHub или Fiverr.",
+      pt: "O chat ao vivo não está disponível agora. Escreva-nos via GitHub ou Fiverr."
     };
     return map[lang] || map.en;
   }

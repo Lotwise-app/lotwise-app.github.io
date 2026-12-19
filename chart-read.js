@@ -540,7 +540,7 @@
       rows.push({ k: "obWas", v: ob2 ? ob2.dir : null, f: "dir" });
       rows.push({ k: "obInvalidAt", v: candles[b.obInvalidAt].t, f: "time", i: b.obInvalidAt });
       rows.push(rowPx("obInvalidClose", candles[b.obInvalidAt].c));
-      rows.push({ k: "brkBreak", v: b.breakKind + " " + (b.dir === "up" ? "\u2191" : "\u2193"), f: "txt" });
+      rows.push({ k: "brkBreak", v: b.breakKind + " " + (b.dir === "up" ? "↑" : "↓"), f: "txt" });
       rows.push(rowPx("bosLevel", b.breakLevel));
       if (bst === "invalid") rows.push({ k: "stInvalid", v: candles[b.invalidAt].t, f: "time", i: b.invalidAt });
       else if (bst === "mitigated") rows.push({ k: "stRetest", v: candles[b.mitigatedAt].t, f: "time", i: b.mitigatedAt });
@@ -609,7 +609,7 @@
       rows.push(rowPx(d.dir === "up" ? "idmLow" : "idmHigh", d.level));
       rows.push({ k: "swingAt", v: candles[d.swingI].t, f: "time", i: d.swingI });
       rows.push(rowPx(d.dir === "up" ? "wickLow" : "wickHigh", d.wick));
-      rows.push({ k: "idmZone", v: d.zoneKind + " " + (d.dir === "up" ? "\u2191" : "\u2193"), f: "txt" });
+      rows.push({ k: "idmZone", v: d.zoneKind + " " + (d.dir === "up" ? "↑" : "↓"), f: "txt" });
       rows.push(rowPx("zoneHigh", d.zoneTop));
       rows.push(rowPx("zoneLow", d.zoneBottom));
       rows.push({ k: "idmReach", v: !!d.reachedZone, f: "yesno" });
@@ -790,7 +790,7 @@
     return { placed, dropped };
   }
   function shortLabel(z) {
-    var a = z.dir === "up" ? "\u2191" : "\u2193";
+    var a = z.dir === "up" ? "↑" : "↓";
     if (z.type === "fvg") return "FVG " + a;
     if (z.type === "ob") return "OB " + a;
     if (z.type === "brk") return "BRK " + a;

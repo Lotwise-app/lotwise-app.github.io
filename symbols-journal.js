@@ -33,7 +33,7 @@
     mine.concat(hits).forEach(function(p) {
       if (seen[p.base]) return;
       seen[p.base] = 1;
-      opts.push('<option value="' + esc(p.base) + '">' + esc(p.base + "/" + p.quote + " \xB7 " + p.exName + (p.name ? " \xB7 " + p.name : "")) + "</option>");
+      opts.push('<option value="' + esc(p.base) + '">' + esc(p.base + "/" + p.quote + " · " + p.exName + (p.name ? " · " + p.name : "")) + "</option>");
     });
     dl.innerHTML = opts.join("") + base;
     check();
@@ -45,7 +45,7 @@
       return x.base === b;
     })[0] : null;
     var w = p ? LotwiseSymbols.warnings(p) : [];
-    warn.textContent = w.length ? "\u26A0 " + LotwiseSymbolsUI.warnText(w, LotwiseSymbolsUI.L(lang)) : "";
+    warn.textContent = w.length ? "⚠ " + LotwiseSymbolsUI.warnText(w, LotwiseSymbolsUI.L(lang)) : "";
     warn.hidden = !w.length;
   }
   inp.addEventListener("focus", function() {

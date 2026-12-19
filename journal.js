@@ -159,7 +159,7 @@ var Journal = (function() {
     var b = builtinSetup(id);
     if (b) return translateFn ? translateFn(b.key) : b.key;
     var c = findCustomSetup(data, id);
-    return c ? c.name : id || "\u2013";
+    return c ? c.name : id || "–";
   }
   function addCustomSetup(data, name) {
     var n = String(name || "").trim().slice(0, 80);
@@ -330,7 +330,7 @@ var Journal = (function() {
   function groupStats(trades, keyFn) {
     var map = /* @__PURE__ */ Object.create(null);
     trades.forEach(function(t) {
-      var k = keyFn(t) || "\u2013";
+      var k = keyFn(t) || "–";
       if (!map[k]) map[k] = [];
       map[k].push(t);
     });
@@ -438,7 +438,7 @@ var Journal = (function() {
   function strategyStats(trades, keyFn) {
     var map = /* @__PURE__ */ Object.create(null), order = [];
     (trades || []).filter(isClosed).forEach(function(t) {
-      var k = (keyFn ? keyFn(t) : t.setup) || "\u2013";
+      var k = (keyFn ? keyFn(t) : t.setup) || "–";
       if (!map[k]) {
         map[k] = [];
         order.push(k);

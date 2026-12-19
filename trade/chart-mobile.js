@@ -28,7 +28,7 @@
     if (!order) return;
     order.classList.toggle("obar-collapsed", c);
     tog.setAttribute("aria-expanded", c ? "false" : "true");
-    tog.textContent = CT.t("order") + (c ? " \u25B4" : " \u25BE");
+    tog.textContent = CT.t("order") + (c ? " ▴" : " ▾");
   }
   if (order) {
     order.insertBefore(tog, order.firstChild);

@@ -49,7 +49,7 @@ var LotwiseProCalcUI = (function() {
   function legRows(sec, legs, labelKey) {
     var h = '<div class="pc-legs">';
     legs.forEach(function(l, i) {
-      h += '<div class="pc-leg"><label class="f"><span>' + esc(t(labelKey, { n: i + 1 })) + '</span><input inputmode="decimal" data-sec="' + sec + '" data-leg="' + i + '" data-k="price" value="' + esc(l.price) + '"></label><label class="f"><span>' + esc(t("k_share")) + '</span><input inputmode="decimal" data-sec="' + sec + '" data-leg="' + i + '" data-k="share" value="' + esc(l.share) + '"></label>' + (legs.length > 1 ? '<button type="button" class="tbtn pc-x" data-sec="' + sec + '" data-del="' + i + '" aria-label="' + esc(t("k_remove")) + '" title="' + esc(t("k_remove")) + '">\xD7</button>' : "") + "</div>";
+      h += '<div class="pc-leg"><label class="f"><span>' + esc(t(labelKey, { n: i + 1 })) + '</span><input inputmode="decimal" data-sec="' + sec + '" data-leg="' + i + '" data-k="price" value="' + esc(l.price) + '"></label><label class="f"><span>' + esc(t("k_share")) + '</span><input inputmode="decimal" data-sec="' + sec + '" data-leg="' + i + '" data-k="share" value="' + esc(l.share) + '"></label>' + (legs.length > 1 ? '<button type="button" class="tbtn pc-x" data-sec="' + sec + '" data-del="' + i + '" aria-label="' + esc(t("k_remove")) + '" title="' + esc(t("k_remove")) + '">×</button>' : "") + "</div>";
     });
     h += "</div>";
     if (legs.length < ProCalc.MAX_LEGS) h += '<button type="button" class="tbtn" data-sec="' + sec + '" data-add="1">' + esc(t("k_add")) + "</button>";
@@ -95,7 +95,7 @@ var LotwiseProCalcUI = (function() {
     }).join("") + "</select></label>" + field("atr", "atr", t("k_atr"), S.atr.atr) + field("atr", "mult", t("k_mult"), S.atr.mult) + '</div><button type="button" class="tbtn" id="pcLoadAtr">' + esc(t("k_loadAtr")) + '</button><p class="pc-note" id="pcAtrSrc" aria-live="polite"></p><div class="pc-out" id="pcAtrOut"></div></section>';
     h += '<section class="card pc-card" id="pcPf"><h3>' + esc(t("k_pfTitle")) + '</h3><p class="pc-note">' + esc(t("k_pfLead")) + '</p><div class="pc-fields">' + field("pf", "account", t("k_account"), S.pf.account) + '</div><div class="pc-legs">';
     S.pf.positions.forEach(function(p, i) {
-      h += '<div class="pc-pos"><label class="f"><span>' + esc(t("k_market")) + '</span><select data-sec="pf" data-pos="' + i + '" data-k="market">' + marketOptions(p.market, true) + '</select></label><label class="f"><span>' + esc(t("k_side")) + '</span><select data-sec="pf" data-pos="' + i + '" data-k="side"><option' + (p.side === "LONG" ? " selected" : "") + ">LONG</option><option" + (p.side === "SHORT" ? " selected" : "") + '>SHORT</option></select></label><label class="f"><span>' + esc(t("k_entry")) + '</span><input inputmode="decimal" data-sec="pf" data-pos="' + i + '" data-k="entry" value="' + esc(p.entry) + '"></label><label class="f"><span>' + esc(t("k_stop")) + '</span><input inputmode="decimal" data-sec="pf" data-pos="' + i + '" data-k="stop" value="' + esc(p.stop) + '"></label><label class="f"><span>' + esc(t("k_qty")) + '</span><input inputmode="decimal" data-sec="pf" data-pos="' + i + '" data-k="qty" value="' + esc(p.qty) + '"></label><button type="button" class="tbtn pc-x" data-sec="pf" data-delpos="' + i + '" aria-label="' + esc(t("k_remove")) + '" title="' + esc(t("k_remove")) + '">\xD7</button></div>';
+      h += '<div class="pc-pos"><label class="f"><span>' + esc(t("k_market")) + '</span><select data-sec="pf" data-pos="' + i + '" data-k="market">' + marketOptions(p.market, true) + '</select></label><label class="f"><span>' + esc(t("k_side")) + '</span><select data-sec="pf" data-pos="' + i + '" data-k="side"><option' + (p.side === "LONG" ? " selected" : "") + ">LONG</option><option" + (p.side === "SHORT" ? " selected" : "") + '>SHORT</option></select></label><label class="f"><span>' + esc(t("k_entry")) + '</span><input inputmode="decimal" data-sec="pf" data-pos="' + i + '" data-k="entry" value="' + esc(p.entry) + '"></label><label class="f"><span>' + esc(t("k_stop")) + '</span><input inputmode="decimal" data-sec="pf" data-pos="' + i + '" data-k="stop" value="' + esc(p.stop) + '"></label><label class="f"><span>' + esc(t("k_qty")) + '</span><input inputmode="decimal" data-sec="pf" data-pos="' + i + '" data-k="qty" value="' + esc(p.qty) + '"></label><button type="button" class="tbtn pc-x" data-sec="pf" data-delpos="' + i + '" aria-label="' + esc(t("k_remove")) + '" title="' + esc(t("k_remove")) + '">×</button></div>';
     });
     h += '</div><button type="button" class="tbtn" data-sec="pf" data-addpos="1">' + esc(t("k_addPos")) + '</button><div class="pc-out" id="pcPfOut"></div></section>';
     h += "</div>";
@@ -171,9 +171,9 @@ var LotwiseProCalcUI = (function() {
       var r = ProCalc.takeProfits({ side: S.tp.side, entry: S.tp.entry, stop: S.tp.stop, qty: S.tp.qty, feeInPct: S.tp.feeIn, feeOutPct: S.tp.feeOut, tps: S.tp.legs });
       var h = '<div class="tablewrap"><table><thead><tr><th>' + esc(t("k_colTp")) + "</th><th>" + esc(t("k_colShare")) + "</th><th>" + esc(t("k_colQty")) + "</th><th>" + esc(t("k_colNet")) + "</th><th>" + esc(t("k_colR")) + "</th></tr></thead><tbody>";
       r.rows.forEach(function(x, i) {
-        h += "<tr><td>" + (i + 1) + " \xB7 " + px(x.price) + '</td><td class="num">' + n(x.share, 2) + ' %</td><td class="num">' + n(x.qty, 6) + '</td><td class="num">' + n(x.net, 2) + '</td><td class="num">' + n(x.r, 2) + "</td></tr>";
+        h += "<tr><td>" + (i + 1) + " · " + px(x.price) + '</td><td class="num">' + n(x.share, 2) + ' %</td><td class="num">' + n(x.qty, 6) + '</td><td class="num">' + n(x.net, 2) + '</td><td class="num">' + n(x.r, 2) + "</td></tr>";
       });
-      h += '</tbody></table></div><div class="pc-kv">' + kv(t("k_wR"), "1 : " + n(r.weightedR, 2)) + kv(t("k_netRR"), r.netRR == null ? "\u2014" : "1 : " + n(r.netRR, 2)) + kv(t("k_loss"), n(r.lossAtStop, 2), "neg", r.lossAtStop) + kv(t("k_totalNet"), n(r.totalNet, 2), Number(r.totalNet) >= 0 ? "pos" : "neg", r.totalNet) + "</div>" + fxRate();
+      h += '</tbody></table></div><div class="pc-kv">' + kv(t("k_wR"), "1 : " + n(r.weightedR, 2)) + kv(t("k_netRR"), r.netRR == null ? "—" : "1 : " + n(r.netRR, 2)) + kv(t("k_loss"), n(r.lossAtStop, 2), "neg", r.lossAtStop) + kv(t("k_totalNet"), n(r.totalNet, 2), Number(r.totalNet) >= 0 ? "pos" : "neg", r.totalNet) + "</div>" + fxRate();
       out.innerHTML = h;
     } catch (e) {
       out.innerHTML = errMsg(e);
@@ -269,7 +269,7 @@ var LotwiseProCalcUI = (function() {
       var r = ProCalc.portfolioRisk({ account: S.pf.account, positions: S.pf.positions, corr: corrState.data || {} });
       var h = '<div class="tablewrap"><table><thead><tr><th>' + esc(t("k_market")) + "</th><th>" + esc(t("k_side")) + "</th><th>" + esc(t("k_colRisk")) + "</th><th>%</th></tr></thead><tbody>";
       r.rows.forEach(function(x) {
-        h += "<tr><td>" + esc(x.market) + "</td><td>" + esc(x.side) + '</td><td class="num">' + (x.risk == null ? "\u2014" : n(x.risk, 2)) + '</td><td class="num">' + (x.pct == null ? "\u2014" : n(x.pct, 2) + " %") + "</td></tr>";
+        h += "<tr><td>" + esc(x.market) + "</td><td>" + esc(x.side) + '</td><td class="num">' + (x.risk == null ? "—" : n(x.risk, 2)) + '</td><td class="num">' + (x.pct == null ? "—" : n(x.pct, 2) + " %") + "</td></tr>";
       });
       h += '</tbody></table></div><div class="pc-kv">' + kv(t("k_pfTotal"), n(r.total, 2), "neg", r.total) + kv(t("k_pfShare"), n(r.pct, 2) + " %") + "</div>" + fxRate();
       if (r.noStop.length) h += '<p class="pc-warn">' + esc(t("k_pfNoStop", { n: r.noStop.length })) + "</p>";

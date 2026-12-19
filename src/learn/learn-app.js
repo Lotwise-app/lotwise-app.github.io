@@ -805,9 +805,10 @@
     var sc = stageCounts(st, prog);
     var last = loadLast();
     if (ACAD) html += '<div class="ac-stagehead">' + ringHtml(sc.y ? (sc.x / sc.y) * 100 : 0, "ac-ring-lg") + "<div>";
-    html += "<h1>" + esc(fmt(ui("stageOf"), { n: st.n }) + " · " + tt(st.title)) + "</h1>";
+    var staticHead = !!document.querySelector('h1[data-stage-head]');
+    if (!staticHead) html += "<h1>" + esc(fmt(ui("stageOf"), { n: st.n }) + " · " + tt(st.title)) + "</h1>";
     if (ACAD) html += '<p class="ac-stage-count" id="acStageCount">' + esc(A("stageLessons", sc)) + "</p></div></div>";
-    html += '<p class="lead">' + esc(tt(st.lead)) + "</p>";
+    if (!staticHead) html += '<p class="lead">' + esc(tt(st.lead)) + "</p>";
     if (stageN === 10 && ui("planSheet") !== "planSheet") html += '<p><a class="btn" id="plSheetLink" href="' + learnRoot() + 'patterns/">' + esc(ui("planSheet")) + "</a></p>";
     if (ACAD) html += '<h2 class="ac-toc-h">' + esc(A("chapterList")) + "</h2>";
     html += '<nav class="toc' + (ACAD ? " ac-toc" : "") + '">';
@@ -890,6 +891,13 @@
     document.querySelectorAll("[data-learn-ui]").forEach(function (el) {
       var k = el.getAttribute("data-learn-ui");
       // Stage pages render their own h1/lead inside #learnRoot
+      // v4.2.0: the build writes the real stage title + lead into the HTML (data-stage-head) – they stay where they are
+      // (first paint without waiting for the course data); the text is set again from the same course data
+      if (page === "stage" && el.hasAttribute("data-stage-head") && (k === "title" || k === "lead")) {
+        var stN = parseInt(document.body.getAttribute("data-stage"), 10);
+        var stH = COURSE.stages.find(function (s) { return s.n === stN; });
+        if (stH) { el.textContent = k === "title" ? fmt(ui("stageOf"), { n: stH.n }) + " · " + tt(stH.title) : tt(stH.lead); return; }
+      }
       if ((page === "stage" || page === "patterns") && (k === "title" || k === "lead")) {
         el.hidden = true;
         return;

@@ -2,13 +2,13 @@
 var LotwiseChartTouch = (function() {
   "use strict";
   var TXT = {
-    en: { fs: "Full screen", exit: "Exit full screen", order: "Order", hint: "Pinch to zoom \xB7 swipe to move \xB7 double tap to reset" },
-    de: { fs: "Vollbild", exit: "Vollbild beenden", order: "Order", hint: "Zwei Finger = Zoom \xB7 Wischen = Verschieben \xB7 Doppeltipp = Zur\xFCcksetzen" },
-    tr: { fs: "Tam ekran", exit: "Tam ekrandan \xE7\u0131k", order: "Emir", hint: "\u0130ki parmak = yak\u0131nla\u015Ft\u0131r \xB7 kayd\u0131r = ta\u015F\u0131 \xB7 \xE7ift dokunma = s\u0131f\u0131rla" },
-    ar: { fs: "\u0645\u0644\u0621 \u0627\u0644\u0634\u0627\u0634\u0629", exit: "\u0625\u0646\u0647\u0627\u0621 \u0645\u0644\u0621 \u0627\u0644\u0634\u0627\u0634\u0629", order: "\u0627\u0644\u0623\u0645\u0631", hint: "\u0625\u0635\u0628\u0639\u0627\u0646 = \u062A\u0643\u0628\u064A\u0631 \xB7 \u0633\u062D\u0628 = \u062A\u062D\u0631\u064A\u0643 \xB7 \u0646\u0642\u0631\u062A\u0627\u0646 = \u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u0636\u0628\u0637" },
-    es: { fs: "Pantalla completa", exit: "Salir de pantalla completa", order: "Orden", hint: "Pellizca para zoom \xB7 desliza para mover \xB7 doble toque para restablecer" },
-    ru: { fs: "\u0412\u043E \u0432\u0435\u0441\u044C \u044D\u043A\u0440\u0430\u043D", exit: "\u0412\u044B\u0439\u0442\u0438 \u0438\u0437 \u043F\u043E\u043B\u043D\u043E\u044D\u043A\u0440\u0430\u043D\u043D\u043E\u0433\u043E \u0440\u0435\u0436\u0438\u043C\u0430", order: "\u041E\u0440\u0434\u0435\u0440", hint: "\u0414\u0432\u0430 \u043F\u0430\u043B\u044C\u0446\u0430 = \u043C\u0430\u0441\u0448\u0442\u0430\u0431 \xB7 \u0441\u0432\u0430\u0439\u043F = \u0441\u0434\u0432\u0438\u0433 \xB7 \u0434\u0432\u043E\u0439\u043D\u043E\u0435 \u043A\u0430\u0441\u0430\u043D\u0438\u0435 = \u0441\u0431\u0440\u043E\u0441" },
-    pt: { fs: "Tela cheia", exit: "Sair da tela cheia", order: "Ordem", hint: "Pin\xE7a = zoom \xB7 deslize = mover \xB7 toque duplo = redefinir" }
+    en: { fs: "Full screen", exit: "Exit full screen", order: "Order", hint: "Pinch to zoom · swipe to move · double tap to reset" },
+    de: { fs: "Vollbild", exit: "Vollbild beenden", order: "Order", hint: "Zwei Finger = Zoom · Wischen = Verschieben · Doppeltipp = Zurücksetzen" },
+    tr: { fs: "Tam ekran", exit: "Tam ekrandan çık", order: "Emir", hint: "İki parmak = yakınlaştır · kaydır = taşı · çift dokunma = sıfırla" },
+    ar: { fs: "ملء الشاشة", exit: "إنهاء ملء الشاشة", order: "الأمر", hint: "إصبعان = تكبير · سحب = تحريك · نقرتان = إعادة الضبط" },
+    es: { fs: "Pantalla completa", exit: "Salir de pantalla completa", order: "Orden", hint: "Pellizca para zoom · desliza para mover · doble toque para restablecer" },
+    ru: { fs: "Во весь экран", exit: "Выйти из полноэкранного режима", order: "Ордер", hint: "Два пальца = масштаб · свайп = сдвиг · двойное касание = сброс" },
+    pt: { fs: "Tela cheia", exit: "Sair da tela cheia", order: "Ordem", hint: "Pinça = zoom · deslize = mover · toque duplo = redefinir" }
   };
   function lang() {
     var l = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
@@ -151,7 +151,7 @@ var LotwiseChartTouch = (function() {
     if (opt.id) btn.id = opt.id;
     function label(on2) {
       var s = on2 ? t("exit") : t("fs");
-      btn.textContent = on2 ? "\u2715" : "\u26F6";
+      btn.textContent = on2 ? "✕" : "⛶";
       btn.setAttribute("aria-label", s);
       btn.title = s;
     }

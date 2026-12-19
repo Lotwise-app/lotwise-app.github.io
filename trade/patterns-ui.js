@@ -78,13 +78,13 @@
     }
   }
   function fx(x, d) {
-    return x == null || !isFinite(x) ? "\u2014" : Number(x).toLocaleString(document.documentElement.lang || "en", { minimumFractionDigits: d == null ? dec() : d, maximumFractionDigits: d == null ? dec() : d });
+    return x == null || !isFinite(x) ? "—" : Number(x).toLocaleString(document.documentElement.lang || "en", { minimumFractionDigits: d == null ? dec() : d, maximumFractionDigits: d == null ? dec() : d });
   }
   function when(ms, withDate) {
     try {
       return typeof fmtTime === "function" ? fmtTime(ms, withDate !== false) : new Date(ms).toISOString().slice(0, 16).replace("T", " ");
     } catch (e) {
-      return "\u2014";
+      return "—";
     }
   }
   function symbol() {
@@ -379,7 +379,7 @@
     g.restore();
     if (cfg.liq) drawLiq(C);
     else liqBox.hidden = true;
-    say(notes.join(" \xB7 "));
+    say(notes.join(" · "));
     chart._patHits = hits.length;
   }
   function drawSessions(g, geo, d, e) {
@@ -427,7 +427,7 @@
       g.strokeRect(x0, y0, x1 - x0, y1 - y0);
       g.fillStyle = "#22D3EE";
       g.font = "10px ui-monospace,Menlo,monospace";
-      g.fillText(t("orbBox", { m: cfg.orbM }) + " \xB7 " + t(s.id) + (r.dir ? " \xB7 " + t(r.dir) : ""), x0 + 3, y0 - 4);
+      g.fillText(t("orbBox", { m: cfg.orbM }) + " · " + t(s.id) + (r.dir ? " · " + t(r.dir) : ""), x0 + 3, y0 - 4);
       g.restore();
       if (r.wicks) out = t("wicks", { n: r.wicks });
     });
@@ -446,7 +446,7 @@
       news = j && Array.isArray(j.events) ? j.events.filter(function(x) {
         return x && isFinite(Date.parse(x.time));
       }).map(function(x) {
-        return { t: Date.parse(x.time), name: (x.name || x.id) + (x.source ? " \xB7 " + x.source : ""), id: x.id, source: x.source };
+        return { t: Date.parse(x.time), name: (x.name || x.id) + (x.source ? " · " + x.source : ""), id: x.id, source: x.source };
       }) : [];
       newsState = "done";
       chart.draw();
@@ -555,7 +555,7 @@
         return q.p;
       })), lx = geo.xOf(p.points[0].i), ly = geo.y(top) - 10;
       var stTxt = p.status === "confirmed" && endI != null ? t("older", { n: OLD_BARS }) : t(p.reason === "fakeout" ? "fakeout" : p.status);
-      var txt = N.chartName(p.id, L()) + " \xB7 " + stTxt + " \xB7 " + t("why");
+      var txt = N.chartName(p.id, L()) + " · " + stTxt + " · " + t("why");
       g.font = "600 " + (small ? 12 : 11) + "px ui-monospace,Menlo,monospace";
       var w = g.measureText(txt).width + 10, h = small ? 20 : 18;
       lx = Math.max(2, Math.min(geo.pw - w - 2, lx));
@@ -642,7 +642,7 @@
     var W = 24 * 12, H = 40;
     liqBox.innerHTML = '<div class="hint">' + esc(t("liqTitle")) + '</div><svg viewBox="0 0 ' + W + " " + (H + 12) + '" width="' + W + '" height="' + (H + 12) + '" role="img" aria-label="' + esc(t("liqTitle")) + '">' + bars.map(function(b) {
       var bh = b.r == null ? 0 : Math.max(1, b.r * H);
-      return '<rect x="' + (b.h * 12 + 1) + '" y="' + (H - bh) + '" width="10" height="' + bh + '" fill="#22D3EE" opacity="' + (0.35 + 0.65 * (b.r || 0)) + '"><title>' + b.h + ":00 \xB7 " + Math.round((b.r || 0) * 100) + " %</title></rect>";
+      return '<rect x="' + (b.h * 12 + 1) + '" y="' + (H - bh) + '" width="10" height="' + bh + '" fill="#22D3EE" opacity="' + (0.35 + 0.65 * (b.r || 0)) + '"><title>' + b.h + ":00 · " + Math.round((b.r || 0) * 100) + " %</title></rect>";
     }).join("") + [0, 6, 12, 18].map(function(h2) {
       return '<text x="' + (h2 * 12 + 1) + '" y="' + (H + 11) + '" font-size="9" fill="#94A3B8">' + h2 + ":00</text>";
     }).join("") + "</svg>";
@@ -681,7 +681,7 @@
       if (!x) return "";
       var cc = DT.costCheck({ entry: x.entry, target: x.target, feePct: costs.feePct, slipPct: costs.slipPct });
       var href = prefix() + "calculator/?pair=" + encodeURIComponent(symbol()) + "&entry=" + encodeURIComponent(+x.entry.toFixed(dec())) + "&stop=" + encodeURIComponent(+x.stop.toFixed(dec())) + "&tp=" + encodeURIComponent(+x.target.toFixed(dec())) + "&side=" + (side === "long" ? "LONG" : "SHORT") + "&from=pattern";
-      return '<div class="pat-plan pat-' + side + '"><h4>' + esc(t(side)) + " \xB7 <small>" + esc(t(x.reading)) + "</small></h4>" + row(t("entry"), fx(x.entry)) + row(t("stop"), fx(x.stop)) + row(t("tgt"), fx(x.target)) + row(t("rr"), x.rr.toFixed(2) + " \xB7 " + esc(t("rrNet")) + ' <span class="' + (x.rrBelow1 ? "pat-bad" : "") + '">' + x.rrNet.toFixed(2) + "</span>") + (x.rrBelow1 ? '<p class="pat-bad">' + esc(t("below1")) + "</p>" : "") + (cfg.cost && cc && cc.warn ? '<p class="pat-bad">' + esc(t("costWarn", { x: Math.round(cc.share * 100) })) + "</p>" : "") + '<a class="btn pat-calc" href="' + esc(href) + '">' + esc(t("toCalc")) + "</a></div>";
+      return '<div class="pat-plan pat-' + side + '"><h4>' + esc(t(side)) + " · <small>" + esc(t(x.reading)) + "</small></h4>" + row(t("entry"), fx(x.entry)) + row(t("stop"), fx(x.stop)) + row(t("tgt"), fx(x.target)) + row(t("rr"), x.rr.toFixed(2) + " · " + esc(t("rrNet")) + ' <span class="' + (x.rrBelow1 ? "pat-bad" : "") + '">' + x.rrNet.toFixed(2) + "</span>") + (x.rrBelow1 ? '<p class="pat-bad">' + esc(t("below1")) + "</p>" : "") + (cfg.cost && cc && cc.warn ? '<p class="pat-bad">' + esc(t("costWarn", { x: Math.round(cc.share * 100) })) + "</p>" : "") + '<a class="btn pat-calc" href="' + esc(href) + '">' + esc(t("toCalc")) + "</a></div>";
     }).join("");
   }
   function statsHtml(C, id) {
@@ -689,9 +689,9 @@
     var cs = C.cs, head = '<p class="hint">' + esc(t("statsLead", { n: cs.length, tf: tfName(), from: when(cs[0].t), to: when(cs[cs.length - 1].t), fee: (cfg.fee * 2).toFixed(2), slip: cfg.slip.toFixed(2) })) + "</p>";
     if (!b) return head;
     var rowS = function(lab, x) {
-      return '<tr><th scope="row">' + esc(lab) + "</th><td>" + x.found + "</td><td>" + x.confirmed + "</td><td>" + x.target + "</td><td>" + x.stop + "</td><td>" + x.fakeout + "</td><td>" + (x.avgR == null ? "\u2014" : x.avgR.toFixed(2)) + "</td></tr>";
+      return '<tr><th scope="row">' + esc(lab) + "</th><td>" + x.found + "</td><td>" + x.confirmed + "</td><td>" + x.target + "</td><td>" + x.stop + "</td><td>" + x.fakeout + "</td><td>" + (x.avgR == null ? "—" : x.avgR.toFixed(2)) + "</td></tr>";
     };
-    return head + '<div class="tbl-wrap"><table class="pat-stats"><thead><tr><th></th><th>' + esc(t("sFound")) + "</th><th>" + esc(t("sConf")) + "</th><th>" + esc(t("sTarget")) + "</th><th>" + esc(t("sStop")) + "</th><th>" + esc(t("sFake")) + "</th><th>" + esc(t("sAvgR")) + "</th></tr></thead><tbody>" + rowS(N.chartName(id, L()), b.all) + rowS(t("volume") + ": " + t("volYes", { x: "\u2265 " + CP.VOL_OK }).split("(")[0], b.volYes) + rowS(t("volume") + ": " + t("volNo", { x: "<" + CP.VOL_OK }).split("(")[0], b.volNo) + rowS(t("retest") + ": " + t("held"), b.retestHeld) + "</tbody></table></div>" + (b.all.small ? '<p class="pat-bad">' + esc(t("small", { n: b.all.closed })) + "</p>" : "");
+    return head + '<div class="tbl-wrap"><table class="pat-stats"><thead><tr><th></th><th>' + esc(t("sFound")) + "</th><th>" + esc(t("sConf")) + "</th><th>" + esc(t("sTarget")) + "</th><th>" + esc(t("sStop")) + "</th><th>" + esc(t("sFake")) + "</th><th>" + esc(t("sAvgR")) + "</th></tr></thead><tbody>" + rowS(N.chartName(id, L()), b.all) + rowS(t("volume") + ": " + t("volYes", { x: "≥ " + CP.VOL_OK }).split("(")[0], b.volYes) + rowS(t("volume") + ": " + t("volNo", { x: "<" + CP.VOL_OK }).split("(")[0], b.volNo) + rowS(t("retest") + ": " + t("held"), b.retestHeld) + "</tbody></table></div>" + (b.all.small ? '<p class="pat-bad">' + esc(t("small", { n: b.all.closed })) + "</p>" : "");
   }
   function renderWhy() {
     if (!open) return;
@@ -706,13 +706,13 @@
       var two = p.dir === "both" || p.id === "rectangle";
       if (pl.long) pl.long.reading = two ? "textbook" : p.dir === "up" ? "textbook" : "opposite";
       if (pl.short) pl.short.reading = two ? "textbook" : p.dir === "down" ? "textbook" : "opposite";
-      var vol = p.volRatio == null ? p.confirmedAt == null ? "\u2014" : t("volNone") : t(p.vol === "yes" ? "volYes" : "volNo", { x: p.volRatio.toFixed(2) });
+      var vol = p.volRatio == null ? p.confirmedAt == null ? "—" : t("volNone") : t(p.vol === "yes" ? "volYes" : "volNo", { x: p.volRatio.toFixed(2) });
       var htf = C.htf ? t("htf", { tf: C.htf.tf }) : null, htfTxt = "";
       if (C.htf) {
         var bd = p.breakDir || (p.dir === "both" ? null : p.dir);
         htfTxt = C.htf.trend === "sideways" || !bd ? t("htfSide") : C.htf.trend === bd ? t("htfWith") : t("htfAgainst");
       }
-      h = "<header><h3>" + esc(N.chartName(p.id, L())) + ' \xB7 <span style="color:' + (STATUS_COL[p.status] || "#fff") + '">' + esc(t(p.reason === "fakeout" ? "fakeout" : p.status)) + '</span></h3><button type="button" class="btn ghost" id="patWhyClose">' + esc(t("close")) + "</button></header><p>" + esc(N.chartRule(p.id, L())) + "</p>" + row(t("prior"), ctxTxt(p.ctx, p.ctxSrc)) + row(t("trigger"), p.trigger == null ? "\u2014" : fx(p.trigger) + (p.breakDir ? " \xB7 " + esc(t(p.breakDir)) : "")) + row(t("confirm"), esc(t("confirmTxt")) + (p.wicks ? "<br><small>" + esc(t("wicks", { n: p.wicks })) + "</small>" : "")) + row(t("stopL"), fx(p.stop)) + row(t("targetL"), p.target == null ? "\u2014" : fx(p.target)) + row(t("retest"), esc(t(p.retest === "held" ? "held" : p.retest === "failed" ? "failed" : "none"))) + row(t("volume"), esc(vol) + "<br><small>" + esc(t("volCrypto")) + "</small>") + (htf ? row(htf, esc(htfTxt)) : "") + "<h4>" + esc(t("plan")) + '</h4><div class="pat-plans">' + planHtml(pl) + '</div><details class="pat-statbox"><summary>' + esc(t("stats")) + "</summary>" + statsHtml(C, p.id) + '</details><p class="hint">' + esc(t("disclaimer")) + ' <a href="' + esc(lesson) + '">' + esc(t("lesson")) + "</a></p>";
+      h = "<header><h3>" + esc(N.chartName(p.id, L())) + ' · <span style="color:' + (STATUS_COL[p.status] || "#fff") + '">' + esc(t(p.reason === "fakeout" ? "fakeout" : p.status)) + '</span></h3><button type="button" class="btn ghost" id="patWhyClose">' + esc(t("close")) + "</button></header><p>" + esc(N.chartRule(p.id, L())) + "</p>" + row(t("prior"), ctxTxt(p.ctx, p.ctxSrc)) + row(t("trigger"), p.trigger == null ? "—" : fx(p.trigger) + (p.breakDir ? " · " + esc(t(p.breakDir)) : "")) + row(t("confirm"), esc(t("confirmTxt")) + (p.wicks ? "<br><small>" + esc(t("wicks", { n: p.wicks })) + "</small>" : "")) + row(t("stopL"), fx(p.stop)) + row(t("targetL"), p.target == null ? "—" : fx(p.target)) + row(t("retest"), esc(t(p.retest === "held" ? "held" : p.retest === "failed" ? "failed" : "none"))) + row(t("volume"), esc(vol) + "<br><small>" + esc(t("volCrypto")) + "</small>") + (htf ? row(htf, esc(htfTxt)) : "") + "<h4>" + esc(t("plan")) + '</h4><div class="pat-plans">' + planHtml(pl) + '</div><details class="pat-statbox"><summary>' + esc(t("stats")) + "</summary>" + statsHtml(C, p.id) + '</details><p class="hint">' + esc(t("disclaimer")) + ' <a href="' + esc(lesson) + '">' + esc(t("lesson")) + "</a></p>";
     } else {
       var list = C.candles.filter(function(q) {
         return q.i === open.i;
@@ -723,8 +723,8 @@
           return esc(k) + " " + (Array.isArray(v) ? v.map(function(z) {
             return (+z).toFixed(2);
           }).join("/") : typeof v === "number" ? v.toFixed(2) : esc(v));
-        }).join(" \xB7 ");
-        return '<div class="pat-candle"><h4>' + esc(N.candleName(q.id, L())) + " <small>(" + esc(t(q.type === "reversal" ? "fRev" : q.type === "continuation" ? "fCont" : "fAll")) + ")</small></h4>" + (N.candleRule ? "<p>" + esc(N.candleRule(q.id, L())) + "</p>" : "") + row(t("context"), esc(t(q.ctx === "up" ? "up" : q.ctx === "down" ? "down" : "side")) + (q.ctxMove != null ? " (" + q.ctxMove.toFixed(1) + " ATR)" : "")) + row(t("values"), vals || "\u2014") + "</div>";
+        }).join(" · ");
+        return '<div class="pat-candle"><h4>' + esc(N.candleName(q.id, L())) + " <small>(" + esc(t(q.type === "reversal" ? "fRev" : q.type === "continuation" ? "fCont" : "fAll")) + ")</small></h4>" + (N.candleRule ? "<p>" + esc(N.candleRule(q.id, L())) + "</p>" : "") + row(t("context"), esc(t(q.ctx === "up" ? "up" : q.ctx === "down" ? "down" : "side")) + (q.ctxMove != null ? " (" + q.ctxMove.toFixed(1) + " ATR)" : "")) + row(t("values"), vals || "—") + "</div>";
       }).join("") + '<p class="hint">' + esc(t("disclaimer")) + ' <a href="' + esc(lesson) + '">' + esc(t("lesson")) + "</a></p>";
     }
     why.innerHTML = h;

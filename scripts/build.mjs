@@ -7,6 +7,7 @@
  * fetch the new file after every content change.
  */
 import * as esbuild from "esbuild";
+import vm from "node:vm";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -33,6 +34,8 @@ const TRANSFORM = {
   target: "safari11",
   loader: "js",
   supported: { destructuring: true },
+  // v4.2.0: keep UTF-8 text as is (escaping every non-ASCII letter as \uXXXX made the course data 65 % larger)
+  charset: "utf8",
 };
 
 /** basename → short sha256 of the built file contents */
@@ -109,6 +112,33 @@ function buildJs(srcFile) {
   jsHashes.set(path.basename(rel), shortHash(code));
 }
 
+
+/* v4.2.0: stage pages get their real title + lead in the HTML (per language), so the first paint shows them without
+   waiting for the large course data; learn-app.js keeps these two elements instead of drawing them again. */
+let COURSE_CACHE = null;
+function courseData() {
+  if (COURSE_CACHE) return COURSE_CACHE;
+    const ctx = { globalThis: {}, module: undefined };
+  ctx.globalThis = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(SRC, "learn/course-data.js"), "utf8"), ctx);
+  COURSE_CACHE = ctx.LotwiseLearnCourse;
+  return COURSE_CACHE;
+}
+function escHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function prerenderStageHead(html, rel, lang) {
+  const m = /^learn[\\/](\d+)[\\/]index\.html$/.exec(rel);
+  if (!m) return html;
+  const C = courseData(), n = Number(m[1]);
+  const st = C && C.stages.find((x) => x.n === n);
+  if (!st) return html;
+  const ui = (C.ui[lang] || C.ui.en), tt = (o) => (o && (o[lang] || o.en)) || "";
+  const title = String(ui.stageOf || "Stage {n}").replace("{n}", n) + " · " + tt(st.title);
+  return html
+    .replace(/<h1 data-learn-ui="title">[^<]*<\/h1>/, '<h1 data-learn-ui="title" data-stage-head="1">' + escHtml(title) + "</h1>")
+    .replace(/<p class="lead" data-learn-ui="lead">[^<]*<\/p>/, '<p class="lead" data-learn-ui="lead" data-stage-head="1">' + escHtml(tt(st.lead)) + "</p>");
+}
+
 function buildHtml(srcFile) {
   const rel = path.relative(SRC, srcFile);
   const outFile = path.join(ROOT, rel);
@@ -122,6 +152,7 @@ function buildHtml(srcFile) {
   text = text.replace(/<script>([\s\S]*?)<\/script>/g, (_m, code) => {
     return "<script>\n" + lower(code) + "</script>";
   });
+  text = prerenderStageHead(text, rel, "en");
   const spec = PAGE_SPECS.find((p) => p.src === rel);
   text = applyChrome(text, spec
     ? { key: spec.key, srcRel: spec.src, enPath: spec.enPath, lang: "en" }
@@ -205,7 +236,7 @@ for (const spec of PAGE_SPECS) {
   }
   const raw = fs.readFileSync(srcFile, "utf8");
   for (const lang of LOCALES) {
-    let html = localizeHtml(raw, spec, lang);
+    let html = prerenderStageHead(localizeHtml(raw, spec, lang), spec.src, lang);
     html = html.replace(/<script>([\s\S]*?)<\/script>/g, (_m, code) => {
       return "<script>\n" + lower(code) + "</script>";
     });

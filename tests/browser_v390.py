@@ -278,7 +278,7 @@ def run_v390_pro(pw, BASE, check, route_pro, art_dir=None):
         r = pg.evaluate("""() => ({
             ids: [...document.querySelectorAll('#learnRoot article[id^="ch-9-"]')].map(a => a.id),
             figs: [...document.querySelectorAll('#learnRoot article[id^="ch-9-"] .duo .fig svg')].length,
-            h1: (document.querySelector('#learnRoot h1') || {}).textContent || '',
+            h1: (document.querySelector('h1[data-stage-head]') || document.querySelector('#learnRoot h1') || {}).textContent || '',
             ow: document.documentElement.scrollWidth - document.documentElement.clientWidth })""")
         # v4.2.0: stage 9 has 12 lessons (9.5–9.12 added)
         check(r["ids"] == ["ch-9-%d" % i for i in range(1, 13)], f"v3.9 learn/9 {label}: lessons 9.1–9.12 ({r['ids']})")

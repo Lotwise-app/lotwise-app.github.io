@@ -381,7 +381,7 @@ var LotwiseGuideCore = (function() {
   function fold(s) {
     var x = String(s == null ? "" : s).toLowerCase();
     if (x.normalize) x = x.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    return x.replace(/ı/g, "i").replace(/ß/g, "ss").replace(/ё/g, "\u0435").replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "\u0627").replace(/ى/g, "\u064A").replace(/[\s.,;:!?¿¡()[\]{}"'«»“”„‘’\/\\|<>+=*&^#@~`_–—·…-]+/g, " ").trim();
+    return x.replace(/ı/g, "i").replace(/ß/g, "ss").replace(/ё/g, "е").replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/[\s.,;:!?¿¡()[\]{}"'«»“”„‘’\/\\|<>+=*&^#@~`_–—·…-]+/g, " ").trim();
   }
   var GROUP_ORDER = { page: 0, feature: 1, chapter: 2, lexicon: 3 };
   function buildIndex(entries) {

@@ -10,63 +10,63 @@
       install: "Install app",
       later: "Later",
       banner: "Install Lotwise as an app for quick access.",
-      update: "Update available \u2013 reload",
+      update: "Update available – reload",
       iosTitle: "Install on iPhone",
-      iosBody: "Tap Share, then \u201CAdd to Home Screen\u201D.",
+      iosBody: "Tap Share, then “Add to Home Screen”.",
       close: "Close"
     },
     de: {
       install: "App installieren",
-      later: "Sp\xE4ter",
-      banner: "Lotwise als App installieren \u2013 schneller Zugriff.",
-      update: "Update verf\xFCgbar \u2013 neu laden",
+      later: "Später",
+      banner: "Lotwise als App installieren – schneller Zugriff.",
+      update: "Update verfügbar – neu laden",
       iosTitle: "Auf dem iPhone installieren",
-      iosBody: "Tippe auf Teilen, dann \u201EZum Home-Bildschirm\u201C.",
-      close: "Schlie\xDFen"
+      iosBody: "Tippe auf Teilen, dann „Zum Home-Bildschirm“.",
+      close: "Schließen"
     },
     tr: {
-      install: "Uygulamay\u0131 y\xFCkle",
+      install: "Uygulamayı yükle",
       later: "Sonra",
-      banner: "Lotwise\u2019\u0131 uygulama olarak y\xFCkleyin \u2013 h\u0131zl\u0131 eri\u015Fim.",
-      update: "G\xFCncelleme var \u2013 yeniden y\xFCkle",
-      iosTitle: "iPhone\u2019a y\xFCkle",
-      iosBody: "Payla\u015F\u2019a dokunun, sonra \u201CAna Ekrana Ekle\u201D.",
+      banner: "Lotwise’ı uygulama olarak yükleyin – hızlı erişim.",
+      update: "Güncelleme var – yeniden yükle",
+      iosTitle: "iPhone’a yükle",
+      iosBody: "Paylaş’a dokunun, sonra “Ana Ekrana Ekle”.",
       close: "Kapat"
     },
     ar: {
-      install: "\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642",
-      later: "\u0644\u0627\u062D\u0642\u064B\u0627",
-      banner: "\u062B\u0628\u0651\u062A Lotwise \u0643\u062A\u0637\u0628\u064A\u0642 \u0644\u0644\u0648\u0635\u0648\u0644 \u0627\u0644\u0633\u0631\u064A\u0639.",
-      update: "\u064A\u062A\u0648\u0641\u0631 \u062A\u062D\u062F\u064A\u062B \u2013 \u0623\u0639\u062F \u0627\u0644\u062A\u062D\u0645\u064A\u0644",
-      iosTitle: "\u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0639\u0644\u0649 iPhone",
-      iosBody: "\u0627\u0636\u063A\u0637 \u0645\u0634\u0627\u0631\u0643\u0629\u060C \u062B\u0645 \xAB\u0625\u0636\u0627\u0641\u0629 \u0625\u0644\u0649 \u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629\xBB.",
-      close: "\u0625\u063A\u0644\u0627\u0642"
+      install: "تثبيت التطبيق",
+      later: "لاحقًا",
+      banner: "ثبّت Lotwise كتطبيق للوصول السريع.",
+      update: "يتوفر تحديث – أعد التحميل",
+      iosTitle: "التثبيت على iPhone",
+      iosBody: "اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية».",
+      close: "إغلاق"
     },
     es: {
       install: "Instalar app",
-      later: "M\xE1s tarde",
-      banner: "Instala Lotwise como app para acceso r\xE1pido.",
-      update: "Actualizaci\xF3n disponible \u2013 recargar",
+      later: "Más tarde",
+      banner: "Instala Lotwise como app para acceso rápido.",
+      update: "Actualización disponible – recargar",
       iosTitle: "Instalar en iPhone",
-      iosBody: "Toca Compartir y luego \xABA\xF1adir a pantalla de inicio\xBB.",
+      iosBody: "Toca Compartir y luego «Añadir a pantalla de inicio».",
       close: "Cerrar"
     },
     ru: {
-      install: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435",
-      later: "\u041F\u043E\u0437\u0436\u0435",
-      banner: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u0435 Lotwise \u043A\u0430\u043A \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0434\u043B\u044F \u0431\u044B\u0441\u0442\u0440\u043E\u0433\u043E \u0434\u043E\u0441\u0442\u0443\u043F\u0430.",
-      update: "\u0414\u043E\u0441\u0442\u0443\u043F\u043D\u043E \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u2013 \u043F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C",
-      iosTitle: "\u0423\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0430 \u043D\u0430 iPhone",
-      iosBody: "\u041D\u0430\u0436\u043C\u0438\u0442\u0435 \xAB\u041F\u043E\u0434\u0435\u043B\u0438\u0442\u044C\u0441\u044F\xBB, \u0437\u0430\u0442\u0435\u043C \xAB\u041D\u0430 \u044D\u043A\u0440\u0430\u043D \u201E\u0414\u043E\u043C\u043E\u0439\u201C\xBB.",
-      close: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C"
+      install: "Установить приложение",
+      later: "Позже",
+      banner: "Установите Lotwise как приложение для быстрого доступа.",
+      update: "Доступно обновление – перезагрузить",
+      iosTitle: "Установка на iPhone",
+      iosBody: "Нажмите «Поделиться», затем «На экран „Домой“».",
+      close: "Закрыть"
     },
     pt: {
       install: "Instalar app",
       later: "Depois",
-      banner: "Instale o Lotwise como app para acesso r\xE1pido.",
-      update: "Atualiza\xE7\xE3o dispon\xEDvel \u2013 recarregar",
+      banner: "Instale o Lotwise como app para acesso rápido.",
+      update: "Atualização disponível – recarregar",
       iosTitle: "Instalar no iPhone",
-      iosBody: "Toque em Compartilhar e depois em \xABAdicionar \xE0 Tela de In\xEDcio\xBB.",
+      iosBody: "Toque em Compartilhar e depois em «Adicionar à Tela de Início».",
       close: "Fechar"
     }
   };
@@ -80,49 +80,49 @@
       importBtn: "Import file",
       dismiss: "Got it",
       bad: "Could not import that file.",
-      ok: "Import done \u2013 reload to see your data."
+      ok: "Import done – reload to see your data."
     },
     de: {
       msg: "Neue Adresse! Hattest du Daten auf der alten Seite? Dort exportieren und hier importieren.",
       importBtn: "Datei importieren",
       dismiss: "Verstanden",
       bad: "Diese Datei konnte nicht importiert werden.",
-      ok: "Import fertig \u2013 Seite neu laden, um die Daten zu sehen."
+      ok: "Import fertig – Seite neu laden, um die Daten zu sehen."
     },
     tr: {
-      msg: "Yeni adres! Eski sitede veriniz var m\u0131yd\u0131? Orada d\u0131\u015Fa aktar\u0131p burada i\xE7e aktar\u0131n.",
-      importBtn: "Dosya i\xE7e aktar",
-      dismiss: "Anlad\u0131m",
-      bad: "Bu dosya i\xE7e aktar\u0131lamad\u0131.",
-      ok: "\u0130\xE7e aktarma tamam \u2013 verileri g\xF6rmek i\xE7in yenileyin."
+      msg: "Yeni adres! Eski sitede veriniz var mıydı? Orada dışa aktarıp burada içe aktarın.",
+      importBtn: "Dosya içe aktar",
+      dismiss: "Anladım",
+      bad: "Bu dosya içe aktarılamadı.",
+      ok: "İçe aktarma tamam – verileri görmek için yenileyin."
     },
     ar: {
-      msg: "\u0639\u0646\u0648\u0627\u0646 \u062C\u062F\u064A\u062F! \u0647\u0644 \u0643\u0627\u0646\u062A \u0644\u062F\u064A\u0643 \u0628\u064A\u0627\u0646\u0627\u062A \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0642\u0639 \u0627\u0644\u0642\u062F\u064A\u0645\u061F \u0635\u062F\u0651\u0631\u0647\u0627 \u0647\u0646\u0627\u0643 \u0648\u0627\u0633\u062A\u0648\u0631\u062F\u0647\u0627 \u0647\u0646\u0627.",
-      importBtn: "\u0627\u0633\u062A\u064A\u0631\u0627\u062F \u0645\u0644\u0641",
-      dismiss: "\u062D\u0633\u0646\u0627\u064B",
-      bad: "\u062A\u0639\u0630\u0651\u0631 \u0627\u0633\u062A\u064A\u0631\u0627\u062F \u0647\u0630\u0627 \u0627\u0644\u0645\u0644\u0641.",
-      ok: "\u062A\u0645 \u0627\u0644\u0627\u0633\u062A\u064A\u0631\u0627\u062F \u2013 \u0623\u0639\u062F \u0627\u0644\u062A\u062D\u0645\u064A\u0644 \u0644\u0631\u0624\u064A\u0629 \u0628\u064A\u0627\u0646\u0627\u062A\u0643."
+      msg: "عنوان جديد! هل كانت لديك بيانات على الموقع القديم؟ صدّرها هناك واستوردها هنا.",
+      importBtn: "استيراد ملف",
+      dismiss: "حسناً",
+      bad: "تعذّر استيراد هذا الملف.",
+      ok: "تم الاستيراد – أعد التحميل لرؤية بياناتك."
     },
     es: {
-      msg: "\xA1Nueva direcci\xF3n! \xBFTen\xEDas datos en el sitio antiguo? Exp\xF3rtalos all\xED e imp\xF3rtalos aqu\xED.",
+      msg: "¡Nueva dirección! ¿Tenías datos en el sitio antiguo? Expórtalos allí e impórtalos aquí.",
       importBtn: "Importar archivo",
       dismiss: "Entendido",
       bad: "No se pudo importar ese archivo.",
-      ok: "Importaci\xF3n lista \u2013 recarga para ver tus datos."
+      ok: "Importación lista – recarga para ver tus datos."
     },
     ru: {
-      msg: "\u041D\u043E\u0432\u044B\u0439 \u0430\u0434\u0440\u0435\u0441! \u0411\u044B\u043B\u0438 \u0434\u0430\u043D\u043D\u044B\u0435 \u043D\u0430 \u0441\u0442\u0430\u0440\u043E\u043C \u0441\u0430\u0439\u0442\u0435? \u042D\u043A\u0441\u043F\u043E\u0440\u0442\u0438\u0440\u0443\u0439\u0442\u0435 \u0442\u0430\u043C \u0438 \u0438\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u0443\u0439\u0442\u0435 \u0437\u0434\u0435\u0441\u044C.",
-      importBtn: "\u0418\u043C\u043F\u043E\u0440\u0442 \u0444\u0430\u0439\u043B\u0430",
-      dismiss: "\u041F\u043E\u043D\u044F\u0442\u043D\u043E",
-      bad: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0438\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0444\u0430\u0439\u043B.",
-      ok: "\u0418\u043C\u043F\u043E\u0440\u0442 \u0433\u043E\u0442\u043E\u0432 \u2013 \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u0435 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0443, \u0447\u0442\u043E\u0431\u044B \u0443\u0432\u0438\u0434\u0435\u0442\u044C \u0434\u0430\u043D\u043D\u044B\u0435."
+      msg: "Новый адрес! Были данные на старом сайте? Экспортируйте там и импортируйте здесь.",
+      importBtn: "Импорт файла",
+      dismiss: "Понятно",
+      bad: "Не удалось импортировать файл.",
+      ok: "Импорт готов – обновите страницу, чтобы увидеть данные."
     },
     pt: {
-      msg: "Novo endere\xE7o! Tinha dados no site antigo? Exporte l\xE1 e importe aqui.",
+      msg: "Novo endereço! Tinha dados no site antigo? Exporte lá e importe aqui.",
       importBtn: "Importar arquivo",
       dismiss: "Entendi",
-      bad: "N\xE3o foi poss\xEDvel importar esse arquivo.",
-      ok: "Importa\xE7\xE3o conclu\xEDda \u2013 recarregue para ver os dados."
+      bad: "Não foi possível importar esse arquivo.",
+      ok: "Importação concluída – recarregue para ver os dados."
     }
   };
   var mt = MIGRATE[lang] || MIGRATE.en;
@@ -332,7 +332,7 @@
   migrateBanner.innerHTML = '<span class="msg"></span><button type="button" class="go" id="lwMigrateImport"></button><button type="button" id="lwMigrateDismiss"></button><input id="lwMigrateFile" type="file" accept="application/json,.json" hidden>';
   migrateBanner.querySelector(".msg").textContent = mt.msg;
   migrateBanner.querySelector("#lwMigrateImport").textContent = mt.importBtn;
-  migrateBanner.querySelector("#lwMigrateDismiss").textContent = "\xD7";
+  migrateBanner.querySelector("#lwMigrateDismiss").textContent = "×";
   migrateBanner.querySelector("#lwMigrateDismiss").setAttribute("aria-label", mt.dismiss);
   migrateBanner.querySelector("#lwMigrateDismiss").setAttribute("title", mt.dismiss);
   function activateMigrate(done) {

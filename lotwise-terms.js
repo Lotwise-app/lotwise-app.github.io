@@ -44,7 +44,7 @@
     var head = el("div", "lw-term-head");
     var h = el("h2", "lw-term-title");
     h.id = "lwTermPopT";
-    var close = el("button", "lw-term-close", "\xD7");
+    var close = el("button", "lw-term-close", "×");
     close.type = "button";
     close.setAttribute("aria-label", tx(K.ui.close));
     close.addEventListener("click", function() {

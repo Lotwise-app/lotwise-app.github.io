@@ -18,9 +18,9 @@
   function $(id) {
     return document.getElementById(id);
   }
-  var ICON = { ok: "\u2705", warn: "\u26A0\uFE0F", no: "\u274C", na: "\u2014" };
+  var ICON = { ok: "✅", warn: "⚠️", no: "❌", na: "—" };
   function fmtDate(iso) {
-    if (!iso) return "\u2013";
+    if (!iso) return "–";
     var d2 = new Date(iso);
     if (!isFinite(d2.getTime())) return String(iso);
     try {
@@ -53,7 +53,7 @@
         h += '<tr data-provider="' + esc(p.id) + '"><th scope="row">' + esc(p.name) + "<small>" + esc(p.source) + "</small></th>";
         feats.forEach(function(f) {
           var c = p.cells[f], label = ct("ps_" + c.s), why = c.r.map(reasonText).join(" ");
-          h += '<td data-feat="' + f + '" data-status="' + c.s + '" title="' + esc(label + (why ? " \u2013 " + why : "")) + '"><span class="ic" aria-hidden="true">' + ICON[c.s] + '</span><span class="visually-hidden">' + esc(label) + "</span></td>";
+          h += '<td data-feat="' + f + '" data-status="' + c.s + '" title="' + esc(label + (why ? " – " + why : "")) + '"><span class="ic" aria-hidden="true">' + ICON[c.s] + '</span><span class="visually-hidden">' + esc(label) + "</span></td>";
           if ((c.s === "warn" || c.s === "no") && c.r.length) notes.push({ p: p.name, f, s: c.s, text: why });
         });
         h += "</tr>";
@@ -62,7 +62,7 @@
     h += "</tbody>";
     $("compatTable").innerHTML = h;
     $("compatNotes").innerHTML = notes.map(function(n) {
-      return '<li data-status="' + n.s + '">' + ICON[n.s] + " <b>" + esc(n.p) + " \xB7 " + esc(ct("ps_col_" + n.f)) + ":</b> " + esc(n.text) + "</li>";
+      return '<li data-status="' + n.s + '">' + ICON[n.s] + " <b>" + esc(n.p) + " · " + esc(ct("ps_col_" + n.f)) + ":</b> " + esc(n.text) + "</li>";
     }).join("");
     $("testedLine").textContent = pt("tested").replace("{d}", fmtDate(PS.tested)).replace("{l}", fmtDate(PS.live));
   }
@@ -82,7 +82,7 @@
   }
   function val(o, fmt) {
     if (!o) return '<span class="nv">' + esc(ct("notVerified")) + "</span>";
-    if (o.v === null || o.v === void 0 || o.v === "") return '<span class="nv">' + esc(ct("notVerified")) + (o.nv && lang === "en" ? " \u2013 " + esc(o.nv) : "") + "</span>";
+    if (o.v === null || o.v === void 0 || o.v === "") return '<span class="nv">' + esc(ct("notVerified")) + (o.nv && lang === "en" ? " – " + esc(o.nv) : "") + "</span>";
     return esc(fmt ? fmt(o.v) : Array.isArray(o.v) ? o.v.join(", ") : o.v) + (o.note && lang === "en" ? " <small>(" + esc(o.note) + ")</small>" : "") + (o.nv ? ' <span class="nv">(' + esc(ct("notVerified")) + ")</span>" : src(o.s));
   }
   function commText(c, noSrc) {
@@ -91,7 +91,7 @@
     if (c.byCcy) s += " (" + Object.keys(c.byCcy).map(function(k) {
       return c.byCcy[k] + " " + k;
     }).join(" / ") + ")";
-    if (c.only) s += " \u2013 " + c.only;
+    if (c.only) s += " – " + c.only;
     return esc(s) + (noSrc ? "" : src(c.s));
   }
   function renderProfiles() {
@@ -114,7 +114,7 @@
           }
           return "<li>" + esc(ct("g_" + g)) + ": " + commText(c, true) + "</li>";
         }).join("");
-        return '<div class="acct"><b>' + esc(a.name) + "</b><ul>" + items + "</ul>" + (links.length ? '<p class="srcl">' + links.join(" \xB7") + "</p>" : "") + "</div>";
+        return '<div class="acct"><b>' + esc(a.name) + "</b><ul>" + items + "</ul>" + (links.length ? '<p class="srcl">' + links.join(" ·") + "</p>" : "") + "</div>";
       }).join("") + "</dd>";
       h += "<dt>" + esc(pt("pfCurrencies")) + "</dt><dd>" + val(br.currencies) + "</dd>";
       h += "<dt>" + esc(pt("pfLeverage")) + "</dt><dd>" + val(br.leverage, function(v) {

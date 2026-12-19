@@ -751,9 +751,9 @@ var Paper = (function() {
     var name = e && e.name || exId;
     if (e && e.cfd) {
       var src = e.source ? e.source(base) : null;
-      return name + " \xB7 " + base + " CFD" + (src ? " (" + src.name + ")" : "") + " \xB7 " + tf;
+      return name + " · " + base + " CFD" + (src ? " (" + src.name + ")" : "") + " · " + tf;
     }
-    return name + " \xB7 " + pairLabel(exId, base) + " Perpetual \xB7 " + tf;
+    return name + " · " + pairLabel(exId, base) + " Perpetual · " + tf;
   }
   var CFD_ORDER = [];
   function registerCfd(id, venue) {

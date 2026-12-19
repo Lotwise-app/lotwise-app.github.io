@@ -464,7 +464,7 @@
       v: 1,
       taskId: String(o.taskId),
       taskTitle: cleanText(o.taskTitle || "").slice(0, LIMITS.title),
-      name: cleanText(o.name || "").slice(0, LIMITS.name) || "\u2014",
+      name: cleanText(o.name || "").slice(0, LIMITS.name) || "—",
       finishedAt: o.finishedAt || (/* @__PURE__ */ new Date()).toISOString(),
       startCap: Number(o.startCap),
       candles: { seen: Number(o.seen) || 0, total: Number(o.total) || 0 },

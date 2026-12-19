@@ -10,12 +10,12 @@
   var nf2 = new Intl.NumberFormat(lang === "pt" ? "pt-BR" : lang, { maximumFractionDigits: 2 });
   var nfAny = new Intl.NumberFormat(lang === "pt" ? "pt-BR" : lang, { maximumFractionDigits: 8 });
   function fmt(x, unit) {
-    return x === null || x === void 0 || !isFinite(x) ? "\u2013" : nf2.format(x) + (unit || "");
+    return x === null || x === void 0 || !isFinite(x) ? "–" : nf2.format(x) + (unit || "");
   }
   function fmtAny(x) {
-    if (x === null || x === void 0 || x === "") return "\u2013";
+    if (x === null || x === void 0 || x === "") return "–";
     var n = Number(x);
-    return isFinite(n) ? nfAny.format(n) : "\u2013";
+    return isFinite(n) ? nfAny.format(n) : "–";
   }
   function el(tag, attrs, text) {
     var e = document.createElement(tag);
@@ -523,7 +523,7 @@
       return LT.quizPct(r);
     }, f: function(r) {
       var q = LT.quizPct(r);
-      return q === null ? "\u2013" : q + " %";
+      return q === null ? "–" : q + " %";
     } }
   ];
   function sorted() {
@@ -568,12 +568,12 @@
       grid.appendChild(d2);
     }
     stat(s.students, t("clsStudents"));
-    stat(fmt(s.trades), t("colTrades") + " \xB7 " + t("clsAvg"));
-    stat(fmt(s.winRate, " %"), t("colWin") + " \xB7 " + t("clsAvg"));
-    stat(fmt(s.avgR), t("colAvgR") + " \xB7 " + t("clsAvg"));
-    stat(fmt(s.net), t("colNet") + " \xB7 " + t("clsAvg"));
-    stat(fmt(s.maxDd, " %"), t("colDd") + " \xB7 " + t("clsAvg"));
-    stat(s.quiz === null ? "\u2013" : fmt(s.quiz, " %"), t("colQuiz") + " \xB7 " + t("clsAvg"));
+    stat(fmt(s.trades), t("colTrades") + " · " + t("clsAvg"));
+    stat(fmt(s.winRate, " %"), t("colWin") + " · " + t("clsAvg"));
+    stat(fmt(s.avgR), t("colAvgR") + " · " + t("clsAvg"));
+    stat(fmt(s.net), t("colNet") + " · " + t("clsAvg"));
+    stat(fmt(s.maxDd, " %"), t("colDd") + " · " + t("clsAvg"));
+    stat(s.quiz === null ? "–" : fmt(s.quiz, " %"), t("colQuiz") + " · " + t("clsAvg"));
     box.appendChild(grid);
     var h = el("p", { style: "margin:12px 0 4px;font-weight:600" }, t("clsTop"));
     box.appendChild(h);
@@ -595,7 +595,7 @@
     COLS.forEach(function(c) {
       var th = el("th", { class: c.num ? "num" : "", scope: "col" });
       if (c.k === sortKey) th.setAttribute("aria-sort", sortDir > 0 ? "ascending" : "descending");
-      var b = el("button", { type: "button", "data-sort": c.k, "aria-label": t("sortBy").replace("%s", t(c.l)) }, t(c.l) + (c.k === sortKey ? sortDir > 0 ? " \u25B2" : " \u25BC" : ""));
+      var b = el("button", { type: "button", "data-sort": c.k, "aria-label": t("sortBy").replace("%s", t(c.l)) }, t(c.l) + (c.k === sortKey ? sortDir > 0 ? " ▲" : " ▼" : ""));
       b.addEventListener("click", function() {
         if (sortKey === c.k) sortDir = -sortDir;
         else {
@@ -651,22 +651,22 @@
     stat(m.trades, t("colTrades"));
     stat(fmt(m.winRate, " %"), t("colWin"));
     stat(fmt(m.avgR), t("colAvgR"));
-    stat(m.profitFactor === null ? "\u2013" : fmt(m.profitFactor), t("dPf"));
+    stat(m.profitFactor === null ? "–" : fmt(m.profitFactor), t("dPf"));
     stat(fmt(m.net), t("colNet"));
     stat(fmt(m.maxDd, " %"), t("colDd"));
     stat(fmt(m.endCap), t("dEnd"));
     stat(r.candles.seen + " / " + r.candles.total, t("dCandles"));
     var qp = LT.quizPct(r);
-    stat(qp === null ? "\u2013" : qp + " % (" + r.quiz.correct + "/" + r.quiz.total + ")", t("colQuiz"));
+    stat(qp === null ? "–" : qp + " % (" + r.quiz.correct + "/" + r.quiz.total + ")", t("colQuiz"));
     var fin = new Date(r.finishedAt);
-    stat(isNaN(fin) ? "\u2013" : fin.toLocaleString(lang === "pt" ? "pt-BR" : lang), t("dFinished"));
+    stat(isNaN(fin) ? "–" : fin.toLocaleString(lang === "pt" ? "pt-BR" : lang), t("dFinished"));
     stat(r._checksumOk === false ? t("checksumBad") : t("checksumOk"), t("dChecksum"));
     var vbox = $("#dViol");
     vbox.textContent = "";
     if (r.violations.length) {
       var p = el("p", { style: "margin:10px 0 0" });
       r.violations.forEach(function(v) {
-        p.appendChild(el("span", { class: "tag" }, t("v_" + v.type) + (v.trade ? " \xB7 " + t("trade").replace("%s", v.trade) : "")));
+        p.appendChild(el("span", { class: "tag" }, t("v_" + v.type) + (v.trade ? " · " + t("trade").replace("%s", v.trade) : "")));
       });
       vbox.appendChild(p);
     }
@@ -696,10 +696,10 @@
         fmtAny(tr.sl),
         fmtAny(tr.tp),
         fmtAny(tr.qty),
-        fmtAny(tr.lev) + "\xD7",
+        fmtAny(tr.lev) + "×",
         fmtAny(tr.net),
-        tr.r === null || tr.r === "" ? "\u2013" : fmt(Number(tr.r)),
-        tr.note || "\u2013"
+        tr.r === null || tr.r === "" ? "–" : fmt(Number(tr.r)),
+        tr.note || "–"
       ].forEach(function(v, j) {
         var cls = j === 0 || j === 1 || j === 10 ? "" : "num";
         if (j === 8) cls += Number(tr.net) > 0 ? " pos" : Number(tr.net) < 0 ? " neg" : "";

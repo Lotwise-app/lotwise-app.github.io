@@ -606,7 +606,7 @@
       var dem = z.kind === "demand";
       var x1 = sc.x(z.baseStart) - sc.w / 2 - 2;
       under += box(x1, sc.right - 4, sc.y(z.top), sc.y(z.bottom), dem ? "rgba(34,197,94,.16)" : "rgba(239,68,68,.16)", dem ? "rgba(34,197,94,.75)" : "rgba(239,68,68,.75)");
-      var zl = (dem ? L("demand", "Demand") : L("supply", "Supply")) + " \xB7 " + z.type;
+      var zl = (dem ? L("demand", "Demand") : L("supply", "Supply")) + " · " + z.type;
       if (name === "sdExec") over += text(x1 + 3, Math.min(sc.y(z.top), sc.y(z.bottom)) + 9, zl, dem ? "#86EFAC" : "#FCA5A5", 8);
       else over += text(sc.right - 6, dem ? sc.y(z.bottom) + 10 : sc.y(z.top) - 3, zl, dem ? "#86EFAC" : "#FCA5A5", 9, "end");
       if (name === "sdDbr" || name === "sdRbr" || name === "sdTrap") {
@@ -680,18 +680,18 @@
         hi2 = Math.max(hi2, cs[w].h);
       }
       under += box(sc.x(2) - sc.w / 2 - 2, sc.x(8) + sc.w / 2 + 2, sc.y(hi2), sc.y(lo2), "rgba(148,163,184,.12)", "rgba(148,163,184,.6)");
-      over += text((sc.x(2) + sc.x(8)) / 2, sc.y(lo2) + 11, L("range", "Range: 7 candles \u2013 no zone"), "#CBD5E1", 9, "middle");
+      over += text((sc.x(2) + sc.x(8)) / 2, sc.y(lo2) + 11, L("range", "Range: 7 candles – no zone"), "#CBD5E1", 9, "middle");
     }
     return { under, over };
   }
   var SD5L = {
-    en: { testedN: "tested {n}\xD7", demand: "Demand", supply: "Supply", base: "Base", out: "Leg-out \u2265 1.5\xD7ATR", prox: "proximal", dist: "distal", fresh: "fresh", tested: "tested", invalid: "invalid", body: "body", wick: "wick", room: "room", entry: "Entry", close: "close beyond distal" },
-    de: { testedN: "getestet {n}\xD7", demand: "Nachfrage", supply: "Angebot", base: "Basis", out: "Ausbruch \u2265 1,5\xD7ATR", prox: "proximal", dist: "distal", fresh: "frisch", tested: "getestet", invalid: "ung\xFCltig", body: "K\xF6rper", wick: "Docht", room: "Platz", entry: "Einstieg", close: "Schluss hinter distal" },
-    tr: { testedN: "test edildi {n}\xD7", demand: "Talep", supply: "Arz", base: "Taban", out: "\xC7\u0131k\u0131\u015F \u2265 1,5\xD7ATR", prox: "proksimal", dist: "distal", fresh: "taze", tested: "test edildi", invalid: "ge\xE7ersiz", body: "g\xF6vde", wick: "fitil", room: "alan", entry: "Giri\u015F", close: "distal \xF6tesinde kapan\u0131\u015F" },
-    ar: { testedN: "\u0645\u064F\u062E\u062A\u0628\u0631\u0629 {n} \u0645\u0631\u0629", demand: "\u0637\u0644\u0628", supply: "\u0639\u0631\u0636", base: "\u0642\u0627\u0639\u062F\u0629", out: "\u062E\u0631\u0648\u062C \u0642\u0648\u064A 1.5\xD7ATR", prox: "\u0642\u0631\u064A\u0628\u0629", dist: "\u0628\u0639\u064A\u062F\u0629", fresh: "\u062C\u062F\u064A\u062F\u0629", tested: "\u0645\u064F\u062E\u062A\u0628\u0631\u0629", invalid: "\u0645\u0644\u063A\u0627\u0629", body: "\u062C\u0633\u0645", wick: "\u0630\u064A\u0644", room: "\u0645\u0633\u0627\u0641\u0629", entry: "\u062F\u062E\u0648\u0644", close: "\u0625\u063A\u0644\u0627\u0642 \u062E\u0644\u0641 \u0627\u0644\u0628\u0639\u064A\u062F\u0629" },
-    es: { testedN: "probada {n}\xD7", demand: "Demanda", supply: "Oferta", base: "Base", out: "Salida \u2265 1,5\xD7ATR", prox: "proximal", dist: "distal", fresh: "fresca", tested: "probada", invalid: "inv\xE1lida", body: "cuerpo", wick: "mecha", room: "espacio", entry: "Entrada", close: "cierre tras distal" },
-    ru: { testedN: "\u0442\u0435\u0441\u0442 {n}\xD7", demand: "\u0421\u043F\u0440\u043E\u0441", supply: "\u041F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435", base: "\u0411\u0430\u0437\u0430", out: "\u0412\u044B\u0445\u043E\u0434 \u2265 1,5\xD7ATR", prox: "\u0431\u043B\u0438\u0436\u043D\u044F\u044F", dist: "\u0434\u0430\u043B\u044C\u043D\u044F\u044F", fresh: "\u0441\u0432\u0435\u0436\u0430\u044F", tested: "\u0442\u0435\u0441\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0430", invalid: "\u043D\u0435\u0434\u0435\u0439\u0441\u0442\u0432.", body: "\u0442\u0435\u043B\u043E", wick: "\u0442\u0435\u043D\u044C", room: "\u043C\u0435\u0441\u0442\u043E", entry: "\u0412\u0445\u043E\u0434", close: "\u0437\u0430\u043A\u0440\u044B\u0442\u0438\u0435 \u0437\u0430 \u0434\u0430\u043B\u044C\u043D\u0435\u0439" },
-    pt: { testedN: "testada {n}\xD7", demand: "Demanda", supply: "Oferta", base: "Base", out: "Sa\xEDda \u2265 1,5\xD7ATR", prox: "proximal", dist: "distal", fresh: "fresca", tested: "testada", invalid: "inv\xE1lida", body: "corpo", wick: "pavio", room: "espa\xE7o", entry: "Entrada", close: "fecho al\xE9m da distal" }
+    en: { testedN: "tested {n}×", demand: "Demand", supply: "Supply", base: "Base", out: "Leg-out ≥ 1.5×ATR", prox: "proximal", dist: "distal", fresh: "fresh", tested: "tested", invalid: "invalid", body: "body", wick: "wick", room: "room", entry: "Entry", close: "close beyond distal" },
+    de: { testedN: "getestet {n}×", demand: "Nachfrage", supply: "Angebot", base: "Basis", out: "Ausbruch ≥ 1,5×ATR", prox: "proximal", dist: "distal", fresh: "frisch", tested: "getestet", invalid: "ungültig", body: "Körper", wick: "Docht", room: "Platz", entry: "Einstieg", close: "Schluss hinter distal" },
+    tr: { testedN: "test edildi {n}×", demand: "Talep", supply: "Arz", base: "Taban", out: "Çıkış ≥ 1,5×ATR", prox: "proksimal", dist: "distal", fresh: "taze", tested: "test edildi", invalid: "geçersiz", body: "gövde", wick: "fitil", room: "alan", entry: "Giriş", close: "distal ötesinde kapanış" },
+    ar: { testedN: "مُختبرة {n} مرة", demand: "طلب", supply: "عرض", base: "قاعدة", out: "خروج قوي 1.5×ATR", prox: "قريبة", dist: "بعيدة", fresh: "جديدة", tested: "مُختبرة", invalid: "ملغاة", body: "جسم", wick: "ذيل", room: "مسافة", entry: "دخول", close: "إغلاق خلف البعيدة" },
+    es: { testedN: "probada {n}×", demand: "Demanda", supply: "Oferta", base: "Base", out: "Salida ≥ 1,5×ATR", prox: "proximal", dist: "distal", fresh: "fresca", tested: "probada", invalid: "inválida", body: "cuerpo", wick: "mecha", room: "espacio", entry: "Entrada", close: "cierre tras distal" },
+    ru: { testedN: "тест {n}×", demand: "Спрос", supply: "Предложение", base: "База", out: "Выход ≥ 1,5×ATR", prox: "ближняя", dist: "дальняя", fresh: "свежая", tested: "тестирована", invalid: "недейств.", body: "тело", wick: "тень", room: "место", entry: "Вход", close: "закрытие за дальней" },
+    pt: { testedN: "testada {n}×", demand: "Demanda", supply: "Oferta", base: "Base", out: "Saída ≥ 1,5×ATR", prox: "proximal", dist: "distal", fresh: "fresca", tested: "testada", invalid: "inválida", body: "corpo", wick: "pavio", room: "espaço", entry: "Entrada", close: "fecho além da distal" }
   };
   function sd5Label(lang, k) {
     var t = SD5L[lang] || SD5L.en;
@@ -719,10 +719,10 @@
         under += '<line x1="' + n1(x1) + '" y1="' + yP + '" x2="' + n1(x2) + '" y2="' + yP + '" stroke="' + col.line + '" stroke-width="2"/>';
       }
       if (bare) return;
-      var head = (dem ? T("demand") : T("supply")) + " \xB7 " + z.type;
+      var head = (dem ? T("demand") : T("supply")) + " · " + z.type;
       var stat = z.status === "tested" ? T("testedN").replace("{n}", z.touches) : T(z.status);
       if (name === "sd5Quality" || name === "sd5Plan") {
-        over += text(x1 + 2, dem ? yB + 10 : yT - 3, head + " \xB7 " + stat, col.txt, 8);
+        over += text(x1 + 2, dem ? yB + 10 : yT - 3, head + " · " + stat, col.txt, 8);
       } else if (name === "sd5Bad") {
         var cy = dem ? 24 : H - 22, tc = "#CBD5E1";
         over += text(sc.x(0) - sc.w / 2, cy, head, tc, 9) + text(sc.x(0) - sc.w / 2, cy + 10, stat, tc, 8);
@@ -880,11 +880,11 @@
         var O = an.smcOb, Bk = an.smcBrk, upO = O.dir === "up";
         var xo1 = sc.x(O.invalidAt != null ? O.invalidAt : last) + sc.w / 2;
         under += box(sc.x(O.i) - sc.w / 2 - 2, xo1, sc.y(O.top), sc.y(O.bottom), "rgba(59,130,246,.16)", BLUE);
-        over += text(sc.x(O.i) - sc.w / 2 - 2, upO ? sc.y(O.bottom) + 11 : sc.y(O.top) - 4, "OB " + (upO ? "\u2191" : "\u2193"), "#93C5FD", 10);
+        over += text(sc.x(O.i) - sc.w / 2 - 2, upO ? sc.y(O.bottom) + 11 : sc.y(O.top) - 4, "OB " + (upO ? "↑" : "↓"), "#93C5FD", 10);
         if (O.invalidAt != null) over += '<circle cx="' + sc.x(O.invalidAt) + '" cy="' + sc.y(cs[O.invalidAt].c) + '" r="4" fill="none" stroke="#93C5FD"/>';
         if (Bk) {
           under += box(sc.x(Bk.confirmedAt) - sc.w / 2, sc.right - 4, sc.y(Bk.top), sc.y(Bk.bottom), "rgba(244,114,182,.22)", PINK);
-          over += text(sc.right - 6, Bk.dir === "down" ? sc.y(Bk.bottom) + 11 : sc.y(Bk.top) - 4, "BRK " + (Bk.dir === "up" ? "\u2191" : "\u2193"), "#F9A8D4", 10, "end");
+          over += text(sc.right - 6, Bk.dir === "down" ? sc.y(Bk.bottom) + 11 : sc.y(Bk.top) - 4, "BRK " + (Bk.dir === "up" ? "↑" : "↓"), "#F9A8D4", 10, "end");
           if (an.smcRetest != null) over += '<circle cx="' + sc.x(an.smcRetest) + '" cy="' + sc.y(Bk.dir === "down" ? cs[an.smcRetest].h : cs[an.smcRetest].l) + '" r="5" fill="none" stroke="' + PINK + '"/>';
         }
         if (an.smcBreak) {

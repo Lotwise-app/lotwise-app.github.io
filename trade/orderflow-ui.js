@@ -53,14 +53,14 @@
     try {
       return typeof fmtTime === "function" ? fmtTime(ms, false) : new Date(ms).toISOString().slice(11, 19);
     } catch (e) {
-      return "\u2014";
+      return "—";
     }
   }
   function when(ms) {
     try {
       return typeof fmtTime === "function" ? fmtTime(ms, true) : new Date(ms).toISOString();
     } catch (e) {
-      return "\u2014";
+      return "—";
     }
   }
   function dec() {
@@ -71,7 +71,7 @@
     }
   }
   function fx(x, d) {
-    return x == null || !isFinite(x) ? "\u2014" : Number(x).toLocaleString(document.documentElement.lang || "en", { minimumFractionDigits: d == null ? dec() : d, maximumFractionDigits: d == null ? dec() : d });
+    return x == null || !isFinite(x) ? "—" : Number(x).toLocaleString(document.documentElement.lang || "en", { minimumFractionDigits: d == null ? dec() : d, maximumFractionDigits: d == null ? dec() : d });
   }
   function qty(x) {
     var a = Math.abs(x);
@@ -333,7 +333,7 @@
           c.levels.forEach(function(L) {
             var y = geo.y(L.p + fp.tick / 2);
             if (y < 0 || y > geo.ph) return;
-            var s = qty(L.sell) + "\xD7" + qty(L.buy);
+            var s = qty(L.sell) + "×" + qty(L.buy);
             g.fillStyle = L.buyImb ? "#35C982" : L.sellImb ? "#F87171" : L.p === c.poc ? "#F472B6" : "rgba(226,232,240,.85)";
             g.fillText(s, x - g.measureText(s).width / 2, y + 3);
           });
@@ -472,12 +472,12 @@
         });
         g2.fillStyle = "#CBD5E1";
         g2.font = "10px ui-monospace,Menlo,monospace";
-        var line = t("spread") + " " + fx(book.spread) + " (" + fx(book.spreadBps, 1) + " bps) \xB7 " + t("imb") + " " + (book.imbalance >= 0 ? "+" : "") + fx(book.imbalance * 100, 0) + " %";
+        var line = t("spread") + " " + fx(book.spread) + " (" + fx(book.spreadBps, 1) + " bps) · " + t("imb") + " " + (book.imbalance >= 0 ? "+" : "") + fx(book.imbalance * 100, 0) + " %";
         g2.fillText(line, 4, H - 4);
         if (book.walls.length) {
           var wl = t("walls") + ": " + book.walls.slice(0, 2).map(function(w) {
             return qty(w.qty) + " @ " + fx(w.price);
-          }).join(" \xB7 ");
+          }).join(" · ");
           g2.fillText(wl, 4, 10);
         }
         chart._ofBook = book;
@@ -554,9 +554,9 @@
       return '<tr><th scope="row">' + esc(t(k)) + '</th><td class="num">' + v + "</td></tr>";
     };
     var pct = function(x) {
-      return x == null ? "\u2014" : fx(x * 100, 1) + " %";
+      return x == null ? "—" : fx(x * 100, 1) + " %";
     };
-    var html = '<p class="hint">' + esc(t("candles", { n: c.length, from: when(c[0].t), to: when(c[c.length - 1].t) })) + '</p><div class="tbl-wrap"><table class="of-stats"><tbody>' + row("trades", fx(s.n, 0) + "<br><small>" + esc(t("longShort", { l: s.long, s: s.short })) + "</small>") + row("winRate", pct(s.winRate)) + row("avgR", s.avgR == null ? "\u2014" : fx(s.avgR, 2)) + row("pf", s.profitFactor == null ? "\u2014" : s.profitFactor === Infinity ? "\u221E" : fx(s.profitFactor, 2)) + row("ret", (s.returnPct >= 0 ? "+" : "") + fx(s.returnPct, 2) + " %<br><small>" + (s.net >= 0 ? "+" : "") + fx(s.net, 2) + " \xB7 " + esc(t("costs", { x: fx(s.fees, 2) })) + "</small>") + row("maxDD", fx(s.maxDDPct, 2) + " %") + "</tbody></table></div>" + (s.uncertain ? '<p class="hint">' + esc(t("uncertainN", { n: s.uncertain })) + "</p>" : "") + '<canvas id="otsCurve" height="80"></canvas><div class="tbl-wrap"><table class="of-trades"><thead><tr><th>#</th><th>' + esc(t("thSide")) + "</th><th>" + esc(t("thIn")) + "</th><th>" + esc(t("thOut")) + "</th><th>" + esc(t("thR")) + "</th><th>" + esc(t("thWhy")) + "</th></tr></thead><tbody>" + r.trades.slice(-30).map(function(x, i) {
+    var html = '<p class="hint">' + esc(t("candles", { n: c.length, from: when(c[0].t), to: when(c[c.length - 1].t) })) + '</p><div class="tbl-wrap"><table class="of-stats"><tbody>' + row("trades", fx(s.n, 0) + "<br><small>" + esc(t("longShort", { l: s.long, s: s.short })) + "</small>") + row("winRate", pct(s.winRate)) + row("avgR", s.avgR == null ? "—" : fx(s.avgR, 2)) + row("pf", s.profitFactor == null ? "—" : s.profitFactor === Infinity ? "∞" : fx(s.profitFactor, 2)) + row("ret", (s.returnPct >= 0 ? "+" : "") + fx(s.returnPct, 2) + " %<br><small>" + (s.net >= 0 ? "+" : "") + fx(s.net, 2) + " · " + esc(t("costs", { x: fx(s.fees, 2) })) + "</small>") + row("maxDD", fx(s.maxDDPct, 2) + " %") + "</tbody></table></div>" + (s.uncertain ? '<p class="hint">' + esc(t("uncertainN", { n: s.uncertain })) + "</p>" : "") + '<canvas id="otsCurve" height="80"></canvas><div class="tbl-wrap"><table class="of-trades"><thead><tr><th>#</th><th>' + esc(t("thSide")) + "</th><th>" + esc(t("thIn")) + "</th><th>" + esc(t("thOut")) + "</th><th>" + esc(t("thR")) + "</th><th>" + esc(t("thWhy")) + "</th></tr></thead><tbody>" + r.trades.slice(-30).map(function(x, i) {
       return "<tr><td>" + (r.trades.length - Math.min(30, r.trades.length) + i + 1) + "</td><td>" + x.side + '</td><td class="num">' + fx(x.entry) + '</td><td class="num">' + fx(x.exit) + '</td><td class="num ' + (x.r >= 0 ? "pos" : "neg") + '">' + fx(x.r, 2) + "</td><td>" + esc(t(x.reason === "stop" ? "rStop" : x.reason === "target" ? "rTarget" : "rEnd")) + (x.uncertain ? " *" : "") + "</td></tr>";
     }).join("") + "</tbody></table></div>";
     out.innerHTML = html;
