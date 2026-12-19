@@ -18,6 +18,9 @@ def run_console(pw, BASE, check, route_apis, FAKE_WS):
     for dev, width, touch in (("desktop", 1366, False), ("phone", 390, True)):
         ctx = b.new_context(viewport={"width": width, "height": 900 if width > 500 else 844}, service_workers="block",
                             has_touch=touch, is_mobile=touch)
+        # every third-party host the suite does not fake is unreachable here (same result offline, in the sandbox and in CI,
+        # where some exchanges answer 403 without CORS headers); registered first, so the fakes of route_apis win
+        ctx.route(lambda u: urlparse(u).netloc not in ("", host), lambda r: r.abort())
         route_apis(ctx)
         ctx.add_init_script(FAKE_WS)
         pg = ctx.new_page()

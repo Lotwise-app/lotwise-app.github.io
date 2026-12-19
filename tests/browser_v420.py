@@ -38,7 +38,7 @@ def run_v420(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
         pg.click("#lrReadBtn")
         pg.wait_for_selector("#lrRead .lr-row[data-k='struct']", timeout=8000)
         res = pg.evaluate("""() => {
-          const CR = LotwiseChartRead, asOf = chart.data.length - 1;
+          const CR = LotwiseChartRead, asOf = (typeof mode !== 'undefined' && mode === 'live') ? chart.data.length - 2 : chart.data.length - 1; // same as-of as the panel and the chart (live: last closed candle)
           const r = CR.read(chart.data, asOf);
           chart.draw();
           const lab = chart._swLabeled || { highs: [], lows: [] };
