@@ -1,7 +1,95 @@
 {
-  "fetchedAt": "2026-12-19T00:05:28.760Z",
+  "fetchedAt": "2026-12-19T05:35:07.714Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin’s ‘Waystone’ quantum plan drops Tripwire, old BTC wallets move $92 million, and more",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/newsletters/the-daily/2026-12-19-bitcoin-waystone-quantum-plan-drops-tripwireold-btc-wallets-move-92-million-more-crypto-news-456197",
+      "publishedAt": "2026-12-19T05:30:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Tras hallazgos de IA, Bitcoin deja en segundo plano la protección postcuántica",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/ia-matematica-criptografia-bitcoin-computacion-cuantica",
+      "publishedAt": "2026-12-19T04:56:31.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "A 63-Year-Old Retiree Put $90,000 Into Newmont, Agnico Eagle and Royal Gold for Income. Three Years Later Her Gold Stocks Pay $2,259 a Year and Have More Than Doubled",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/18/a-63-year-old-retiree-put-90000-into-newmont-agnico-eagle-and-royal-gold-for-income-three-years-later-her-gold-stocks-pay-2259-a-year-and-have-more-than-doubled/?.tsrc=rss",
+      "publishedAt": "2026-12-19T04:21:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "AguilaTrades’in Bitcoin Pozisyonları 24 Saatte 8 Kez Tasfiye Oldu: Hesapta 21 Bin Dolar Kaldı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/aguilatradesin-bitcoin-pozisyonlari-24-saatte-8-kez-tasfiye-oldu-hesapta-21-bin-dolar-kaldi-295524.html",
+      "publishedAt": "2026-12-19T03:56:16.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Binance nennt Termine bis März: Post-Quanten-Sicherheit im Fokus",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/binance-nennt-termine-bis-maerz-post-quanten-sicherheit-im-fokus-242782",
+      "publishedAt": "2026-12-19T03:30:00.000Z",
+      "lang": "de",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Peter Schiff kritisiert Bitcoin: Was macht Michael Saylor, wenn BTC auf 10.000 USD fällt?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/peter-schiff-kritisiert-bitcoin-auf-10-000-usd-242744",
+      "publishedAt": "2026-12-19T03:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Lookonchain: Gala Games Köprüsündeki Saldırı Sonrası Tornado Cash’e 2.975 ETH Aktarıldı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/lookonchain-gala-games-koprusundeki-saldiri-sonrasi-tornado-cashe-2-975-eth-aktarildi-295520.html",
+      "publishedAt": "2026-12-19T02:37:31.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Hackean a proveedor de KYC de Coinbase y otros exchanges de criptomonedas",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/hackean-proveedor-kyc-coinbase-okx-otros-exchanges",
+      "publishedAt": "2026-12-19T00:22:22.000Z",
+      "lang": "es",
+      "topics": [
+        "exchanges"
+      ]
+    },
     {
       "title": "Los exchanges quieren que comprar acciones sea tan fácil como comprar bitcoin",
       "source": "CriptoNoticias",
@@ -169,6 +257,18 @@
       "lang": "en",
       "topics": [
         "regulation"
+      ]
+    },
+    {
+      "title": "Dollar Finishes Higher and Gold Slides on Hawkish Fed Comments",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.barchart.com/story/news/9355507/dollar-finishes-higher-and-gold-slides-on-hawkish-fed-comments?.tsrc=rss",
+      "publishedAt": "2026-12-18T20:33:47.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
       ]
     },
     {
@@ -1009,107 +1109,6 @@
       "lang": "tr",
       "topics": [
         "altcoins"
-      ]
-    },
-    {
-      "title": "Goldpreis fällt auf 3.669 USD – die Achterbahnfahrt geht weiter",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/goldpreis-heute-achterbahnfahrt-verfallstag/marktbericht-gold/263942",
-      "publishedAt": "2026-12-18T07:34:42.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Ether reclaims No. 2 spot from USDT as Bitcoin slips below $45K",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-18T07:24:15.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "eth"
-      ]
-    },
-    {
-      "title": "Gold Outlook: Rising Yields and Inflation Concerns Keep Pressure on Bullion",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-outlook-rising-yields-and-inflation-concerns-keep-pressure-on-bullion-200693834",
-      "publishedAt": "2026-12-18T07:04:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bithumb’dan 2 Altcoin İçin Kritik Karar: İşlemler Sona Eriyor!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bithumbdan-2-altcoin-icin-kritik-karar-islemler-sona-eriyor-5-295438.html",
-      "publishedAt": "2026-12-18T07:02:38.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Japan hebt Leitzins auf 31-Jahres-Hoch: Bitcoin ETFs mit Abflüssen",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/japan-hebt-leitzins-auf-31-jahres-hoch-bitcoin-etfs-mit-abfluessen-242740",
-      "publishedAt": "2026-12-18T06:58:54.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (18 Aralık 2026)",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-18-aralik-2026-295434.html",
-      "publishedAt": "2026-12-18T06:15:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "S&P Dört Blokzinciri İnceledi: Ethereum En Düşük Risk Puanını Neden Aldı?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/sp-dort-blokzinciri-inceledi-ethereum-en-dusuk-risk-puanini-neden-aldi-295430.html",
-      "publishedAt": "2026-12-18T05:49:38.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "JPMorgan says quantum fears turn bitcoin traders ‘extremely bearish’, Justin Drake warns of a more serious cryptographic attack, and more",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/newsletters/the-daily/2026-12-18-jpmorgan-quantum-bitcoin-traders-extremely-bearish-justin-drake-warns-more-serious-cryptographic-attack-crypto-news-456033",
-      "publishedAt": "2026-12-18T05:40:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin developers pitch 'Waystone' to guard against quantum computers",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/18/bitcoin-developers-pitch-waystone-to-guard-against-quantum-computers",
-      "publishedAt": "2026-12-18T05:30:56.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
       ]
     },
     {
