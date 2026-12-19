@@ -576,7 +576,7 @@ var LotwiseProviderStatus = {
       "id": "icmarkets",
       "kind": "cfd",
       "name": "IC Markets",
-      "source": "Kraken \xB7 Hyperliquid xyz \xB7 Frankfurter",
+      "source": "Kraken · Hyperliquid xyz · Frankfurter",
       "cells": {
         "chart": {
           "s": "warn",
@@ -671,7 +671,7 @@ var LotwiseProviderStatus = {
       "id": "pepperstone",
       "kind": "cfd",
       "name": "Pepperstone",
-      "source": "Kraken \xB7 Hyperliquid xyz \xB7 Frankfurter",
+      "source": "Kraken · Hyperliquid xyz · Frankfurter",
       "cells": {
         "chart": {
           "s": "warn",
@@ -766,7 +766,7 @@ var LotwiseProviderStatus = {
       "id": "vtmarkets",
       "kind": "cfd",
       "name": "VT Markets",
-      "source": "Kraken \xB7 Hyperliquid xyz \xB7 Frankfurter",
+      "source": "Kraken · Hyperliquid xyz · Frankfurter",
       "cells": {
         "chart": {
           "s": "warn",
@@ -861,7 +861,7 @@ var LotwiseProviderStatus = {
       "id": "exness",
       "kind": "cfd",
       "name": "Exness",
-      "source": "Kraken \xB7 Hyperliquid xyz \xB7 Frankfurter",
+      "source": "Kraken · Hyperliquid xyz · Frankfurter",
       "cells": {
         "chart": {
           "s": "warn",
@@ -956,7 +956,7 @@ var LotwiseProviderStatus = {
       "id": "fpmarkets",
       "kind": "cfd",
       "name": "FP Markets",
-      "source": "Kraken \xB7 Hyperliquid xyz \xB7 Frankfurter",
+      "source": "Kraken · Hyperliquid xyz · Frankfurter",
       "cells": {
         "chart": {
           "s": "warn",
@@ -1044,7 +1044,7 @@ var LotwiseProviderStatus = {
       "id": "xm",
       "kind": "cfd",
       "name": "XM",
-      "source": "Kraken \xB7 Hyperliquid xyz \xB7 Frankfurter",
+      "source": "Kraken · Hyperliquid xyz · Frankfurter",
       "cells": {
         "chart": {
           "s": "warn",

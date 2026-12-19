@@ -211,13 +211,13 @@
     "Swap": "swap-overnight"
   };
   var KN_UI = {
-    en: { t: "Knowledge centre", p: "24 full lessons: trading basics, risk, costs and supply & demand zones \u2013 with charts, calculators and quizzes.", go: "Open the knowledge centre", deep: "Go deeper in the knowledge centre:", sdT: "Supply and demand zones", lesson: "Full lesson \u2192" },
-    de: { t: "Wissenszentrum", p: "24 ausf\xFChrliche Lektionen: Trading-Grundlagen, Risiko, Kosten und Angebots-/Nachfragezonen \u2013 mit Charts, Rechnern und Quiz.", go: "Wissenszentrum \xF6ffnen", deep: "Mehr im Wissenszentrum:", sdT: "Angebots- und Nachfragezonen", lesson: "Ganze Lektion \u2192" },
-    tr: { t: "Bilgi Merkezi", p: "24 kapsaml\u0131 ders: trading temelleri, risk, maliyetler ve arz/talep b\xF6lgeleri \u2013 grafikler, hesaplay\u0131c\u0131lar ve testlerle.", go: "Bilgi Merkezini a\xE7", deep: "Bilgi Merkezinde daha fazlas\u0131:", sdT: "Arz ve talep b\xF6lgeleri", lesson: "Dersin tamam\u0131 \u2192" },
-    ar: { t: "\u0645\u0631\u0643\u0632 \u0627\u0644\u0645\u0639\u0631\u0641\u0629", p: "24 \u062F\u0631\u0633\u064B\u0627 \u0643\u0627\u0645\u0644\u064B\u0627: \u0623\u0633\u0627\u0633\u064A\u0627\u062A \u0627\u0644\u062A\u062F\u0627\u0648\u0644 \u0648\u0627\u0644\u0645\u062E\u0627\u0637\u0631\u0629 \u0648\u0627\u0644\u062A\u0643\u0627\u0644\u064A\u0641 \u0648\u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0639\u0631\u0636 \u0648\u0627\u0644\u0637\u0644\u0628 \u2013 \u0645\u0639 \u0631\u0633\u0648\u0645 \u0648\u062D\u0627\u0633\u0628\u0627\u062A \u0648\u0627\u062E\u062A\u0628\u0627\u0631\u0627\u062A.", go: "\u0627\u0641\u062A\u062D \u0645\u0631\u0643\u0632 \u0627\u0644\u0645\u0639\u0631\u0641\u0629", deep: "\u0627\u0644\u0645\u0632\u064A\u062F \u0641\u064A \u0645\u0631\u0643\u0632 \u0627\u0644\u0645\u0639\u0631\u0641\u0629:", sdT: "\u0645\u0646\u0627\u0637\u0642 \u0627\u0644\u0639\u0631\u0636 \u0648\u0627\u0644\u0637\u0644\u0628", lesson: "\u0627\u0644\u062F\u0631\u0633 \u0643\u0627\u0645\u0644\u064B\u0627 \u2190" },
-    es: { t: "Centro de conocimiento", p: "24 lecciones completas: bases del trading, riesgo, costes y zonas de oferta y demanda, con gr\xE1ficos, calculadoras y tests.", go: "Abrir el centro de conocimiento", deep: "M\xE1s en el centro de conocimiento:", sdT: "Zonas de oferta y demanda", lesson: "Lecci\xF3n completa \u2192" },
-    ru: { t: "\u0411\u0430\u0437\u0430 \u0437\u043D\u0430\u043D\u0438\u0439", p: "24 \u043F\u043E\u0434\u0440\u043E\u0431\u043D\u044B\u0445 \u0443\u0440\u043E\u043A\u0430: \u043E\u0441\u043D\u043E\u0432\u044B \u0442\u0440\u0435\u0439\u0434\u0438\u043D\u0433\u0430, \u0440\u0438\u0441\u043A, \u0438\u0437\u0434\u0435\u0440\u0436\u043A\u0438 \u0438 \u0437\u043E\u043D\u044B \u0441\u043F\u0440\u043E\u0441\u0430 \u0438 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u2013 \u0441 \u0433\u0440\u0430\u0444\u0438\u043A\u0430\u043C\u0438, \u043A\u0430\u043B\u044C\u043A\u0443\u043B\u044F\u0442\u043E\u0440\u0430\u043C\u0438 \u0438 \u0442\u0435\u0441\u0442\u0430\u043C\u0438.", go: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0431\u0430\u0437\u0443 \u0437\u043D\u0430\u043D\u0438\u0439", deep: "\u041F\u043E\u0434\u0440\u043E\u0431\u043D\u0435\u0435 \u0432 \u0431\u0430\u0437\u0435 \u0437\u043D\u0430\u043D\u0438\u0439:", sdT: "\u0417\u043E\u043D\u044B \u0441\u043F\u0440\u043E\u0441\u0430 \u0438 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F", lesson: "\u0412\u0435\u0441\u044C \u0443\u0440\u043E\u043A \u2192" },
-    pt: { t: "Central de conhecimento", p: "24 li\xE7\xF5es completas: bases do trading, risco, custos e zonas de oferta e demanda \u2013 com gr\xE1ficos, calculadoras e quizzes.", go: "Abrir a central de conhecimento", deep: "Mais na central de conhecimento:", sdT: "Zonas de oferta e demanda", lesson: "Li\xE7\xE3o completa \u2192" }
+    en: { t: "Knowledge centre", p: "24 full lessons: trading basics, risk, costs and supply & demand zones – with charts, calculators and quizzes.", go: "Open the knowledge centre", deep: "Go deeper in the knowledge centre:", sdT: "Supply and demand zones", lesson: "Full lesson →" },
+    de: { t: "Wissenszentrum", p: "24 ausführliche Lektionen: Trading-Grundlagen, Risiko, Kosten und Angebots-/Nachfragezonen – mit Charts, Rechnern und Quiz.", go: "Wissenszentrum öffnen", deep: "Mehr im Wissenszentrum:", sdT: "Angebots- und Nachfragezonen", lesson: "Ganze Lektion →" },
+    tr: { t: "Bilgi Merkezi", p: "24 kapsamlı ders: trading temelleri, risk, maliyetler ve arz/talep bölgeleri – grafikler, hesaplayıcılar ve testlerle.", go: "Bilgi Merkezini aç", deep: "Bilgi Merkezinde daha fazlası:", sdT: "Arz ve talep bölgeleri", lesson: "Dersin tamamı →" },
+    ar: { t: "مركز المعرفة", p: "24 درسًا كاملًا: أساسيات التداول والمخاطرة والتكاليف ومناطق العرض والطلب – مع رسوم وحاسبات واختبارات.", go: "افتح مركز المعرفة", deep: "المزيد في مركز المعرفة:", sdT: "مناطق العرض والطلب", lesson: "الدرس كاملًا ←" },
+    es: { t: "Centro de conocimiento", p: "24 lecciones completas: bases del trading, riesgo, costes y zonas de oferta y demanda, con gráficos, calculadoras y tests.", go: "Abrir el centro de conocimiento", deep: "Más en el centro de conocimiento:", sdT: "Zonas de oferta y demanda", lesson: "Lección completa →" },
+    ru: { t: "База знаний", p: "24 подробных урока: основы трейдинга, риск, издержки и зоны спроса и предложения – с графиками, калькуляторами и тестами.", go: "Открыть базу знаний", deep: "Подробнее в базе знаний:", sdT: "Зоны спроса и предложения", lesson: "Весь урок →" },
+    pt: { t: "Central de conhecimento", p: "24 lições completas: bases do trading, risco, custos e zonas de oferta e demanda – com gráficos, calculadoras e quizzes.", go: "Abrir a central de conhecimento", deep: "Mais na central de conhecimento:", sdT: "Zonas de oferta e demanda", lesson: "Lição completa →" }
   };
   var STAGE_LESSON = { 5: { slug: "supply-demand-zones", key: "sdT" } };
   function kn(key) {
@@ -245,13 +245,13 @@
     return '<svg viewBox="0 0 280 140" role="img" aria-label="' + esc(aria || "") + '" direction="ltr" style="direction:ltr"><rect width="280" height="140" fill="#101412"/><line x1="16" y1="120" x2="264" y2="120" stroke="#2A3630"/><line x1="16" y1="20" x2="16" y2="120" stroke="#2A3630"/>' + inner + "</svg>";
   }
   var FIGTXT = {
-    en: { noBos: "No BOS", noBosCap: "No BOS: wick above, close below the swing high", engulf: "Bullish Engulfing: body covers the previous body", pin: "Pin Bar: long wick, small body", doji: "Doji: open \u2248 close", inside: "Inside Bar: inside the previous range" },
-    de: { noBos: "Kein BOS", noBosCap: "Kein BOS: Docht dar\xFCber, Schlusskurs unter dem Swing-Hoch", engulf: "Bullish Engulfing: K\xF6rper umschlie\xDFt den vorigen K\xF6rper", pin: "Pin Bar: langer Docht, kleiner K\xF6rper", doji: "Doji: Er\xF6ffnung \u2248 Schlusskurs", inside: "Inside Bar: innerhalb der vorigen Kerze" },
-    tr: { noBos: "BOS yok", noBosCap: "BOS yok: fitil yukar\u0131da, kapan\u0131\u015F swing tepesinin alt\u0131nda", engulf: "Bullish Engulfing: g\xF6vde \xF6nceki g\xF6vdeyi tamamen kapsar", pin: "Pin Bar: uzun fitil, k\xFC\xE7\xFCk g\xF6vde", doji: "Doji: a\xE7\u0131l\u0131\u015F \u2248 kapan\u0131\u015F", inside: "Inside Bar: \xF6nceki mumun aral\u0131\u011F\u0131 i\xE7inde" },
-    ar: { noBos: "\u0644\u064A\u0633 BOS", noBosCap: "\u0644\u064A\u0633 BOS: \u0627\u0644\u0630\u064A\u0644 \u0641\u0648\u0642 \u0627\u0644\u0642\u0645\u0629 \u0648\u0627\u0644\u0625\u063A\u0644\u0627\u0642 \u062A\u062D\u062A \u0642\u0645\u0629 \u0627\u0644\u0633\u0648\u064A\u0646\u063A", engulf: "Bullish Engulfing: \u0627\u0644\u062C\u0633\u0645 \u064A\u063A\u0637\u064A \u0627\u0644\u062C\u0633\u0645 \u0627\u0644\u0633\u0627\u0628\u0642", pin: "Pin Bar: \u0630\u064A\u0644 \u0637\u0648\u064A\u0644 \u0648\u062C\u0633\u0645 \u0635\u063A\u064A\u0631", doji: "Doji: \u0627\u0644\u0627\u0641\u062A\u062A\u0627\u062D \u2248 \u0627\u0644\u0625\u063A\u0644\u0627\u0642", inside: "Inside Bar: \u062F\u0627\u062E\u0644 \u0646\u0637\u0627\u0642 \u0627\u0644\u0634\u0645\u0639\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629" },
-    es: { noBos: "No es BOS", noBosCap: "No es BOS: mecha por encima, cierre por debajo del m\xE1ximo de swing", engulf: "Bullish Engulfing: el cuerpo cubre el cuerpo anterior", pin: "Pin Bar: mecha larga, cuerpo peque\xF1o", doji: "Doji: apertura \u2248 cierre", inside: "Inside Bar: dentro del rango anterior" },
-    ru: { noBos: "\u041D\u0435 BOS", noBosCap: "\u041D\u0435 BOS: \u0442\u0435\u043D\u044C \u0432\u044B\u0448\u0435, \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u0435 \u043D\u0438\u0436\u0435 swing-\u043C\u0430\u043A\u0441\u0438\u043C\u0443\u043C\u0430", engulf: "Bullish Engulfing: \u0442\u0435\u043B\u043E \u043F\u0435\u0440\u0435\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0435\u0435 \u0442\u0435\u043B\u043E", pin: "Pin Bar: \u0434\u043B\u0438\u043D\u043D\u0430\u044F \u0442\u0435\u043D\u044C, \u043C\u0430\u043B\u0435\u043D\u044C\u043A\u043E\u0435 \u0442\u0435\u043B\u043E", doji: "Doji: \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u0435 \u2248 \u0437\u0430\u043A\u0440\u044B\u0442\u0438\u0435", inside: "Inside Bar: \u0432\u043D\u0443\u0442\u0440\u0438 \u0434\u0438\u0430\u043F\u0430\u0437\u043E\u043D\u0430 \u043F\u0440\u043E\u0448\u043B\u043E\u0439 \u0441\u0432\u0435\u0447\u0438" },
-    pt: { noBos: "N\xE3o \xE9 BOS", noBosCap: "N\xE3o \xE9 BOS: pavio acima, fechamento abaixo da m\xE1xima do swing", engulf: "Bullish Engulfing: o corpo cobre o corpo anterior", pin: "Pin Bar: pavio longo, corpo pequeno", doji: "Doji: abertura \u2248 fechamento", inside: "Inside Bar: dentro do range anterior" }
+    en: { noBos: "No BOS", noBosCap: "No BOS: wick above, close below the swing high", engulf: "Bullish Engulfing: body covers the previous body", pin: "Pin Bar: long wick, small body", doji: "Doji: open ≈ close", inside: "Inside Bar: inside the previous range" },
+    de: { noBos: "Kein BOS", noBosCap: "Kein BOS: Docht darüber, Schlusskurs unter dem Swing-Hoch", engulf: "Bullish Engulfing: Körper umschließt den vorigen Körper", pin: "Pin Bar: langer Docht, kleiner Körper", doji: "Doji: Eröffnung ≈ Schlusskurs", inside: "Inside Bar: innerhalb der vorigen Kerze" },
+    tr: { noBos: "BOS yok", noBosCap: "BOS yok: fitil yukarıda, kapanış swing tepesinin altında", engulf: "Bullish Engulfing: gövde önceki gövdeyi tamamen kapsar", pin: "Pin Bar: uzun fitil, küçük gövde", doji: "Doji: açılış ≈ kapanış", inside: "Inside Bar: önceki mumun aralığı içinde" },
+    ar: { noBos: "ليس BOS", noBosCap: "ليس BOS: الذيل فوق القمة والإغلاق تحت قمة السوينغ", engulf: "Bullish Engulfing: الجسم يغطي الجسم السابق", pin: "Pin Bar: ذيل طويل وجسم صغير", doji: "Doji: الافتتاح ≈ الإغلاق", inside: "Inside Bar: داخل نطاق الشمعة السابقة" },
+    es: { noBos: "No es BOS", noBosCap: "No es BOS: mecha por encima, cierre por debajo del máximo de swing", engulf: "Bullish Engulfing: el cuerpo cubre el cuerpo anterior", pin: "Pin Bar: mecha larga, cuerpo pequeño", doji: "Doji: apertura ≈ cierre", inside: "Inside Bar: dentro del rango anterior" },
+    ru: { noBos: "Не BOS", noBosCap: "Не BOS: тень выше, закрытие ниже swing-максимума", engulf: "Bullish Engulfing: тело перекрывает предыдущее тело", pin: "Pin Bar: длинная тень, маленькое тело", doji: "Doji: открытие ≈ закрытие", inside: "Inside Bar: внутри диапазона прошлой свечи" },
+    pt: { noBos: "Não é BOS", noBosCap: "Não é BOS: pavio acima, fechamento abaixo da máxima do swing", engulf: "Bullish Engulfing: o corpo cobre o corpo anterior", pin: "Pin Bar: pavio longo, corpo pequeno", doji: "Doji: abertura ≈ fechamento", inside: "Inside Bar: dentro do range anterior" }
   };
   function figTxt(k) {
     var t = FIGTXT[pageLang()] || FIGTXT.en;
@@ -288,7 +288,7 @@
     }
     if (fig === "sd5Patterns" && LF.sd5Label) {
       var lg = pageLang(), D = LF.sd5Label(lg, "demand"), S = LF.sd5Label(lg, "supply");
-      return '<div class="quad">' + one("sd5Dbr", "long", "DBR \xB7 " + D) + one("sd5Rbr", "long", "RBR \xB7 " + D) + one("sd5Dbr", "short", "RBD \xB7 " + S) + one("sd5Rbr", "short", "DBD \xB7 " + S) + "</div>";
+      return '<div class="quad">' + one("sd5Dbr", "long", "DBR · " + D) + one("sd5Rbr", "long", "RBR · " + D) + one("sd5Dbr", "short", "RBD · " + S) + one("sd5Rbr", "short", "DBD · " + S) + "</div>";
     }
     var name = DATA_FIGS[fig];
     if (!name) return null;
@@ -334,8 +334,8 @@
       longInner = candle(70, 80, 40, 110, 55) + '<text x="100" y="50" fill="#A1AAA3" font-size="11">O H L C</text>';
       shortInner = candle(70, 50, 35, 105, 85) + '<text x="100" y="50" fill="#A1AAA3" font-size="11">O H L C</text>';
     } else if (f === "swings") {
-      longInner = '<path d="M30 100 L70 70 L110 85 L150 45 L190 60 L230 30" fill="none" stroke="#35C982" stroke-width="2"/><text x="150" y="28" fill="#7FE0B0" font-size="11">HH \xB7 HL</text>';
-      shortInner = '<path d="M30 30 L70 55 L110 40 L150 80 L190 65 L230 105" fill="none" stroke="#EF4444" stroke-width="2"/><text x="150" y="122" fill="#FCA5A5" font-size="11">LH \xB7 LL</text>';
+      longInner = '<path d="M30 100 L70 70 L110 85 L150 45 L190 60 L230 30" fill="none" stroke="#35C982" stroke-width="2"/><text x="150" y="28" fill="#7FE0B0" font-size="11">HH · HL</text>';
+      shortInner = '<path d="M30 30 L70 55 L110 40 L150 80 L190 65 L230 105" fill="none" stroke="#EF4444" stroke-width="2"/><text x="150" y="122" fill="#FCA5A5" font-size="11">LH · LL</text>';
     } else if (f === "bos") {
       longInner = candle(50, 90, 70, 100, 80) + candle(90, 75, 40, 85, 50) + candle(130, 55, 35, 70, 45) + '<line x1="90" y1="40" x2="170" y2="40" stroke="#F59E0B" stroke-dasharray="4 3"/><text x="175" y="44" fill="#F59E0B" font-size="11">BOS</text>';
       shortInner = candle(50, 50, 40, 70, 60) + candle(90, 65, 55, 100, 90) + candle(130, 85, 75, 110, 100) + '<line x1="90" y1="100" x2="170" y2="100" stroke="#F59E0B" stroke-dasharray="4 3"/><text x="175" y="104" fill="#F59E0B" font-size="11">BOS</text>';
@@ -355,8 +355,8 @@
       longInner = '<rect x="40" y="70" width="200" height="40" fill="rgba(53,201,130,.15)" stroke="#35C982"/><text x="100" y="95" fill="#7FE0B0" font-size="12">Discount</text>';
       shortInner = '<rect x="40" y="30" width="200" height="40" fill="rgba(239,68,68,.15)" stroke="#EF4444"/><text x="105" y="55" fill="#FCA5A5" font-size="12">Premium</text>';
     } else if (f === "flow") {
-      longInner = '<text x="30" y="40" fill="#7FE0B0" font-size="11">1 Sweep</text><text x="30" y="60" fill="#7FE0B0" font-size="11">2 CHoCH</text><text x="30" y="80" fill="#7FE0B0" font-size="11">3 Retest FVG/OB</text><text x="30" y="100" fill="#A1AAA3" font-size="11">4 Stop \xB7 size</text>';
-      shortInner = '<text x="30" y="40" fill="#FCA5A5" font-size="11">1 Sweep</text><text x="30" y="60" fill="#FCA5A5" font-size="11">2 CHoCH</text><text x="30" y="80" fill="#FCA5A5" font-size="11">3 Retest FVG/OB</text><text x="30" y="100" fill="#A1AAA3" font-size="11">4 Stop \xB7 size</text>';
+      longInner = '<text x="30" y="40" fill="#7FE0B0" font-size="11">1 Sweep</text><text x="30" y="60" fill="#7FE0B0" font-size="11">2 CHoCH</text><text x="30" y="80" fill="#7FE0B0" font-size="11">3 Retest FVG/OB</text><text x="30" y="100" fill="#A1AAA3" font-size="11">4 Stop · size</text>';
+      shortInner = '<text x="30" y="40" fill="#FCA5A5" font-size="11">1 Sweep</text><text x="30" y="60" fill="#FCA5A5" font-size="11">2 CHoCH</text><text x="30" y="80" fill="#FCA5A5" font-size="11">3 Retest FVG/OB</text><text x="30" y="100" fill="#A1AAA3" font-size="11">4 Stop · size</text>';
     } else if (f === "orders" || f === "fees" || f === "book" || f === "margin" || f === "funding") {
       longInner = '<text x="30" y="50" fill="#7FE0B0" font-size="12">' + esc(longL) + "</text>" + candle(200, 80, 50, 100, 60);
       shortInner = '<text x="30" y="50" fill="#FCA5A5" font-size="12">' + esc(shortL) + "</text>" + candle(200, 50, 40, 100, 85);
@@ -419,7 +419,7 @@
     if (ACAD) {
       html += '<div class="ac-lhead"><span class="ac-kicker">' + esc(A("lessonOf", { id: ch.id })) + '</span><span class="ac-status ' + (done ? "is-done" : "") + '" data-status>' + esc(done ? A("chDone") : A("chOpen")) + "</span></div>";
     }
-    html += "<h2>" + esc(ch.id + " \xB7 " + tt(ch.title)) + (done ? ' <span class="done-mark" title="' + esc(ui("done")) + '">\u2713</span>' : "") + "</h2>";
+    html += "<h2>" + esc(ch.id + " · " + tt(ch.title)) + (done ? ' <span class="done-mark" title="' + esc(ui("done")) + '">✓</span>' : "") + "</h2>";
     if (ACAD) html += '<h3 class="ac-sec">' + esc(A("secExplain")) + "</h3>";
     html += '<p class="ch-lead">' + esc(tt(ch.lead)) + "</p>";
     html += '<p class="ch-body">' + esc(tt(ch.body)) + "</p>";
@@ -450,7 +450,7 @@
   }
   function planWidget() {
     var html = '<div class="plan-box"><h3>' + esc(ui("planTitle")) + "</h3>";
-    html += '<textarea id="learnPlan" rows="8" maxlength="8000" placeholder="Markets / sessions / max risk % / setups / invalidation / review\u2026"></textarea>';
+    html += '<textarea id="learnPlan" rows="8" maxlength="8000" placeholder="Markets / sessions / max risk % / setups / invalidation / review…"></textarea>';
     html += '<div class="actions"><button type="button" class="btn" id="planSave">' + esc(ui("planSave")) + '</button><button type="button" class="btn" id="planExport">' + esc(ui("planExport")) + "</button></div></div>";
     return html;
   }
@@ -494,7 +494,7 @@
     var html = '<section class="stage-test" id="stage-test"><h2>' + esc(ui("stageTest")) + "</h2>";
     html += '<p class="ch-lead">' + esc(ui("shuffleHint")) + " " + esc(ui("passNeed")) + "</p>";
     if (prev) {
-      html += '<p class="score-line ' + (prev.passed ? "ok" : "bad") + '">' + esc(fmt(ui("yourScore"), { score: prev.score })) + " \xB7 " + esc(prev.passed ? ui("passed") : ui("failed")) + "</p>";
+      html += '<p class="score-line ' + (prev.passed ? "ok" : "bad") + '">' + esc(fmt(ui("yourScore"), { score: prev.score })) + " · " + esc(prev.passed ? ui("passed") : ui("failed")) + "</p>";
     }
     html += '<div id="stageTestQs"></div>';
     html += '<button type="button" class="btn primary" id="submitStageTest">' + esc(ui("submitTest")) + "</button>";
@@ -532,7 +532,7 @@
       prog.stageTests[String(stageN)] = { score, passed, at: (/* @__PURE__ */ new Date()).toISOString() };
       saveProgress(prog);
       var res = document.getElementById("stageTestResult");
-      res.innerHTML = '<p class="score-line ' + (passed ? "ok" : "bad") + '">' + esc(fmt(ui("yourScore"), { score })) + " \xB7 " + esc(passed ? ui("passed") : ui("failed")) + "</p>" + explain;
+      res.innerHTML = '<p class="score-line ' + (passed ? "ok" : "bad") + '">' + esc(fmt(ui("yourScore"), { score })) + " · " + esc(passed ? ui("passed") : ui("failed")) + "</p>" + explain;
     };
   }
   function updateProgressBar(prog) {
@@ -561,7 +561,7 @@
         updateProgressBar(prog);
         var art = root.querySelector('article[data-ch="' + id + '"] h2');
         if (art && !art.querySelector(".done-mark")) {
-          art.insertAdjacentHTML("beforeend", ' <span class="done-mark">\u2713</span>');
+          art.insertAdjacentHTML("beforeend", ' <span class="done-mark">✓</span>');
         }
         var chip = root.querySelector('article[data-ch="' + id + '"] [data-status]');
         if (chip) {
@@ -679,7 +679,7 @@
       if (ACAD) {
         top = '<span class="ac-stage-top">' + ringHtml(st.chapters.length ? doneCh / st.chapters.length * 100 : 0) + '<span class="ac-chip ac-st-' + status + '">' + esc(A({ "new": "stNew", progress: "stProgress", done: "stDone", test: "stTest" }[status])) + "</span>" + (recStage === st.n ? '<span class="ac-chip ac-rec">' + esc(A("recommended")) + "</span>" : "") + "</span>";
       }
-      html += '<a class="stage-card' + (recStage === st.n ? " is-rec" : "") + '" data-stage="' + st.n + '" data-status="' + status + '" href="' + learnRoot() + st.n + '/">' + top + '<span class="stage-n">' + esc(fmt(ui("stageOf"), { n: st.n })) + "</span><strong>" + esc(tt(st.title)) + '</strong><span class="stage-lead">' + esc(tt(st.lead)) + '</span><span class="stage-meta">' + doneCh + "/" + st.chapters.length + (test && test.passed ? " \xB7 \u2713" : "") + "</span></a>";
+      html += '<a class="stage-card' + (recStage === st.n ? " is-rec" : "") + '" data-stage="' + st.n + '" data-status="' + status + '" href="' + learnRoot() + st.n + '/">' + top + '<span class="stage-n">' + esc(fmt(ui("stageOf"), { n: st.n })) + "</span><strong>" + esc(tt(st.title)) + '</strong><span class="stage-lead">' + esc(tt(st.lead)) + '</span><span class="stage-meta">' + doneCh + "/" + st.chapters.length + (test && test.passed ? " · ✓" : "") + "</span></a>";
     });
     html += "</div>";
     html += '<section class="kn-learn-card" id="knowledgeCard"><h2>' + esc(kn("t")) + "</h2><p>" + esc(kn("p")) + '</p><a class="btn primary" href="' + learnRoot() + '../knowledge/">' + esc(kn("go")) + "</a></section>";
@@ -689,7 +689,7 @@
     (COURSE.lexicon || []).forEach(function(row) {
       var slug = row.term.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
       var les = LEX_LESSON[row.term];
-      html += '<li id="lex-' + slug + '" data-term="' + esc(row.term.toLowerCase()) + '"><b>' + esc(row.term) + "</b> \u2014 " + esc(tt(row.def)) + (les ? ' <a class="lex-lesson" href="' + learnRoot() + "../knowledge/" + les + '/">' + esc(kn("lesson")) + "</a>" : "") + "</li>";
+      html += '<li id="lex-' + slug + '" data-term="' + esc(row.term.toLowerCase()) + '"><b>' + esc(row.term) + "</b> — " + esc(tt(row.def)) + (les ? ' <a class="lex-lesson" href="' + learnRoot() + "../knowledge/" + les + '/">' + esc(kn("lesson")) + "</a>" : "") + "</li>";
     });
     html += "</ul></section>";
     root.innerHTML = html;
@@ -741,13 +741,14 @@
     var html = '<div class="progress-wrap"><div class="progress-label" id="learnProgress">' + esc(fmt(ui("progress"), c)) + '</div><div class="progress-track"><div class="progress-bar" id="learnProgressBar" style="width:' + (c.y ? Math.round(c.x / c.y * 100) : 0) + '%"></div></div></div>';
     html += '<p><a class="btn" href="' + learnRoot() + '">' + esc(ui("overview")) + "</a></p>";
     var deep = STAGE_LESSON[stageN];
-    if (deep) html += '<p class="kn-stage-link" id="stageLesson">' + esc(kn("deep")) + ' <a href="' + learnRoot() + "../knowledge/" + deep.slug + '/">' + esc(kn(deep.key)) + " \u2192</a></p>";
+    if (deep) html += '<p class="kn-stage-link" id="stageLesson">' + esc(kn("deep")) + ' <a href="' + learnRoot() + "../knowledge/" + deep.slug + '/">' + esc(kn(deep.key)) + " →</a></p>";
     var sc = stageCounts(st, prog);
     var last = loadLast();
     if (ACAD) html += '<div class="ac-stagehead">' + ringHtml(sc.y ? sc.x / sc.y * 100 : 0, "ac-ring-lg") + "<div>";
-    html += "<h1>" + esc(fmt(ui("stageOf"), { n: st.n }) + " \xB7 " + tt(st.title)) + "</h1>";
+    var staticHead = !!document.querySelector("h1[data-stage-head]");
+    if (!staticHead) html += "<h1>" + esc(fmt(ui("stageOf"), { n: st.n }) + " · " + tt(st.title)) + "</h1>";
     if (ACAD) html += '<p class="ac-stage-count" id="acStageCount">' + esc(A("stageLessons", sc)) + "</p></div></div>";
-    html += '<p class="lead">' + esc(tt(st.lead)) + "</p>";
+    if (!staticHead) html += '<p class="lead">' + esc(tt(st.lead)) + "</p>";
     if (stageN === 10 && ui("planSheet") !== "planSheet") html += '<p><a class="btn" id="plSheetLink" href="' + learnRoot() + 'patterns/">' + esc(ui("planSheet")) + "</a></p>";
     if (ACAD) html += '<h2 class="ac-toc-h">' + esc(A("chapterList")) + "</h2>";
     html += '<nav class="toc' + (ACAD ? " ac-toc" : "") + '">';
@@ -837,6 +838,16 @@
     var page = document.body.getAttribute("data-learn-page");
     document.querySelectorAll("[data-learn-ui]").forEach(function(el) {
       var k = el.getAttribute("data-learn-ui");
+      if (page === "stage" && el.hasAttribute("data-stage-head") && (k === "title" || k === "lead")) {
+        var stN = parseInt(document.body.getAttribute("data-stage"), 10);
+        var stH = COURSE.stages.find(function(s) {
+          return s.n === stN;
+        });
+        if (stH) {
+          el.textContent = k === "title" ? fmt(ui("stageOf"), { n: stH.n }) + " · " + tt(stH.title) : tt(stH.lead);
+          return;
+        }
+      }
       if ((page === "stage" || page === "patterns") && (k === "title" || k === "lead")) {
         el.hidden = true;
         return;

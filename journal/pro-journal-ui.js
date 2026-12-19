@@ -55,7 +55,7 @@ var LotwiseProJournalUI = (function() {
     return P.fmtNum(Number(v), d == null ? 2 : d);
   }
   function utc(ms) {
-    return ms == null ? "\u2014" : new Date(ms).toISOString().slice(0, 16).replace("T", " ");
+    return ms == null ? "—" : new Date(ms).toISOString().slice(0, 16).replace("T", " ");
   }
   function render() {
     if (!root) return;
@@ -198,7 +198,7 @@ var LotwiseProJournalUI = (function() {
     var h = '<div class="tablewrap"><table class="pj-table"><thead><tr><th>' + esc(t("j_colClose")) + "</th><th>" + esc(t("j_colMarket")) + "</th><th>" + esc(t("j_colSide")) + "</th><th>" + esc(t("j_colEntry")) + "</th><th>" + esc(t("j_colExit")) + "</th><th>" + esc(t("j_colQty")) + "</th><th>" + esc(t("j_colPnl")) + "</th><th>R</th>" + (preview ? "" : "<th>" + esc(t("j_colEx")) + "</th>") + "</tr></thead><tbody>";
     list.forEach(function(tr) {
       var r = J.rOf(tr, data.riskUnit);
-      h += '<tr><td class="num">' + esc(utc(tr.closeTime)) + "</td><td>" + esc(tr.market) + "</td><td>" + esc(tr.side) + '</td><td class="num">' + P.fmtPrice(Number(tr.entry)) + '</td><td class="num">' + P.fmtPrice(Number(tr.exit)) + '</td><td class="num">' + esc(String(tr.qty)) + '</td><td class="num ' + (Number(tr.pnl) >= 0 ? "pos" : "neg") + '">' + n(tr.pnl, 2) + '</td><td class="num">' + (r == null ? "\u2014" : n(r, 2)) + "</td>" + (preview ? "" : "<td>" + esc(tr.exchange || "") + "</td>") + "</tr>";
+      h += '<tr><td class="num">' + esc(utc(tr.closeTime)) + "</td><td>" + esc(tr.market) + "</td><td>" + esc(tr.side) + '</td><td class="num">' + P.fmtPrice(Number(tr.entry)) + '</td><td class="num">' + P.fmtPrice(Number(tr.exit)) + '</td><td class="num">' + esc(String(tr.qty)) + '</td><td class="num ' + (Number(tr.pnl) >= 0 ? "pos" : "neg") + '">' + n(tr.pnl, 2) + '</td><td class="num">' + (r == null ? "—" : n(r, 2)) + "</td>" + (preview ? "" : "<td>" + esc(tr.exchange || "") + "</td>") + "</tr>";
     });
     return h + "</tbody></table></div>";
   }
@@ -214,7 +214,7 @@ var LotwiseProJournalUI = (function() {
       return;
     }
     var s = J.summary(tr, data.riskUnit), st = J.streaks(tr), eq = J.equityCurve(tr, data.start);
-    var h = '<div class="pj-kv">' + kv(t("j_trades"), String(s.trades)) + kv(t("j_winRate"), s.winRate == null ? "\u2014" : n(s.winRate, 1) + " %") + kv(t("j_pnl"), n(s.pnl, 2), s.pnl >= 0 ? "pos" : "neg") + kv(t("j_avgR"), s.avgR == null ? "\u2014" : n(s.avgR, 2)) + kv(t("j_pf"), s.profitFactor == null ? "\u2014" : n(s.profitFactor, 2)) + kv(t("j_maxDd"), n(eq.maxDd, 2) + " (" + n(eq.maxDdPct, 1) + " %)", "neg") + kv(t("j_streakWin"), String(st.win)) + kv(t("j_streakLoss"), String(st.loss)) + "</div>";
+    var h = '<div class="pj-kv">' + kv(t("j_trades"), String(s.trades)) + kv(t("j_winRate"), s.winRate == null ? "—" : n(s.winRate, 1) + " %") + kv(t("j_pnl"), n(s.pnl, 2), s.pnl >= 0 ? "pos" : "neg") + kv(t("j_avgR"), s.avgR == null ? "—" : n(s.avgR, 2)) + kv(t("j_pf"), s.profitFactor == null ? "—" : n(s.profitFactor, 2)) + kv(t("j_maxDd"), n(eq.maxDd, 2) + " (" + n(eq.maxDdPct, 1) + " %)", "neg") + kv(t("j_streakWin"), String(st.win)) + kv(t("j_streakLoss"), String(st.loss)) + "</div>";
     h += '<div class="pj-grid"><div><h3>' + esc(t("j_rHist")) + '</h3><canvas class="pj-cv" id="pjHist"></canvas></div><div><h3>' + esc(t("j_eqTitle")) + '</h3><canvas class="pj-cv" id="pjEq"></canvas><canvas class="pj-cv pj-dd" id="pjDd"></canvas></div></div>';
     h += "<h3>" + esc(t("j_heat")) + "</h3>" + heatTable(J.heatmap(tr, data.riskUnit));
     h += '<div class="pj-grid"><div><h3>' + esc(t("j_bySide")) + "</h3>" + groupTable(J.groupBy(tr, function(x) {
@@ -227,7 +227,7 @@ var LotwiseProJournalUI = (function() {
     var bins = J.rHistogram(tr, data.riskUnit, 0.5, -3, 5);
     if (typeof ProCharts !== "undefined") {
       ProCharts.bars(box.querySelector("#pjHist"), bins.map(function(b) {
-        return { label: (b.from <= -3 ? "\u2264" : "") + n(b.from, 1), v: b.count, color: b.from >= 0 ? "#35C982" : "#EF4444" };
+        return { label: (b.from <= -3 ? "≤" : "") + n(b.from, 1), v: b.count, color: b.from >= 0 ? "#35C982" : "#EF4444" };
       }), { fmtY: function(v) {
         return String(Math.round(v));
       } });
@@ -276,7 +276,7 @@ var LotwiseProJournalUI = (function() {
   function groupTable(rows) {
     var h = '<div class="tablewrap"><table class="pj-table"><thead><tr><th>' + esc(t("j_colGroup")) + "</th><th>" + esc(t("j_trades")) + "</th><th>" + esc(t("j_winRate")) + "</th><th>" + esc(t("j_pnl")) + "</th><th>" + esc(t("j_avgR")) + "</th></tr></thead><tbody>";
     rows.forEach(function(g2) {
-      h += "<tr><td>" + esc(g2.key) + '</td><td class="num">' + g2.count + '</td><td class="num">' + (g2.winRate == null ? "\u2014" : n(g2.winRate, 1) + " %") + '</td><td class="num ' + (g2.pnl >= 0 ? "pos" : "neg") + '">' + n(g2.pnl, 2) + '</td><td class="num">' + (g2.avgR == null ? "\u2014" : n(g2.avgR, 2)) + "</td></tr>";
+      h += "<tr><td>" + esc(g2.key) + '</td><td class="num">' + g2.count + '</td><td class="num">' + (g2.winRate == null ? "—" : n(g2.winRate, 1) + " %") + '</td><td class="num ' + (g2.pnl >= 0 ? "pos" : "neg") + '">' + n(g2.pnl, 2) + '</td><td class="num">' + (g2.avgR == null ? "—" : n(g2.avgR, 2)) + "</td></tr>";
     });
     return h + "</tbody></table></div>";
   }

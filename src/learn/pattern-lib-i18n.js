@@ -1,8 +1,9 @@
-/* Lotwise v4.1.0 – words of the pattern library (course stage 10, cheat sheet, practice modes). 7 languages. */
+/* Lotwise v4.2.0 – words of the pattern library (course stage 10, cheat sheet, practice modes). 7 languages. */
 var LotwisePatLibI18n = (function () {
   "use strict";
   var T = {
     en: {
+      lessons: "Lessons in this part", moreCards: "More patterns (cards)",
       recog: "How do you recognise it?", confirm: "When is it confirmed?", invalid: "When is it invalid?", mistake: "Typical mistake",
       plan: "Learning plan – Long AND Short (not a signal)", stats: "Lotwise backtest of this rule", quiz: "Check yourself", replay: "Practise in Replay",
       calc: "Plan in the calculator", longR: "Long reading", shortR: "Short reading", mirrored: "mirrored real candles",
@@ -39,6 +40,7 @@ var LotwisePatLibI18n = (function () {
       open: "Open", oneSide: "This pattern exists in one direction only; the other picture shows the same real candles mirrored."
     },
     de: {
+      lessons: "Lektionen in diesem Teil", moreCards: "Weitere Muster (Karten)",
       recog: "Woran erkennst du es?", confirm: "Wann ist es bestätigt?", invalid: "Wann ist es ungültig?", mistake: "Typischer Fehler",
       plan: "Lernplan – Long UND Short (kein Signal)", stats: "Lotwise-Backtest dieser Regel", quiz: "Prüfe dich", replay: "Im Replay üben",
       calc: "Im Rechner planen", longR: "Long-Lesart", shortR: "Short-Lesart", mirrored: "gespiegelte echte Kerzen",
@@ -75,6 +77,7 @@ var LotwisePatLibI18n = (function () {
       open: "Öffnen", oneSide: "Dieses Muster gibt es nur in einer Richtung; das andere Bild zeigt dieselben echten Kerzen gespiegelt."
     },
     tr: {
+      lessons: "Bu bölümdeki dersler", moreCards: "Diğer formasyonlar (kartlar)",
       recog: "Nasıl tanırsın?", confirm: "Ne zaman onaylanır?", invalid: "Ne zaman geçersiz olur?", mistake: "Tipik hata",
       plan: "Öğrenme planı – Long VE Short (sinyal değil)", stats: "Bu kuralın Lotwise geriye dönük testi", quiz: "Kendini sına", replay: "Replay'de çalış",
       calc: "Hesaplayıcıda planla", longR: "Long okuması", shortR: "Short okuması", mirrored: "aynalanmış gerçek mumlar",
@@ -111,6 +114,7 @@ var LotwisePatLibI18n = (function () {
       open: "Aç", oneSide: "Bu formasyon tek yönde vardır; diğer resim aynı gerçek mumları aynalanmış gösterir."
     },
     ar: {
+      lessons: "الدروس في هذا الجزء", moreCards: "أنماط أخرى (بطاقات)",
       recog: "كيف تتعرّف عليه؟", confirm: "متى يتأكد؟", invalid: "متى يبطل؟", mistake: "خطأ شائع",
       plan: "خطة تعلّم – Long وShort (ليست إشارة)", stats: "اختبار Lotwise الرجعي لهذه القاعدة", quiz: "اختبر نفسك", replay: "تدرّب في Replay",
       calc: "خطّط في الحاسبة", longR: "قراءة Long", shortR: "قراءة Short", mirrored: "شموع حقيقية معكوسة",
@@ -147,6 +151,7 @@ var LotwisePatLibI18n = (function () {
       open: "فتح", oneSide: "هذا النموذج موجود في اتجاه واحد فقط؛ الصورة الأخرى تُظهر الشموع الحقيقية نفسها معكوسة."
     },
     es: {
+      lessons: "Lecciones de esta parte", moreCards: "Más patrones (tarjetas)",
       recog: "¿Cómo lo reconoces?", confirm: "¿Cuándo se confirma?", invalid: "¿Cuándo deja de valer?", mistake: "Error típico",
       plan: "Plan de aprendizaje – Long Y Short (no es una señal)", stats: "Backtest de Lotwise de esta regla", quiz: "Ponte a prueba", replay: "Practicar en Replay",
       calc: "Planificar en la calculadora", longR: "Lectura long", shortR: "Lectura short", mirrored: "velas reales reflejadas",
@@ -183,6 +188,7 @@ var LotwisePatLibI18n = (function () {
       open: "Abrir", oneSide: "Este patrón solo existe en una dirección; la otra imagen muestra las mismas velas reales reflejadas."
     },
     ru: {
+      lessons: "Уроки этой части", moreCards: "Другие паттерны (карточки)",
       recog: "Как его узнать?", confirm: "Когда он подтверждён?", invalid: "Когда он недействителен?", mistake: "Типичная ошибка",
       plan: "Учебный план – Лонг И Шорт (не сигнал)", stats: "Бэктест Lotwise этого правила", quiz: "Проверь себя", replay: "Потренироваться в Replay",
       calc: "Спланировать в калькуляторе", longR: "Лонг-прочтение", shortR: "Шорт-прочтение", mirrored: "реальные свечи, отражённые зеркально",
@@ -219,6 +225,7 @@ var LotwisePatLibI18n = (function () {
       open: "Открыть", oneSide: "Этот паттерн бывает только в одну сторону; вторая картинка – те же реальные свечи, отражённые зеркально."
     },
     pt: {
+      lessons: "Lições desta parte", moreCards: "Mais padrões (cartões)",
       recog: "Como reconhecer?", confirm: "Quando é confirmado?", invalid: "Quando deixa de valer?", mistake: "Erro típico",
       plan: "Plano de estudo – Long E Short (não é sinal)", stats: "Backtest da Lotwise desta regra", quiz: "Teste-se", replay: "Praticar no Replay",
       calc: "Planejar na calculadora", longR: "Leitura long", shortR: "Leitura short", mirrored: "candles reais espelhados",

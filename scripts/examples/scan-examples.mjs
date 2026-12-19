@@ -152,12 +152,14 @@ function writeAll(best, report) {
     items[key] = { current, archive: arch.slice(0, 24) };
   }
   // "Pattern of the week": the family rotates by week, the clearest current example of that family (whatever its result)
+  const FEATURE_DAYS = 7;
   const order = ["chart", "candle", "smc", "sd"], wk = Math.floor(NOW / (7 * DAY));
   let featured = null;
   for (let k = 0; k < order.length && !featured; k++) {
     const fam = order[(wk + k) % order.length];
     const pool = [];
-    Object.keys(items).forEach((key) => { if (key.startsWith(fam + ":")) items[key].current.forEach((c) => pool.push({ key, side: c.side, score: c.score, at: c.at })); });
+    // v4.2: only examples from the last 7 days – otherwise honestly "no clear example this week" (featured = null)
+    Object.keys(items).forEach((key) => { if (key.startsWith(fam + ":")) items[key].current.forEach((c) => { if (c.at >= NOW - FEATURE_DAYS * DAY) pool.push({ key, side: c.side, score: c.score, at: c.at }); }); });
     pool.sort((p, q) => q.score - p.score || q.at - p.at);
     if (pool.length) {
       const k0 = pool[0].key, c0 = items[k0].current.find((c) => c.side === pool[0].side), les = X.lessonOf(k0);

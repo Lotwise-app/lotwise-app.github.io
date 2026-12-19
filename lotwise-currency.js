@@ -46,13 +46,13 @@
       usdtShort: "USDT only",
       unavailable: "rate not available",
       stale: "Rate outdated",
-      off: "Rate older than 24 h \u2013 showing USDT only",
+      off: "Rate older than 24 h – showing USDT only",
       notice: "Conversion is approximate; your exchange calculates in USDT.",
       ok: "OK",
-      assumed: "USDT \u2248 USD assumed",
+      assumed: "USDT ≈ USD assumed",
       ecb: "ECB",
       choose: "Choose your currency for approximate conversions:",
-      noRate: "{cur}: rate not available \u2013 USDT only",
+      noRate: "{cur}: rate not available – USDT only",
       gram: "Gram of gold (calculated from XAU/USDT, not a jeweller or bank price)",
       inputIn: "Enter amounts in",
       showMarkets: "Also show prices in {cur}",
@@ -64,73 +64,73 @@
       stored: "Saved only in this browser (localStorage)."
     },
     de: {
-      pick: "Meine W\xE4hrung",
+      pick: "Meine Währung",
       usdtOnly: "Nur USDT anzeigen",
       usdtShort: "Nur USDT",
-      unavailable: "Kurs nicht verf\xFCgbar",
+      unavailable: "Kurs nicht verfügbar",
       stale: "Kurs veraltet",
-      off: "Kurs \xE4lter als 24 h \u2013 nur USDT",
-      notice: "Umrechnung ist ungef\xE4hr; deine B\xF6rse rechnet in USDT.",
+      off: "Kurs älter als 24 h – nur USDT",
+      notice: "Umrechnung ist ungefähr; deine Börse rechnet in USDT.",
       ok: "OK",
-      assumed: "USDT \u2248 USD angenommen",
+      assumed: "USDT ≈ USD angenommen",
       ecb: "EZB",
-      choose: "W\xE4hle deine W\xE4hrung f\xFCr ungef\xE4hre Umrechnungen:",
-      noRate: "{cur}: Kurs nicht verf\xFCgbar \u2013 nur USDT",
+      choose: "Wähle deine Währung für ungefähre Umrechnungen:",
+      noRate: "{cur}: Kurs nicht verfügbar – nur USDT",
       gram: "Gramm Gold (rechnerisch aus XAU/USDT, nicht Juwelier-/Bankpreis)",
-      inputIn: "Betr\xE4ge eingeben in",
+      inputIn: "Beträge eingeben in",
       showMarkets: "Preise auch in {cur} zeigen",
       lossStop: "Verlust beim Stop",
       profitTp: "Gewinn beim Take-Profit",
       posValue: "Positionswert",
       margin: "Margin",
-      approx: "In {cur} (ungef\xE4hr)",
+      approx: "In {cur} (ungefähr)",
       stored: "Wird nur in diesem Browser gespeichert (localStorage)."
     },
     tr: {
       pick: "Para birimim",
-      usdtOnly: "Yaln\u0131zca USDT g\xF6ster",
-      usdtShort: "Yaln\u0131zca USDT",
-      unavailable: "Kur mevcut de\u011Fil",
-      stale: "Kur g\xFCncel de\u011Fil",
-      off: "Kur 24 saatten eski \u2013 yaln\u0131zca USDT",
-      notice: "\xC7evrim yakla\u015F\u0131kt\u0131r; borsan\u0131z USDT ile hesaplar.",
+      usdtOnly: "Yalnızca USDT göster",
+      usdtShort: "Yalnızca USDT",
+      unavailable: "Kur mevcut değil",
+      stale: "Kur güncel değil",
+      off: "Kur 24 saatten eski – yalnızca USDT",
+      notice: "Çevrim yaklaşıktır; borsanız USDT ile hesaplar.",
       ok: "Tamam",
-      assumed: "USDT \u2248 USD varsay\u0131ld\u0131",
+      assumed: "USDT ≈ USD varsayıldı",
       ecb: "AMB",
-      choose: "Yakla\u015F\u0131k \xE7evrimler i\xE7in para biriminizi se\xE7in:",
-      noRate: "{cur}: kur mevcut de\u011Fil \u2013 yaln\u0131zca USDT",
-      gram: "Gram alt\u0131n (XAU/USDT\u2019den hesaplan\u0131r, kuyumcu/banka fiyat\u0131 de\u011Fildir)",
+      choose: "Yaklaşık çevrimler için para biriminizi seçin:",
+      noRate: "{cur}: kur mevcut değil – yalnızca USDT",
+      gram: "Gram altın (XAU/USDT’den hesaplanır, kuyumcu/banka fiyatı değildir)",
       inputIn: "Tutar birimi",
-      showMarkets: "Fiyatlar\u0131 {cur} olarak da g\xF6ster",
-      lossStop: "Stop\u2019ta zarar",
-      profitTp: "K\xE2r al\u2019da k\xE2r",
-      posValue: "Pozisyon de\u011Feri",
+      showMarkets: "Fiyatları {cur} olarak da göster",
+      lossStop: "Stop’ta zarar",
+      profitTp: "Kâr al’da kâr",
+      posValue: "Pozisyon değeri",
       margin: "Teminat",
-      approx: "{cur} cinsinden (yakla\u015F\u0131k)",
-      stored: "Yaln\u0131zca bu taray\u0131c\u0131da saklan\u0131r (localStorage)."
+      approx: "{cur} cinsinden (yaklaşık)",
+      stored: "Yalnızca bu tarayıcıda saklanır (localStorage)."
     },
     ar: {
-      pick: "\u0639\u0645\u0644\u062A\u064A",
-      usdtOnly: "\u0639\u0631\u0636 USDT \u0641\u0642\u0637",
-      usdtShort: "USDT \u0641\u0642\u0637",
-      unavailable: "\u0627\u0644\u0633\u0639\u0631 \u063A\u064A\u0631 \u0645\u062A\u0627\u062D",
-      stale: "\u0627\u0644\u0633\u0639\u0631 \u0642\u062F\u064A\u0645",
-      off: "\u0627\u0644\u0633\u0639\u0631 \u0623\u0642\u062F\u0645 \u0645\u0646 24 \u0633\u0627\u0639\u0629 \u2013 USDT \u0641\u0642\u0637",
-      notice: "\u0627\u0644\u062A\u062D\u0648\u064A\u0644 \u062A\u0642\u0631\u064A\u0628\u064A\u061B \u0645\u0646\u0635\u062A\u0643 \u062A\u062D\u0633\u0628 \u0628\u0640 USDT.",
-      ok: "\u062D\u0633\u0646\u064B\u0627",
-      assumed: "\u064A\u064F\u0641\u062A\u0631\u0636 \u0623\u0646 USDT \u2248 USD",
-      ecb: "\u0627\u0644\u0628\u0646\u0643 \u0627\u0644\u0645\u0631\u0643\u0632\u064A \u0627\u0644\u0623\u0648\u0631\u0648\u0628\u064A",
-      choose: "\u0627\u062E\u062A\u0631 \u0639\u0645\u0644\u062A\u0643 \u0644\u0644\u062A\u062D\u0648\u064A\u0644\u0627\u062A \u0627\u0644\u062A\u0642\u0631\u064A\u0628\u064A\u0629:",
-      noRate: "{cur}: \u0627\u0644\u0633\u0639\u0631 \u063A\u064A\u0631 \u0645\u062A\u0627\u062D \u2013 USDT \u0641\u0642\u0637",
-      gram: "\u063A\u0631\u0627\u0645 \u0627\u0644\u0630\u0647\u0628 (\u0645\u062D\u0633\u0648\u0628 \u0645\u0646 XAU/USDT\u060C \u0648\u0644\u064A\u0633 \u0633\u0639\u0631 \u0627\u0644\u0635\u0627\u0626\u063A \u0623\u0648 \u0627\u0644\u0628\u0646\u0643)",
-      inputIn: "\u0625\u062F\u062E\u0627\u0644 \u0627\u0644\u0645\u0628\u0627\u0644\u063A \u0628\u0640",
-      showMarkets: "\u0639\u0631\u0636 \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0623\u064A\u0636\u064B\u0627 \u0628\u0640 {cur}",
-      lossStop: "\u0627\u0644\u062E\u0633\u0627\u0631\u0629 \u0639\u0646\u062F \u0648\u0642\u0641 \u0627\u0644\u062E\u0633\u0627\u0631\u0629",
-      profitTp: "\u0627\u0644\u0631\u0628\u062D \u0639\u0646\u062F \u062C\u0646\u064A \u0627\u0644\u0623\u0631\u0628\u0627\u062D",
-      posValue: "\u0642\u064A\u0645\u0629 \u0627\u0644\u0645\u0631\u0643\u0632",
-      margin: "\u0627\u0644\u0647\u0627\u0645\u0634",
-      approx: "\u0628\u0640 {cur} (\u062A\u0642\u0631\u064A\u0628\u064B\u0627)",
-      stored: "\u064A\u064F\u062D\u0641\u0638 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0645\u062A\u0635\u0641\u062D \u0641\u0642\u0637 (localStorage)."
+      pick: "عملتي",
+      usdtOnly: "عرض USDT فقط",
+      usdtShort: "USDT فقط",
+      unavailable: "السعر غير متاح",
+      stale: "السعر قديم",
+      off: "السعر أقدم من 24 ساعة – USDT فقط",
+      notice: "التحويل تقريبي؛ منصتك تحسب بـ USDT.",
+      ok: "حسنًا",
+      assumed: "يُفترض أن USDT ≈ USD",
+      ecb: "البنك المركزي الأوروبي",
+      choose: "اختر عملتك للتحويلات التقريبية:",
+      noRate: "{cur}: السعر غير متاح – USDT فقط",
+      gram: "غرام الذهب (محسوب من XAU/USDT، وليس سعر الصائغ أو البنك)",
+      inputIn: "إدخال المبالغ بـ",
+      showMarkets: "عرض الأسعار أيضًا بـ {cur}",
+      lossStop: "الخسارة عند وقف الخسارة",
+      profitTp: "الربح عند جني الأرباح",
+      posValue: "قيمة المركز",
+      margin: "الهامش",
+      approx: "بـ {cur} (تقريبًا)",
+      stored: "يُحفظ في هذا المتصفح فقط (localStorage)."
     },
     es: {
       pick: "Mi moneda",
@@ -138,65 +138,65 @@
       usdtShort: "Solo USDT",
       unavailable: "tipo no disponible",
       stale: "Tipo desactualizado",
-      off: "Tipo de m\xE1s de 24 h \u2013 solo USDT",
-      notice: "La conversi\xF3n es aproximada; tu exchange calcula en USDT.",
+      off: "Tipo de más de 24 h – solo USDT",
+      notice: "La conversión es aproximada; tu exchange calcula en USDT.",
       ok: "Entendido",
-      assumed: "Se asume USDT \u2248 USD",
+      assumed: "Se asume USDT ≈ USD",
       ecb: "BCE",
       choose: "Elige tu moneda para conversiones aproximadas:",
-      noRate: "{cur}: tipo no disponible \u2013 solo USDT",
-      gram: "Gramo de oro (calculado a partir de XAU/USDT, no es precio de joyer\xEDa ni de banco)",
+      noRate: "{cur}: tipo no disponible – solo USDT",
+      gram: "Gramo de oro (calculado a partir de XAU/USDT, no es precio de joyería ni de banco)",
       inputIn: "Introducir importes en",
-      showMarkets: "Mostrar precios tambi\xE9n en {cur}",
-      lossStop: "P\xE9rdida en el stop",
+      showMarkets: "Mostrar precios también en {cur}",
+      lossStop: "Pérdida en el stop",
       profitTp: "Ganancia en el take-profit",
-      posValue: "Valor de la posici\xF3n",
+      posValue: "Valor de la posición",
       margin: "Margen",
       approx: "En {cur} (aprox.)",
       stored: "Se guarda solo en este navegador (localStorage)."
     },
     ru: {
-      pick: "\u041C\u043E\u044F \u0432\u0430\u043B\u044E\u0442\u0430",
-      usdtOnly: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0442\u043E\u043B\u044C\u043A\u043E USDT",
-      usdtShort: "\u0422\u043E\u043B\u044C\u043A\u043E USDT",
-      unavailable: "\u043A\u0443\u0440\u0441 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D",
-      stale: "\u041A\u0443\u0440\u0441 \u0443\u0441\u0442\u0430\u0440\u0435\u043B",
-      off: "\u041A\u0443\u0440\u0441 \u0441\u0442\u0430\u0440\u0448\u0435 24 \u0447 \u2013 \u0442\u043E\u043B\u044C\u043A\u043E USDT",
-      notice: "\u041F\u0435\u0440\u0435\u0441\u0447\u0451\u0442 \u043F\u0440\u0438\u0431\u043B\u0438\u0437\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439; \u0432\u0430\u0448\u0430 \u0431\u0438\u0440\u0436\u0430 \u0441\u0447\u0438\u0442\u0430\u0435\u0442 \u0432 USDT.",
-      ok: "\u041F\u043E\u043D\u044F\u0442\u043D\u043E",
-      assumed: "\u041F\u0440\u0438\u043D\u044F\u0442\u043E USDT \u2248 USD",
-      ecb: "\u0415\u0426\u0411",
-      choose: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0430\u043B\u044E\u0442\u0443 \u0434\u043B\u044F \u043F\u0440\u0438\u0431\u043B\u0438\u0437\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0433\u043E \u043F\u0435\u0440\u0435\u0441\u0447\u0451\u0442\u0430:",
-      noRate: "{cur}: \u043A\u0443\u0440\u0441 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D \u2013 \u0442\u043E\u043B\u044C\u043A\u043E USDT",
-      gram: "\u0413\u0440\u0430\u043C\u043C \u0437\u043E\u043B\u043E\u0442\u0430 (\u0440\u0430\u0441\u0447\u0451\u0442 \u0438\u0437 XAU/USDT, \u043D\u0435 \u0446\u0435\u043D\u0430 \u044E\u0432\u0435\u043B\u0438\u0440\u0430 \u0438\u043B\u0438 \u0431\u0430\u043D\u043A\u0430)",
-      inputIn: "\u0412\u0432\u043E\u0434\u0438\u0442\u044C \u0441\u0443\u043C\u043C\u044B \u0432",
-      showMarkets: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0446\u0435\u043D\u044B \u0442\u0430\u043A\u0436\u0435 \u0432 {cur}",
-      lossStop: "\u0423\u0431\u044B\u0442\u043E\u043A \u043D\u0430 \u0441\u0442\u043E\u043F\u0435",
-      profitTp: "\u041F\u0440\u0438\u0431\u044B\u043B\u044C \u043D\u0430 \u0442\u0435\u0439\u043A-\u043F\u0440\u043E\u0444\u0438\u0442\u0435",
-      posValue: "\u0421\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u043F\u043E\u0437\u0438\u0446\u0438\u0438",
-      margin: "\u041C\u0430\u0440\u0436\u0430",
-      approx: "\u0412 {cur} (\u043F\u0440\u0438\u043C\u0435\u0440\u043D\u043E)",
-      stored: "\u0425\u0440\u0430\u043D\u0438\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u0432 \u044D\u0442\u043E\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435 (localStorage)."
+      pick: "Моя валюта",
+      usdtOnly: "Показывать только USDT",
+      usdtShort: "Только USDT",
+      unavailable: "курс недоступен",
+      stale: "Курс устарел",
+      off: "Курс старше 24 ч – только USDT",
+      notice: "Пересчёт приблизительный; ваша биржа считает в USDT.",
+      ok: "Понятно",
+      assumed: "Принято USDT ≈ USD",
+      ecb: "ЕЦБ",
+      choose: "Выберите валюту для приблизительного пересчёта:",
+      noRate: "{cur}: курс недоступен – только USDT",
+      gram: "Грамм золота (расчёт из XAU/USDT, не цена ювелира или банка)",
+      inputIn: "Вводить суммы в",
+      showMarkets: "Показывать цены также в {cur}",
+      lossStop: "Убыток на стопе",
+      profitTp: "Прибыль на тейк-профите",
+      posValue: "Стоимость позиции",
+      margin: "Маржа",
+      approx: "В {cur} (примерно)",
+      stored: "Хранится только в этом браузере (localStorage)."
     },
     pt: {
       pick: "Minha moeda",
-      usdtOnly: "Mostrar s\xF3 USDT",
-      usdtShort: "S\xF3 USDT",
-      unavailable: "cota\xE7\xE3o indispon\xEDvel",
-      stale: "Cota\xE7\xE3o desatualizada",
-      off: "Cota\xE7\xE3o com mais de 24 h \u2013 s\xF3 USDT",
-      notice: "A convers\xE3o \xE9 aproximada; sua corretora calcula em USDT.",
+      usdtOnly: "Mostrar só USDT",
+      usdtShort: "Só USDT",
+      unavailable: "cotação indisponível",
+      stale: "Cotação desatualizada",
+      off: "Cotação com mais de 24 h – só USDT",
+      notice: "A conversão é aproximada; sua corretora calcula em USDT.",
       ok: "Entendi",
-      assumed: "Assume-se USDT \u2248 USD",
+      assumed: "Assume-se USDT ≈ USD",
       ecb: "BCE",
-      choose: "Escolha sua moeda para convers\xF5es aproximadas:",
-      noRate: "{cur}: cota\xE7\xE3o indispon\xEDvel \u2013 s\xF3 USDT",
-      gram: "Grama de ouro (calculado a partir de XAU/USDT, n\xE3o \xE9 pre\xE7o de joalheria nem de banco)",
+      choose: "Escolha sua moeda para conversões aproximadas:",
+      noRate: "{cur}: cotação indisponível – só USDT",
+      gram: "Grama de ouro (calculado a partir de XAU/USDT, não é preço de joalheria nem de banco)",
       inputIn: "Inserir valores em",
-      showMarkets: "Mostrar pre\xE7os tamb\xE9m em {cur}",
+      showMarkets: "Mostrar preços também em {cur}",
       lossStop: "Perda no stop",
       profitTp: "Lucro no take-profit",
-      posValue: "Valor da posi\xE7\xE3o",
+      posValue: "Valor da posição",
       margin: "Margem",
       approx: "Em {cur} (aprox.)",
       stored: "Salvo apenas neste navegador (localStorage)."
@@ -343,10 +343,10 @@
     var neg = s.charAt(0) === "-";
     if (neg) s = s.slice(1);
     var parts = s.split(".");
-    var th = lang2 === "en" || lang2 === "ar" ? "," : lang2 === "ru" ? "\xA0" : ".";
+    var th = lang2 === "en" || lang2 === "ar" ? "," : lang2 === "ru" ? " " : ".";
     var dp = lang2 === "en" || lang2 === "ar" ? "." : ",";
     var i = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, th);
-    return (neg ? "\u2212" : "") + i + (parts[1] ? dp + parts[1] : "");
+    return (neg ? "−" : "") + i + (parts[1] ? dp + parts[1] : "");
   }
   var nfCache = {};
   function moneyFormatter(code, lang2) {
@@ -374,7 +374,7 @@
     if (code === "USDT") return plainNumber(s, lang2) + " USDT";
     var nf = moneyFormatter(code, lang2);
     if (!nf) return plainNumber(s, lang2) + " " + code;
-    return nf.format(Number(s)).replace(/^-/, "\u2212");
+    return nf.format(Number(s)).replace(/^-/, "−");
   }
   function ratePlaces(rate) {
     var Dx = needDec();
@@ -400,11 +400,11 @@
   }
   function rateLine(code, entry, lang2, now2) {
     var L2 = I18N[lang2] || I18N.en;
-    var parts = ["1 USDT \u2248 " + formatRate(entry.rate, lang2) + " " + code, sourceLabel(entry, lang2), hhmm(entry.ts)];
+    var parts = ["1 USDT ≈ " + formatRate(entry.rate, lang2) + " " + code, sourceLabel(entry, lang2), hhmm(entry.ts)];
     if (entry.assumed) parts.push(L2.assumed);
     var st = rateState(entry, now2);
     if (st === "stale") parts.push(L2.stale);
-    return parts.join(" \xB7 ");
+    return parts.join(" · ");
   }
   function readCache(storage) {
     try {
@@ -672,7 +672,7 @@
     var a = active();
     if (!a || usdt === null || usdt === void 0 || usdt === "") return "";
     try {
-      return '<small class="lw-fx' + (cls ? " " + cls : "") + '">\u2248 ' + moneyHtml(toFiat(usdt, a.rate), a.code) + "</small>";
+      return '<small class="lw-fx' + (cls ? " " + cls : "") + '">≈ ' + moneyHtml(toFiat(usdt, a.rate), a.code) + "</small>";
     } catch (e) {
       return "";
     }
@@ -705,11 +705,11 @@
   function optionsHtml(short) {
     var cur = selected();
     var html = "";
-    if (!cur) html += '<option value="" disabled selected>\u2014 ' + esc(L.pick) + "</option>";
+    if (!cur) html += '<option value="" disabled selected>— ' + esc(L.pick) + "</option>";
     html += '<option value="USDT"' + (cur === "USDT" ? " selected" : "") + (short ? ' title="' + esc(L.usdtOnly) + '" aria-label="' + esc(L.usdtOnly) + '">USDT' : ">" + esc(L.usdtOnly)) + "</option>";
     CURRENCIES.forEach(function(code) {
       var off = !hasAnySource(code) || state.loaded && !available(code);
-      var full = code + (off ? " \u2013 " + L.unavailable : "");
+      var full = code + (off ? " – " + L.unavailable : "");
       var label = short ? code : full;
       html += '<option value="' + code + '"' + (code === cur ? " selected" : "") + (off ? " disabled" : "") + (label !== full ? ' title="' + esc(full) + '" aria-label="' + esc(full) + '"' : "") + ">" + esc(label) + "</option>";
     });
@@ -718,7 +718,7 @@
   function syncShortTitle(sel) {
     var cur = sel.value;
     var off = cur && cur !== "USDT" && (!hasAnySource(cur) || state.loaded && !available(cur));
-    sel.title = L.pick + (cur ? ": " + (cur === "USDT" ? L.usdtOnly : cur + (off ? " \u2013 " + L.unavailable : "")) : "");
+    sel.title = L.pick + (cur ? ": " + (cur === "USDT" ? L.usdtOnly : cur + (off ? " – " + L.unavailable : "")) : "");
   }
   function syncPickers() {
     pickers = pickers.filter(function(p) {

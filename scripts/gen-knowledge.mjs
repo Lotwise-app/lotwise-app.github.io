@@ -22,7 +22,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "src");
 import { ORIGIN as SITE } from "./site-config.mjs";
-const VERSION = "4.1.0";
+const VERSION = "4.2.0";
 const SITEMAP_DATE = "2026-12-11";
 
 globalThis.LearnMath = require("../src/learn-math.js");

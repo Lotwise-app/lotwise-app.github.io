@@ -50,29 +50,29 @@ var LotwiseBrokers = (function() {
     caps: { fxMajor: "30", fxMinor: "20", gold: "20", indexMajor: "20", commodity: "10", stocks: "5" }
   };
   var SOURCES = {
-    esma: { url: "https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors", title: "ESMA \u2013 restrictions on CFDs for retail investors", checked: CHECKED },
-    ic_acc: { url: "https://www.icmarkets.com/global/en/trading-accounts/overview", title: "IC Markets \u2013 account types", checked: CHECKED },
-    ic_fx: { url: "https://www.icmarkets.com/global/en/trading-markets/forex", title: "IC Markets \u2013 forex", checked: CHECKED },
-    ic_idx: { url: "https://www.icmarkets.com/global/en/trading-markets/indices", title: "IC Markets \u2013 index CFDs (spread table)", checked: CHECKED },
-    ic_stk: { url: "https://www.icmarkets.com/global/en/trading-markets/stocks", title: "IC Markets \u2013 stock CFDs", checked: CHECKED },
-    ic_hours: { url: "https://www.icmarkets.com/global/en/trading-pricing/trading-hours", title: "IC Markets \u2013 trading hours (server time GMT+2 / GMT+3)", checked: CHECKED },
-    pp_acc: { url: "https://pepperstone.com/en/trading/trading-accounts/", title: "Pepperstone \u2013 Standard and Razor accounts", checked: CHECKED },
-    pp_pip: { url: "https://pepperstone.com/en-eu/learn-to-trade/trading-guides/what-is-pip-value/", title: "Pepperstone \u2013 pip values", checked: CHECKED },
-    pp_cc: { url: "https://eu-assets.contentstack.com/v3/assets/bltaec35894448c7261/blte28195566b68f02b/Pepperstone%20EU%20Limited_%20Cost%20and%20Charges", title: "Pepperstone EU \u2013 costs and charges", checked: CHECKED },
-    vt_comm: { url: "https://get.vtmarkets.help/hc/en-us/articles/37317570987545-How-are-trading-commissions-charged-on-VT-Markets", title: "VT Markets \u2013 how commissions are charged", checked: CHECKED },
-    vt_diff: { url: "https://get.vtmarkets.help/hc/en-us/articles/52131184894617-What-s-the-difference-between-Standard-STP-and-the-RAW-ECN-Account", title: "VT Markets \u2013 Standard STP vs RAW ECN", checked: CHECKED },
-    vt_open: { url: "https://www.vtmarkets.com/en-latam/faq/how-to-open-a-live-trading-account-with-vt-markets/", title: "VT Markets \u2013 account types table", checked: CHECKED },
-    vt_gold: { url: "https://www.vtmarkets.com/en-eu/discover/gold-trading-account/", title: "VT Markets \u2013 gold trading account", checked: CHECKED },
-    ex_types: { url: "https://get.exness.help/hc/en-us/articles/360013782240-Trading-account-types", title: "Exness \u2013 trading account types", checked: CHECKED },
-    ex_std: { url: "https://www.exness.com/standard-accounts/", title: "Exness \u2013 Standard account", checked: CHECKED },
-    ex_fx: { url: "https://get.exness.help/hc/en-us/articles/17854278192284-Forex", title: "Exness \u2013 forex contract specifications", checked: CHECKED },
-    ex_com: { url: "https://get.exness.help/hc/en-us/articles/17854173039388-Commodities", title: "Exness \u2013 commodities (metals) specifications", checked: CHECKED },
-    ex_idx: { url: "https://get.exness.help/hc/en-us/articles/17854383867548-Indices", title: "Exness \u2013 index specifications", checked: CHECKED },
-    ex_terms: { url: "https://get.exness.help/hc/en-us/articles/360014740179-Common-trading-terms", title: "Exness \u2013 lot and contract size", checked: CHECKED },
-    fp_types: { url: "https://www.fpmarkets.com/account-types/forex-account-types/", title: "FP Markets \u2013 Standard and Raw accounts", checked: CHECKED },
-    fp_eu: { url: "https://www.fpmarkets.eu/forex/spreads/", title: "FP Markets EU \u2013 commissions and typical spreads", checked: CHECKED },
-    xm_uk: { url: "https://www.xm.com/assets/pdf/new/docs/XMUK-costs-and-charges.pdf", title: "XM UK \u2013 costs and charges (PDF)", checked: CHECKED },
-    xm_acc: { url: "https://www.xm.com/account-types", title: "XM \u2013 account types", checked: CHECKED }
+    esma: { url: "https://www.esma.europa.eu/press-news/esma-news/esma-agrees-prohibit-binary-options-and-restrict-cfds-protect-retail-investors", title: "ESMA – restrictions on CFDs for retail investors", checked: CHECKED },
+    ic_acc: { url: "https://www.icmarkets.com/global/en/trading-accounts/overview", title: "IC Markets – account types", checked: CHECKED },
+    ic_fx: { url: "https://www.icmarkets.com/global/en/trading-markets/forex", title: "IC Markets – forex", checked: CHECKED },
+    ic_idx: { url: "https://www.icmarkets.com/global/en/trading-markets/indices", title: "IC Markets – index CFDs (spread table)", checked: CHECKED },
+    ic_stk: { url: "https://www.icmarkets.com/global/en/trading-markets/stocks", title: "IC Markets – stock CFDs", checked: CHECKED },
+    ic_hours: { url: "https://www.icmarkets.com/global/en/trading-pricing/trading-hours", title: "IC Markets – trading hours (server time GMT+2 / GMT+3)", checked: CHECKED },
+    pp_acc: { url: "https://pepperstone.com/en/trading/trading-accounts/", title: "Pepperstone – Standard and Razor accounts", checked: CHECKED },
+    pp_pip: { url: "https://pepperstone.com/en-eu/learn-to-trade/trading-guides/what-is-pip-value/", title: "Pepperstone – pip values", checked: CHECKED },
+    pp_cc: { url: "https://eu-assets.contentstack.com/v3/assets/bltaec35894448c7261/blte28195566b68f02b/Pepperstone%20EU%20Limited_%20Cost%20and%20Charges", title: "Pepperstone EU – costs and charges", checked: CHECKED },
+    vt_comm: { url: "https://get.vtmarkets.help/hc/en-us/articles/37317570987545-How-are-trading-commissions-charged-on-VT-Markets", title: "VT Markets – how commissions are charged", checked: CHECKED },
+    vt_diff: { url: "https://get.vtmarkets.help/hc/en-us/articles/52131184894617-What-s-the-difference-between-Standard-STP-and-the-RAW-ECN-Account", title: "VT Markets – Standard STP vs RAW ECN", checked: CHECKED },
+    vt_open: { url: "https://www.vtmarkets.com/en-latam/faq/how-to-open-a-live-trading-account-with-vt-markets/", title: "VT Markets – account types table", checked: CHECKED },
+    vt_gold: { url: "https://www.vtmarkets.com/en-eu/discover/gold-trading-account/", title: "VT Markets – gold trading account", checked: CHECKED },
+    ex_types: { url: "https://get.exness.help/hc/en-us/articles/360013782240-Trading-account-types", title: "Exness – trading account types", checked: CHECKED },
+    ex_std: { url: "https://www.exness.com/standard-accounts/", title: "Exness – Standard account", checked: CHECKED },
+    ex_fx: { url: "https://get.exness.help/hc/en-us/articles/17854278192284-Forex", title: "Exness – forex contract specifications", checked: CHECKED },
+    ex_com: { url: "https://get.exness.help/hc/en-us/articles/17854173039388-Commodities", title: "Exness – commodities (metals) specifications", checked: CHECKED },
+    ex_idx: { url: "https://get.exness.help/hc/en-us/articles/17854383867548-Indices", title: "Exness – index specifications", checked: CHECKED },
+    ex_terms: { url: "https://get.exness.help/hc/en-us/articles/360014740179-Common-trading-terms", title: "Exness – lot and contract size", checked: CHECKED },
+    fp_types: { url: "https://www.fpmarkets.com/account-types/forex-account-types/", title: "FP Markets – Standard and Raw accounts", checked: CHECKED },
+    fp_eu: { url: "https://www.fpmarkets.eu/forex/spreads/", title: "FP Markets EU – commissions and typical spreads", checked: CHECKED },
+    xm_uk: { url: "https://www.xm.com/assets/pdf/new/docs/XMUK-costs-and-charges.pdf", title: "XM UK – costs and charges (PDF)", checked: CHECKED },
+    xm_acc: { url: "https://www.xm.com/account-types", title: "XM – account types", checked: CHECKED }
   };
   var NV_PAGE = "not stated on the broker pages we could read";
   var NV_THIRD = "only third-party pages state this value";
@@ -191,7 +191,7 @@ var LotwiseBrokers = (function() {
         {
           id: "ecn",
           name: "RAW ECN",
-          comm: { fx: { v: "3", ccy: "USD", s: "vt_comm" }, metals: { v: "3", ccy: "USD", s: "vt_comm" }, energy: { v: "3", ccy: "USD", s: "vt_comm" }, indices: { v: null, nv: "VT Markets help pages state 1 USD round turn and 'no commission' \u2013 they disagree" }, stocks: { v: null, nv: "differs by symbol" } }
+          comm: { fx: { v: "3", ccy: "USD", s: "vt_comm" }, metals: { v: "3", ccy: "USD", s: "vt_comm" }, energy: { v: "3", ccy: "USD", s: "vt_comm" }, indices: { v: null, nv: "VT Markets help pages state 1 USD round turn and 'no commission' – they disagree" }, stocks: { v: null, nv: "differs by symbol" } }
         }
       ],
       currencies: { v: ["AUD", "USD", "HKD", "GBP", "EUR", "CAD"], s: "vt_open" },

@@ -61,7 +61,7 @@ var LotwiseCfdCalcUI = (function() {
   }
   function nf(v, min, max) {
     var n = Number(typeof v === "object" && v && v.toPlain ? v.toPlain() : v);
-    if (!isFinite(n)) return "\u2013";
+    if (!isFinite(n)) return "–";
     try {
       return new Intl.NumberFormat(locale(), { minimumFractionDigits: min, maximumFractionDigits: max == null ? min : max }).format(n);
     } catch (e) {
@@ -110,7 +110,7 @@ var LotwiseCfdCalcUI = (function() {
       h += '<optgroup label="' + esc(t("g_" + g)) + '">';
       list.forEach(function(s) {
         var alias = br.sym[s.id] && br.sym[s.id].alias && br.sym[s.id].alias !== s.id ? " (" + br.sym[s.id].alias + ")" : "";
-        h += opt(s.id, (s.group === "fx" ? s.id : s.id + " \u2013 " + I.symName(s, lang())) + alias, S.symbol);
+        h += opt(s.id, (s.group === "fx" ? s.id : s.id + " – " + I.symName(s, lang())) + alias, S.symbol);
       });
       h += "</optgroup>";
     });
@@ -244,14 +244,14 @@ var LotwiseCfdCalcUI = (function() {
         overrides: overrides()
       });
     } catch (e) {
-      var msg = e && e.code === "NO_RATE" ? ratesState === "loading" ? "\u2026" : t("ratesMissing", { ccy: spec.sym.quote }) : errText(e);
+      var msg = e && e.code === "NO_RATE" ? ratesState === "loading" ? "…" : t("ratesMissing", { ccy: spec.sym.quote }) : errText(e);
       out.innerHTML = '<div class="err" role="alert">' + esc(msg) + "</div>" + notes(spec);
       window.lwgCfdCalc = null;
       return;
     }
     var ccy = S.accCcy, unit = t("unit_" + r.unitName), d = digitsOf(spec.tick);
     var h = '<div class="label">' + esc(t("resLots")) + '</div><div class="big" id="cfdLots">' + esc(plain(r.lots)) + " " + esc(t("lots")) + "</div>";
-    h += '<div class="sub">' + esc(t("resRaw", { v: nf(r.rawLots, 4, 4) })) + " \xB7 " + esc(t("lotIs", { n: nf(spec.contract.v, 0, 4), sym: spec.alias })) + "</div>";
+    h += '<div class="sub">' + esc(t("resRaw", { v: nf(r.rawLots, 4, 4) })) + " · " + esc(t("lotIs", { n: nf(spec.contract.v, 0, 4), sym: spec.alias })) + "</div>";
     if (r.belowMin) h += '<div class="hirisk">' + esc(t("resBelowMin", { min: r.minLot, risk: money(r.minLotRisk, ccy) })) + "</div>";
     else if (!r.roundingDiff.isZero()) h += '<p class="say">' + esc(t("resRounding", { step: r.step, diff: money(r.roundingDiff, ccy), pct: nf(r.roundingDiff.div(num(S.balance)).mul("100"), 2, 3) })) + "</p>";
     h += '<div class="rows">';
@@ -262,8 +262,8 @@ var LotwiseCfdCalcUI = (function() {
     h += row(t("resNotional"), esc(money(r.notional, ccy)));
     h += row(t("margin") + " (1:" + r.leverage + ")", esc(money(r.margin, ccy)), esc(nf(r.marginPct, 1, 2) + " %"));
     h += row(t("spreadCost"), esc(money(r.spreadCost, ccy)), r.spreadR ? esc(nf(r.spreadR, 2, 3) + " R") : "");
-    h += row(t("commission") + " (2\xD7)", esc(money(r.commission, ccy)), r.commissionR ? esc(nf(r.commissionR, 2, 3) + " R") : "");
-    h += row(t("costR"), esc(r.costR ? nf(r.costR, 2, 3) + " R" : "\u2013"));
+    h += row(t("commission") + " (2×)", esc(money(r.commission, ccy)), r.commissionR ? esc(nf(r.commissionR, 2, 3) + " R") : "");
+    h += row(t("costR"), esc(r.costR ? nf(r.costR, 2, 3) + " R" : "–"));
     h += '<div class="row total"><span>' + esc(t("lossAtStop")) + '</span><span class="num">' + esc(money(r.totalRisk, ccy)) + "</span></div>";
     if (r.rr) {
       h += row(t("resRR"), esc("1 : " + nf(r.rr, 2, 2)));
@@ -272,7 +272,7 @@ var LotwiseCfdCalcUI = (function() {
     var so = spec.stopOut && spec.stopOut.v != null && spec.stopOut.v !== "";
     h += row(t("stopOut"), esc(t("stopOutLevel", { n: so ? nf(spec.stopOut.v, 0, 2) : "50" }) + (so ? "" : " (" + t("notVerified") + ")")));
     h += "</div>";
-    if (r.quoteToAcc !== "1") h += '<p class="sub">' + esc(t("rateUsed", { from: spec.sym.quote, rate: nf(r.quoteToAcc, 4, 6), to: ccy })) + (ratesSrc.length ? " \xB7 " + esc(t("rateSrc", { src: ratesSrc.join(", ") })) : "") + "</p>";
+    if (r.quoteToAcc !== "1") h += '<p class="sub">' + esc(t("rateUsed", { from: spec.sym.quote, rate: nf(r.quoteToAcc, 4, 6), to: ccy })) + (ratesSrc.length ? " · " + esc(t("rateSrc", { src: ratesSrc.join(", ") })) : "") + "</p>";
     var warn = r.warnings.filter(function(w, i, a) {
       return a.indexOf(w) === i;
     }).map(function(w) {
@@ -301,7 +301,7 @@ var LotwiseCfdCalcUI = (function() {
     h += "<p>" + esc(sp.basis === "user" ? t("ownSpreadUsed", { v: sp.v, unit: t("unit_" + spec.unitName) }) : sp.basis === "missing" ? t("w_SPREAD_NOT_VERIFIED") : t("spreadInfo", { v: sp.v, unit: t("unit_" + spec.unitName), kind: t("kind_" + sp.kind) })) + "</p>";
     h += "<p>" + esc(t("swapNote")) + "</p>";
     if (S.symbol === "NAS100") h += "<p>" + esc(t("nasProxy")) + "</p>";
-    if (src.length) h += "<p>" + esc(t("sources")) + ": " + src.map(sourceLink).filter(Boolean).join(" \xB7 ") + "</p>";
+    if (src.length) h += "<p>" + esc(t("sources")) + ": " + src.map(sourceLink).filter(Boolean).join(" · ") + "</p>";
     h += "<p>" + esc(t("missingIdx")) + "</p><p>" + esc(t("notAffiliated")) + "</p></div>";
     return h;
   }
@@ -333,7 +333,7 @@ var LotwiseCfdCalcUI = (function() {
   function loadPrice(examples) {
     if (typeof LotwiseRef === "undefined") return;
     var s = B.symbol(S.symbol), A = LotwiseRef.adapter, want = S.symbol;
-    priceMsg = "\u2026";
+    priceMsg = "…";
     var m = root && root.querySelector("#cfdPriceMsg");
     if (m) m.textContent = priceMsg;
     fetchJSON(A.tickerUrl(want)).then(function(j) {
@@ -349,7 +349,7 @@ var LotwiseCfdCalcUI = (function() {
         S.tp = (long ? p.add(dist.mul("2")) : p.sub(dist.mul("2"))).floorToStep(step).toFixed(dp);
       }
       var src = A.source(want);
-      priceMsg = t("refLabel", { src: src ? src.name : "\u2013" });
+      priceMsg = t("refLabel", { src: src ? src.name : "–" });
       save();
       render();
     }).catch(function() {

@@ -17,23 +17,23 @@
     { id: "atr", label: "ATR 14", color: "#FDE68A" }
   ];
   var ICON = {
-    move: "\u2196",
-    trend: "\u2571",
-    ray: "\u2197",
-    xline: "\u2922",
-    vline: "\u2502",
-    hline: "\u2015",
-    hray: "\u2192",
-    channel: "\u2AFD",
-    arrow: "\u279A",
-    rect: "\u25AD",
-    ellipse: "\u25EF",
-    brush: "\u270E",
+    move: "↖",
+    trend: "╱",
+    ray: "↗",
+    xline: "⤢",
+    vline: "│",
+    hline: "―",
+    hray: "→",
+    channel: "⫽",
+    arrow: "➚",
+    rect: "▭",
+    ellipse: "◯",
+    brush: "✎",
     fib: "Fib",
     fibext: "Ext",
-    measure: "\u21D5",
-    long: "L\u25B2",
-    short: "S\u25BC",
+    measure: "⇕",
+    long: "L▲",
+    short: "S▼",
     text: "T",
     note: "N",
     plabel: "$"
@@ -615,7 +615,7 @@
           g.globalAlpha = st.opacity;
           g.font = fs + "px ui-monospace,Menlo,monospace";
           g.textAlign = "left";
-          g.fillText(String(lv.r) + " \xB7 " + fmtP(lv.price), fx[0] + 3, yy - 4);
+          g.fillText(String(lv.r) + " · " + fmtP(lv.price), fx[0] + 3, yy - 4);
         });
         g.globalAlpha = st.opacity * 0.7;
         g.setLineDash([2, 3]);
@@ -646,7 +646,7 @@
         g.stroke();
         arrowHead(g, (x1 + x2) / 2, s.ya, (x1 + x2) / 2, s.yb, 7);
         g.globalAlpha = 1;
-        var txt = (up ? "+" : "") + m.dPrice + " (" + (m.dPct == null ? "\u2014" : (up ? "+" : "") + m.dPct + " %") + ") \xB7 " + m.bars + " " + dt("bars") + " \xB7 " + DC.duration(m.ms);
+        var txt = (up ? "+" : "") + m.dPrice + " (" + (m.dPct == null ? "—" : (up ? "+" : "") + m.dPct + " %") + ") · " + m.bars + " " + dt("bars") + " · " + DC.duration(m.ms);
         labelBox(g, txt, (x1 + x2) / 2, up ? y1 - fs - 2 : y2 + fs + 2, mc, fs, "center");
         break;
       }
@@ -672,9 +672,9 @@
           var r = posCalc(d);
           var cxm = b.x1 + w / 2;
           if (r && !r.error) {
-            labelBox(g, dt("target") + " " + r.tp + " \xB7 " + r.tpDist + " (" + r.tpPct + " %)" + (r.reward ? " \xB7 " + r.reward + " USDT" : ""), cxm, b.yT + (b.yT < b.yE ? -fs - 2 : fs + 2), "#35C982", fs, "center");
-            labelBox(g, dt("stop") + " " + r.stop + " \xB7 " + r.slDist + " (" + r.slPct + " %) \xB7 " + dt("risk") + " " + r.risk + " " + (r.lots ? "USD" : "USDT"), cxm, b.yS + (b.yS > b.yE ? fs + 2 : -fs - 2), "#EF4444", fs, "center");
-            labelBox(g, dt("crv") + " " + r.crv + " \xB7 " + dt("qty") + " " + qtyShow(r.qty) + (r.lots ? " lots" : ""), b.x2 + 14, b.yE, "#E6ECF7", fs, "left");
+            labelBox(g, dt("target") + " " + r.tp + " · " + r.tpDist + " (" + r.tpPct + " %)" + (r.reward ? " · " + r.reward + " USDT" : ""), cxm, b.yT + (b.yT < b.yE ? -fs - 2 : fs + 2), "#35C982", fs, "center");
+            labelBox(g, dt("stop") + " " + r.stop + " · " + r.slDist + " (" + r.slPct + " %) · " + dt("risk") + " " + r.risk + " " + (r.lots ? "USD" : "USDT"), cxm, b.yS + (b.yS > b.yE ? fs + 2 : -fs - 2), "#EF4444", fs, "center");
+            labelBox(g, dt("crv") + " " + r.crv + " · " + dt("qty") + " " + qtyShow(r.qty) + (r.lots ? " lots" : ""), b.x2 + 14, b.yE, "#E6ECF7", fs, "left");
           } else if (r) labelBox(g, dt("posErr", { e: r.error }), cxm, b.yE, "#F59E0B", fs, "center");
         }
         break;
@@ -737,7 +737,7 @@
       if (d.locked) {
         g.fillStyle = "#A1AAA3";
         g.font = "12px Inter,system-ui,sans-serif";
-        g.fillText("\u{1F512}", s.xa + 8, s.ya - 8);
+        g.fillText("🔒", s.xa + 8, s.ya - 8);
       }
     }
     g.restore();
@@ -915,7 +915,7 @@
       g.fillStyle = g.strokeStyle;
       g.font = "11px ui-monospace,Menlo,monospace";
       g.textAlign = "left";
-      g.fillText(q.label + " \u2192 " + fmtP(q.price), 6, yy - 8);
+      g.fillText(q.label + " → " + fmtP(q.price), 6, yy - 8);
       g.restore();
     });
     g.restore();
@@ -930,10 +930,10 @@
     IND.forEach(function(x) {
       if (!vals[x.id]) return;
       var v = vals[x.id][hi];
-      extra.push('<span style="color:' + x.color + '">' + x.label + " " + (v == null ? "\u2014" : x.id === "rsi" ? Number(v).toFixed(1) : fmtP(v)) + "</span>");
+      extra.push('<span style="color:' + x.color + '">' + x.label + " " + (v == null ? "—" : x.id === "rsi" ? Number(v).toFixed(1) : fmtP(v)) + "</span>");
     });
     if (S.ind.vwap) extra.push("<small>" + P.esc(t("c_vwapNote")) + "</small>");
-    chart.legendExtra = extra.join(" \xB7 ");
+    chart.legendExtra = extra.join(" · ");
     if (loupe.on) requestLoupe();
   };
   function needPts(type) {
@@ -1286,7 +1286,7 @@
     if (ps.SL != null) what.push("SL " + fmtP(ps.SL));
     if (ps.TP != null) what.push("TP " + fmtP(ps.TP));
     box2.hidden = false;
-    box2.innerHTML = "<span>" + P.esc(t("c_pending", { what: what.join(" \xB7 ") })) + '</span> <button type="button" class="btn primary" id="ctApply">' + P.esc(t("c_apply")) + '</button> <button type="button" class="btn" id="ctDiscard">' + P.esc(t("c_discard")) + "</button>";
+    box2.innerHTML = "<span>" + P.esc(t("c_pending", { what: what.join(" · ") })) + '</span> <button type="button" class="btn primary" id="ctApply">' + P.esc(t("c_apply")) + '</button> <button type="button" class="btn" id="ctDiscard">' + P.esc(t("c_discard")) + "</button>";
     $("#ctApply").onclick = applyStops;
     $("#ctDiscard").onclick = function() {
       S.pendingStops = null;
@@ -1349,16 +1349,16 @@
   });
   function menuHtml(m) {
     var lab = esc(dt(m.key));
-    var s = '<span class="ct-grp"><button type="button" class="ctb" id="ctMenu_' + m.id + '" data-group="' + m.id + '" aria-haspopup="menu" aria-expanded="false" aria-pressed="false" aria-controls="ctPop_' + m.id + '" title="' + lab + '" aria-label="' + lab + '"><span class="ct-gi">' + ICON[grpTool(m)] + '</span>\u25BE</button><span class="ct-pop" id="ctPop_' + m.id + '" role="menu" aria-label="' + lab + '" hidden>';
+    var s = '<span class="ct-grp"><button type="button" class="ctb" id="ctMenu_' + m.id + '" data-group="' + m.id + '" aria-haspopup="menu" aria-expanded="false" aria-pressed="false" aria-controls="ctPop_' + m.id + '" title="' + lab + '" aria-label="' + lab + '"><span class="ct-gi">' + ICON[grpTool(m)] + '</span>▾</button><span class="ct-pop" id="ctPop_' + m.id + '" role="menu" aria-label="' + lab + '" hidden>';
     m.tools.forEach(function(id) {
       s += toolBtn(id, true);
     });
     return s + "</span></span>";
   }
   h += '<span class="ct-sep" aria-hidden="true"></span>';
-  h += '<button type="button" class="ctb" id="ctUndo" disabled title="' + esc(dt("undo")) + ' (Ctrl/\u2318+Z)" aria-label="' + esc(dt("undo")) + '">\u21B6</button>';
-  h += '<button type="button" class="ctb" id="ctRedo" disabled title="' + esc(dt("redo")) + ' (Ctrl/\u2318+Shift+Z)" aria-label="' + esc(dt("redo")) + '">\u21B7</button>';
-  h += '<label class="ct-mag" title="' + esc(dt("magnet")) + '"><span aria-hidden="true">\u{1F9F2}</span><select id="ctMag" aria-label="' + esc(dt("magnet")) + '">' + ["off", "weak", "strong"].map(function(m) {
+  h += '<button type="button" class="ctb" id="ctUndo" disabled title="' + esc(dt("undo")) + ' (Ctrl/⌘+Z)" aria-label="' + esc(dt("undo")) + '">↶</button>';
+  h += '<button type="button" class="ctb" id="ctRedo" disabled title="' + esc(dt("redo")) + ' (Ctrl/⌘+Shift+Z)" aria-label="' + esc(dt("redo")) + '">↷</button>';
+  h += '<label class="ct-mag" title="' + esc(dt("magnet")) + '"><span aria-hidden="true">🧲</span><select id="ctMag" aria-label="' + esc(dt("magnet")) + '">' + ["off", "weak", "strong"].map(function(m) {
     return '<option value="' + m + '"' + (S.magnet === m ? " selected" : "") + ">" + esc(dt("magnet") + ": " + dt("m" + m.charAt(0).toUpperCase() + m.slice(1))) + "</option>";
   }).join("") + "</select></label>";
   h += '<span class="ct-sep" aria-hidden="true"></span>';
@@ -1391,9 +1391,9 @@
   keys.className = "ct-keys";
   keys.id = "ctKeys";
   keys.hidden = true;
-  keys.innerHTML = "<b>" + esc(t("c_keys")) + "</b><ul>" + [["B", "c_keyB"], ["S", "c_keyS"], ["Space", "c_keySpace"], ["\u2192", "c_keyRight"], ["Esc", "c_keyEsc"], ["H", "c_keyH"], ["?", "c_keyQ"]].map(function(k) {
+  keys.innerHTML = "<b>" + esc(t("c_keys")) + "</b><ul>" + [["B", "c_keyB"], ["S", "c_keyS"], ["Space", "c_keySpace"], ["→", "c_keyRight"], ["Esc", "c_keyEsc"], ["H", "c_keyH"], ["?", "c_keyQ"]].map(function(k) {
     return "<li><kbd>" + k[0] + "</kbd> " + esc(t(k[1])) + "</li>";
-  }).join("") + ["Ctrl/\u2318 Z|" + dt("undo"), "Ctrl/\u2318 Shift Z|" + dt("redo"), "Ctrl/\u2318 C|" + dt("copy"), "Ctrl/\u2318 V|" + dt("paste"), "Ctrl/\u2318 D|" + dt("dup"), "Del|" + dt("del")].map(function(k) {
+  }).join("") + ["Ctrl/⌘ Z|" + dt("undo"), "Ctrl/⌘ Shift Z|" + dt("redo"), "Ctrl/⌘ C|" + dt("copy"), "Ctrl/⌘ V|" + dt("paste"), "Ctrl/⌘ D|" + dt("dup"), "Del|" + dt("del")].map(function(k) {
     var x = k.split("|");
     return "<li><kbd>" + esc(x[0]) + "</kbd> " + esc(x[1]) + "</li>";
   }).join("") + '</ul><p class="ct-note">' + esc(t("c_keysNote")) + "</p>";
@@ -1490,7 +1490,7 @@
       b.setAttribute("aria-pressed", on ? "true" : "false");
       var gi = b.querySelector(".ct-gi");
       if (gi) gi.textContent = ICON[grpTool(m)];
-      var lab = dt(m.key) + " \xB7 " + dt("t_" + grpTool(m));
+      var lab = dt(m.key) + " · " + dt("t_" + grpTool(m));
       b.title = lab;
     });
     var del = $("#ctDel");
@@ -1551,8 +1551,8 @@
       h2 += '<button type="button" class="ctb" id="ctLock" aria-pressed="' + d.locked + '">' + esc(dt(d.locked ? "unlock" : "lock")) + "</button>";
       h2 += '<button type="button" class="ctb" id="ctHide">' + esc(dt(d.hidden ? "show" : "hide")) + "</button>";
       h2 += '<button type="button" class="ctb" id="ctDup">' + esc(dt("dup")) + "</button>";
-      h2 += '<button type="button" class="ctb" id="ctFront" title="' + esc(dt("front")) + '" aria-label="' + esc(dt("front")) + '">\u2912</button>';
-      h2 += '<button type="button" class="ctb" id="ctBack" title="' + esc(dt("back")) + '" aria-label="' + esc(dt("back")) + '">\u2913</button>';
+      h2 += '<button type="button" class="ctb" id="ctFront" title="' + esc(dt("front")) + '" aria-label="' + esc(dt("front")) + '">⤒</button>';
+      h2 += '<button type="button" class="ctb" id="ctBack" title="' + esc(dt("back")) + '" aria-label="' + esc(dt("back")) + '">⤓</button>';
       if (d.type === "long" || d.type === "short") h2 += posHtml(d);
     }
     styleBox.innerHTML = h2;
@@ -1622,13 +1622,13 @@
   }
   function posHtml(d) {
     var r = posCalc(d), x = '<div class="ct-pos" id="ctPos" role="status">';
-    if (!r || r.error) return x + esc(dt("posErr", { e: r ? r.error : "\u2014" })) + "</div>";
+    if (!r || r.error) return x + esc(dt("posErr", { e: r ? r.error : "—" })) + "</div>";
     var fx = function(v) {
       return typeof fxSub === "function" && v != null ? fxSub(v) : "";
     };
     var cur = r.lots ? "USD" : "USDT";
-    x += "<div><b>" + esc(dt("t_" + d.type)) + "</b> \xB7 " + esc(dt("entry")) + ' <span class="num">' + esc(r.entry) + "</span> \xB7 " + esc(dt("stop")) + ' <span class="num">' + esc(r.stop) + "</span> (" + esc(r.slDist) + " / " + esc(r.slPct) + " %) \xB7 " + esc(dt("target")) + ' <span class="num">' + esc(r.tp) + "</span> (" + esc(r.tpDist) + " / " + esc(r.tpPct) + " %)</div>";
-    x += "<div>" + esc(dt("qty")) + ' <b class="num" id="ctPosQty" data-exact="' + esc(r.qty) + '">' + esc(qtyShow(r.qty)) + "</b>" + (r.lots ? " lots" : "") + " \xB7 " + esc(dt("risk")) + ' <b class="num" id="ctPosRisk">' + esc(r.risk) + " " + cur + "</b>" + fx(r.risk) + (r.reward ? " \xB7 " + esc(dt("reward")) + ' <span class="num">' + esc(r.reward) + " " + cur + "</span>" : "") + " \xB7 " + esc(dt("crv")) + ' <b class="num" id="ctPosCrv">' + esc(r.crv) + "</b>" + (r.crvNet ? " (" + esc(dt("net", { v: r.crvNet })) + ")" : "") + "</div>";
+    x += "<div><b>" + esc(dt("t_" + d.type)) + "</b> · " + esc(dt("entry")) + ' <span class="num">' + esc(r.entry) + "</span> · " + esc(dt("stop")) + ' <span class="num">' + esc(r.stop) + "</span> (" + esc(r.slDist) + " / " + esc(r.slPct) + " %) · " + esc(dt("target")) + ' <span class="num">' + esc(r.tp) + "</span> (" + esc(r.tpDist) + " / " + esc(r.tpPct) + " %)</div>";
+    x += "<div>" + esc(dt("qty")) + ' <b class="num" id="ctPosQty" data-exact="' + esc(r.qty) + '">' + esc(qtyShow(r.qty)) + "</b>" + (r.lots ? " lots" : "") + " · " + esc(dt("risk")) + ' <b class="num" id="ctPosRisk">' + esc(r.risk) + " " + cur + "</b>" + fx(r.risk) + (r.reward ? " · " + esc(dt("reward")) + ' <span class="num">' + esc(r.reward) + " " + cur + "</span>" : "") + " · " + esc(dt("crv")) + ' <b class="num" id="ctPosCrv">' + esc(r.crv) + "</b>" + (r.crvNet ? " (" + esc(dt("net", { v: r.crvNet })) + ")" : "") + "</div>";
     x += '<div><button type="button" class="btn primary ctb" id="ctTake">' + esc(dt("takeOrder")) + "</button></div>";
     x += "<small>" + esc(dt("posNote")) + "</small></div>";
     return x;
@@ -1748,9 +1748,9 @@
     }
     var hh = "";
     S.drawings.slice().reverse().forEach(function(d) {
-      var name = dt("t_" + d.type) + (d.text ? " \u201E" + d.text.slice(0, 18) + "\u201C" : "") + " \xB7 " + (d.allTf ? "\u2200" : d.tf || "\u2014");
+      var name = dt("t_" + d.type) + (d.text ? " „" + d.text.slice(0, 18) + "“" : "") + " · " + (d.allTf ? "∀" : d.tf || "—");
       var vis = DC.visibleOn(d, tfc);
-      hh += '<li data-id="' + esc(d.id) + '"' + (vis ? "" : ' class="off"') + (d.id === S.sel ? ' aria-current="true"' : "") + '><span aria-hidden="true" style="color:' + esc(d.style.color) + '">\u25CF</span><button type="button" class="ct-li-name" data-lsel="' + esc(d.id) + '">' + esc(name) + (d.locked ? " \u{1F512}" : "") + '</button><button type="button" class="ctb" data-leye="' + esc(d.id) + '" aria-label="' + esc(dt(d.hidden ? "show" : "hide") + ": " + name) + '" title="' + esc(dt(d.hidden ? "show" : "hide")) + '">' + (d.hidden ? "\u25CC" : "\u25C9") + '</button><button type="button" class="ctb" data-ldel="' + esc(d.id) + '" aria-label="' + esc(dt("del") + ": " + name) + '" title="' + esc(dt("del")) + '">\u2715</button></li>';
+      hh += '<li data-id="' + esc(d.id) + '"' + (vis ? "" : ' class="off"') + (d.id === S.sel ? ' aria-current="true"' : "") + '><span aria-hidden="true" style="color:' + esc(d.style.color) + '">●</span><button type="button" class="ct-li-name" data-lsel="' + esc(d.id) + '">' + esc(name) + (d.locked ? " 🔒" : "") + '</button><button type="button" class="ctb" data-leye="' + esc(d.id) + '" aria-label="' + esc(dt(d.hidden ? "show" : "hide") + ": " + name) + '" title="' + esc(dt(d.hidden ? "show" : "hide")) + '">' + (d.hidden ? "◌" : "◉") + '</button><button type="button" class="ctb" data-ldel="' + esc(d.id) + '" aria-label="' + esc(dt("del") + ": " + name) + '" title="' + esc(dt("del")) + '">✕</button></li>';
     });
     ul.innerHTML = hh;
   }
@@ -1834,7 +1834,7 @@
     if (!d || d.type !== "long" && d.type !== "short") return;
     var r = posCalc(d);
     if (!r || r.error) {
-      message(dt("posErr", { e: r ? r.error : "\u2014" }));
+      message(dt("posErr", { e: r ? r.error : "—" }));
       return;
     }
     var sb = document.querySelector('#orderCard .side button[data-side="' + r.side + '"]');
@@ -2057,7 +2057,7 @@
     }
     showSecond(true);
     $("#ctSecondNote").textContent = isReplay ? t("c_secondNote") : "";
-    chart2.title = m.base + " \xB7 " + cur + (isReplay ? " \xB7 Replay" : "");
+    chart2.title = m.base + " · " + cur + (isReplay ? " · Replay" : "");
     var key = [m.ex, m.base, cur, isReplay ? "r" : "l"].join("|");
     var asOf = d[d.length - 1].t + tfNow();
     var needFrom = (isReplay ? asOf : Date.now()) - 120 * ms2;

@@ -10,21 +10,21 @@
   var LANGS = [
     { id: "en", hreflang: "en", native: "English" },
     { id: "de", hreflang: "de", native: "Deutsch" },
-    { id: "tr", hreflang: "tr", native: "T\xFCrk\xE7e" },
-    { id: "ar", hreflang: "ar", native: "\u0627\u0644\u0639\u0631\u0628\u064A\u0629" },
-    { id: "es", hreflang: "es", native: "Espa\xF1ol" },
-    { id: "ru", hreflang: "ru", native: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439" },
-    { id: "pt", hreflang: "pt-BR", native: "Portugu\xEAs (Brasil)" }
+    { id: "tr", hreflang: "tr", native: "Türkçe" },
+    { id: "ar", hreflang: "ar", native: "العربية" },
+    { id: "es", hreflang: "es", native: "Español" },
+    { id: "ru", hreflang: "ru", native: "Русский" },
+    { id: "pt", hreflang: "pt-BR", native: "Português (Brasil)" }
   ];
   var CHOSEN_KEY = "tc_lang_chosen";
   var LANG_KEY = "tc_lang";
   var SUGGEST = {
     en: { suggest: "Prefer %s?", keep: "Stay on this language", switch: "Switch" },
     de: { suggest: "%s bevorzugen?", keep: "Bei dieser Sprache bleiben", switch: "Wechseln" },
-    tr: { suggest: "%s tercih edilsin mi?", keep: "Bu dilde kal", switch: "De\u011Fi\u015Ftir" },
-    ar: { suggest: "\u062A\u0641\u0636\u0651\u0644 %s\u061F", keep: "\u0627\u0644\u0628\u0642\u0627\u0621 \u0639\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u0644\u063A\u0629", switch: "\u062A\u0628\u062F\u064A\u0644" },
-    es: { suggest: "\xBFPrefieres %s?", keep: "Quedarse en este idioma", switch: "Cambiar" },
-    ru: { suggest: "\u041F\u0440\u0435\u0434\u043F\u043E\u0447\u0438\u0442\u0430\u0435\u0442\u0435 %s?", keep: "\u041E\u0441\u0442\u0430\u0442\u044C\u0441\u044F \u043D\u0430 \u044D\u0442\u043E\u043C \u044F\u0437\u044B\u043A\u0435", switch: "\u0421\u043C\u0435\u043D\u0438\u0442\u044C" },
+    tr: { suggest: "%s tercih edilsin mi?", keep: "Bu dilde kal", switch: "Değiştir" },
+    ar: { suggest: "تفضّل %s؟", keep: "البقاء على هذه اللغة", switch: "تبديل" },
+    es: { suggest: "¿Prefieres %s?", keep: "Quedarse en este idioma", switch: "Cambiar" },
+    ru: { suggest: "Предпочитаете %s?", keep: "Остаться на этом языке", switch: "Сменить" },
     pt: { suggest: "Prefere %s?", keep: "Ficar neste idioma", switch: "Mudar" }
   };
   var bannerQueue = /* @__PURE__ */ (function() {
@@ -170,7 +170,7 @@
     keep.style.cssText = "min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid #2A3630;background:#101412;color:#E4E8E5;cursor:pointer;font:600 13px Inter,system-ui,sans-serif";
     var go = document.createElement("button");
     go.type = "button";
-    go.textContent = copy.switch + " \xB7 " + meta.native;
+    go.textContent = copy.switch + " · " + meta.native;
     go.style.cssText = "min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid #35C982;background:#35C982;color:#101412;cursor:pointer;font:600 13px Inter,system-ui,sans-serif";
     function finish() {
       if (bar.parentNode) bar.remove();

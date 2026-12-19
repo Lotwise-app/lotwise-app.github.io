@@ -7,12 +7,12 @@
   var MUTED = "#93A2C0", GRID = "#24314F", INK = "#E6ECF7", YEL = "#FDE68A";
   var TXT = {
     en: { chat: ["Hi, I am from exchange support.", "Your wallet is blocked.", "Send your 12 seed words to unlock it."], read: "Read", trade: "Trade", withdraw: "Withdraw", peak: "Peak", low: "Low", oldStop: "old stop", newStop: "new stop", hours: "UTC" },
-    de: { chat: ["Hallo, ich bin vom B\xF6rsen-Support.", "Deine Wallet ist gesperrt.", "Schick deine 12 Seed-W\xF6rter zum Entsperren."], read: "Lesen", trade: "Handeln", withdraw: "Auszahlen", peak: "Hoch", low: "Tief", oldStop: "alter Stop", newStop: "neuer Stop", hours: "UTC" },
-    tr: { chat: ["Merhaba, borsa destek ekibindenim.", "C\xFCzdan\u0131n kilitlendi.", "A\xE7mak i\xE7in 12 seed kelimeni g\xF6nder."], read: "Okuma", trade: "\u0130\u015Flem", withdraw: "Para \xE7ekme", peak: "Zirve", low: "Dip", oldStop: "eski stop", newStop: "yeni stop", hours: "UTC" },
-    ar: { chat: ["\u0645\u0631\u062D\u0628\u064B\u0627\u060C \u0623\u0646\u0627 \u0645\u0646 \u062F\u0639\u0645 \u0627\u0644\u0645\u0646\u0635\u0629.", "\u0645\u062D\u0641\u0638\u062A\u0643 \u0645\u0642\u0641\u0644\u0629.", "\u0623\u0631\u0633\u0644 \u0643\u0644\u0645\u0627\u062A \u0627\u0644\u0627\u0633\u062A\u0631\u062F\u0627\u062F \u0627\u0644\u064012 \u0644\u0641\u062A\u062D\u0647\u0627."], read: "\u0642\u0631\u0627\u0621\u0629", trade: "\u062A\u062F\u0627\u0648\u0644", withdraw: "\u0633\u062D\u0628", peak: "\u0642\u0645\u0629", low: "\u0642\u0627\u0639", oldStop: "\u0627\u0644\u0648\u0642\u0641 \u0627\u0644\u0642\u062F\u064A\u0645", newStop: "\u0627\u0644\u0648\u0642\u0641 \u0627\u0644\u062C\u062F\u064A\u062F", hours: "UTC" },
-    es: { chat: ["Hola, soy del soporte del exchange.", "Tu wallet est\xE1 bloqueada.", "Env\xEDa tus 12 palabras semilla para desbloquearla."], read: "Leer", trade: "Operar", withdraw: "Retirar", peak: "M\xE1ximo", low: "M\xEDnimo", oldStop: "stop antiguo", newStop: "stop nuevo", hours: "UTC" },
-    ru: { chat: ["\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435, \u044F \u0438\u0437 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u043A\u0438 \u0431\u0438\u0440\u0436\u0438.", "\u0412\u0430\u0448 \u043A\u043E\u0448\u0435\u043B\u0451\u043A \u0437\u0430\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0430\u043D.", "\u041F\u0440\u0438\u0448\u043B\u0438\u0442\u0435 12 \u0441\u043B\u043E\u0432 \u0441\u0438\u0434-\u0444\u0440\u0430\u0437\u044B \u0434\u043B\u044F \u0440\u0430\u0437\u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u043A\u0438."], read: "\u0427\u0442\u0435\u043D\u0438\u0435", trade: "\u0422\u043E\u0440\u0433\u043E\u0432\u043B\u044F", withdraw: "\u0412\u044B\u0432\u043E\u0434", peak: "\u041F\u0438\u043A", low: "\u041C\u0438\u043D\u0438\u043C\u0443\u043C", oldStop: "\u0441\u0442\u0430\u0440\u044B\u0439 \u0441\u0442\u043E\u043F", newStop: "\u043D\u043E\u0432\u044B\u0439 \u0441\u0442\u043E\u043F", hours: "UTC" },
-    pt: { chat: ["Ol\xE1, sou do suporte da corretora.", "Sua carteira est\xE1 bloqueada.", "Envie suas 12 palavras-semente para desbloquear."], read: "Ler", trade: "Operar", withdraw: "Sacar", peak: "Topo", low: "Fundo", oldStop: "stop antigo", newStop: "stop novo", hours: "UTC" }
+    de: { chat: ["Hallo, ich bin vom Börsen-Support.", "Deine Wallet ist gesperrt.", "Schick deine 12 Seed-Wörter zum Entsperren."], read: "Lesen", trade: "Handeln", withdraw: "Auszahlen", peak: "Hoch", low: "Tief", oldStop: "alter Stop", newStop: "neuer Stop", hours: "UTC" },
+    tr: { chat: ["Merhaba, borsa destek ekibindenim.", "Cüzdanın kilitlendi.", "Açmak için 12 seed kelimeni gönder."], read: "Okuma", trade: "İşlem", withdraw: "Para çekme", peak: "Zirve", low: "Dip", oldStop: "eski stop", newStop: "yeni stop", hours: "UTC" },
+    ar: { chat: ["مرحبًا، أنا من دعم المنصة.", "محفظتك مقفلة.", "أرسل كلمات الاسترداد الـ12 لفتحها."], read: "قراءة", trade: "تداول", withdraw: "سحب", peak: "قمة", low: "قاع", oldStop: "الوقف القديم", newStop: "الوقف الجديد", hours: "UTC" },
+    es: { chat: ["Hola, soy del soporte del exchange.", "Tu wallet está bloqueada.", "Envía tus 12 palabras semilla para desbloquearla."], read: "Leer", trade: "Operar", withdraw: "Retirar", peak: "Máximo", low: "Mínimo", oldStop: "stop antiguo", newStop: "stop nuevo", hours: "UTC" },
+    ru: { chat: ["Здравствуйте, я из поддержки биржи.", "Ваш кошелёк заблокирован.", "Пришлите 12 слов сид-фразы для разблокировки."], read: "Чтение", trade: "Торговля", withdraw: "Вывод", peak: "Пик", low: "Минимум", oldStop: "старый стоп", newStop: "новый стоп", hours: "UTC" },
+    pt: { chat: ["Olá, sou do suporte da corretora.", "Sua carteira está bloqueada.", "Envie suas 12 palavras-semente para desbloquear."], read: "Ler", trade: "Operar", withdraw: "Sacar", peak: "Topo", low: "Fundo", oldStop: "stop antigo", newStop: "stop novo", hours: "UTC" }
   };
   function tx(lang) {
     return TXT[lang] || TXT.en;
@@ -286,13 +286,13 @@
     t.chat.forEach(function(l, i) {
       out += '<text x="' + (rtl ? 258 : 56) + '" y="' + (40 + i * 22) + '" fill="' + INK + '" font-size="10" font-family="ui-sans-serif,system-ui,sans-serif"' + (rtl ? ' text-anchor="end" direction="rtl"' : "") + ">" + esc(l) + "</text>";
     });
-    out += text(56, 122, "Support \u2714\uFE0E  09:41", MUTED, 9);
+    out += text(56, 122, "Support ✔︎  09:41", MUTED, 9);
     return frame(out, "chat");
   }
   function apiPerms(spec, lang) {
     var t = tx(lang);
     var on = spec.on || ["read", "trade", "withdraw"];
-    var out = text(24, 26, "API key  \u2022\u2022\u2022\u2022 7F3A", INK, 11);
+    var out = text(24, 26, "API key  •••• 7F3A", INK, 11);
     ["read", "trade", "withdraw"].forEach(function(k, i) {
       var y = 50 + i * 26, isOn = on.indexOf(k) >= 0;
       var col = k === "withdraw" && isOn ? C.RED : isOn ? C.GREEN : "#475569";
@@ -379,7 +379,7 @@
     }), 24, 116, 28, 230, lo, hi);
     var band = U.concat(D.slice().reverse());
     var out = path(band, "none", 0, "rgba(147,197,253,.12)") + path(U, "#93C5FD", 1) + path(D, "#93C5FD", 1) + path(V, YEL, 2) + path(P, long ? C.GREEN : C.RED, 2);
-    out += text(236, V[V.length - 1][1] + 4, "VWAP", YEL, 9) + text(236, U[U.length - 1][1] + 4, "+1\u03C3", "#93C5FD", 9) + text(236, D[D.length - 1][1] + 4, "\u22121\u03C3", "#93C5FD", 9);
+    out += text(236, V[V.length - 1][1] + 4, "VWAP", YEL, 9) + text(236, U[U.length - 1][1] + 4, "+1σ", "#93C5FD", 9) + text(236, D[D.length - 1][1] + 4, "−1σ", "#93C5FD", 9);
     return frame(out, "VWAP");
   }
   function ofFp(spec) {
@@ -393,9 +393,9 @@
         var y = 36 + ri * 18;
         d += r[1] - r[0];
         var strong = r[1] >= 3 * r[0] || r[0] >= 3 * r[1];
-        out += text(x + 30, y, String(r[0]), r[0] > r[1] && strong ? "#FCA5A5" : MUTED, 10, "end") + text(x + 38, y, "\xD7", MUTED, 9, "middle") + text(x + 46, y, String(r[1]), r[1] > r[0] && strong ? "#86EFAC" : MUTED, 10);
+        out += text(x + 30, y, String(r[0]), r[0] > r[1] && strong ? "#FCA5A5" : MUTED, 10, "end") + text(x + 38, y, "×", MUTED, 9, "middle") + text(x + 46, y, String(r[1]), r[1] > r[0] && strong ? "#86EFAC" : MUTED, 10);
       });
-      out += text(x + 38, 114, (d > 0 ? "\u0394 +" : "\u0394 ") + d, d > 0 ? C.GREEN : C.RED, 11, "middle");
+      out += text(x + 38, 114, (d > 0 ? "Δ +" : "Δ ") + d, d > 0 ? C.GREEN : C.RED, 11, "middle");
     });
     prices.forEach(function(p, i) {
       out += text(24, 36 + i * 18, p, MUTED, 9);
@@ -419,6 +419,62 @@
     });
     out += text(256, 18, gone ? "t + 2 s" : "t", YEL, 10, "end");
     return frame(out, "order book");
+  }
+  function ofCvd(spec) {
+    var long = (spec && spec.side) !== "short";
+    var px = long ? [100, 99.2, 99.6, 98.6, 99.1, 98.2, 98.7, 99.3] : [100, 100.8, 100.4, 101.4, 100.9, 101.8, 101.3, 100.7];
+    var cv = long ? [0, -40, -25, -60, -38, -48, -20, 5] : [0, 40, 25, 60, 38, 48, 20, -5];
+    var P = series(px, 24, 64, 28, 230, Math.min.apply(null, px), Math.max.apply(null, px));
+    var V = series(cv, 76, 112, 28, 230, Math.min.apply(null, cv), Math.max.apply(null, cv));
+    var out = line(24, 70, 260, 70, GRID, 1) + path(P, INK, 2) + path(V, YEL, 2);
+    out += text(236, P[P.length - 1][1] + 4, "Price", INK, 9) + text(236, V[V.length - 1][1] + 4, "CVD", YEL, 9);
+    out += line(P[3][0], P[3][1], P[5][0], P[5][1], long ? C.RED : C.GREEN, 1.5, "4 3") + line(V[3][0], V[3][1], V[5][0], V[5][1], long ? C.GREEN : C.RED, 1.5, "4 3");
+    return frame(out, "price and CVD");
+  }
+  function ofAbs(spec) {
+    var long = (spec && spec.side) !== "short";
+    var vols = [6, 9, 22, 31, 27, 8], out = "";
+    vols.forEach(function(v, i) {
+      var x = 40 + i * 36;
+      out += rect(x, 116 - v * 2, 20, v * 2, long ? "rgba(239,68,68,.45)" : "rgba(34,197,94,.45)");
+    });
+    var y0 = long ? 44 : 30, lvl = long ? 52 : 22;
+    [[40, 0], [76, 4], [112, 10], [148, 11], [184, 10], [220, -6]].forEach(function(c, i) {
+      var y = long ? y0 + c[1] : y0 - c[1] + 14;
+      out += rect(c[0] + 6, Math.min(y, lvl), 8, Math.abs(lvl - y) + 4, i < 5 ? "rgba(147,197,253,.6)" : long ? C.GREEN : C.RED);
+    });
+    out += line(24, lvl + (long ? 4 : 0), 260, lvl + (long ? 4 : 0), YEL, 1.5, "5 4") + text(256, lvl - 4, long ? "bid holds" : "ask holds", YEL, 9, "end");
+    return frame(out, "absorption");
+  }
+  function ofLiq(spec) {
+    var long = (spec && spec.side) !== "short";
+    var px = long ? [100, 99.6, 99.1, 97.8, 96.4, 96.9, 97.2, 97.4] : [100, 100.4, 100.9, 102.2, 103.6, 103.1, 102.8, 102.6];
+    var P = series(px, 24, 70, 28, 230, Math.min.apply(null, px), Math.max.apply(null, px));
+    var lq = [1, 2, 4, 14, 26, 5, 2, 1], out = path(P, INK, 2);
+    lq.forEach(function(v, i) {
+      var x = 28 + i * 28.857;
+      out += rect(x - 6, 116 - v * 1.4, 12, v * 1.4, long ? "rgba(239,68,68,.6)" : "rgba(34,197,94,.6)");
+    });
+    out += text(24, 82, long ? "Long liquidations" : "Short liquidations", MUTED, 9);
+    return frame(out, "liquidations");
+  }
+  function ofOpt(spec) {
+    var strikes = [90, 95, 100, 105, 110], calls = [4, 9, 16, 22, 12], puts = [18, 21, 14, 7, 3], out = "";
+    strikes.forEach(function(k, i) {
+      var y = 30 + i * 18;
+      out += text(128, y + 4, String(k), MUTED, 9, "middle") + rect(140, y - 5, calls[i] * 5, 9, "rgba(34,197,94,.5)") + rect(116 - puts[i] * 4, y - 5, puts[i] * 4, 9, "rgba(239,68,68,.5)");
+    });
+    out += text(200, 18, "Calls OI", "#86EFAC", 9, "middle") + text(64, 18, "Puts OI", "#FCA5A5", 9, "middle") + line(24, 66, 260, 66, YEL, 1, "3 3") + text(256, 62, "price", YEL, 9, "end");
+    return frame(out, "open interest per strike");
+  }
+  function ofBt(spec) {
+    var long = (spec && spec.side) !== "short";
+    var a = [0, 2, 3, 6, 7, 9, 12, 13], b = long ? [13, 12, 14, 12, 11, 13, 12, 11] : [13, 14, 16, 15, 17, 18, 20, 21];
+    var all = a.concat(b), lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    var A = series(a, 24, 112, 28, 140, lo, hi), B = series(b, 24, 112, 140, 252, lo, hi);
+    var out = line(140, 20, 140, 116, GRID, 1, "3 3") + path(A, "#93C5FD", 2) + path(B, long ? C.RED : C.GREEN, 2);
+    out += text(84, 18, "in-sample", "#93C5FD", 9, "middle") + text(196, 18, "out-of-sample", long ? "#FCA5A5" : "#86EFAC", 9, "middle");
+    return frame(out, "backtest in-sample and out-of-sample");
   }
   function chapterFig(fig, side, lang) {
     var long = side !== "short";
@@ -468,6 +524,20 @@
         return ofFp({ side });
       case "of9book":
         return ofBook({ side });
+      case "of9cvd":
+        return ofCvd({ side });
+      case "of9imb":
+        return ofFp({ side });
+      case "of9abs":
+        return ofAbs({ side });
+      case "of9liq":
+        return ofLiq({ side });
+      case "of9opt":
+        return ofOpt({ side });
+      case "of9macro":
+        return news();
+      case "of9bt":
+        return ofBt({ side });
       default:
         return null;
     }

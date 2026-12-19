@@ -137,6 +137,26 @@
     });
     return list;
   }
+  var SHOW_SWINGS = 3;
+  function lastSwings(an, n) {
+    var k = n || SHOW_SWINGS, sw = an && an.swings || [];
+    return {
+      highs: sw.filter(function(s) {
+        return s.type === "high";
+      }).slice(-k),
+      lows: sw.filter(function(s) {
+        return s.type === "low";
+      }).slice(-k)
+    };
+  }
+  function swingTrend(highs, lows) {
+    if (!highs || !lows || highs.length < 2 || lows.length < 2) return "sideways";
+    var h1 = highs[highs.length - 2].price, h2 = highs[highs.length - 1].price;
+    var l1 = lows[lows.length - 2].price, l2 = lows[lows.length - 1].price;
+    if (h2 > h1 && l2 > l1) return "up";
+    if (h2 < h1 && l2 < l1) return "down";
+    return "sideways";
+  }
   function structure(candles, asOf, o) {
     var sw = [], br = [];
     snap(candles, asOf, o).forEach(function(v) {
@@ -520,7 +540,7 @@
       rows.push({ k: "obWas", v: ob2 ? ob2.dir : null, f: "dir" });
       rows.push({ k: "obInvalidAt", v: candles[b.obInvalidAt].t, f: "time", i: b.obInvalidAt });
       rows.push(rowPx("obInvalidClose", candles[b.obInvalidAt].c));
-      rows.push({ k: "brkBreak", v: b.breakKind + " " + (b.dir === "up" ? "\u2191" : "\u2193"), f: "txt" });
+      rows.push({ k: "brkBreak", v: b.breakKind + " " + (b.dir === "up" ? "↑" : "↓"), f: "txt" });
       rows.push(rowPx("bosLevel", b.breakLevel));
       if (bst === "invalid") rows.push({ k: "stInvalid", v: candles[b.invalidAt].t, f: "time", i: b.invalidAt });
       else if (bst === "mitigated") rows.push({ k: "stRetest", v: candles[b.mitigatedAt].t, f: "time", i: b.mitigatedAt });
@@ -589,7 +609,7 @@
       rows.push(rowPx(d.dir === "up" ? "idmLow" : "idmHigh", d.level));
       rows.push({ k: "swingAt", v: candles[d.swingI].t, f: "time", i: d.swingI });
       rows.push(rowPx(d.dir === "up" ? "wickLow" : "wickHigh", d.wick));
-      rows.push({ k: "idmZone", v: d.zoneKind + " " + (d.dir === "up" ? "\u2191" : "\u2193"), f: "txt" });
+      rows.push({ k: "idmZone", v: d.zoneKind + " " + (d.dir === "up" ? "↑" : "↓"), f: "txt" });
       rows.push(rowPx("zoneHigh", d.zoneTop));
       rows.push(rowPx("zoneLow", d.zoneBottom));
       rows.push({ k: "idmReach", v: !!d.reachedZone, f: "yesno" });
@@ -658,12 +678,7 @@
     if (e < 6) return null;
     var price = num(candles[e].c);
     var an = structure(candles, e);
-    var hs = an.swings.filter(function(s) {
-      return s.type === "high";
-    }).slice(-2);
-    var ls = an.swings.filter(function(s) {
-      return s.type === "low";
-    }).slice(-2);
+    var shown = lastSwings(an), hs = shown.highs, ls = shown.lows;
     var lastBreak = an.breaks.length ? an.breaks[an.breaks.length - 1] : null;
     var zs = zones(candles, e, { fvg: true, ob: true, brk: true, sd: true, density: "normal", price });
     var near = function(side, dir) {
@@ -705,7 +720,8 @@
     return {
       asOf: e,
       price,
-      trend: an.trend,
+      trend: swingTrend(hs, ls),
+      breakTrend: an.trend,
       highs: hs.map(function(s) {
         return { i: s.i, price: s.price, label: s.ref ? s.label : "" };
       }),
@@ -774,7 +790,7 @@
     return { placed, dropped };
   }
   function shortLabel(z) {
-    var a = z.dir === "up" ? "\u2191" : "\u2193";
+    var a = z.dir === "up" ? "↑" : "↓";
     if (z.type === "fvg") return "FVG " + a;
     if (z.type === "ob") return "OB " + a;
     if (z.type === "brk") return "BRK " + a;
@@ -800,6 +816,9 @@
     engine,
     snapshot: snap,
     structure,
+    lastSwings,
+    swingTrend,
+    SHOW_SWINGS,
     liquidity,
     openLiquidity,
     inducements,

@@ -381,7 +381,7 @@ var LotwiseGuideCore = (function() {
   function fold(s) {
     var x = String(s == null ? "" : s).toLowerCase();
     if (x.normalize) x = x.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    return x.replace(/ı/g, "i").replace(/ß/g, "ss").replace(/ё/g, "\u0435").replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "\u0627").replace(/ى/g, "\u064A").replace(/[\s.,;:!?¿¡()[\]{}"'«»“”„‘’\/\\|<>+=*&^#@~`_–—·…-]+/g, " ").trim();
+    return x.replace(/ı/g, "i").replace(/ß/g, "ss").replace(/ё/g, "е").replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/[\s.,;:!?¿¡()[\]{}"'«»“”„‘’\/\\|<>+=*&^#@~`_–—·…-]+/g, " ").trim();
   }
   var GROUP_ORDER = { page: 0, feature: 1, chapter: 2, lexicon: 3 };
   function buildIndex(entries) {
@@ -756,12 +756,42 @@ var LotwiseGuideCore = (function() {
     "9.2": "practice",
     "9.3": "practice",
     "9.4": "proOptions",
+    "9.5": "practice",
+    "9.6": "practice",
+    "9.7": "practice",
+    "9.8": "practice",
+    "9.9": "proLiq",
+    "9.10": "proOptions",
+    "9.11": "news",
+    "9.12": "replay",
     "10.1": "patChart",
     "10.2": "patChart",
     "10.3": "patChart",
     "10.4": "patCandle",
     "10.5": "patCandle",
-    "10.6": "dayTools"
+    "10.6": "dayTools",
+    "10.7": "patChart",
+    "10.8": "patChart",
+    "10.9": "patChart",
+    "10.10": "patChart",
+    "10.11": "patChart",
+    "10.12": "patChart",
+    "10.13": "patChart",
+    "10.14": "patChart",
+    "10.15": "patChart",
+    "10.16": "patChart",
+    "10.17": "patChart",
+    "10.18": "patCandle",
+    "10.19": "patCandle",
+    "10.20": "patCandle",
+    "10.21": "patCandle",
+    "10.22": "patCandle",
+    "10.23": "patCandle",
+    "10.24": "patCandle",
+    "10.25": "patCandle",
+    "10.26": "patCandle",
+    "10.27": "patCandle",
+    "10.28": "patCandle"
   };
   var FEATURE_PATH = {
     calc: "calculator/",
@@ -775,6 +805,7 @@ var LotwiseGuideCore = (function() {
     proFunding: "pro/#funding",
     proCorr: "pro/#corr",
     proOptions: "pro/#options",
+    proLiq: "pro/#liq",
     patChart: "trade/?from=learn&ex=binance&sym=BTC&tf=4h&ov=none&pat=chart&mode=replay",
     patCandle: "trade/?from=learn&ex=binance&sym=BTC&tf=1h&ov=none&pat=candle&mode=replay",
     dayTools: "trade/?from=learn&ex=binance&sym=BTC&tf=15m&ov=none&pat=day&mode=replay",

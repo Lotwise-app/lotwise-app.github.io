@@ -33,7 +33,7 @@ var LotwiseDaytrade = (function() {
         color: s.color,
         start: zonedToUtc(s.tz, y, m, d, s.from[0], s.from[1]),
         end: zonedToUtc(s.tz, y, m, d, s.to[0], s.to[1]),
-        local: pad(s.from[0]) + ":" + pad(s.from[1]) + "\u2013" + pad(s.to[0]) + ":" + pad(s.to[1])
+        local: pad(s.from[0]) + ":" + pad(s.from[1]) + "–" + pad(s.to[0]) + ":" + pad(s.to[1])
       };
     });
   }

@@ -527,3 +527,27 @@ the committed file being empty). `npm test`: all passed (symbols 210, coins 57, 
 | 175 | Lighthouse not worse than v4.0 (`/` 99/100/96/100; de/trade 79–84 vs 80–84; de/markets 87; de/calculator 88; de/learn 75) | D | – | PASS | local Lighthouse, same runner, 3 runs on de/trade (CLS varies with timing in both versions) |
 | 176 | Binance perps and Bybit from GitHub runners | – | – | **NOT TESTED** | Runners get HTTP 451 / 403 (geo-block); these parts are loaded live in the browser when the search is used. |
 | 177 | CoinGecko job against the real API | – | – | **NOT TESTED** | Host blocked in the sandbox; started by hand after the merge with the secret `COINGECKO_API_KEY`. |
+
+## Addendum v4.2.0 – Fixes from the live review of v4.0.0 + stage 9 / 10 lessons
+
+Views: D = desktop 1366 px, P = phone 390×844 with touch. `npm test`: all passed (chart reading 225, stage count 15,
+examples 1115, learn course 23,295, pattern library 225 + UI 1043 checks). Playwright: new section `v4.2.0 fixes`
+(desktop + phone) green; full suite see row 191. Lighthouse: local, same runner, main (v4.0.0) vs this branch, several
+runs where the values vary.
+
+| # | Check | View | Before | After | Evidence |
+|---|---|---|---|---|---|
+| 178 | "Chart lesen": structure text computed from the listed swings (LH+LL down, HH+HL up, else mixed / sideways) | D P | FAIL (BTC 5m: "abwärts" with HL → HL) | PASS | `chart_read_test.mjs` (4 combinations + reported case + real BTC 1h); `bt: v4.2.0 fixes – chart reading` |
+| 179 | Swing labels on the chart = swings in the list (same last 3 confirmed per side) | D P | FAIL (LL on the chart missing in the list) | PASS | `chart_read_test.mjs` consistency test; `bt: swing labels on the chart = swings in the list` |
+| 180 | Finished chart patterns (target / stop / invalid / older than 60 candles): no lines to the right edge; "History" switch draws them faintly, cut at their end | D P | FAIL (lines ran to the edge) | PASS | `bt: v4.2.0 fixes – patterns` (`xe ≤ end of pattern`) |
+| 181 | Pattern labels next to the pattern, never on the chart header or on each other, inside the price area | D P | FAIL (label at the chart edge / on the header) | PASS | `bt: pattern labels not on the chart header …` |
+| 182 | FVG / OB / S&D zones, day lines, ORB, patterns never paint into the volume pane | D P | FAIL (zones over the volume bars) | PASS | `bt: zones / labels never paint into the volume pane` (pixels of the volume strip identical with all layers on / off) |
+| 183 | Learn start page "1 → 10" in 7 languages; stage count test | D P | FAIL ("1 → 9", ar "1 إلى 7") | PASS | `stage_count_test.mjs`; `bt: learn start page says 1 → 10` |
+| 184 | "Muster der Woche": only an example from the last 7 days, else "Diese Woche kein klares Beispiel" + date of the last scan | D P | FAIL (29.11. shown on 19.12.) | PASS | `examples_test.mjs`, `bt: v4.0.0 examples` (stale index → honest text) |
+| 185 | Weekly examples job runs | – | PASS (runs 49414500895, 49198745441 green) | PASS | started by hand after the merge, see report |
+| 186 | Stage 9: 12 lessons (delta & CVD, imbalance, absorption, order book / spoofing suspicion, liquidations, options basics, macro dates, honest backtesting added) with Long AND Short reading, picture, quiz | D P | 4 lessons | PASS | `learn_course_test.js`; `bt: stage 9 shows 12 lessons` |
+| 187 | Stage 10: 28 lessons – one per chart pattern and per important candle pattern (rule card, Long AND Short picture from real candles, quiz, Replay exercise) | D P | 6 lessons | PASS | `learn_course_test.js`, `pattern_lib_test`; `bt: stage 10 shows 28 lessons` |
+| 188 | Every learn chapter has an "Apply now" target | – | – | PASS | `guide_core_test.js` |
+| 189 | Lighthouse not worse than v4.0.0 – learn stage pages: title + lead in the HTML, lessons below the screen rendered lazily, footer no longer jumps, 24 px answer buttons; built JS keeps UTF-8 (course data 2.5 → 1.6 MB) | D | de/learn/1 75 · de/learn/9 75–94 · de/learn/10 93 · de/learn 73–75 | PASS | this branch: de/learn/1 95–99 · de/learn/9 83–96 · de/learn/10 93–95 · de/learn 79–80 · `/` 99 · de/trade 79–80 · de/calculator 93 · de/markets 90; accessibility 100 on the stage pages |
+| 190 | 7 languages, RTL, no signal / rating words in the new lessons | D P | – | PASS | `learn_course_test.js` (translation + signal-word checks); `bt: ar stage 10 is RTL` |
+| 191 | Full Playwright suite | D P | – | PASS | 3559 checks OK; the 9 first-run failures fixed or re-run green (learn 4.5 test reads `textContent` because lessons below the fold render lazily; icmarkets live tick was a timing flake, 547 OK on re-run); 0 CSP violations, 0 page errors |

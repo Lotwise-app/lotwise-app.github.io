@@ -61,6 +61,27 @@ var LotwisePatLibUI = (function(root) {
     });
   }
   var CHAPTER = { "10.2": ["chart", "chartRev"], "10.3": ["chart", "chartCont"], "10.4": ["candle", "candleOne"], "10.5": ["candle", "candleMulti"] };
+  var PL = root.LotwisePatLessons || null, OVERVIEW = {};
+  if (PL) {
+    var inLesson = { chart: {}, candle: {} };
+    PL.LIST.forEach(function(x) {
+      GROUPS["L" + x[0]] = x[2];
+      CHAPTER[x[0]] = [x[1], "L" + x[0]];
+      x[2].forEach(function(id) {
+        inLesson[x[1]][id] = x[0];
+      });
+    });
+    Object.keys(PL.OVERVIEW).forEach(function(ch) {
+      var g = CHAPTER[ch];
+      if (!g) return;
+      var rest = (GROUPS[g[1]] || []).filter(function(id) {
+        return !inLesson[g[0]][id];
+      });
+      GROUPS["O" + ch] = rest;
+      CHAPTER[ch] = [g[0], "O" + ch];
+      OVERVIEW[ch] = PL.OVERVIEW[ch];
+    });
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -193,7 +214,7 @@ var LotwisePatLibUI = (function(root) {
         out += '<circle cx="' + X(c0) + '" cy="' + sc.y(full[c0].c) + '" r="3.2" fill="none" stroke="' + AMBER + '" stroke-width="1.4"/>';
         name2 = N.chartName(pat.id, l);
         var st = pat.status === "invalid" ? pat.reason === "fakeout" ? "Fakeout" : t(l, "st_invalid") : t(l, "st_" + pat.status);
-        out += text(8, 14, name2 + " \xB7 " + st, "#E4E8E5", 10);
+        out += text(8, 14, name2 + " · " + st, "#E4E8E5", 10);
       }
       cap = t(l, "src", { sym: sym(pk.w.sym), tf: pk.w.tf, date: fmtDate(full[pat.from].t) });
     } else {
@@ -215,9 +236,9 @@ var LotwisePatLibUI = (function(root) {
         out += text(8, 14, name2, "#E4E8E5", 10);
         out += line(X2(at) + sc2.step * 0.6, 20, X2(at) + sc2.step * 0.6, H - 20, MUTED, true, 0.8);
       }
-      cap = t(l, "src", { sym: sym(pk.w.sym), tf: pk.w.tf, date: fmtDate(full[at].t) }) + (pk.mir ? " \xB7 " + t(l, "mirrored") : "");
+      cap = t(l, "src", { sym: sym(pk.w.sym), tf: pk.w.tf, date: fmtDate(full[at].t) }) + (pk.mir ? " · " + t(l, "mirrored") : "");
     }
-    var aria = (kind === "chart" ? N.chartName(pk.id, l) : N.candleName(pk.id, l)) + " \u2013 " + cap;
+    var aria = (kind === "chart" ? N.chartName(pk.id, l) : N.candleName(pk.id, l)) + " – " + cap;
     return { svg: frame(out, opts.bare ? t(l, "q1") : aria), caption: cap, pattern: pat, pick: pk, candles: full };
   }
   function fmtP(x) {
@@ -242,14 +263,14 @@ var LotwisePatLibUI = (function(root) {
       var p = pl[s];
       if (!p) return "";
       var href = "/calculator/?pair=" + encodeURIComponent(symb) + "&entry=" + fmtP(p.entry) + "&stop=" + fmtP(p.stop) + "&tp=" + fmtP(p.target) + "&side=" + s.toUpperCase() + "&from=pattern";
-      return '<div class="pl-plan ' + s + '"><b>' + esc(t(l, s === "long" ? "longR" : "shortR")) + "</b><span>" + esc(t(l, "entry")) + " " + fmtP(p.entry) + "</span><span>" + esc(t(l, "stop")) + " " + fmtP(p.stop) + "</span><span>" + esc(t(l, "target")) + " " + fmtP(p.target) + '</span><span class="' + (p.rrBelow1 ? "bad" : "") + '">' + esc(t(l, "rr")) + " " + p.rrNet.toFixed(2) + (p.rrBelow1 ? " \xB7 " + esc(t(l, "rrLow")) : "") + '</span><a class="btn ghost" href="' + esc(href) + '">' + esc(t(l, "calc")) + "</a></div>";
+      return '<div class="pl-plan ' + s + '"><b>' + esc(t(l, s === "long" ? "longR" : "shortR")) + "</b><span>" + esc(t(l, "entry")) + " " + fmtP(p.entry) + "</span><span>" + esc(t(l, "stop")) + " " + fmtP(p.stop) + "</span><span>" + esc(t(l, "target")) + " " + fmtP(p.target) + '</span><span class="' + (p.rrBelow1 ? "bad" : "") + '">' + esc(t(l, "rr")) + " " + p.rrNet.toFixed(2) + (p.rrBelow1 ? " · " + esc(t(l, "rrLow")) : "") + '</span><a class="btn ghost" href="' + esc(href) + '">' + esc(t(l, "calc")) + "</a></div>";
     }).join("");
     return rows + '<p class="hint">' + esc(t(l, "planNote")) + "</p>";
   }
   function statRow(label, r, l) {
     if (!r) return "";
     var small = r[4] < D.meta.minN;
-    return "<tr><th>" + esc(label) + "</th><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td><td>" + (r[5] == null ? "\u2014" : (r[5] >= 0 ? "+" : "") + r[5].toFixed(2) + " R") + (small ? ' <small class="warn">' + esc(t(l, "small")) + "</small>" : "") + "</td></tr>";
+    return "<tr><th>" + esc(label) + "</th><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td><td>" + r[3] + "</td><td>" + (r[5] == null ? "—" : (r[5] >= 0 ? "+" : "") + r[5].toFixed(2) + " R") + (small ? ' <small class="warn">' + esc(t(l, "small")) + "</small>" : "") + "</td></tr>";
   }
   function statsHtml(kind, id, l) {
     var s = D && D.stats[kind][id];
@@ -343,7 +364,7 @@ var LotwisePatLibUI = (function(root) {
     } else {
       h += '<div class="duo pl-duo">' + figs.map(function(x) {
         if (!x.f) return '<div class="fig"><p class="pl-noreal">' + esc(t(l, "noReal", { n: D.meta.candles.toLocaleString(l) })) + "</p></div>";
-        return '<div class="fig" data-pl-fig="' + esc(id + "-" + x.side) + '">' + x.f.svg + '<p class="fig-cap"><b>' + esc(t(l, x.side === "long" ? "longR" : "shortR")) + "</b> \xB7 " + esc(kind === "chart" ? N.chartName(x.f.pick.id, l) : N.candleName(x.f.pick.id, l) + (!CA.BY_ID[id].dir ? " \xB7 " + t(l, x.side === "long" ? "afterFall" : "afterRise") : "")) + "<br><small>" + esc(x.f.caption) + "</small></p></div>";
+        return '<div class="fig" data-pl-fig="' + esc(id + "-" + x.side) + '">' + x.f.svg + '<p class="fig-cap"><b>' + esc(t(l, x.side === "long" ? "longR" : "shortR")) + "</b> · " + esc(kind === "chart" ? N.chartName(x.f.pick.id, l) : N.candleName(x.f.pick.id, l) + (!CA.BY_ID[id].dir ? " · " + t(l, x.side === "long" ? "afterFall" : "afterRise") : "")) + "<br><small>" + esc(x.f.caption) + "</small></p></div>";
       }).join("") + "</div>";
       if (figs.some(function(x) {
         return x.f && x.f.pick.mir;
@@ -387,9 +408,18 @@ var LotwisePatLibUI = (function(root) {
     var g = CHAPTER[ch];
     if (!g || !D) return "";
     var kind = g[0], ids = GROUPS[g[1]] || [];
-    return '<section class="pl-lib" data-pl-ch="' + esc(ch) + '">' + ids.map(function(id) {
+    var links = "";
+    if (OVERVIEW[ch]) {
+      links = '<nav class="pl-lessons" aria-label="' + esc(t(l, "lessons")) + '"><h4>' + esc(t(l, "lessons")) + "</h4><ul>" + OVERVIEW[ch].map(function(id) {
+        var x = PL.BY_ID[id];
+        return '<li><a href="#ch-' + id.replace(".", "-") + '">' + esc(id + " · " + x.ids.slice(0, 2).map(function(k) {
+          return name(x.kind, k, l);
+        }).join(" & ")) + "</a></li>";
+      }).join("") + "</ul></nav>" + (ids.length ? "<h4>" + esc(t(l, "moreCards")) + "</h4>" : "");
+    }
+    return '<section class="pl-lib" data-pl-ch="' + esc(ch) + '">' + links + ids.map(function(id) {
       var has = !!(pick(kind, id, "long") || pick(kind, id, "short"));
-      return '<details class="pl-card" id="pat-' + esc(id) + '" data-kind="' + kind + '" data-id="' + esc(id) + '"><summary>' + esc(name(kind, id, l)) + (has ? "" : ' <small class="muted">\xB7 ' + esc(t(l, "noReal").split(".")[0]) + "</small>") + '</summary><div class="pl-body"></div></details>';
+      return '<details class="pl-card" id="pat-' + esc(id) + '" data-kind="' + kind + '" data-id="' + esc(id) + '"><summary>' + esc(name(kind, id, l)) + (has ? "" : ' <small class="muted">· ' + esc(t(l, "noReal").split(".")[0]) + "</small>") + '</summary><div class="pl-body"></div></details>';
     }).join("") + "</section>";
   }
   function mount(root2, l, ch) {

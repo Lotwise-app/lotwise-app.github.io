@@ -91,7 +91,7 @@
     shareBtn.className = copy.className || "tbtn";
     shareBtn.id = "lwShareBtn";
     var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
-    shareBtn.textContent = lang === "de" ? "Teilen" : lang === "tr" ? "Payla\u015F" : "Share";
+    shareBtn.textContent = lang === "de" ? "Teilen" : lang === "tr" ? "Paylaş" : "Share";
     row.appendChild(shareBtn);
     shareBtn.addEventListener("click", async function() {
       await hapticLight();

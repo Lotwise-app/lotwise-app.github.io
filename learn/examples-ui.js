@@ -59,7 +59,7 @@ var LotwiseExamplesUI = (function(root) {
     var h = '<figure class="ex-fig" data-ex-key="' + esc(ex.key) + '" data-ex-side="' + esc(ex.side) + '">';
     h += '<div class="ex-svg">' + x.figure(ex, l) + "</div>";
     h += '<figcaption><span class="ex-cap">' + esc(x.caption(ex, l)) + "</span>";
-    h += '<span class="ex-meta">' + (ex.side === "both" ? "" : esc(t(l, "side", { side: t(l, ex.side) })) + " \xB7 ") + esc(t(l, "found", { date: fmtDate(at, l) })) + ' \xB7 <strong class="ex-res ex-' + esc(ex.x.result) + '">' + esc(x.resultText(ex.x, l)) + "</strong></span></figcaption>";
+    h += '<span class="ex-meta">' + (ex.side === "both" ? "" : esc(t(l, "side", { side: t(l, ex.side) })) + " · ") + esc(t(l, "found", { date: fmtDate(at, l) })) + ' · <strong class="ex-res ex-' + esc(ex.x.result) + '">' + esc(x.resultText(ex.x, l)) + "</strong></span></figcaption>";
     h += '<p class="ex-act"><a class="btn" href="' + esc(x.replayHref(ex, ch)) + '">' + esc(t(l, "replay")) + "</a></p></figure>";
     return h;
   }
@@ -112,7 +112,7 @@ var LotwiseExamplesUI = (function(root) {
       return Date.parse(b.found) - Date.parse(a.found);
     }).slice(0, 12);
     return '<details class="ex-arch"><summary>' + esc(t(l, "archive")) + " (" + arch.length + ")</summary><ul>" + arch.map(function(a) {
-      return '<li><button type="button" class="linkish" data-ex-file="' + esc(a.file) + '">' + esc(fmtDate(a.at, l) + " \xB7 " + a.market + " \xB7 " + a.tf + " \xB7 " + (a.side === "both" ? "" : t(l, a.side) + " \xB7 ") + x.resultText(a, l)) + '</button><div class="ex-arch-fig"></div></li>';
+      return '<li><button type="button" class="linkish" data-ex-file="' + esc(a.file) + '">' + esc(fmtDate(a.at, l) + " · " + a.market + " · " + a.tf + " · " + (a.side === "both" ? "" : t(l, a.side) + " · ") + x.resultText(a, l)) + '</button><div class="ex-arch-fig"></div></li>';
     }).join("") + "</ul></details>";
   }
   function wireArchive(el, l, ch) {
@@ -155,20 +155,47 @@ var LotwiseExamplesUI = (function(root) {
   }
   var POTW_NA = {
     en: "Pattern of the week: data currently unavailable.",
-    de: "Muster der Woche: Daten gerade nicht verf\xFCgbar.",
-    tr: "Haftan\u0131n formasyonu: veriler \u015Fu anda kullan\u0131lam\u0131yor.",
-    ar: "\u0646\u0645\u0637 \u0627\u0644\u0623\u0633\u0628\u0648\u0639: \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A \u063A\u064A\u0631 \u0645\u062A\u0627\u062D\u0629 \u062D\u0627\u0644\u064A\u064B\u0627.",
-    es: "Patr\xF3n de la semana: datos no disponibles ahora.",
-    ru: "\u041F\u0430\u0442\u0442\u0435\u0440\u043D \u043D\u0435\u0434\u0435\u043B\u0438: \u0434\u0430\u043D\u043D\u044B\u0435 \u0441\u0435\u0439\u0447\u0430\u0441 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B.",
-    pt: "Padr\xE3o da semana: dados indispon\xEDveis no momento."
+    de: "Muster der Woche: Daten gerade nicht verfügbar.",
+    tr: "Haftanın formasyonu: veriler şu anda kullanılamıyor.",
+    ar: "نمط الأسبوع: البيانات غير متاحة حاليًا.",
+    es: "Patrón de la semana: datos no disponibles ahora.",
+    ru: "Паттерн недели: данные сейчас недоступны.",
+    pt: "Padrão da semana: dados indisponíveis no momento."
   };
-  function potw(el, l) {
+  var POTW_NONE = {
+    en: "Pattern of the week: no clear example this week.",
+    de: "Muster der Woche: Diese Woche kein klares Beispiel.",
+    tr: "Haftanın formasyonu: bu hafta net bir örnek yok.",
+    ar: "نمط الأسبوع: لا يوجد مثال واضح هذا الأسبوع.",
+    es: "Patrón de la semana: esta semana no hay un ejemplo claro.",
+    ru: "Паттерн недели: на этой неделе нет чёткого примера.",
+    pt: "Padrão da semana: nenhum exemplo claro esta semana."
+  };
+  var POTW_ASOF = { en: "Last scan: {d}", de: "Letzter Scan: {d}", tr: "Son tarama: {d}", ar: "آخر فحص: {d}", es: "Último análisis: {d}", ru: "Последняя проверка: {d}", pt: "Última análise: {d}" };
+  var WEEK = 7 * 864e5;
+  function potwFresh(ix, now) {
+    var f = ix && ix.featured, g = ix && Date.parse(ix.generatedAt);
+    return !!(f && isFinite(f.at) && isFinite(g) && now - g <= 9 * 864e5 && g - f.at <= WEEK && now - f.at <= WEEK + 2 * 864e5);
+  }
+  function potw(el, l, nowMs) {
     if (!el) return Promise.resolve();
     var L = POTW_NA[l] ? l : "en";
     return index().then(function(ix) {
-      var f = ix && ix.featured, tx = f && f.text && (f.text[L] || f.text.en);
-      if (!tx) {
+      var now = nowMs || Date.now();
+      if (!ix) {
         el.innerHTML = '<p class="muted">' + esc(POTW_NA[L]) + "</p>";
+        el.hidden = false;
+        return;
+      }
+      var asof = "";
+      try {
+        asof = new Date(Date.parse(ix.generatedAt)).toLocaleDateString(L === "pt" ? "pt-BR" : L, { year: "numeric", month: "2-digit", day: "2-digit" });
+      } catch (e) {
+        asof = String(ix.generatedAt).slice(0, 10);
+      }
+      var f = potwFresh(ix, now) ? ix.featured : null, tx = f && f.text && (f.text[L] || f.text.en);
+      if (!tx) {
+        el.innerHTML = '<p class="muted potw-none">' + esc(POTW_NONE[L]) + ' <span class="potw-asof">' + esc(POTW_ASOF[L].replace("{d}", asof)) + "</span></p>";
         el.hidden = false;
         return;
       }
@@ -179,7 +206,7 @@ var LotwiseExamplesUI = (function(root) {
         when = new Date(f.at).toISOString();
       }
       var href = /^\/learn\/\d+\/(#[\w-]+)?$/.test(f.lesson) ? f.lesson : "/learn/";
-      el.innerHTML = '<a class="potw-card" href="' + esc(href) + '"><span class="potw-k">' + esc(tx.potw) + '</span><strong class="potw-n">' + esc(tx.name) + '</strong><span class="potw-m">' + esc(f.market + " \xB7 " + f.exchange + " \xB7 " + f.tf + " \xB7 " + when) + '</span><span class="potw-r">' + esc((tx.side ? tx.side + " \xB7 " : "") + tx.result) + '</span><span class="potw-a muted">' + esc(tx.auto) + "</span></a>";
+      el.innerHTML = '<a class="potw-card" href="' + esc(href) + '"><span class="potw-k">' + esc(tx.potw) + '</span><strong class="potw-n">' + esc(tx.name) + '</strong><span class="potw-m">' + esc(f.market + " · " + f.exchange + " · " + f.tf + " · " + when) + '</span><span class="potw-r">' + esc((tx.side ? tx.side + " · " : "") + tx.result) + '</span><span class="potw-a muted">' + esc(tx.auto) + " · " + esc(POTW_ASOF[L].replace("{d}", asof)) + "</span></a>";
       el.hidden = false;
     });
   }
@@ -205,7 +232,7 @@ var LotwiseExamplesUI = (function(root) {
         return;
       }
       el.innerHTML = '<ul class="ex-tlist">' + rows.slice(0, 40).map(function(r, i) {
-        return "<li><span>" + esc(x.name(r.key, l) + " \xB7 " + r.c.market + " \xB7 " + r.c.tf + " \xB7 " + fmtDate(r.c.at, l) + " \xB7 " + (r.c.side === "both" ? "" : t(l, r.c.side) + " \xB7 ") + x.resultText(r.c, l)) + '</span> <button type="button" class="btn" data-ex-i="' + i + '">' + esc(t(l, "send")) + "</button></li>";
+        return "<li><span>" + esc(x.name(r.key, l) + " · " + r.c.market + " · " + r.c.tf + " · " + fmtDate(r.c.at, l) + " · " + (r.c.side === "both" ? "" : t(l, r.c.side) + " · ") + x.resultText(r.c, l)) + '</span> <button type="button" class="btn" data-ex-i="' + i + '">' + esc(t(l, "send")) + "</button></li>";
       }).join("") + "</ul>";
       el.querySelectorAll("[data-ex-i]").forEach(function(b) {
         b.addEventListener("click", function() {
@@ -228,6 +255,6 @@ var LotwiseExamplesUI = (function(root) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
     else boot();
   }
-  return { BASE, index, load, slotHtml, chapterHtml, fill, fillAll, potw, teacher, exCard };
+  return { BASE, index, load, slotHtml, chapterHtml, fill, fillAll, potw, potwFresh, teacher, exCard };
 })(typeof window !== "undefined" ? window : globalThis);
 if (typeof module !== "undefined" && module.exports) module.exports = LotwiseExamplesUI;

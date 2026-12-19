@@ -49,7 +49,7 @@
       var done = !!s.done[el.getAttribute("data-slug")];
       if (el.classList.contains("kn-card")) el.classList.toggle("is-done", done);
       var st = el.querySelector("[data-status]");
-      if (st) st.textContent = done ? ui.done || "\u2713" : "";
+      if (st) st.textContent = done ? ui.done || "✓" : "";
     });
     var p = document.getElementById("knProgress");
     if (p) {
@@ -67,7 +67,7 @@
     all("[data-done]").forEach(function(b) {
       var done = !!s.done[b.getAttribute("data-done")];
       b.setAttribute("aria-pressed", done ? "true" : "false");
-      b.textContent = done ? ui.done || "\u2713" : ui.markDone || "Done";
+      b.textContent = done ? ui.done || "✓" : ui.markDone || "Done";
     });
   }
   function bindDone() {
@@ -137,7 +137,7 @@
           if (x) {
             x.hidden = false;
             var v = x.querySelector("[data-verdict]");
-            if (v) v.textContent = ok ? ui.correct || "\u2713" : ui.wrong || "\u2717";
+            if (v) v.textContent = ok ? ui.correct || "✓" : ui.wrong || "✗";
           }
         });
         out.textContent = fill(ui.score || "{x} / {y}", { x: right, y: items.length });
@@ -182,7 +182,7 @@
         if (err) err.hidden = !!r.ok;
         all("[data-o]", f).forEach(function(dd) {
           if (!r.ok) {
-            dd.textContent = "\u2013";
+            dd.textContent = "–";
             return;
           }
           var v = r.out[dd.getAttribute("data-o")], d = Number(dd.getAttribute("data-d")) || 0;

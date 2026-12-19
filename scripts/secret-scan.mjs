@@ -17,7 +17,9 @@ const RULES = [
   ["Slack token", /\bxox[abprs]-[A-Za-z0-9-]{10,}\b/],
   ["Google API key", /\bAIza[0-9A-Za-z_-]{35}\b/],
   ["Stripe key", /\b(?:sk|rk)_live_[0-9A-Za-z]{20,}\b/],
-  ["OpenAI / Anthropic key", /\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{32,}\b/],
+  // real keys are random: mixed case + digits. Lowercase word slugs such as the CoinGecko id
+  // "sk-hynix-ondo-tokenized" (data/coins.json) are not keys.
+  ["OpenAI / Anthropic key", /\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{32,}\b/g, (m) => /[A-Z]/.test(m) && /[0-9]/.test(m) && /[a-z]/.test(m)],
   ["password in URL", /\b[a-z][a-z0-9+.-]*:\/\/[^\s:/@"'<>]+:[^\s@/"'<>]{6,}@[^\s"'<>]+/i],
   ["assigned secret", /\b(?:api[_-]?key|apikey|secret|access[_-]?token|auth[_-]?token|client[_-]?secret|password)\b["']?\s*[:=]\s*["'][A-Za-z0-9_\-+/=]{20,}["']/i],
 ];
@@ -40,6 +42,14 @@ function files() {
   }
 }
 
+// self-check: the rules still catch made-up keys and do not flag lowercase slugs
+{
+  const fake = ["sk-ant-api03-" + "Ab3dEf6hIj9kLm2nOp5qRs8tUv1wXy4zAb7dEf0h", "sk-proj-" + "Q1w2E3r4T5y6U7i8O9p0A1s2D3f4G5h6J7k8"];
+  const slug = "graniteshares-2x-short-sk-hynix-daily-etf-bbstocks-tokenized-etf";
+  const [, re, real] = RULES.find((r) => r[0] === "OpenAI / Anthropic key");
+  for (const k of fake) if (!(k.match(re) || []).some(real)) { console.error("FAIL: secret scan self-check misses " + k.slice(0, 12)); process.exit(1); }
+  if ((slug.match(re) || []).some(real)) { console.error("FAIL: secret scan self-check flags a slug"); process.exit(1); }
+}
 const hits = [];
 let scanned = 0;
 for (const f of files()) {
@@ -50,7 +60,10 @@ for (const f of files()) {
   scanned++;
   const lines = txt.split("\n");
   lines.forEach((line, i) => {
-    for (const [name, re] of RULES) if (re.test(line)) hits.push(`${f}:${i + 1}: ${name}`);
+    for (const [name, re, real] of RULES) {
+      if (!real) { if (re.test(line)) hits.push(`${f}:${i + 1}: ${name}`); continue; }
+      if ((line.match(re) || []).some(real)) hits.push(`${f}:${i + 1}: ${name}`);
+    }
   });
 }
 if (hits.length) {

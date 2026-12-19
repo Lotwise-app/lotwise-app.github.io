@@ -40,7 +40,7 @@
     return '<p class="src" title="' + esc(P.fmtUtc(ts)) + '">' + esc(t("source", { src: source, time: P.fmtTime(ts, true) })) + " " + esc(t("yourTime")) + "</p>";
   }
   function mName(id) {
-    return id === "XAU" ? "XAU \xB7 " + t("gold") : id === "XAG" ? "XAG \xB7 " + t("silver") : id;
+    return id === "XAU" ? "XAU · " + t("gold") : id === "XAG" ? "XAG · " + t("silver") : id;
   }
   function cls(v) {
     return v == null ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "";
@@ -181,7 +181,7 @@
     }));
   }
   function ivText(row) {
-    if (!row.intervalH) return { txt: "\u2014", note: t("iv_unknown") };
+    if (!row.intervalH) return { txt: "—", note: t("iv_unknown") };
     var note = row.intervalSrc === "standard" ? t("iv_standard") : row.intervalSrc === "doc" ? t("iv_doc") : t("iv_api");
     return { txt: t("hours", { h: P.fmtNum(row.intervalH, row.intervalH % 1 ? 2 : 0, L) }), note };
   }
@@ -206,7 +206,7 @@
       }
       var iv = ivText(row);
       var ann = M.annualizeFunding(row.rate, row.intervalH);
-      h += '<tr data-ex="' + ex + '"><td>' + name + '</td><td class="num ' + cls(row.rate) + '">' + pct(row.rate * 100, 4, true) + '</td><td class="num" title="' + esc(iv.note) + '">' + esc(iv.txt) + "<br><small>" + esc(iv.note) + '</small></td><td class="num ' + cls(ann) + '">' + pct(ann, 2, true) + '</td><td class="num" title="' + esc(row.next ? P.fmtUtc(row.next) : "") + '">' + esc(row.next ? P.fmtTime(row.next, true) : "\u2014") + '</td><td class="num" title="' + esc(P.fmtUtc(f.ts)) + '">' + esc(P.fmtTime(f.ts)) + "</td></tr>";
+      h += '<tr data-ex="' + ex + '"><td>' + name + '</td><td class="num ' + cls(row.rate) + '">' + pct(row.rate * 100, 4, true) + '</td><td class="num" title="' + esc(iv.note) + '">' + esc(iv.txt) + "<br><small>" + esc(iv.note) + '</small></td><td class="num ' + cls(ann) + '">' + pct(ann, 2, true) + '</td><td class="num" title="' + esc(row.next ? P.fmtUtc(row.next) : "") + '">' + esc(row.next ? P.fmtTime(row.next, true) : "—") + '</td><td class="num" title="' + esc(P.fmtUtc(f.ts)) + '">' + esc(P.fmtTime(f.ts)) + "</td></tr>";
     });
     h += "</tbody></table></div>";
     h += '<p class="note">' + esc(t("annualNote")) + " " + esc(t("yourTime")) + "</p>";
@@ -224,16 +224,16 @@
       D.EXCHANGES.forEach(function(ex) {
         var f = state.funding[ex];
         if (!f) {
-          h += "<td>\u2026</td>";
+          h += "<td>…</td>";
           return;
         }
         if (f.error) {
-          h += '<td title="' + esc(t("unavailable")) + '"><small>\u2014</small></td>';
+          h += '<td title="' + esc(t("unavailable")) + '"><small>—</small></td>';
           return;
         }
         var row = f.data[m.id];
         var ann = row ? M.annualizeFunding(row.rate, row.intervalH) : null;
-        h += ann == null ? "<td><small>" + (row ? "\u2014" : esc(t("notListed"))) + "</small></td>" : '<td class="num ' + cls(ann) + '">' + pct(ann, 1, true) + "</td>";
+        h += ann == null ? "<td><small>" + (row ? "—" : esc(t("notListed"))) + "</small></td>" : '<td class="num ' + cls(ann) + '">' + pct(ann, 1, true) + "</td>";
       });
       h += "</tr>";
     });
@@ -347,7 +347,7 @@
         var d = okx.data;
         var sums = M.liqSums(d.list, now, d.coveredFrom);
         var inc = function(w) {
-          return w.complete ? "" : "<br><small>" + esc(t("liqIncomplete", { time: d.coveredFrom ? P.fmtTime(d.coveredFrom, true) : "\u2014" })) + "</small>";
+          return w.complete ? "" : "<br><small>" + esc(t("liqIncomplete", { time: d.coveredFrom ? P.fmtTime(d.coveredFrom, true) : "—" })) + "</small>";
         };
         h += '<div class="kv">' + pair(t("liq1h"), sums.h1.long, sums.h1.short, inc(sums.h1)) + pair(t("liq24h"), sums.h24.long, sums.h24.short, inc(sums.h24)) + "</div>";
         var top = d.list.filter(function(q) {
@@ -364,7 +364,7 @@
         } else {
           h += '<p class="note">' + esc(t("liqNone")) + "</p>";
         }
-        h += src("OKX", okx.ts) + '<p class="note">' + esc(t("liqCoverage", { time: d.coveredFrom ? P.fmtTime(d.coveredFrom, true) : "\u2014" })) + "</p>";
+        h += src("OKX", okx.ts) + '<p class="note">' + esc(t("liqCoverage", { time: d.coveredFrom ? P.fmtTime(d.coveredFrom, true) : "—" })) + "</p>";
       } else {
         h += unavailable();
       }
@@ -396,7 +396,7 @@
       d.futures.forEach(function(f) {
         var bq = M.basisPct(f.last, d.index), aq = M.annualizedBasis(f.last, d.index, f.exp, now);
         var days = Math.max(0, Math.round((f.exp - now) / 864e5));
-        h += "<div><span>" + esc(t("basisQuarter")) + " \xB7 " + esc(f.instId) + '</span><b class="num ' + cls(bq) + '">' + pct(bq, 3, true) + "</b><br><small>" + esc(t("basisAnnual", { v: pct(aq, 2, true) })) + "<br>" + esc(t("basisExpiry", { date: P.fmtTime(f.exp, true), d: days })) + "</small></div>";
+        h += "<div><span>" + esc(t("basisQuarter")) + " · " + esc(f.instId) + '</span><b class="num ' + cls(bq) + '">' + pct(bq, 3, true) + "</b><br><small>" + esc(t("basisAnnual", { v: pct(aq, 2, true) })) + "<br>" + esc(t("basisExpiry", { date: P.fmtTime(f.exp, true), d: days })) + "</small></div>";
       });
       h += "</div>";
       if (b == null) h += '<p class="note">' + esc(t("basisNoSpot")) + "</p>";
@@ -492,7 +492,7 @@
       h += "<tr><th>" + esc(a) + "</th>";
       ids.forEach(function(b, j) {
         var r = cm.m[i][j];
-        var txt = r == null ? "\u2014" : P.fmtNum(r, 2, L);
+        var txt = r == null ? "—" : P.fmtNum(r, 2, L);
         var sel = state.corrSel && state.corrSel[0] === a && state.corrSel[1] === b;
         var lbl = a + " / " + b + ": " + (r == null ? t("corrNa") : txt);
         h += '<td><button type="button" data-a="' + a + '" data-b="' + b + '" aria-pressed="' + (sel ? "true" : "false") + '" aria-label="' + esc(lbl) + '" title="' + esc(lbl) + '" style="background:' + corrColor(r) + ";color:" + (r != null && Math.abs(r) > 0.45 ? "#101412" : "#E4E8E5") + '"' + (i === j || r == null ? " disabled" : "") + ">" + txt + "</button></td>";
@@ -500,7 +500,7 @@
       h += "</tr>";
     });
     h += "</tbody></table></div>";
-    h += '<p class="note">XAU = ' + esc(t("gold")) + " \xB7 XAG = " + esc(t("silver")) + " \xB7 " + esc(t(state.corrDays === 30 ? "corr30" : "corr90")) + "</p>";
+    h += '<p class="note">XAU = ' + esc(t("gold")) + " · XAG = " + esc(t("silver")) + " · " + esc(t(state.corrDays === 30 ? "corr30" : "corr90")) + "</p>";
     h += src(srcs.join(", "), tsMin);
     el.innerHTML = h;
     el.querySelectorAll("button[data-a]").forEach(function(b) {
@@ -534,7 +534,7 @@
       return P.fmtNum(v, 1, L) + "%";
     };
     C.scatter(cv, pts, { fmtX: f, fmtY: f });
-    cap.textContent = t("corrScatter", { a, b, n: al.x.length, r: r == null ? "\u2014" : P.fmtNum(r, 2, L) });
+    cap.textContent = t("corrScatter", { a, b, n: al.x.length, r: r == null ? "—" : P.fmtNum(r, 2, L) });
   }
   document.querySelectorAll("#corr .seg button").forEach(function(b) {
     b.addEventListener("click", function() {

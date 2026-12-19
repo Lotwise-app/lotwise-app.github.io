@@ -1,5 +1,5 @@
 /**
- * Lotwise v4.1.0 – pair search UI (all exchanges), coin info card and chart-head line. Uses LotwiseSymbols.
+ * Lotwise v4.2.0 – pair search UI (all exchanges), coin info card and chart-head line. Uses LotwiseSymbols.
  * Text in 7 languages. Learning aid – no signals: volume, spread and listing age are shown as RISK facts only.
  */
 var LotwiseSymbolsUI = (function () {

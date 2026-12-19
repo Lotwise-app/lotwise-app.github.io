@@ -183,7 +183,7 @@
     }
   }
   function fmt(v, n) {
-    if (v === null || v === void 0) return "\u2013";
+    if (v === null || v === void 0) return "–";
     if (typeof v === "boolean") return v ? "yes" : "no";
     return v.toFixed(n);
   }

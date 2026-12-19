@@ -136,11 +136,11 @@
     var old = isOldItem(it, nowMs);
     var rel = relTime(it.publishedAt, nowMs);
     var abs = absTime(it.publishedAt);
-    var label = esc(it.title) + " \u2013 " + esc(stT("openOriginal", { src: it.source || "" }));
+    var label = esc(it.title) + " – " + esc(stT("openOriginal", { src: it.source || "" }));
     var topics = opts.topics === false ? "" : (it.topics || []).map(function(tp) {
       return '<span class="ntag">' + esc(tNews("topic_" + tp) || tp) + "</span>";
     }).join(" ");
-    return '<li class="ncard' + (old ? " is-old" : "") + '" data-old="' + (old ? "1" : "0") + '"><div class="nhead"><span class="nsrc">' + esc(it.source) + "</span>" + (old ? '<span class="lw-stale-badge nold">' + esc(stT("olderThan24") || "> 24 h") + "</span>" : "") + "</div>" + (safeUrl(it.link) ? '<a class="ntitle" href="' + esc(safeUrl(it.link)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + label + '">' + esc(it.title) + EXT_ICON + "</a>" : '<span class="ntitle">' + esc(it.title) + "</span>") + '<div class="meta">' + (rel ? '<time datetime="' + esc(it.publishedAt) + '" title="' + esc(stT("published", { time: abs })) + '">' + esc(rel) + (abs ? " \xB7 " + esc(abs) : "") + "</time>" : "") + (topics ? " " + topics : "") + "</div></li>";
+    return '<li class="ncard' + (old ? " is-old" : "") + '" data-old="' + (old ? "1" : "0") + '"><div class="nhead"><span class="nsrc">' + esc(it.source) + "</span>" + (old ? '<span class="lw-stale-badge nold">' + esc(stT("olderThan24") || "> 24 h") + "</span>" : "") + "</div>" + (safeUrl(it.link) ? '<a class="ntitle" href="' + esc(safeUrl(it.link)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + label + '">' + esc(it.title) + EXT_ICON + "</a>" : '<span class="ntitle">' + esc(it.title) + "</span>") + '<div class="meta">' + (rel ? '<time datetime="' + esc(it.publishedAt) + '" title="' + esc(stT("published", { time: abs })) + '">' + esc(rel) + (abs ? " · " + esc(abs) : "") + "</time>" : "") + (topics ? " " + topics : "") + "</div></li>";
   }
   function renderList(el, items, nowMs) {
     if (!el) return;
@@ -188,7 +188,7 @@
       var old = isStale(payload.fetchedAt);
       staleEl.hidden = !old;
       var ts = Date.parse(payload.fetchedAt);
-      if (old && ST && isFinite(ts)) staleEl.textContent = tNews("stale") + " \xB7 " + ST.t("stale", { time: ST.fmtTime(ts) });
+      if (old && ST && isFinite(ts)) staleEl.textContent = tNews("stale") + " · " + ST.t("stale", { time: ST.fmtTime(ts) });
     }
     function refresh() {
       var topic = topicSel ? topicSel.value : "";

@@ -419,6 +419,66 @@
     return frame(out, "order book");
   }
 
+  /* v4.2 stage 9 figures – drawn by Lotwise, made-up example numbers, no real market claim */
+  /** Price and CVD: long = price makes a lower low, CVD a higher low (sellers weaker); short = mirrored. */
+  function ofCvd(spec) {
+    var long = (spec && spec.side) !== "short";
+    var px = long ? [100, 99.2, 99.6, 98.6, 99.1, 98.2, 98.7, 99.3] : [100, 100.8, 100.4, 101.4, 100.9, 101.8, 101.3, 100.7];
+    var cv = long ? [0, -40, -25, -60, -38, -48, -20, 5] : [0, 40, 25, 60, 38, 48, 20, -5];
+    var P = series(px, 24, 64, 28, 230, Math.min.apply(null, px), Math.max.apply(null, px));
+    var V = series(cv, 76, 112, 28, 230, Math.min.apply(null, cv), Math.max.apply(null, cv));
+    var out = line(24, 70, 260, 70, GRID, 1) + path(P, INK, 2) + path(V, YEL, 2);
+    out += text(236, P[P.length - 1][1] + 4, "Price", INK, 9) + text(236, V[V.length - 1][1] + 4, "CVD", YEL, 9);
+    out += line(P[3][0], P[3][1], P[5][0], P[5][1], long ? C.RED : C.GREEN, 1.5, "4 3") + line(V[3][0], V[3][1], V[5][0], V[5][1], long ? C.GREEN : C.RED, 1.5, "4 3");
+    return frame(out, "price and CVD");
+  }
+  /** Absorption: many aggressive sells (long) / buys (short) at one level, price does not move through it. */
+  function ofAbs(spec) {
+    var long = (spec && spec.side) !== "short";
+    var vols = [6, 9, 22, 31, 27, 8], out = "";
+    vols.forEach(function (v, i) {
+      var x = 40 + i * 36;
+      out += rect(x, 116 - v * 2, 20, v * 2, long ? "rgba(239,68,68,.45)" : "rgba(34,197,94,.45)");
+    });
+    var y0 = long ? 44 : 30, lvl = long ? 52 : 22;
+    [[40, 0], [76, 4], [112, 10], [148, 11], [184, 10], [220, -6]].forEach(function (c, i) {
+      var y = long ? y0 + c[1] : y0 - c[1] + 14;
+      out += rect(c[0] + 6, Math.min(y, lvl) , 8, Math.abs(lvl - y) + 4, i < 5 ? "rgba(147,197,253,.6)" : (long ? C.GREEN : C.RED));
+    });
+    out += line(24, lvl + (long ? 4 : 0), 260, lvl + (long ? 4 : 0), YEL, 1.5, "5 4") + text(256, lvl - 4, long ? "bid holds" : "ask holds", YEL, 9, "end");
+    return frame(out, "absorption");
+  }
+  /** Liquidations: a fast move, a spike of forced orders, then the move stops (example numbers). */
+  function ofLiq(spec) {
+    var long = (spec && spec.side) !== "short";
+    var px = long ? [100, 99.6, 99.1, 97.8, 96.4, 96.9, 97.2, 97.4] : [100, 100.4, 100.9, 102.2, 103.6, 103.1, 102.8, 102.6];
+    var P = series(px, 24, 70, 28, 230, Math.min.apply(null, px), Math.max.apply(null, px));
+    var lq = [1, 2, 4, 14, 26, 5, 2, 1], out = path(P, INK, 2);
+    lq.forEach(function (v, i) { var x = 28 + i * 28.857; out += rect(x - 6, 116 - v * 1.4, 12, v * 1.4, long ? "rgba(239,68,68,.6)" : "rgba(34,197,94,.6)"); });
+    out += text(24, 82, long ? "Long liquidations" : "Short liquidations", MUTED, 9);
+    return frame(out, "liquidations");
+  }
+  /** Options: open interest per strike, calls above, puts below (example numbers). */
+  function ofOpt(spec) {
+    var strikes = [90, 95, 100, 105, 110], calls = [4, 9, 16, 22, 12], puts = [18, 21, 14, 7, 3], out = "";
+    strikes.forEach(function (k, i) {
+      var y = 30 + i * 18;
+      out += text(128, y + 4, String(k), MUTED, 9, "middle") + rect(140, y - 5, calls[i] * 5, 9, "rgba(34,197,94,.5)") + rect(116 - puts[i] * 4, y - 5, puts[i] * 4, 9, "rgba(239,68,68,.5)");
+    });
+    out += text(200, 18, "Calls OI", "#86EFAC", 9, "middle") + text(64, 18, "Puts OI", "#FCA5A5", 9, "middle") + line(24, 66, 260, 66, YEL, 1, "3 3") + text(256, 62, "price", YEL, 9, "end");
+    return frame(out, "open interest per strike");
+  }
+  /** Honest backtest: in-sample curve rises, out-of-sample after costs is flat (long) / both after costs (short = with costs). */
+  function ofBt(spec) {
+    var long = (spec && spec.side) !== "short";
+    var a = [0, 2, 3, 6, 7, 9, 12, 13], b = long ? [13, 12, 14, 12, 11, 13, 12, 11] : [13, 14, 16, 15, 17, 18, 20, 21];
+    var all = a.concat(b), lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    var A = series(a, 24, 112, 28, 140, lo, hi), B = series(b, 24, 112, 140, 252, lo, hi);
+    var out = line(140, 20, 140, 116, GRID, 1, "3 3") + path(A, "#93C5FD", 2) + path(B, long ? C.RED : C.GREEN, 2);
+    out += text(84, 18, "in-sample", "#93C5FD", 9, "middle") + text(196, 18, "out-of-sample", long ? "#FCA5A5" : "#86EFAC", 9, "middle");
+    return frame(out, "backtest in-sample and out-of-sample");
+  }
+
   /* ───────────── chapter figures (non-candle) ───────────── */
 
   function chapterFig(fig, side, lang) {
@@ -445,6 +505,13 @@
       case "of9vwap": return ofVwap({ side: side });
       case "of9fp": return ofFp({ side: side });
       case "of9book": return ofBook({ side: side });
+      case "of9cvd": return ofCvd({ side: side });
+      case "of9imb": return ofFp({ side: side });
+      case "of9abs": return ofAbs({ side: side });
+      case "of9liq": return ofLiq({ side: side });
+      case "of9opt": return ofOpt({ side: side });
+      case "of9macro": return news();
+      case "of9bt": return ofBt({ side: side });
       default: return null;
     }
   }

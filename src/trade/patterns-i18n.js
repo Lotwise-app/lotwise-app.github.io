@@ -1,4 +1,4 @@
-/* Lotwise v4.1.0 – texts of the "Patterns & day trading" menu, overlay and "Why?" card on /trade/ (7 languages).
+/* Lotwise v4.2.0 – texts of the "Patterns & day trading" menu, overlay and "Why?" card on /trade/ (7 languages).
    Learning aid – a model's reading, never a signal, no recommendation, no promised hit rate. */
 (function (root) {
   "use strict";
@@ -23,7 +23,7 @@
       gapNote: "Gap patterns are off: this market trades 24/7 and has (almost) no real gaps.", orbNo: "ORB {m} min needs candles of {m} min or shorter.",
       orbBox: "ORB {m} min", newsSoon: "News {when}: {name} – ±15 min can move fast.", newsNone: "News: data currently unavailable", newsNext: "Next: {name} {when}",
       liqTitle: "Ø volume per hour (30 days, local time)", candleTap: "Tap a symbol for rule and values.", values: "Measured values", rule: "Rule", context: "Context",
-      maxNote: "At most 2 chart patterns are shown (confirmed first, newest first).", disclaimer: "Learning aid – a model's reading. No signal, no recommendation."
+      hist: "History (finished patterns)", older: "older than {n} candles", maxNote: "At most 2 chart patterns are shown (confirmed first, newest first).", disclaimer: "Learning aid – a model's reading. No signal, no recommendation."
     },
     de: {
       menu: "Muster & Daytrading", chart: "Chartmuster", candle: "Kerzenmuster", fZones: "nur an Zonen", fRev: "Umkehr", fCont: "Fortsetzung", fAll: "alle",
@@ -45,7 +45,7 @@
       gapNote: "Lückenmuster sind aus: dieser Markt handelt rund um die Uhr und hat (fast) keine echten Lücken.", orbNo: "ORB {m} Min braucht Kerzen von {m} Min oder kürzer.",
       orbBox: "ORB {m} Min", newsSoon: "News {when}: {name} – ±15 Min kann es schnell gehen.", newsNone: "News: Daten gerade nicht verfügbar", newsNext: "Nächste: {name} {when}",
       liqTitle: "Ø Volumen je Stunde (30 Tage, Ortszeit)", candleTap: "Tippe ein Symbol für Regel und Werte an.", values: "Gemessene Werte", rule: "Regel", context: "Kontext",
-      maxNote: "Höchstens 2 Chartmuster werden gezeigt (bestätigte zuerst, neueste zuerst).", disclaimer: "Lernhilfe – Lesart eines Modells. Kein Signal, keine Empfehlung."
+      hist: "Historie (abgeschlossene Muster)", older: "älter als {n} Kerzen", maxNote: "Höchstens 2 Chartmuster werden gezeigt (bestätigte zuerst, neueste zuerst).", disclaimer: "Lernhilfe – Lesart eines Modells. Kein Signal, keine Empfehlung."
     },
     tr: {
       menu: "Formasyonlar ve gün içi", chart: "Grafik formasyonları", candle: "Mum formasyonları", fZones: "yalnızca bölgelerde", fRev: "dönüş", fCont: "devam", fAll: "tümü",
@@ -67,7 +67,7 @@
       gapNote: "Boşluk formasyonları kapalı: bu piyasa 7/24 işlem görür ve (neredeyse) gerçek boşluğu yoktur.", orbNo: "ORB {m} dk için {m} dk veya daha kısa mumlar gerekir.",
       orbBox: "ORB {m} dk", newsSoon: "Haber {when}: {name} – ±15 dk hızlı olabilir.", newsNone: "Haberler: veriler şu anda kullanılamıyor", newsNext: "Sıradaki: {name} {when}",
       liqTitle: "Saat başına Ø hacim (30 gün, yerel saat)", candleTap: "Kural ve değerler için bir sembole dokun.", values: "Ölçülen değerler", rule: "Kural", context: "Bağlam",
-      maxNote: "En fazla 2 grafik formasyonu gösterilir (önce onaylananlar, önce en yeniler).", disclaimer: "Öğrenme aracı – bir modelin okuması. Sinyal yok, tavsiye yok."
+      hist: "Geçmiş (tamamlanan formasyonlar)", older: "{n} mumdan eski", maxNote: "En fazla 2 grafik formasyonu gösterilir (önce onaylananlar, önce en yeniler).", disclaimer: "Öğrenme aracı – bir modelin okuması. Sinyal yok, tavsiye yok."
     },
     ar: {
       menu: "الأنماط والتداول اليومي", chart: "أنماط الرسم البياني", candle: "أنماط الشموع", fZones: "عند المناطق فقط", fRev: "انعكاس", fCont: "استمرار", fAll: "الكل",
@@ -89,7 +89,7 @@
       gapNote: "أنماط الفجوات مطفأة: هذا السوق يُتداول طوال الوقت ولا توجد فيه فجوات حقيقية تقريبًا.", orbNo: "ORB {m} دقيقة يحتاج شموعًا مدتها {m} دقيقة أو أقل.",
       orbBox: "ORB {m} د", newsSoon: "خبر {when}: {name} – قد تتحرك الأسعار بسرعة خلال ±15 دقيقة.", newsNone: "الأخبار: البيانات غير متاحة حاليًا", newsNext: "التالي: {name} {when}",
       liqTitle: "متوسط الحجم لكل ساعة (30 يومًا، بالتوقيت المحلي)", candleTap: "اضغط على رمز لرؤية القاعدة والقيم.", values: "القيم المقاسة", rule: "القاعدة", context: "السياق",
-      maxNote: "يُعرض نمطان على الأكثر (المؤكَّد أولًا، الأحدث أولًا).", disclaimer: "أداة تعلّم – قراءة نموذج. لا إشارة ولا توصية."
+      hist: "السجل (الأنماط المنتهية)", older: "أقدم من {n} شمعة", maxNote: "يُعرض نمطان على الأكثر (المؤكَّد أولًا، الأحدث أولًا).", disclaimer: "أداة تعلّم – قراءة نموذج. لا إشارة ولا توصية."
     },
     es: {
       menu: "Patrones y day trading", chart: "Patrones de gráfico", candle: "Patrones de velas", fZones: "solo en zonas", fRev: "giro", fCont: "continuación", fAll: "todos",
@@ -111,7 +111,7 @@
       gapNote: "Los patrones con hueco están apagados: este mercado cotiza 24/7 y (casi) no tiene huecos reales.", orbNo: "ORB {m} min necesita velas de {m} min o menos.",
       orbBox: "ORB {m} min", newsSoon: "Noticia {when}: {name} – en ±15 min puede moverse rápido.", newsNone: "Noticias: datos no disponibles en este momento", newsNext: "Siguiente: {name} {when}",
       liqTitle: "Ø volumen por hora (30 días, hora local)", candleTap: "Toca un símbolo para ver regla y valores.", values: "Valores medidos", rule: "Regla", context: "Contexto",
-      maxNote: "Se muestran como mucho 2 patrones (confirmados primero, más recientes primero).", disclaimer: "Ayuda de aprendizaje – lectura de un modelo. Sin señal, sin recomendación."
+      hist: "Historial (patrones terminados)", older: "más de {n} velas", maxNote: "Se muestran como mucho 2 patrones (confirmados primero, más recientes primero).", disclaimer: "Ayuda de aprendizaje – lectura de un modelo. Sin señal, sin recomendación."
     },
     ru: {
       menu: "Паттерны и дейтрейдинг", chart: "Графические паттерны", candle: "Свечные паттерны", fZones: "только у зон", fRev: "разворот", fCont: "продолжение", fAll: "все",
@@ -133,7 +133,7 @@
       gapNote: "Паттерны с гэпом выключены: этот рынок торгуется 24/7 и (почти) не имеет настоящих гэпов.", orbNo: "Для ORB {m} мин нужны свечи {m} мин или короче.",
       orbBox: "ORB {m} мин", newsSoon: "Новость {when}: {name} – в пределах ±15 мин движение может быть быстрым.", newsNone: "Новости: данные сейчас недоступны", newsNext: "Следующая: {name} {when}",
       liqTitle: "Ø объём по часам (30 дней, местное время)", candleTap: "Нажмите на символ, чтобы увидеть правило и значения.", values: "Измеренные значения", rule: "Правило", context: "Контекст",
-      maxNote: "Показываются не более 2 паттернов (сначала подтверждённые, сначала новые).", disclaimer: "Учебная помощь – прочтение модели. Не сигнал, не рекомендация."
+      hist: "История (завершённые паттерны)", older: "старше {n} свечей", maxNote: "Показываются не более 2 паттернов (сначала подтверждённые, сначала новые).", disclaimer: "Учебная помощь – прочтение модели. Не сигнал, не рекомендация."
     },
     pt: {
       menu: "Padrões e day trade", chart: "Padrões gráficos", candle: "Padrões de candles", fZones: "só em zonas", fRev: "reversão", fCont: "continuação", fAll: "todos",
@@ -155,7 +155,7 @@
       gapNote: "Padrões com gap estão desligados: este mercado negocia 24/7 e (quase) não tem gaps reais.", orbNo: "ORB {m} min precisa de candles de {m} min ou menos.",
       orbBox: "ORB {m} min", newsSoon: "Notícia {when}: {name} – em ±15 min pode andar rápido.", newsNone: "Notícias: dados indisponíveis no momento", newsNext: "Próxima: {name} {when}",
       liqTitle: "Ø volume por hora (30 dias, horário local)", candleTap: "Toque num símbolo para ver regra e valores.", values: "Valores medidos", rule: "Regra", context: "Contexto",
-      maxNote: "No máximo 2 padrões são mostrados (confirmados primeiro, mais novos primeiro).", disclaimer: "Ajuda de aprendizado – leitura de um modelo. Sem sinal, sem recomendação."
+      hist: "Histórico (padrões encerrados)", older: "mais de {n} candles", maxNote: "No máximo 2 padrões são mostrados (confirmados primeiro, mais novos primeiro).", disclaimer: "Ajuda de aprendizado – leitura de um modelo. Sem sinal, sem recomendação."
     }
   };
   function lang() {

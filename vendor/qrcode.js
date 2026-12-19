@@ -451,15 +451,15 @@ var qrcode = (function() {
       var max = size - margin;
       var y, x, r1, r2, p;
       var blocks = {
-        "\u2588\u2588": "\u2588",
-        "\u2588 ": "\u2580",
-        " \u2588": "\u2584",
+        "██": "█",
+        "█ ": "▀",
+        " █": "▄",
         "  ": " "
       };
       var blocksLastLineNoMargin = {
-        "\u2588\u2588": "\u2580",
-        "\u2588 ": "\u2580",
-        " \u2588": " ",
+        "██": "▀",
+        "█ ": "▀",
+        " █": " ",
         "  ": " "
       };
       var ascii = "";
@@ -467,21 +467,21 @@ var qrcode = (function() {
         r1 = Math.floor((y - min) / cellSize);
         r2 = Math.floor((y + 1 - min) / cellSize);
         for (x = 0; x < size; x += 1) {
-          p = "\u2588";
+          p = "█";
           if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
             p = " ";
           }
           if (min <= x && x < max && min <= y + 1 && y + 1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
             p += " ";
           } else {
-            p += "\u2588";
+            p += "█";
           }
           ascii += margin < 1 && y + 1 >= max ? blocksLastLineNoMargin[p] : blocks[p];
         }
         ascii += "\n";
       }
       if (size % 2 && margin > 0) {
-        return ascii.substring(0, ascii.length - size - 1) + Array(size + 1).join("\u2580");
+        return ascii.substring(0, ascii.length - size - 1) + Array(size + 1).join("▀");
       }
       return ascii.substring(0, ascii.length - 1);
     };
@@ -496,7 +496,7 @@ var qrcode = (function() {
       var min = margin;
       var max = size - margin;
       var y, x, r, p;
-      var white = Array(cellSize + 1).join("\u2588\u2588");
+      var white = Array(cellSize + 1).join("██");
       var black = Array(cellSize + 1).join("  ");
       var ascii = "";
       var line = "";
@@ -1323,7 +1323,7 @@ var qrcode = (function() {
       if (test.length != 2 || (test[0] << 8 | test[1]) != code) {
         throw "sjis not supported.";
       }
-    })("\u53CB", 38726);
+    })("友", 38726);
     var _bytes = stringToBytes(data);
     var _this = {};
     _this.getMode = function() {

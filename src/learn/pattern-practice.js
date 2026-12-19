@@ -1,5 +1,5 @@
 /**
- * Lotwise v4.1.0 – pattern cheat sheet + practice modes ("Recognise patterns", "50 patterns").
+ * Lotwise v4.2.0 – pattern cheat sheet + practice modes ("Recognise patterns", "50 patterns").
  * Every picture is a REAL example from the pattern library (src/learn/pattern-lib-data.js), drawn with the SAME detectors
  * as the chart. Answers are graded against the rule card: the pattern's name and the reading its rule names
  * (Long reading / Short reading / no direction). Results stay in this browser (localStorage "lw_pat50"). Never a signal.

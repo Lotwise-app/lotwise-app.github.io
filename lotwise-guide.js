@@ -4,7 +4,7 @@
   if (typeof document === "undefined" || typeof window === "undefined") return;
   if (typeof LOTWISE_GUIDE_I18N === "undefined" || typeof LotwiseGuideCore === "undefined") return;
   var C = LotwiseGuideCore;
-  var VERSION = "4.1.0";
+  var VERSION = "4.2.0";
   var lang = lwgLang();
   var RTL = lang === "ar";
   var ROOT = lang === "en" ? "/" : "/" + lang + "/";
@@ -630,7 +630,7 @@
       h += '<div class="lwg-card0" id="lwgChecklist"><div class="lwg-cl-head"><h2>' + esc(T("clTitle")) + '</h2><span class="lwg-muted" id="lwgClProgress">' + esc(T("clProgress", { x: st.done, y: st.total })) + '</span></div><div class="lwg-track" role="progressbar" aria-valuemin="0" aria-valuemax="' + st.total + '" aria-valuenow="' + st.done + '" aria-label="' + esc(T("clTitle")) + '"><i style="width:' + pct + '%"></i></div>' + (st.done === st.total ? '<p style="margin:0 0 8px">' + esc(T("clAllDone")) + "</p>" : "") + '<ol class="lwg-cl">' + st.steps.map(function(s) {
         var link = STEP_LINK[s.id];
         var u = link.charAt(0) === "#" ? link : href(link);
-        return '<li class="' + (s.done ? "done" : "") + '" data-step="' + s.id + '"><span class="tk" aria-hidden="true">' + (s.done ? "\u2713" : "") + '</span><a href="' + esc(u) + '" data-step-link="' + s.id + '">' + esc(T("st_" + s.id)) + "</a>" + (s.done ? '<span class="lwg-sr">(' + esc(T("clDone")) + ")</span>" : "") + "</li>";
+        return '<li class="' + (s.done ? "done" : "") + '" data-step="' + s.id + '"><span class="tk" aria-hidden="true">' + (s.done ? "✓" : "") + '</span><a href="' + esc(u) + '" data-step-link="' + s.id + '">' + esc(T("st_" + s.id)) + "</a>" + (s.done ? '<span class="lwg-sr">(' + esc(T("clDone")) + ")</span>" : "") + "</li>";
       }).join("") + '</ol><div class="lwg-row"><span class="lwg-muted">' + esc(T("clAuto")) + '</span><button type="button" class="lwg-btn" id="lwgClHide">' + esc(T("clHide")) + "</button></div></div>";
     }
     home.innerHTML = h;
@@ -753,7 +753,7 @@
     var info = window.lwgTrade || {};
     if (info.from === "calc") {
       var oc = $("#orderCard");
-      if (oc) oc.insertBefore(el("p", { class: "lwg-note", id: "lwgFromCalc" }, esc(T("fromCalc", { entry: info.entry || "\u2013" }))), oc.firstChild);
+      if (oc) oc.insertBefore(el("p", { class: "lwg-note", id: "lwgFromCalc" }, esc(T("fromCalc", { entry: info.entry || "–" }))), oc.firstChild);
     } else if (info.from === "journal") {
       var cb = $(".chartbox");
       if (cb) cb.insertBefore(el("p", { class: "lwg-note", id: "lwgFromJournal" }, esc(T("fromJournal")) + (info.exSwapped ? " " + esc(T("noReplayEx", { ex: info.exSwapped })) : "")), cb.firstChild);

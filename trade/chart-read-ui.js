@@ -21,13 +21,13 @@
     }
   }
   function px(x) {
-    return x == null || !isFinite(x) ? "\u2014" : Number(x).toFixed(decs());
+    return x == null || !isFinite(x) ? "—" : Number(x).toFixed(decs());
   }
   function when(ms) {
     try {
       return typeof fmtTime === "function" ? fmtTime(Number(ms), true) : new Date(ms).toISOString();
     } catch (e) {
-      return "\u2014";
+      return "—";
     }
   }
   function asOfNow() {
@@ -113,7 +113,7 @@
     document.getElementById("lrStepBtn").textContent = t("stepBtn");
     [["learnBrkL", "ovBrk"], ["learnLiqL", "ovLiq"], ["learnPdL", "ovPd"], ["learnIdmL", "ovIdm"], ["learnMoreOvL", "ovMenu"]].forEach(function(x) {
       var el = document.getElementById(x[0]);
-      if (el) el.textContent = x[0] === "learnMoreOvL" ? "\uFF0B " + t(x[1]) : t(x[1]);
+      if (el) el.textContent = x[0] === "learnMoreOvL" ? "＋ " + t(x[1]) : t(x[1]);
     });
   }
   function sw(col, txt, line) {
@@ -145,7 +145,7 @@
       h.push(sw(C.eq, t("lgEq"), true));
       h.push(sw(C.ote, t("lgOte"), true));
     }
-    if (s) h.push('<span class="lr-lg"><i class="lr-tri" aria-hidden="true">\u25B2\u25BC</i>' + esc(t("lgSwing")) + "</span>");
+    if (s) h.push('<span class="lr-lg"><i class="lr-tri" aria-hidden="true">▲▼</i>' + esc(t("lgSwing")) + "</span>");
     legend.hidden = !h.length;
     row2.hidden = !baseOn() && !st;
     if (!h.length) {
@@ -168,15 +168,15 @@
     var v;
     if (r.f === "px") v = px(r.v);
     else if (r.f === "pct") v = String(r.v).replace(".", I.lang() === "en" ? "." : ",") + " %";
-    else if (r.f === "x") v = r.v == null ? "\u2014" : String(r.v) + " \xD7 ATR";
+    else if (r.f === "x") v = r.v == null ? "—" : String(r.v) + " × ATR";
     else if (r.f === "time") v = when(r.v);
     else if (r.f === "trend") v = t(r.v === "up" ? "tUp" : r.v === "down" ? "tDown" : "tSide");
     else if (r.f === "none") v = t(r.k === "stOpen" ? "vOpen" : "vFresh");
     else if (r.f === "zone") v = t(r.v === "premium" ? "vPremium" : r.v === "discount" ? "vDiscount" : "vEq");
     else if (r.f === "yesno") v = t(r.v ? "vYes" : "vNo");
-    else if (r.f === "dir") v = r.v === "up" ? "\u2191 " + t("up") : r.v === "down" ? "\u2193 " + t("down") : "\u2014";
-    else if (r.f === "range") v = px(r.v) + " \u2013 " + px(r.v2);
-    else v = String(r.v == null ? "\u2014" : r.v);
+    else if (r.f === "dir") v = r.v === "up" ? "↑ " + t("up") : r.v === "down" ? "↓ " + t("down") : "—";
+    else if (r.f === "range") v = px(r.v) + " – " + px(r.v2);
+    else v = String(r.v == null ? "—" : r.v);
     var k = t(r.k) + (r.vars && r.vars.label ? " (" + r.vars.label + ")" : "");
     return '<div class="lr-row" data-k="' + esc(r.k) + '"><span class="lr-k">' + esc(k) + '</span><span class="num lr-v">' + esc(v) + "</span></div>";
   }
@@ -193,7 +193,7 @@
     if (hit.kind === "pd") col = CR.COLORS.eq;
     var rows = ex.rows.map(fmtRow).join("");
     if (hit.z && hit.z.members && hit.z.members.length > 1) rows += fmtRow({ k: "merged", v: t("mergedV", { n: hit.z.members.length }), f: "txt" });
-    why.innerHTML = '<div class="lr-head"><b style="color:' + col + '">' + esc(t("whyTitle")) + " \xB7 " + esc(t("k_" + ex.kind)) + " " + (ex.kind === "pd" ? "" : ex.dir === "up" ? "\u2191" : "\u2193") + '</b><button type="button" class="btn lr-x" id="lrWhyClose" aria-label="' + esc(t("close")) + '">\u2715</button></div><div class="lr-rows">' + rows + "</div>" + ex.notes.map(function(k) {
+    why.innerHTML = '<div class="lr-head"><b style="color:' + col + '">' + esc(t("whyTitle")) + " · " + esc(t("k_" + ex.kind)) + " " + (ex.kind === "pd" ? "" : ex.dir === "up" ? "↑" : "↓") + '</b><button type="button" class="btn lr-x" id="lrWhyClose" aria-label="' + esc(t("close")) + '">✕</button></div><div class="lr-rows">' + rows + "</div>" + ex.notes.map(function(k) {
       return '<p class="lr-note" data-note="' + esc(k) + '">' + esc(t(k)) + "</p>";
     }).join("") + '<p class="lr-note lr-mute">' + esc(t("hlNote")) + " " + esc(t("noSignal")) + '</p><a class="learn-link lr-more" id="lrMore" href="../learn/' + esc(ex.lesson) + '">' + esc(t("more")) + '</a> <a class="learn-link lr-more" href="../learn/smc/#' + esc(ex.kind) + '">' + esc(t("method")) + "</a>";
     why.hidden = false;
@@ -269,7 +269,7 @@
   function zoneTxt(z) {
     if (!z) return t("rNone");
     var name = z.type === "fvg" ? "FVG" : z.type === "ob" ? "OB" : z.dir === "up" ? t("lgDemand") : t("lgSupply");
-    return name + " " + (z.dir === "up" ? "\u2191" : "\u2193") + " " + px(z.bottom) + "\u2013" + px(z.top);
+    return name + " " + (z.dir === "up" ? "↑" : "↓") + " " + px(z.bottom) + "–" + px(z.top);
   }
   function dec1(x) {
     return String(x).replace(".", I.lang() === "en" ? "." : ",");
@@ -277,31 +277,31 @@
   function liqTxt(q, hl) {
     if (!q) return t("rNone");
     var name = q.kind === "swing" ? t(hl === "H" ? "liqSwingH" : "liqSwingL") : q.kind;
-    return name + " " + px(q.level) + " \xB7 " + t("rDist", { d: dec1(q.distPct) });
+    return name + " " + px(q.level) + " · " + t("rDist", { d: dec1(q.distPct) });
   }
   function distTxt(z) {
-    if (z && !z.distPct) return " \xB7 " + t("rIn");
-    return z ? " \xB7 " + t("rDist", { d: String(z.distPct).replace(".", I.lang() === "en" ? "." : ",") }) : "";
+    if (z && !z.distPct) return " · " + t("rIn");
+    return z ? " · " + t("rDist", { d: String(z.distPct).replace(".", I.lang() === "en" ? "." : ",") }) : "";
   }
   function renderRead() {
     var asOf = Math.min(asOfNow(), chart.data.length - 1);
     var r = asOf >= 6 ? CR.read(chart.data, asOf) : null;
     read._last = r;
     if (!r) {
-      read.innerHTML = '<div class="lr-head"><b>' + esc(t("readTitle")) + '</b><button type="button" class="btn lr-x" id="lrReadClose" aria-label="' + esc(t("close")) + '">\u2715</button></div><p class="lr-note">' + esc(t("readNoData")) + "</p>";
+      read.innerHTML = '<div class="lr-head"><b>' + esc(t("readTitle")) + '</b><button type="button" class="btn lr-x" id="lrReadClose" aria-label="' + esc(t("close")) + '">✕</button></div><p class="lr-note">' + esc(t("readNoData")) + "</p>";
       document.getElementById("lrReadClose").onclick = toggleRead;
       return;
     }
     var sw2 = function(list) {
       return list.length ? list.map(function(s) {
         return px(s.price) + (s.label ? " (" + s.label + ")" : "");
-      }).join(" \u2192 ") : t("rNone");
+      }).join(" → ") : t("rNone");
     };
-    var lb = r.lastBreak ? r.lastBreak.type + " " + (r.lastBreak.dir === "up" ? "\u2191" : "\u2193") + " " + px(r.lastBreak.level) + " \xB7 " + when(r.lastBreak.t) : t("rNone");
+    var lb = r.lastBreak ? r.lastBreak.type + " " + (r.lastBreak.dir === "up" ? "↑" : "↓") + " " + px(r.lastBreak.level) + " · " + when(r.lastBreak.t) : t("rNone");
     var L = r.long, S = r.short;
     var longTxt = L.zone ? t("longTxt", { z: zoneTxt(L.zone), t: px(L.trigger) }) : t("longTxtNoZone", { t: px(L.trigger) });
     var shortTxt = S.zone ? t("shortTxt", { z: zoneTxt(S.zone), t: px(S.trigger) }) : t("shortTxtNoZone", { t: px(S.trigger) });
-    read.innerHTML = '<div class="lr-head"><b>' + esc(t("readTitle")) + '</b><button type="button" class="btn lr-x" id="lrReadClose" aria-label="' + esc(t("close")) + '">\u2715</button></div><div class="lr-rows"><div class="lr-row" data-k="struct"><span class="lr-k">' + esc(t("rStruct")) + '</span><span class="lr-v">' + esc(t(r.trend === "up" ? "tUp" : r.trend === "down" ? "tDown" : "tSide")) + '</span></div><div class="lr-row" data-k="highs"><span class="lr-k">' + esc(t("rHighs")) + '</span><span class="num lr-v">' + esc(sw2(r.highs)) + '</span></div><div class="lr-row" data-k="lows"><span class="lr-k">' + esc(t("rLows")) + '</span><span class="num lr-v">' + esc(sw2(r.lows)) + '</span></div><div class="lr-row" data-k="last"><span class="lr-k">' + esc(t("rLast")) + '</span><span class="num lr-v">' + esc(lb) + '</span></div><div class="lr-row" data-k="above"><span class="lr-k">' + esc(t("rAbove")) + '</span><span class="num lr-v">' + esc(zoneTxt(r.above) + distTxt(r.above)) + '</span></div><div class="lr-row" data-k="below"><span class="lr-k">' + esc(t("rBelow")) + '</span><span class="num lr-v">' + esc(zoneTxt(r.below) + distTxt(r.below)) + '</span></div><div class="lr-row" data-k="pd"><span class="lr-k">' + esc(t("rPd")) + '</span><span class="num lr-v">' + esc(r.pd ? t("rPdV", { z: t(r.pd.zone === "premium" ? "vPremium" : r.pd.zone === "discount" ? "vDiscount" : "vEq"), p: dec1(r.pd.pos) }) + " \xB7 50 % " + px(r.pd.eq) : t("rNone")) + '</span></div><div class="lr-row" data-k="liqAbove"><span class="lr-k">' + esc(t("rLiqAbove")) + '</span><span class="num lr-v">' + esc(liqTxt(r.liq && r.liq.above, "H")) + '</span></div><div class="lr-row" data-k="liqBelow"><span class="lr-k">' + esc(t("rLiqBelow")) + '</span><span class="num lr-v">' + esc(liqTxt(r.liq && r.liq.below, "L")) + '</span></div></div><div class="lr-two"><div class="lr-side lr-long" id="lrLong"><b>' + esc(t("rLong")) + "</b><p>" + esc(longTxt) + '</p><p class="lr-inv">' + esc(t("longInv", { v: px(L.invalid) })) + '</p><button type="button" class="btn lr-plan" id="lrPlanLong"' + (L.entry == null ? " disabled" : "") + ">" + esc(t("planLong")) + '</button></div><div class="lr-side lr-short" id="lrShort"><b>' + esc(t("rShort")) + "</b><p>" + esc(shortTxt) + '</p><p class="lr-inv">' + esc(t("shortInv", { v: px(S.invalid) })) + '</p><button type="button" class="btn lr-plan" id="lrPlanShort"' + (S.entry == null ? " disabled" : "") + ">" + esc(t("planShort")) + '</button></div></div><p class="lr-note lr-nosig"><b>' + esc(t("noSignal")) + "</b></p>";
+    read.innerHTML = '<div class="lr-head"><b>' + esc(t("readTitle")) + '</b><button type="button" class="btn lr-x" id="lrReadClose" aria-label="' + esc(t("close")) + '">✕</button></div><div class="lr-rows"><div class="lr-row" data-k="struct"><span class="lr-k">' + esc(t("rStruct")) + '</span><span class="lr-v">' + esc(t(r.trend === "up" ? "tUp" : r.trend === "down" ? "tDown" : "tSide")) + '</span></div><div class="lr-row" data-k="highs"><span class="lr-k">' + esc(t("rHighs")) + '</span><span class="num lr-v">' + esc(sw2(r.highs)) + '</span></div><div class="lr-row" data-k="lows"><span class="lr-k">' + esc(t("rLows")) + '</span><span class="num lr-v">' + esc(sw2(r.lows)) + '</span></div><div class="lr-row" data-k="last"><span class="lr-k">' + esc(t("rLast")) + '</span><span class="num lr-v">' + esc(lb) + '</span></div><div class="lr-row" data-k="above"><span class="lr-k">' + esc(t("rAbove")) + '</span><span class="num lr-v">' + esc(zoneTxt(r.above) + distTxt(r.above)) + '</span></div><div class="lr-row" data-k="below"><span class="lr-k">' + esc(t("rBelow")) + '</span><span class="num lr-v">' + esc(zoneTxt(r.below) + distTxt(r.below)) + '</span></div><div class="lr-row" data-k="pd"><span class="lr-k">' + esc(t("rPd")) + '</span><span class="num lr-v">' + esc(r.pd ? t("rPdV", { z: t(r.pd.zone === "premium" ? "vPremium" : r.pd.zone === "discount" ? "vDiscount" : "vEq"), p: dec1(r.pd.pos) }) + " · 50 % " + px(r.pd.eq) : t("rNone")) + '</span></div><div class="lr-row" data-k="liqAbove"><span class="lr-k">' + esc(t("rLiqAbove")) + '</span><span class="num lr-v">' + esc(liqTxt(r.liq && r.liq.above, "H")) + '</span></div><div class="lr-row" data-k="liqBelow"><span class="lr-k">' + esc(t("rLiqBelow")) + '</span><span class="num lr-v">' + esc(liqTxt(r.liq && r.liq.below, "L")) + '</span></div></div><div class="lr-two"><div class="lr-side lr-long" id="lrLong"><b>' + esc(t("rLong")) + "</b><p>" + esc(longTxt) + '</p><p class="lr-inv">' + esc(t("longInv", { v: px(L.invalid) })) + '</p><button type="button" class="btn lr-plan" id="lrPlanLong"' + (L.entry == null ? " disabled" : "") + ">" + esc(t("planLong")) + '</button></div><div class="lr-side lr-short" id="lrShort"><b>' + esc(t("rShort")) + "</b><p>" + esc(shortTxt) + '</p><p class="lr-inv">' + esc(t("shortInv", { v: px(S.invalid) })) + '</p><button type="button" class="btn lr-plan" id="lrPlanShort"' + (S.entry == null ? " disabled" : "") + ">" + esc(t("planShort")) + '</button></div></div><p class="lr-note lr-nosig"><b>' + esc(t("noSignal")) + "</b></p>";
     document.getElementById("lrReadClose").onclick = toggleRead;
     document.getElementById("lrPlanLong").onclick = function() {
       plan("LONG", L);
@@ -365,7 +365,7 @@
       return { id: s2, count: 0, lesson: "" };
     });
     var s = list[stepI], n = list.length;
-    steps.innerHTML = '<div class="lr-head"><b>' + esc(t("stepOf", { i: stepI + 1, n })) + " \xB7 " + esc(t("s_" + s.id)) + '</b><span class="lr-count num">' + esc(s.count ? t("count", { n: s.count }) : "") + "</span></div><p>" + esc(t("s_" + s.id + "T")) + "</p>" + (s.count ? "" : '<p class="lr-note lr-mute">' + esc(t("empty")) + "</p>") + '<div class="lr-nav"><button type="button" class="btn lr-big" id="lrPrev"' + (stepI === 0 ? " disabled" : "") + ">" + esc(t("prev")) + '</button><button type="button" class="btn primary lr-big" id="lrNext">' + esc(stepI === n - 1 ? t("done") : t("next")) + "</button>" + (s.lesson ? '<a class="learn-link" href="../learn/' + esc(s.lesson) + '">' + esc(t("more")) + "</a>" : "") + "</div>";
+    steps.innerHTML = '<div class="lr-head"><b>' + esc(t("stepOf", { i: stepI + 1, n })) + " · " + esc(t("s_" + s.id)) + '</b><span class="lr-count num">' + esc(s.count ? t("count", { n: s.count }) : "") + "</span></div><p>" + esc(t("s_" + s.id + "T")) + "</p>" + (s.count ? "" : '<p class="lr-note lr-mute">' + esc(t("empty")) + "</p>") + '<div class="lr-nav"><button type="button" class="btn lr-big" id="lrPrev"' + (stepI === 0 ? " disabled" : "") + ">" + esc(t("prev")) + '</button><button type="button" class="btn primary lr-big" id="lrNext">' + esc(stepI === n - 1 ? t("done") : t("next")) + "</button>" + (s.lesson ? '<a class="learn-link" href="../learn/' + esc(s.lesson) + '">' + esc(t("more")) + "</a>" : "") + "</div>";
     steps.setAttribute("data-step", s.id);
     document.getElementById("lrPrev").onclick = function() {
       if (stepI > 0) {

@@ -142,7 +142,20 @@ ok(el.innerHTML.includes("مخاطرة عالية") && el.innerHTML.includes("م
   S._reset();
   files["/data/coins.json"] = JSON.parse(fs.readFileSync(new URL("../data/coins.json", import.meta.url), "utf8"));
   await S.load({ getJSON: gj, now: Date.parse("2026-12-18T13:00:00Z") });
-  ok(S.current().coins === null, "committed placeholder coins.json (no key yet) → no coin infos, no 404");
+  {
+    const committed = files["/data/coins.json"];
+    const real = committed && committed.coins && Object.keys(committed.coins).length > 0;
+    if (real) {
+      // the daily job has filled the file: it must load, carry source + time, and map pairs to coin ids
+      const c = S.current().coins;
+      ok(c && typeof c === "object", "committed coins.json (filled by the job) → coin infos load");
+      ok(committed.source === "CoinGecko" && !isNaN(Date.parse(committed.generatedAt)), "committed coins.json has source + time");
+      ok(committed.map && Object.keys(committed.map).length > 0, "committed coins.json maps pairs to coin ids");
+      ok(!/x_cg_|api[_-]?key/i.test(JSON.stringify(committed)), "committed coins.json contains no API key");
+    } else {
+      ok(S.current().coins === null, "committed placeholder coins.json (no key yet) → no coin infos, no 404");
+    }
+  }
 }
 
 console.log(`coins_test: ${pass} passed, ${fail} failed`);

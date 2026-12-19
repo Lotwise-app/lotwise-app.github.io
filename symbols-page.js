@@ -8,11 +8,11 @@
   var HEAD = {
     en: "All tradable pairs & coin info",
     de: "Alle handelbaren Paare & Coin-Infos",
-    tr: "T\xFCm i\u015Flem pariteleri ve coin bilgileri",
-    ar: "\u0643\u0644 \u0627\u0644\u0623\u0632\u0648\u0627\u062C \u0627\u0644\u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u062A\u062F\u0627\u0648\u0644 \u0648\u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0627\u0644\u0639\u0645\u0644\u0627\u062A",
-    es: "Todos los pares negociables e informaci\xF3n de monedas",
-    ru: "\u0412\u0441\u0435 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u043F\u0430\u0440\u044B \u0438 \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044F \u043E \u043C\u043E\u043D\u0435\u0442\u0430\u0445",
-    pt: "Todos os pares negoci\xE1veis e informa\xE7\xF5es das moedas"
+    tr: "Tüm işlem pariteleri ve coin bilgileri",
+    ar: "كل الأزواج القابلة للتداول ومعلومات العملات",
+    es: "Todos los pares negociables e información de monedas",
+    ru: "Все торговые пары и информация о монетах",
+    pt: "Todos os pares negociáveis e informações das moedas"
   };
   document.getElementById("pairsHeading").textContent = HEAD[lang] || HEAD.en;
   var box = document.getElementById("pairsBox"), coin = document.getElementById("coinBox"), started = false;
