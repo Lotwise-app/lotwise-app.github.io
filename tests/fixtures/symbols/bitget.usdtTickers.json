@@ -1,0 +1,17 @@
+{
+ "code": "00000",
+ "data": [
+  {
+   "symbol": "BTCUSDT",
+   "quoteVolume": "3227055136.4",
+   "bidPr": "46994.9",
+   "askPr": "46995"
+  },
+  {
+   "symbol": "LINKUSDT",
+   "quoteVolume": "45678901",
+   "bidPr": "8.010",
+   "askPr": "8.015"
+  }
+ ]
+}

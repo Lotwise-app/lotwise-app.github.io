@@ -1,0 +1,25 @@
+{
+ "code": "00000",
+ "data": [
+  {
+   "symbol": "TRXUSDT",
+   "baseCoin": "TRX",
+   "quoteCoin": "USDT",
+   "minTradeAmount": "0",
+   "pricePrecision": "5",
+   "quantityPrecision": "2",
+   "status": "online",
+   "openTime": "1600000000000"
+  },
+  {
+   "symbol": "RCVCOUSDT",
+   "baseCoin": "rCVCO",
+   "quoteCoin": "USDT",
+   "minTradeAmount": "0",
+   "pricePrecision": "2",
+   "quantityPrecision": "4",
+   "status": "online",
+   "openTime": "1792464966709"
+  }
+ ]
+}

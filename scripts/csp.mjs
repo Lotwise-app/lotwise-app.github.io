@@ -26,6 +26,9 @@ export const CONNECT_HOSTS = [
   "https://www.deribit.com",
 ];
 
+/** v4.1.0: coin logos from CoinGecko (coin info, chart head) – images only, loaded lazily without referrer. */
+export const IMG_HOSTS = ["https://coin-images.coingecko.com", "https://assets.coingecko.com"];
+
 const SITE_HOST = HOST;
 /** GoatCounter (cookieless statistics) is only allowed once a code is set in config/site.json. */
 const STATS = GOATCOUNTER_HOST ? [GOATCOUNTER_HOST] : [];
@@ -60,7 +63,7 @@ export function cspFor(html, opts = {}) {
     "default-src 'self'",
     dir("script-src 'self'", ...inlineScriptHashes(html), ...t.script),
     "style-src 'self' 'unsafe-inline'",
-    dir("img-src 'self' data: blob:", ...STATS, ...t.other, ...(chat ? ["https://cdn.jsdelivr.net"] : [])),
+    dir("img-src 'self' data: blob:", ...IMG_HOSTS, ...STATS, ...t.other, ...(chat ? ["https://cdn.jsdelivr.net"] : [])),
     dir("font-src 'self'", ...t.other),
     dir("connect-src 'self'", ...CONNECT_HOSTS, ...STATS, ...t.other, ...t.ws),
     chat ? dir("frame-src", ...t.other) : "frame-src 'none'",

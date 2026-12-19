@@ -1,5 +1,5 @@
 /**
- * Lotwise v4.0.0 – chart pattern detection (pure functions, browser + Node).
+ * Lotwise v4.1.0 – chart pattern detection (pure functions, browser + Node).
  *
  * Built on confirmed swing points (pivot with PIV candles on each side, known PIV candles later) and ATR(14).
  * Every pattern is a "candidate" until a candle CLOSES beyond its trigger line; a wick alone is only a possible fakeout.

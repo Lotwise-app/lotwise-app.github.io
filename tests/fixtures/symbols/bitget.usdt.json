@@ -1,0 +1,31 @@
+{
+ "code": "00000",
+ "data": [
+  {
+   "symbol": "BTCUSDT",
+   "baseCoin": "BTC",
+   "quoteCoin": "USDT",
+   "minTradeNum": "0.0001",
+   "priceEndStep": "1",
+   "pricePlace": "1",
+   "sizeMultiplier": "0.0001",
+   "symbolType": "perpetual",
+   "symbolStatus": "normal",
+   "maxLever": "150",
+   "launchTime": ""
+  },
+  {
+   "symbol": "LINKUSDT",
+   "baseCoin": "LINK",
+   "quoteCoin": "USDT",
+   "minTradeNum": "0.1",
+   "priceEndStep": "5",
+   "pricePlace": "3",
+   "sizeMultiplier": "0.1",
+   "symbolType": "perpetual",
+   "symbolStatus": "normal",
+   "maxLever": "75",
+   "launchTime": ""
+  }
+ ]
+}

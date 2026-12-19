@@ -1,0 +1,17 @@
+{
+ "code": 0,
+ "data": [
+  {
+   "symbol": "BTC-USDT",
+   "quoteVolume": "1351205951.44",
+   "bidPrice": "47003.3",
+   "askPrice": "47003.4"
+  },
+  {
+   "symbol": "ETH-USDT",
+   "quoteVolume": "501205951.4",
+   "bidPrice": "1567.91",
+   "askPrice": "1567.92"
+  }
+ ]
+}

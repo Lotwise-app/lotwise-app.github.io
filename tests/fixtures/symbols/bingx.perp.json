@@ -1,0 +1,23 @@
+{
+ "code": 0,
+ "data": [
+  {
+   "symbol": "BTC-USDT",
+   "asset": "BTC",
+   "quantityPrecision": 4,
+   "pricePrecision": 1,
+   "tradeMinQuantity": 0.0001,
+   "status": 1,
+   "launchTime": 1586275200000
+  },
+  {
+   "symbol": "ETH-USDT",
+   "asset": "ETH",
+   "quantityPrecision": 2,
+   "pricePrecision": 2,
+   "tradeMinQuantity": 0.01,
+   "status": 1,
+   "launchTime": 1586275200000
+  }
+ ]
+}

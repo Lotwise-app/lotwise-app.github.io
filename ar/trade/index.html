@@ -3,7 +3,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-iU0Brl0/w8cwUonXH0NPXiWrfBCxCnJvXtWnuTIVlHg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-Lkc53+eexSOTnlKkk/yZ6Gwc+PfUTL7KnDzvJ0PSdkk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -207,7 +207,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <link rel="stylesheet" href="../../lotwise-fonts.css?v=1181694d">
 <link rel="stylesheet" href="../../lotwise-rtl.css?v=b9464d18">
 <link rel="stylesheet" href="../../lotwise-chrome.css?v=2f11cffe">
-<link rel="stylesheet" href="../../lotwise-theme.css?v=ea67c295">
+<link rel="stylesheet" href="../../lotwise-theme.css?v=4a8ee58b">
 <style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 </head>
 <body>
@@ -231,11 +231,18 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
       <div class="sym-results" id="symResults" role="listbox" hidden></div></div>
     <label><span data-i18n="exchange">المنصة</span><select id="ex"></select></label>
     <label><span data-i18n="symbol">السوق</span><select id="sym"></select></label>
+    <button type="button" class="btn lwsym-btn" id="allPairsBtn" aria-expanded="false" aria-controls="allPairsPop">All pairs</button>
     <label><span data-i18n="tf">الإطار الزمني</span><select id="tf"><option>1m</option><option>3m</option><option selected>5m</option><option>15m</option><option>30m</option><option>1h</option><option>2h</option><option>4h</option><option>1d</option><option>1w</option></select></label>
     <label class="ronly" hidden><span data-i18n="start">وقت البداية</span><input id="rstart" type="datetime-local"></label>
     <button class="btn primary ronly" id="rload" hidden data-i18n="load">تحميل</button>
     <span class="status" id="status" aria-live="polite"></span>
   </div>
+  <div class="lwsym-pop" id="allPairsPop" role="dialog" aria-labelledby="allPairsTitle" hidden>
+    <div class="lwsym-pop-head"><h2 id="allPairsTitle">All pairs</h2><button type="button" class="btn ghost" id="allPairsClose">Close</button></div>
+    <div id="allPairsBox"></div>
+    <p class="lwsym-msg" id="allPairsMsg" role="status" hidden></p>
+  </div>
+  <div class="lwcoin-line" id="coinHead" hidden></div>
   <div class="cfd-bar" id="cfdBar" hidden>
     <label class="f cfd-acct"><span id="cfdAcctLabel">Account type</span><select id="cfdAcct"></select></label>
     <label class="f cfd-spread"><span id="cfdSpreadLabel">Your spread</span><input id="cfdSpread" type="text" inputmode="decimal" autocomplete="off"></label>
@@ -345,13 +352,15 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">محاكاة للتعلم. لا إشارات ولا نصائح استثمارية. التنفيذ والرسوم وقواعد التصفية الفعلية تختلف حسب المنصة. بيانات سوق عامة من Binance وOKX وBybit ومنصات أخرى.</p>
-    <p>Lotwise v4.0.0 · <a href="../calculator/" data-i18n="navCalc">الحاسبة</a> · <a href="../trade/" data-i18n="navTrade">التدريب</a> · <a href="../journal/" data-i18n="navJournal">اليومية</a> · <a href="../learn/" data-i18n="navLearn">تعلّم</a> · <a href="../markets/" data-i18n="navMarkets">الأسواق اليوم</a> · <a href="../news/" data-i18n="navNews">الأخبار</a> · <a href="../pro/" data-i18n="navPro">بيانات Pro</a> · <a href="../knowledge/" data-foot="knowledge">مركز المعرفة</a> · <a href="../brokers/" data-foot="brokers">الوسطاء والمنصات</a> · <a href="../about/" data-foot="about">عن Lotwise</a> · <a href="../faq/" data-foot="faq">الأسئلة الشائعة</a> · <a href="../storage/" data-foot="storage">بياناتك</a> · <a href="../legal/" data-foot="legal">معلومات قانونية</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">للمعلّمين</a> · <a href="../kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="../datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">الإبلاغ عن خلل</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">الإبلاغ عن مشكلة في الترجمة</a></p>
+    <p>Lotwise v4.1.0 · <a href="../calculator/" data-i18n="navCalc">الحاسبة</a> · <a href="../trade/" data-i18n="navTrade">التدريب</a> · <a href="../journal/" data-i18n="navJournal">اليومية</a> · <a href="../learn/" data-i18n="navLearn">تعلّم</a> · <a href="../markets/" data-i18n="navMarkets">الأسواق اليوم</a> · <a href="../news/" data-i18n="navNews">الأخبار</a> · <a href="../pro/" data-i18n="navPro">بيانات Pro</a> · <a href="../knowledge/" data-foot="knowledge">مركز المعرفة</a> · <a href="../brokers/" data-foot="brokers">الوسطاء والمنصات</a> · <a href="../about/" data-foot="about">عن Lotwise</a> · <a href="../faq/" data-foot="faq">الأسئلة الشائعة</a> · <a href="../storage/" data-foot="storage">بياناتك</a> · <a href="../legal/" data-foot="legal">معلومات قانونية</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">للمعلّمين</a> · <a href="../kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="../datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">الإبلاغ عن خلل</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">الإبلاغ عن مشكلة في الترجمة</a></p>
   </div>
 </footer>
 
 <script src="../../lotwise-state.js?v=f3e599c1"></script>
 <script src="../../engine.js?v=c8d100cb"></script>
-<script src="../../paper.js?v=808fa32f"></script>
+<script src="../../paper.js?v=460eef5d"></script>
+<script src="../../symbols-core.js?v=08c81ec3"></script>
+<script src="../../symbols-ui.js?v=09deb6c0"></script>
 <script src="../../trade-card.js?v=6d5979ad"></script>
 <script src="../../brokers-data.js?v=db393e20"></script>
 <script src="../../cfd-math.js?v=1268b85a"></script>
@@ -2772,6 +2781,7 @@ async function loadSpec() {
     });
     return;
   }
+  if (lwsymNeedsList()) await lwsymReady();
   try {
     if (E.specUrl && E.specUrl(base())) {
       const raw = await getJSON(E.specUrl(base()));
@@ -3939,6 +3949,7 @@ function syncExchangeForSymbol() {
   return false;
 }
 function renderTexts() {
+  lwsymTexts();
   fillExchangeSelect();
   document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
   if (lang === "ar") document.documentElement.dir = "rtl";
@@ -4105,8 +4116,37 @@ function symSearchRun() {
     return '<button type="button" role="option" data-kind="'.concat(r.kind, '" data-id="').concat(esc(r.id), '"><span>').concat(esc(label), "</span><small>").concat(esc(sub), "</small></button>");
   }).join("") : '<span class="none">'.concat(esc(ct("searchNone")), "</span>");
   box.hidden = false;
+  if (lwsymOk && q.trim().length >= 2) lwsymReady().then((st) => {
+    if (!st || $("#symSearch").value !== q) return;
+    const have = {};
+    res.forEach((r) => {
+      have[r.id] = 1;
+    });
+    const extra = [];
+    st.search(q, { type: "perp", limit: 40 }).forEach((p) => {
+      if (!have[p.base] && extra.length < 8) {
+        have[p.base] = 1;
+        extra.push(p);
+      }
+    });
+    if (!extra.length) return;
+    const none = box.querySelector(".none");
+    if (none) none.remove();
+    box.insertAdjacentHTML("beforeend", extra.map((p) => {
+      const n = st.exchangesFor(p.base).filter((id) => lwgHasOpt("#ex", id)).length;
+      return '<button type="button" role="option" data-kind="pair" data-id="'.concat(esc(p.base), '" data-key="').concat(esc(p.key), '"><span>').concat(esc(p.base + "/" + p.quote + (p.name ? " \u2013 " + p.name : "")), "</span><small>").concat(esc(ct("searchCrypto", { n: String(n) })), "</small></button>");
+    }).join(""));
+    box.hidden = false;
+  });
 }
-function symSearchPick(kind, id) {
+function symSearchPick(kind, id, key) {
+  if (kind === "pair") {
+    $("#symResults").hidden = true;
+    $("#symSearch").value = "";
+    const st = LotwiseSymbols.current(), p = st && key ? st.get(key) : null;
+    if (p) lwsymPick(p);
+    return;
+  }
   $("#symResults").hidden = true;
   $("#symSearch").value = "";
   if ($("#ex").disabled) {
@@ -4130,6 +4170,121 @@ function symSearchPick(kind, id) {
     $("#sym").dispatchEvent(new Event("change"));
   }
 }
+var lwsymOk = typeof LotwiseSymbols !== "undefined" && typeof LotwiseSymbolsUI !== "undefined";
+var lwsymPicker = null, lwsymLoaded = null, lwsymLang = null;
+function lwsymReady() {
+  if (!lwsymOk) return Promise.resolve(null);
+  if (!lwsymLoaded) lwsymLoaded = LotwiseSymbols.load().then((st) => {
+    lwsymRegister(st);
+    return st;
+  }, () => {
+    lwsymLoaded = null;
+    return null;
+  });
+  return Promise.race([lwsymLoaded, new Promise((r) => setTimeout(() => r(null), 4e3))]);
+}
+function lwsymNeedsList() {
+  if (!lwsymOk || isCfdEx($("#ex").value)) return false;
+  const E = ex(), m = Paper.marketById(base());
+  return !(E.specUrl && E.specUrl(base())) || $("#ex").value === "hyperliquid" || !!(m && m.added) || !!LotwiseSymbols.current();
+}
+function lwsymRegister(st) {
+  if (!st) return;
+  LotwiseSymbols.favourites().concat(LotwiseSymbols.recent()).forEach((k) => {
+    const p = st.get(k);
+    if (!p) return;
+    const exs = st.exchangesFor(p.base);
+    if (exs.length) Paper.addMarket(p.base, exs, p.cat);
+  });
+}
+function lwsymMsg(text) {
+  const m = $("#allPairsMsg");
+  m.textContent = text || "";
+  m.hidden = !text;
+}
+function lwsymTexts() {
+  if (typeof LotwiseSymbolsUI === "undefined" || typeof LotwiseSymbols === "undefined") {
+    $("#allPairsBtn").hidden = true;
+    return;
+  }
+  if (lwsymLang && lwsymLang !== lang && lwsymPicker) {
+    lwsymPicker = null;
+    $("#allPairsBox").innerHTML = "";
+  }
+  const T2 = LotwiseSymbolsUI.L(lang);
+  $("#allPairsBtn").textContent = T2.allPairs;
+  $("#allPairsTitle").textContent = T2.allPairs;
+  $("#allPairsClose").textContent = T2.close;
+  $("#allPairsBtn").hidden = isCfdEx($("#ex").value);
+}
+function lwsymToggle(open) {
+  const pop = $("#allPairsPop");
+  open = open == null ? pop.hidden : open;
+  pop.hidden = !open;
+  $("#allPairsBtn").setAttribute("aria-expanded", String(open));
+  if (!open) return;
+  lwsymMsg("");
+  if (!lwsymPicker) {
+    lwsymLang = lang;
+    lwsymPicker = LotwiseSymbolsUI.picker($("#allPairsBox"), { lang, onPick: lwsymPick, idPrefix: "tradesym" });
+    lwsymPicker.ready.then((st) => {
+      if (st) {
+        lwsymLoaded = Promise.resolve(st);
+        lwsymRegister(st);
+      }
+    });
+  }
+  setTimeout(() => lwsymPicker && lwsymPicker.input.focus(), 0);
+}
+function lwsymPick(p) {
+  const st = LotwiseSymbols.current();
+  if (!st) return;
+  if ($("#ex").disabled) {
+    lwsymMsg(t("err").POSITION_OPEN || "");
+    return;
+  }
+  const exs = st.exchangesFor(p.base).filter((id) => lwgHasOpt("#ex", id));
+  if (!exs.length) {
+    lwsymMsg(LotwiseSymbolsUI.L(lang).perpOnly.replace("{ex}", p.exName));
+    return;
+  }
+  Paper.addMarket(p.base, exs, p.cat);
+  const exId = exs.indexOf(p.ex) >= 0 ? p.ex : exs[0];
+  lwsymToggle(false);
+  if ($("#ex").value !== exId) {
+    $("#ex").value = exId;
+    $("#ex").dispatchEvent(new Event("change"));
+  }
+  fillSymbols(p.base);
+  if ($("#sym").value === p.base) $("#sym").dispatchEvent(new Event("change"));
+}
+function lwsymHead() {
+  if (!lwsymOk || isCfdEx($("#ex").value) || !LotwiseSymbols.current()) {
+    $("#coinHead").hidden = true;
+    return;
+  }
+  LotwiseSymbolsUI.chartHead($("#coinHead"), $("#ex").value, base(), { lang });
+}
+if (lwsymOk) {
+  $("#allPairsBtn").addEventListener("click", () => lwsymToggle());
+  $("#allPairsClose").addEventListener("click", () => {
+    lwsymToggle(false);
+    $("#allPairsBtn").focus();
+  });
+  $("#allPairsPop").addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      lwsymToggle(false);
+      $("#allPairsBtn").focus();
+    }
+  });
+  $("#ex").addEventListener("change", () => {
+    lwsymTexts();
+    lwsymHead();
+  });
+  $("#sym").addEventListener("change", lwsymHead);
+  window.addEventListener("load", () => setTimeout(() => lwsymReady().then(lwsymHead), 3500));
+}
+lwsymTexts();
 $("#symSearch").addEventListener("input", symSearchRun);
 $("#symSearch").addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
@@ -4139,7 +4294,7 @@ $("#symSearch").addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
     e.preventDefault();
     const b = $("#symResults button");
-    if (b) symSearchPick(b.dataset.kind, b.dataset.id);
+    if (b) symSearchPick(b.dataset.kind, b.dataset.id, b.dataset.key);
   }
   if (e.key === "ArrowDown") {
     const b = $("#symResults button");
@@ -4151,7 +4306,7 @@ $("#symSearch").addEventListener("keydown", (e) => {
 });
 $("#symResults").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-id]");
-  if (b) symSearchPick(b.dataset.kind, b.dataset.id);
+  if (b) symSearchPick(b.dataset.kind, b.dataset.id, b.dataset.key);
 });
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".sym-search")) $("#symResults").hidden = true;
@@ -4304,6 +4459,22 @@ function lwgSelectMarket(exId, sym) {
   updateMetalNote();
 }
 window.lwgTrade = { from: lwgQ.from || "", entry: lwgNum(lwgQ.entry), exSwapped: "" };
+if (lwgQ.sym && /^[A-Za-z0-9]{1,20}$/.test(lwgQ.sym) && !Paper.marketById(String(lwgQ.sym).toUpperCase()) && lwsymOk && !(typeof LotwiseBrokers !== "undefined" && LotwiseBrokers.symbol(lwgQ.sym))) {
+  lwsymReady().then((st) => {
+    if (!st) return;
+    const b = String(lwgQ.sym).toUpperCase();
+    const exs = st.exchangesFor(b).filter((id) => lwgHasOpt("#ex", id));
+    if (!exs.length) return;
+    Paper.addMarket(b, exs);
+    const exId = exs.indexOf(lwgQ.ex) >= 0 ? lwgQ.ex : exs[0];
+    if ($("#ex").value !== exId) {
+      $("#ex").value = exId;
+      $("#ex").dispatchEvent(new Event("change"));
+    }
+    fillSymbols(b);
+    if ($("#sym").value === b) $("#sym").dispatchEvent(new Event("change"));
+  });
+}
 if (lwgQ.from === "calc" || lwgQ.from === "markets" || lwgQ.from === "pro" || !lwgQ.from && (lwgQ.ex || lwgQ.sym)) {
   lwgSelectMarket(lwgQ.ex, lwgQ.sym);
   if (lwgQ.side === "LONG" || lwgQ.side === "SHORT") {
@@ -4495,7 +4666,7 @@ else setMode("live");
 <script src="../../lotwise-native.js?v=2638d06c"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
-<script src="../../knowledge-terms.js?v=1877b7f6"></script>
+<script src="../../knowledge-terms.js?v=35ceaef4"></script>
 <script src="../../lotwise-terms.js?v=d0491609"></script>
 <script src="../../help-data.js?v=3cbda2fe"></script>
 <script src="../../lotwise-chat.js?v=a4fbc3a9"></script>
@@ -4503,7 +4674,7 @@ else setMode("live");
 <script src="/lotwise-guide-i18n.js?v=f4a6359a"></script>
 <script src="/lotwise-guide-core.js?v=dd94c026"></script>
 <script src="/search-data.js?v=d209d00e"></script>
-<script src="/lotwise-guide.js?v=6f80711d"></script>
+<script src="/lotwise-guide.js?v=019fb1e8"></script>
 <script src="/lotwise-stats.js?v=098f29af" data-gc=""></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>

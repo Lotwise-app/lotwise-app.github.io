@@ -1,5 +1,5 @@
 /* Generated from src/ – do not edit, run npm run build */
-var CACHE = "lotwise-v4.0.0";
+var CACHE = "lotwise-v4.1.0";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -64,7 +64,7 @@ var PRECACHE = [
   "/pro/pro-app.js",
   "/pro-i18n.js?v=da4dbdc2",
   "/pro-math.js?v=faf8a017",
-  "/pro-data.js?v=bb8fa558",
+  "/pro-data.js?v=3d07ee57",
   "/pro-charts.js?v=fdb7dd41",
   "/pro-calc.js?v=0431b529",
   "/pro-calc-ui.js?v=734a3260",
@@ -80,7 +80,7 @@ var PRECACHE = [
   "/trade/chart-read-ui.js",
   "/lotwise-guide-i18n.js?v=f4a6359a",
   "/lotwise-guide-core.js?v=dd94c026",
-  "/lotwise-guide.js?v=6f80711d",
+  "/lotwise-guide.js?v=019fb1e8",
   "/search-data.js?v=d209d00e",
   "/datenschutz/",
   "/datenschutz/index.html",
@@ -96,7 +96,7 @@ var PRECACHE = [
   "/chart-touch.js?v=347ea782",
   "/trade/chart-mobile.js",
   "/engine.js?v=c8d100cb",
-  "/paper.js?v=808fa32f",
+  "/paper.js?v=460eef5d",
   "/migrate.js?v=76c3bda3",
   "/journal.js?v=1c1e8947",
   "/journal-dash.js?v=2ebed4f2",
@@ -118,6 +118,10 @@ var PRECACHE = [
   "/learn/pattern-practice.js",
   "/learn/examples-core.js",
   "/learn/examples-ui.js",
+  "/symbols-core.js?v=08c81ec3",
+  "/symbols-ui.js?v=09deb6c0",
+  "/symbols-page.js?v=4fe9b05c",
+  "/symbols-journal.js?v=896c6b76",
   "/trade/patterns-i18n.js",
   "/trade/patterns-ui.js",
   "/learn-figs.js?v=f9f1db41",
@@ -137,11 +141,11 @@ var PRECACHE = [
   "/lotwise-fonts.css?v=1181694d",
   "/lotwise-rtl.css?v=b9464d18",
   "/lotwise-chrome.css?v=2f11cffe",
-  "/lotwise-theme.css?v=ea67c295",
+  "/lotwise-theme.css?v=4a8ee58b",
   "/lotwise-nav.js?v=36efdbb6",
   "/lotwise-state.js?v=f3e599c1",
   "/lotwise-terms.js?v=d0491609",
-  "/knowledge-terms.js?v=1877b7f6",
+  "/knowledge-terms.js?v=35ceaef4",
   "/knowledge-calc.js?v=26f43333",
   "/knowledge-app.js?v=22642669",
   "/knowledge/",
@@ -236,6 +240,7 @@ self.addEventListener("fetch", function(event) {
     return;
   }
   if (origin !== self.location.origin) return;
+  if (new URL(req.url).pathname.indexOf("/data/") === 0) return;
   event.respondWith(
     caches.match(req).then(function(cached) {
       function network() {

@@ -1,0 +1,50 @@
+name: Tradable pairs
+
+# Daily: load the public lists of all USDT/USDC spot and perpetual pairs of OKX, Binance, Bybit, Bitget, Gate, MEXC,
+# BingX and Hyperliquid (no keys) into data/symbols.json. Per exchange fail-closed: a part that can not be loaded keeps
+# its previous rows and is marked stale. Only data/symbols.json may change.
+on:
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tradable-pairs
+  cancel-in-progress: true
+
+jobs:
+  pairs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "20"
+      - name: Pair parser tests (fixtures)
+        if: hashFiles('tests/symbols_test.mjs') != ''
+        run: node tests/symbols_test.mjs
+      - name: Load all pairs and write data/symbols.json
+        run: node scripts/symbols/fetch-symbols.mjs --raw /tmp/raw-symbols
+      - name: Raw response shapes (log only)
+        if: always()
+        run: node scripts/symbols/sample-raw.mjs /tmp/raw-symbols || true
+      - name: Only data/symbols.json may change
+        run: |
+          changed="$(git status --porcelain --untracked-files=all | awk '{print $2}' | grep -v '^data/symbols.json$' || true)"
+          if [ -n "$changed" ]; then echo "Unexpected changes:"; echo "$changed"; exit 1; fi
+      - name: Commit if changed
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/symbols.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "chore(symbols): daily tradable pairs"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

@@ -1,4 +1,4 @@
-/* Lotwise v4.0.0 – "Patterns & day trading" on /trade/ (Live and Replay). Everything is off by default.
+/* Lotwise v4.1.0 – "Patterns & day trading" on /trade/ (Live and Replay). Everything is off by default.
    - Chart patterns (src/chart-patterns.js): at most 2 active, lines + label + status, tap → "Why?" card with the rule card,
      a learning plan Long AND Short (R:R after costs), "Plan in the calculator" and Lotwise's own statistics on these candles.
    - Candle patterns (src/candle-patterns.js): small symbols; filter at zones (default) / reversal / continuation / all; tap → rule + values.

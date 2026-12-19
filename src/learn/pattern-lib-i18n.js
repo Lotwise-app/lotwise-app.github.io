@@ -1,4 +1,4 @@
-/* Lotwise v4.0.0 – words of the pattern library (course stage 10, cheat sheet, practice modes). 7 languages. */
+/* Lotwise v4.1.0 – words of the pattern library (course stage 10, cheat sheet, practice modes). 7 languages. */
 var LotwisePatLibI18n = (function () {
   "use strict";
   var T = {

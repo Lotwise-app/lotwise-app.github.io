@@ -503,3 +503,27 @@ this branch: **3407 OK / 0 FAIL, 0 CSP violations**. `npm test`: all passed (inc
 | 161 | Lighthouse not worse than v3.9 (`/` 99/100/96/100, de/trade 80–84, de/journal 85–86, de/learn 75; new de/learn/10 93) | D | – | PASS | local Lighthouse, same runner, 2 runs each |
 | 162 | First run of the weekly examples job against Binance / Hyperliquid | – | – | **NOT TESTED** | Hosts are blocked in the sandbox; started by hand after the merge, result in `data/examples/report.md`. |
 | 163 | BLS calendar against the real bls.gov | – | – | **NOT TESTED** | Host blocked in the sandbox; parser tested on the real iCalendar format; on failure the page says "unavailable". |
+
+## Addendum v4.1.0 – All tradable pairs + coin infos (CoinGecko)
+
+Views: D = desktop 1366 px, P = phone 390×844 with touch. Full Playwright suite on this branch: **3511 OK**, 0 CSP
+violations; the 3 failures of the first run were fixed and their sections re-run green (data files no longer go through
+the service worker; live refresh of blocked exchange parts only when the search is used; macro test no longer depends on
+the committed file being empty). `npm test`: all passed (symbols 210, coins 57, symbols UI 600 checks).
+
+| # | Check | View | Before | After | Evidence |
+|---|---|---|---|---|---|
+| 164 | Daily job loads all USDT/USDC spot + perp pairs of 8 exchanges without keys; per part fail-closed (previous rows kept, marked stale) | – | NOT PRESENT | PASS | `unit: symbols_test.mjs`; run 50470975109: 14,359 pairs |
+| 165 | Per pair: tick, step / min qty, contract size, max leverage (where public), 24h volume, spread, listing date | – | NOT PRESENT | PASS | `symbols_test.mjs` (real formats of all 8 exchanges) |
+| 166 | Position size rounded to the real step and contract size, Long AND Short, 8 pairs on 6 exchanges; risk never above plan | – | placeholder steps for Bybit / MEXC / BingX, Gate step wrong | PASS | `symbols_test.mjs`, `symbols_ui_test.mjs`; `v4.1.0 pairs: trade SHIB MEXC step 1000` |
+| 167 | Search over all pairs < 50 ms (20,000 rows), favourites, recently used, filters exchange / type / category / min. volume (default ≥ 1 Mio. USD) | D P | NOT PRESENT | PASS | `symbols_test.mjs`; `bt: v4.1.0 pairs` |
+| 168 | Warnings "Hohes Risiko: geringe Liquidität / neu gelistet" for low volume, wide spread, listed < 30 days | D P | NOT PRESENT | PASS | `symbols_test.mjs`, `bt: v4.1.0 pairs` |
+| 169 | Practice (Live + Replay), calculator, journal, Pro, markets, learn use the list; deep links | D P | 10 markets | PASS | `bt: v4.1.0 pairs` |
+| 170 | CoinGecko mapping per exchange; same ticker / other coin (TRUMP on Gate vs MEXC) kept apart; unclear → no info | – | NOT PRESENT | PASS | `unit: coins_test.mjs` |
+| 171 | Coin info in chart head + coin page with "Daten von CoinGecko" + link + date; without key / file → hidden, rest works | D P | NOT PRESENT | PASS | `coins_test.mjs`, `bt: v4.1.0 pairs (no coins)` |
+| 172 | Outage of one exchange or CoinGecko → honest "Daten gerade nicht verfügbar", rest works | D P | NOT PRESENT | PASS | `symbols_test.mjs`, `bt: exchange outage` |
+| 173 | 7 languages + RTL, no signal / rating words | D P | – | PASS | `symbols_ui_test.mjs` (i18n parity, signal words); `bt: ar RTL` |
+| 174 | Key only as GitHub secret, never logged / in the browser | – | – | PASS | `coins_test.mjs` (key never in output); `docs/coingecko_setup.md` |
+| 175 | Lighthouse not worse than v4.0 (`/` 99/100/96/100; de/trade 79–84 vs 80–84; de/markets 87; de/calculator 88; de/learn 75) | D | – | PASS | local Lighthouse, same runner, 3 runs on de/trade (CLS varies with timing in both versions) |
+| 176 | Binance perps and Bybit from GitHub runners | – | – | **NOT TESTED** | Runners get HTTP 451 / 403 (geo-block); these parts are loaded live in the browser when the search is used. |
+| 177 | CoinGecko job against the real API | – | – | **NOT TESTED** | Host blocked in the sandbox; started by hand after the merge with the secret `COINGECKO_API_KEY`. |

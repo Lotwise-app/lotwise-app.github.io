@@ -1,5 +1,5 @@
 /**
- * Lotwise v4.0.0 – current real examples in the browser.
+ * Lotwise v4.1.0 – current real examples in the browser.
  * - Lessons: "Current example this week" next to the checked standard picture (chapter slots + stage 10 pattern cards).
  * - "Pattern of the week" tile (home + learn overview) from data/examples/index.json – light, no detector code needed.
  * - Teacher: list of current examples, "Send as a task" fills the task form.

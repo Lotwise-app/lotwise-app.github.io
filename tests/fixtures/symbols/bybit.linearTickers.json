@@ -1,0 +1,14 @@
+[
+ {
+  "symbol": "BTCUSDT",
+  "turnover24h": "8765432109",
+  "bid1Price": "46999.9",
+  "ask1Price": "47000"
+ },
+ {
+  "symbol": "NEWCOINUSDT",
+  "turnover24h": "250000",
+  "bid1Price": "0.5000",
+  "ask1Price": "0.5100"
+ }
+]

@@ -403,14 +403,20 @@ def run_v340(pw, BASE, check, route_apis, candle, NOW, FAKE_WS, art_dir=None, hy
             return route.continue_()
         items = data.get("items") if isinstance(data, dict) else None
         if isinstance(items, list) and items:
-            for it in items[:3]:
+            # every item: the page filters by language and age, so the first items may not be shown at all
+            for it in items:
                 it["title"] = XSS + " " + str(it.get("title", ""))
                 if "summary" in it:
                     it["summary"] = XSS
         return route.fulfill(response=resp, body=json.dumps(data))
     ctx.route("**/data/news.json*", news_json)
     pg.goto(BASE + "/news/", wait_until="load")
-    pg.wait_for_timeout(1200)
+    # wait until the (injected) titles are rendered – a fixed pause was too short on slow CI runners
+    try:
+        pg.wait_for_function("document.body.innerText.indexOf('onerror') >= 0", timeout=15000)
+    except Exception:
+        pass
+    pg.wait_for_timeout(300)
     check(pg.evaluate("!document.querySelector('img[src=x]') && !window.__xss && document.body.innerText.indexOf('onerror') >= 0"),
           "xss: news titles are shown as text (the injected markup is visible as text)")
     ctx.close()

@@ -1,0 +1,49 @@
+name: Coin infos
+
+# Daily: coin infos from CoinGecko (name, logo, market cap, rank, circulating supply, category, ATH/ATL with date) for
+# the pairs in data/symbols.json → data/coins.json. Additional data only.
+# The free CoinGecko demo key is ONLY a GitHub secret (COINGECKO_API_KEY) – never in the code or the browser.
+# Without the secret the job skips and the app hides coin infos. Setup: docs/coingecko_setup.md
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coin-infos
+  cancel-in-progress: true
+
+jobs:
+  coins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "20"
+      - name: Coin mapping tests (fixtures)
+        run: node tests/coins_test.mjs
+      - name: Load coin infos (skips without key)
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: node scripts/coins/fetch-coins.mjs
+      - name: Only data/coins.json may change
+        run: |
+          changed="$(git status --porcelain --untracked-files=all | awk '{print $2}' | grep -v '^data/coins.json$' || true)"
+          if [ -n "$changed" ]; then echo "Unexpected changes:"; echo "$changed"; exit 1; fi
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ ! -f data/coins.json ]; then echo "No coin infos (no key)"; exit 0; fi
+          git add data/coins.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "chore(coins): daily coin infos from CoinGecko"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
