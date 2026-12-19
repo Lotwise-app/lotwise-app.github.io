@@ -20,6 +20,9 @@
   and quiz, in 7 languages.
 - **Stage 10 expanded (6 → 28 lessons)**: one lesson per chart pattern (10.7–10.17) and per important candle pattern
   (10.18–10.28) – rule card, Long AND Short picture, quiz and Replay exercise; the overview chapters link to them.
+- **Learn pages load faster**: the stage title and lead are pre-rendered into the HTML at build time, lessons further
+  down render lazily (`content-visibility`), the page reserves its height (no footer jump), quiz radio buttons are
+  24 px (tap target), and the build writes UTF-8 instead of `\u` escapes (course data 2.55 MB → 1.58 MB).
 - Includes v4.1.0 (all tradable pairs + coin infos).
 
 ## v4.1.0 – All tradable pairs + coin infos (CoinGecko)

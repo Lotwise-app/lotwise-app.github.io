@@ -52,8 +52,8 @@ def run_v342(pw, BASE, check, art_dir=None):
                            ("de/", "Schalte das FVG-Overlay ein. Suche eine starke Bewegung aus 1–3 großen Kerzen.")):
             pg.goto(f"{BASE}/{lang}learn/4/", wait_until="load")
             pg.wait_for_selector("#ch-4-5 .ac-ex .ac-ex-task", timeout=10000)
-            t45 = pg.inner_text("#ch-4-5 .ac-ex .ac-ex-task")
-            t44 = pg.inner_text("#ch-4-4 .ac-ex .ac-ex-task")
+            t45 = (pg.text_content("#ch-4-5 .ac-ex .ac-ex-task") or "").strip()
+            t44 = (pg.text_content("#ch-4-4 .ac-ex .ac-ex-task") or "").strip()
             check(t45.startswith(want), f"{tag} {lang or 'en/'}learn 4.5: own FVG exercise ({t45[:70]})")
             check(t45 != t44, f"{tag} {lang or 'en/'}learn 4.5: exercise differs from 4.4")
             href = pg.get_attribute("#ch-4-5 .ac-ex a.ac-ex-btn", "href")
