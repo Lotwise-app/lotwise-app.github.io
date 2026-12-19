@@ -139,6 +139,10 @@ ok(el.innerHTML.includes("مخاطرة عالية") && el.innerHTML.includes("م
   ok(S.current().coins === null, "coins.json missing → store without coins, pairs still work");
   await UI.chartHead(head, "okx", "BTC", { lang: "en" });
   ok(head.hidden, "chart head hidden when CoinGecko data is missing");
+  S._reset();
+  files["/data/coins.json"] = JSON.parse(fs.readFileSync(new URL("../data/coins.json", import.meta.url), "utf8"));
+  await S.load({ getJSON: gj, now: Date.parse("2026-12-18T13:00:00Z") });
+  ok(S.current().coins === null, "committed placeholder coins.json (no key yet) → no coin infos, no 404");
 }
 
 console.log(`coins_test: ${pass} passed, ${fail} failed`);
