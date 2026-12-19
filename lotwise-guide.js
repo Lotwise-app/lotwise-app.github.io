@@ -149,8 +149,9 @@
     ".lwg-tourbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}",
     ".lwg-pill{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#2A3630);background:var(--panel2,#1B2420);color:var(--ink,#E4E8E5);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}",
     ".lwg-pill:hover{border-color:var(--accent,#35C982)}",
-    ".lwg-offer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted,#A1AAA3)}",
-    ".lwg-offer .btn{min-height:36px;padding:6px 12px}",
+    ".lwg-offer{position:fixed;left:0;right:0;bottom:0;z-index:999;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));padding-inline-end:70px;background:var(--panel2,#1B2420);border-top:1px solid var(--line,#2A3630);box-shadow:0 -8px 24px rgba(0,0,0,.35);font-size:14px;color:var(--ink,#E4E8E5)}",
+    ".lwg-offer>span{flex:1 1 220px}",
+    ".lwg-offer .btn{min-height:44px;padding:6px 14px}",
     ".lwg-hl{position:fixed;z-index:10002;border-radius:10px;box-shadow:0 0 0 3px #35C982,0 0 0 9999px rgba(8,10,9,.6);pointer-events:none;transition:all .15s ease}",
     ".lwg-pop{position:fixed;z-index:10003;width:min(360px,calc(100vw - 16px));background:var(--panel,#151B18);color:var(--ink,#E4E8E5);border:1px solid #35C982;border-radius:14px;padding:14px 16px;box-shadow:0 18px 48px rgba(0,0,0,.55);font:14px/1.5 Inter,system-ui,sans-serif}",
     ".lwg-pop h3{margin:2px 0 6px;font-size:16px;outline:none}.lwg-pop p{margin:0}.lwg-pop .lwg-step{font-size:12px;color:var(--muted,#A1AAA3)}",
@@ -1110,7 +1111,7 @@
     if (!TOURS[page]) return;
     var main = $("main");
     if (!main) return;
-    var bar = el("div", { class: "lwg-tourbar", id: "lwgTourBar" });
+    var bar = $("#lwgTourBar") || el("div", { class: "lwg-tourbar", id: "lwgTourBar" });
     bar.innerHTML = '<button type="button" class="lwg-pill" id="lwgTourBtn"><span aria-hidden="true">?</span> ' + esc(T("tourBtn")) + "</button>";
     if (!tourSeen()) {
       bar.innerHTML += '<span class="lwg-offer" id="lwgOffer"><span>' + esc(T("tourOffer")) + '</span><button type="button" class="btn primary" id="lwgOfferYes">' + esc(T("tourStart")) + '</button><button type="button" class="btn" id="lwgOfferNo">' + esc(T("tourNo")) + "</button></span>";
@@ -1120,8 +1121,10 @@
       h1 = main.children[i];
       break;
     }
-    if (h1) main.insertBefore(bar, h1.nextSibling);
-    else main.insertBefore(bar, main.firstChild);
+    if (!bar.parentNode) {
+      if (h1) main.insertBefore(bar, h1.nextSibling);
+      else main.insertBefore(bar, main.firstChild);
+    }
     $("#lwgTourBtn").addEventListener("click", startTour);
     var y = $("#lwgOfferYes"), n = $("#lwgOfferNo");
     if (y) y.addEventListener("click", startTour);

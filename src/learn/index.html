@@ -95,6 +95,8 @@ footer a{color:var(--ink)}
 .lang{background:transparent;border:0;padding:0}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 
+/* v5.0.0: the course is rendered by script – keep its room so the footer does not jump (layout shift) */
+#learnRoot:empty{min-height:100vh}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#101412">
@@ -114,6 +116,7 @@ footer a{color:var(--ink)}
 </header>
 <main class="wrap">
   <h1 data-learn-ui="title">Learn trading – beginner course</h1>
+  <div class="lwg-tourbar" id="lwgTourBar"></div>
   <p class="lead" data-learn-ui="lead">Ten stages from exchange basics to market structure, order flow and chart & candle patterns. Concepts for reading charts – not signals.</p>
   <p class="disclaimer" data-learn-ui="disclaimer">These concepts help you read charts. They do not always work. They are not trading signals or buy/sell recommendations. Always practice with a stop and fixed risk.</p>
   <div id="potw" class="potw" hidden></div>
