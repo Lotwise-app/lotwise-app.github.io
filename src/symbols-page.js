@@ -2,6 +2,7 @@
    comes into view (or is linked with #pairs / ?pair=). No candles are loaded here. */
 (function () {
   "use strict";
+  if (typeof document === "undefined") return;
   var sec = document.getElementById("pairs");
   if (!sec || typeof LotwiseSymbolsUI === "undefined" || typeof LotwiseSymbols === "undefined") return;
   var lang = (document.documentElement.lang || "en").slice(0, 2), T = LotwiseSymbolsUI.L(lang);

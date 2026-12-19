@@ -30,6 +30,29 @@ var ProData = (function() {
     for (var i = 0; i < MARKETS.length; i++) if (MARKETS[i].id === id) return MARKETS[i];
     return null;
   }
+  function addMarket(st, base) {
+    base = String(base || "").toUpperCase();
+    if (!st || !/^[A-Z0-9]{1,20}$/.test(base)) return null;
+    var have = market(base);
+    if (have) return have;
+    var okx = st.perp("okx", base), sp = st.get("okx|spot|" + base + "-USDT");
+    var any = st.perp("binance", base) || st.perp("bybit", base) || st.perp("bitget", base);
+    var gt = st.perp("gate", base), hl = st.perp("hyperliquid", base);
+    if (!okx && !any && !gt && !hl) return null;
+    var m = {
+      id: base,
+      okx: okx ? okx.sym : null,
+      uly: okx ? base + "-USDT" : null,
+      spot: sp ? sp.sym : null,
+      inv: null,
+      sym: any ? base + "USDT" : null,
+      gate: gt ? gt.sym : null,
+      hl: hl ? hl.sym : null,
+      added: true
+    };
+    MARKETS.push(m);
+    return m;
+  }
   var queues = {};
   var log = [];
   function throttle(ex, fn) {
@@ -579,6 +602,7 @@ var ProData = (function() {
     EX_NAMES,
     MARKETS,
     market,
+    addMarket,
     throttle,
     fetchJson,
     cached,

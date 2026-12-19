@@ -177,13 +177,17 @@ var LotwiseSymbolsUI = (function () {
     function renderStatus() {
       if (!store) return;
       var lines = [fill(t.status, { n: store.pairs.length.toLocaleString(loc(lang)), t: dateTime(store.generatedAt, lang) })];
+      var counts = store.counts();
       S.EXCHANGES.forEach(function (ex) {
         var s = store.status[ex] || {};
-        if (s.live) lines.push(fill(t.live, { ex: S.EX_NAMES[ex] }));
-        else if (!s.ok) {
-          var c = store.counts()[ex];
-          lines.push(c.spot + c.perp ? fill(t.exDown, { ex: S.EX_NAMES[ex], t: dateTime(s.at_perp || s.at_spot || s.at, lang) }) : fill(t.exNever, { ex: S.EX_NAMES[ex] }));
-        }
+        [0, 1].forEach(function (type) {
+          var name = S.EX_NAMES[ex] + " " + t[type ? "perp" : "spot"];
+          if (s["live" + type]) lines.push(fill(t.live, { ex: name }));
+          else if (S.partStale(store.status, ex, type)) {
+            var n = counts[ex][type ? "perp" : "spot"];
+            lines.push(n ? fill(t.exDown, { ex: name, t: dateTime(s[type ? "at_perp" : "at_spot"] || s.at, lang) }) : fill(t.exNever, { ex: name }));
+          }
+        });
       });
       status.textContent = lines.join(" · ");
     }
@@ -261,8 +265,8 @@ var LotwiseSymbolsUI = (function () {
       [t.exVol, esc(money(p.vol, lang))], [t.spreadL, p.spread != null ? esc(pct(p.spread, lang).replace("+", "")) : np], [t.listed, p.listed ? esc(date(p.listed, lang)) : np]
     ]) + '<p class="lwcoin-src">' + esc(t.source) + ": " + esc(p.exName) + " (" + esc(p.sym) + ") · " + esc(t.asOf) + " " + esc(dateTime(at, lang)) + "</p></section>";
     var links = [];
-    if (opt.tradeHref) links.push('<a class="btn" href="' + esc(opt.tradeHref) + '">' + esc(t.open) + "</a>");
-    if (opt.calcHref) links.push('<a class="btn ghost" href="' + esc(opt.calcHref) + '">' + esc(t.calc) + "</a>");
+    if (opt.tradeHref) links.push('<a class="lw-btn lw-btn-primary lw-btn-sm" href="' + esc(opt.tradeHref) + '">' + esc(t.open) + "</a>");
+    if (opt.calcHref) links.push('<a class="lw-btn lw-btn-secondary lw-btn-sm" href="' + esc(opt.calcHref) + '">' + esc(t.calc) + "</a>");
     if (p.type === "spot" && !store.perp(p.ex, p.base) && opt.tradeHref === null) links.push('<p class="lwcoin-note">' + esc(fill(t.perpOnly, { ex: p.exName })) + "</p>");
     if (links.length) h += '<div class="lwcoin-actions">' + links.join("") + "</div>";
     h += '<p class="lwcoin-model">' + esc(t.model) + "</p>";
@@ -288,6 +292,25 @@ var LotwiseSymbolsUI = (function () {
       return c;
     }, function () { el.hidden = true; return null; });
   }
-  return { T: T, L: L, picker: picker, card: card, chartHead: chartHead, warnText: warnText, money: money, athDist: athDist, coinOf: coinOf };
+  /* learn overview: where to check liquidity before practising a coin */
+  var TIP = {
+    en: ["Which coins are liquid enough?", "The pair search shows 24h volume, spread and warnings for newly listed coins on all exchanges. Default: only pairs with at least 1 million USD 24h volume.", "Search all pairs"],
+    de: ["Welche Coins sind liquide genug?", "Die Paar-Suche zeigt 24h-Volumen, Spread und Warnungen für neu gelistete Coins auf allen Börsen. Standard: nur Paare ab 1 Mio. USD 24h-Volumen.", "Alle Paare durchsuchen"],
+    tr: ["Hangi coinler yeterince likit?", "Parite arama, tüm borsalarda 24s hacmi, spread'i ve yeni listelenen coinler için uyarıları gösterir. Varsayılan: yalnızca 24s hacmi en az 1 milyon USD olan pariteler.", "Tüm paritelerde ara"],
+    ar: ["أي العملات سيولتها كافية؟", "يعرض البحث عن الأزواج حجم 24 ساعة والفارق السعري وتحذيرات للعملات المدرجة حديثًا على كل المنصات. الافتراضي: فقط الأزواج التي يبلغ حجمها 24 ساعة مليون دولار على الأقل.", "ابحث في كل الأزواج"],
+    es: ["¿Qué monedas tienen suficiente liquidez?", "La búsqueda de pares muestra el volumen de 24 h, el spread y avisos para monedas recién listadas en todos los exchanges. Por defecto: solo pares con al menos 1 millón de USD de volumen en 24 h.", "Buscar en todos los pares"],
+    ru: ["Какие монеты достаточно ликвидны?", "Поиск пар показывает объём за 24 ч, спред и предупреждения о недавно добавленных монетах на всех биржах. По умолчанию: только пары с объёмом не менее 1 млн USD за 24 ч.", "Искать по всем парам"],
+    pt: ["Quais moedas têm liquidez suficiente?", "A busca de pares mostra volume de 24 h, spread e avisos para moedas listadas recentemente em todas as corretoras. Padrão: só pares com pelo menos 1 milhão de USD de volume em 24 h.", "Pesquisar todos os pares"]
+  };
+  function learnTip(el, lang) {
+    var x = TIP[lang] || TIP.en;
+    el.innerHTML = '<h2 class="potw-title">' + esc(x[0]) + "</h2><p>" + esc(x[1]) + '</p><p><a class="lw-btn lw-btn-secondary lw-btn-sm" href="../markets/#pairs">' + esc(x[2]) + " →</a></p>";
+    el.hidden = false;
+  }
+  if (typeof document !== "undefined") {
+    var bootTip = function () { var el = document.getElementById("pairsTip"); if (el) learnTip(el, lng()); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootTip); else bootTip();
+  }
+  return { T: T, L: L, TIP: TIP, learnTip: learnTip, picker: picker, card: card, chartHead: chartHead, warnText: warnText, money: money, athDist: athDist, coinOf: coinOf };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = LotwiseSymbolsUI;

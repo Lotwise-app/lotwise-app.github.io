@@ -1,4 +1,4 @@
-# HANDOFF – Lotwise (Stand: 2026-12-13, ca. 21:00 UTC)
+# HANDOFF – Lotwise (Stand: 2026-12-19)
 
 Diese Datei ist dafür da, dass eine neue Sitzung nahtlos weitermachen kann. Zuerst ganz lesen.
 Sprache mit dem Auftraggeber: **Deutsch** (Berichte, Rückfragen, Zusammenfassungen).
@@ -74,9 +74,9 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 | v3.6.1 Werkzeugleiste + CI-Rennen | 3.6.1 | #36 | ✅ fertig, live gewesen |
 | A – SMC-Upgrade, Chartlesen, Ordertypen | 3.7.0 | #37 | ✅ fertig, live gewesen |
 | B – Wachstum messbar + Teilen | 3.8.0 | #38 | ✅ fertig, live gewesen |
-| C – Order Flow, Optionen, Makro, Quant | 3.9.0 | #39 (+ #40) | ✅ fertig, **live (aktuelle Live-Version 3.9.0)**, Live-Smoke 30/30 OK |
-| D – Chart- & Kerzenmuster + Zusatz + Zusatz 2 (aktuelle Beispiele) | 4.0.0 | – | 🔧 fertig auf Branch `claude/v4.0.0-patterns`, PR / Merge / Live-Smoke offen |
-| E – alle handelbaren Coins + CoinGecko | 4.1.0 (geplant) | – | ⏳ Auftrag erhalten, **nicht begonnen** |
+| C – Order Flow, Optionen, Makro, Quant | 3.9.0 | #39 (+ #40) | ✅ fertig, live gewesen |
+| D – Chart- & Kerzenmuster + Zusatz + Zusatz 2 (aktuelle Beispiele) | 4.0.0 | – | ✅ fertig, live gewesen |
+| E – alle handelbaren Coins + CoinGecko | 4.1.0 | – | 🔧 fertig auf Branch `claude/v4.1.0-pairs`, PR / Merge / Live-Smoke siehe unten |
 
 ### C (v3.9.0) – erledigt
 - PR #40 (HANDOFF + Fix des wackeligen 3m-Tests) gemergt → main `977dd08b`; Pages-Deploy lief durch; v3.9.0 ist live; Live-Smoke (Startseite, Rechner, Üben, Lernen, Pro × de/tr/ar × Desktop/Handy) 30/30 OK.
@@ -122,33 +122,21 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 1. PR erstellen, CI grün, Lighthouse vergleichen, Merge, Live-Smoke, Beispiel-Job starten und Ergebnis (report.md) prüfen.
 2. Deutscher Bericht mit Screenshots: 3 Chart- und 3 Kerzenmuster live, Spickzettel, Übungsmodus, aktuelles Beispiel.
 
-### E (Teil E) – noch nicht begonnen. Auftrag in Kurzform
-1. **Paarliste**
-   - Börsen: OKX, Binance, Bybit, Bitget, Gate, MEXC, BingX, Hyperliquid.
-   - Inhalt: öffentliche Liste aller USDT/USDC-Spot- und Perp-Paare (ohne Key).
-   - Ablauf: täglicher GitHub-Job → `data/symbols.json` (komprimiert); der Browser aktualisiert beim Start, wenn die Liste älter als 24 h ist.
-   - Felder je Paar: symbol, exchange, spot/perp, tick size, min qty/step, contract size, max leverage (falls öffentlich), 24h-Volumen.
-2. **Nutzung**
-   - Rechner, Üben (Live + Replay), Journal, Pro und Lernen nutzen die Liste.
-   - Positionsgröße auf den echten Step und die Kontraktgröße runden.
-3. **Suche**
-   - Suche über alle Paare (< 50 ms am Handy), Favoriten (lokal), zuletzt genutzt.
-   - Filter: Börse, Spot/Perp, Kategorie, Mindest-24h-Volumen (Standard ≥ 1 Mio USD, einstellbar).
-   - Warnungen bei wenig Volumen, großem Spread oder neu gelistet (< 30 Tage): „Hohes Risiko: geringe Liquidität / neu gelistet“.
-   - Keine Kerzen laden für Paare, die nicht geöffnet sind.
-4. **CoinGecko** (nur Zusatzinfos)
-   - Täglicher Job → `data/coins.json` (Name, Logo, Market Cap, Rang, Umlauf, Kategorie, ATH/ATL mit Datum).
-   - Key nur als Secret `COINGECKO_API_KEY`; Rate-Limits einhalten.
-   - Ticker sicher zuordnen: bei Unsicherheit keine Infos statt falscher.
-   - Anzeige im Chart-Kopf und auf einer Coin-Info-Seite mit „Daten von CoinGecko“ + Link.
-   - Ohne Key: Infos ausblenden, alles andere läuft weiter.
-   - Doku: `docs/coingecko_setup.md`.
-5. **Tests**
-   - Rundung Long+Short für mehrere Paare und Börsen;
-   - Ticker-Verwechslung;
-   - Volumenfilter und Warnungen;
-   - Ausfall einer Börse oder von CoinGecko → ehrliche Meldung, der Rest läuft weiter;
-   - deutscher Bericht mit Paarzahl je Börse + Screenshots von Suche und Coin-Info (Desktop + Handy).
+### E (v4.1.0) – Stand
+- Kern `src/symbols-core.js` (UMD `LotwiseSymbols`, Browser + Job): Parser der 8 Börsen, kompakte Zeilen
+  `[ex,type,base,quote,sym|null,tick,step,minQty,contract,maxLev,vol,spread,listed,name]`, exakte Dezimalrechnung,
+  Suche/Filter (Standard ≥ 1 Mio USD), Warnungen (lowVol/noVol/spread/new/stale), Rundung `sizeFor` (Stopp weg vom
+  Einstieg, Menge abrunden), Favoriten `lw_sym_fav`, Zuletzt `lw_sym_recent`, `load()` (> 24 h → neu laden),
+  `refreshStale()` (blockierte Teile live im Browser).
+- Job `.github/workflows/symbols.yml` (03:41 UTC) → `data/symbols.json`. GitHub-Runner bekommen Binance-Perp HTTP 451
+  und Bybit HTTP 403 → diese Teile bleiben „stale“ und werden im Browser live geladen.
+- UI `src/symbols-ui.js` (picker, card, chartHead, learnTip), `src/symbols-page.js` (/markets/ #pairs),
+  `src/symbols-journal.js`; Einbau in trade, calculator, journal, pro, learn. `src/paper.js` `addMarket`, `listSpec`.
+- CoinGecko: `scripts/coins/` + `.github/workflows/coins.yml` (05:17 UTC) → `data/coins.json`; ohne Secret
+  `COINGECKO_API_KEY` überspringt der Job (dann keine Coin-Infos, Rest normal). Anleitung `docs/coingecko_setup.md`.
+- Tests: `tests/symbols_test.mjs`, `coins_test.mjs`, `symbols_ui_test.mjs`, Browser-Abschnitt „v4.1.0 pairs“
+  (`tests/browser_v410.py`).
+- Nach dem Merge: „Tradable pairs“ und „Coin infos“ einmal per dispatch starten.
 
 ---
 
@@ -174,5 +162,6 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 
 ## 6. Offene PRs / Branches
 
-- Branch `claude/v4.0.0-patterns`: Teil D inkl. Zusatz 2, gepusht, main eingemischt. PR folgt.
-- Letzter Merge auf main: PR #40 → `977dd08b` (v3.9.0 live).
+- Branch `claude/v4.0.0-patterns`: Teil D, gemergt.
+- Branch `claude/v4.1.0-pairs`: Teil E (v4.1.0).
+- main vor Teil E: `09ec33bc` (v4.0.0 live).

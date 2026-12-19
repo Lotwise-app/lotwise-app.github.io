@@ -1,6 +1,7 @@
 /* Generated from src/ – do not edit, run npm run build */
 (function() {
   "use strict";
+  if (typeof document === "undefined") return;
   var sec = document.getElementById("pairs");
   if (!sec || typeof LotwiseSymbolsUI === "undefined" || typeof LotwiseSymbols === "undefined") return;
   var lang = (document.documentElement.lang || "en").slice(0, 2), T = LotwiseSymbolsUI.L(lang);

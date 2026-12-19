@@ -1,4 +1,4 @@
-/* Lotwise v4.0.0 – candle pattern rules in words (7 languages: en de tr ar es ru pt).
+/* Lotwise v4.1.0 – candle pattern rules in words (7 languages: en de tr ar es ru pt).
    Every number here is the number the detector in src/candle-patterns.js uses (ATR = ATR 14, range = high − low).
    Own wording. A rule = required context + shape + a shared closing line. Learning aid, never a signal. */
 var LotwiseCandleRules = (function () {

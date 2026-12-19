@@ -1,5 +1,5 @@
 /**
- * Lotwise v4.0.0 – candlestick pattern detection (pure functions, browser + Node).
+ * Lotwise v4.1.0 – candlestick pattern detection (pure functions, browser + Node).
  *
  * Rules use numbers relative to the candle range and to ATR(14); every pattern checks the trend BEFORE it
  * (context), because the same shape gets a different name in a different place (hammer vs. hanging man).

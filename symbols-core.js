@@ -527,7 +527,7 @@ var LotwiseSymbols = (function(root) {
       spread: r[11],
       listed: r[12],
       name: r[13] || null,
-      stale: !!(status && status[ex] && status[ex].stale)
+      stale: partStale(status, ex, r[1])
     };
     p.key = ex + "|" + p.type + "|" + p.sym;
     var c = coins ? coinFor(coins, p) : null;
@@ -536,6 +536,14 @@ var LotwiseSymbols = (function(root) {
     if (c && c.name) p.name = c.name;
     p.search = (p.base + " " + p.quote + " " + p.sym + " " + (p.name || "") + " " + p.exName).toLowerCase();
     return p;
+  }
+  function partStale(status, ex, type) {
+    var s = status && status[ex];
+    if (!s || !s.stale || s["live" + type]) return false;
+    var name = type ? "perp" : "spot";
+    return !s.errors || s.errors.some(function(e) {
+      return String(e).indexOf(name) === 0;
+    });
   }
   function coinFor(coins, p) {
     if (!coins || !coins.map) return null;
@@ -858,6 +866,7 @@ var LotwiseSymbols = (function(root) {
             return !(r[0] === ei && r[1] === type);
           }).concat(rows);
           st.status[ex] = Object.assign({}, st.status[ex], { live: true });
+          st.status[ex]["live" + type] = true;
           st.status[ex][type ? "at_perp" : "at_spot"] = new Date(now).toISOString();
           state.live[ex + type] = "ok";
         }, function() {
@@ -920,6 +929,7 @@ var LotwiseSymbols = (function(root) {
     toggleFav,
     recent,
     touch,
+    partStale,
     load,
     refreshStale,
     current,

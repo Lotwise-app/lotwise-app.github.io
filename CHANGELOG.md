@@ -1,3 +1,37 @@
+## v4.1.0 – All tradable pairs + coin infos (CoinGecko)
+
+No signals, no recommendations: the pair list and the coin infos are **context data**. Every figure shows its source
+and time; if a source is blocked the page says "Daten gerade nicht verfügbar" and the rest keeps working.
+
+- **All pairs from the exchanges (daily job)** – `.github/workflows/symbols.yml` (03:41 UTC + manual),
+  `scripts/symbols/fetch-symbols.mjs`: public lists (no keys) of all USDT/USDC spot and perpetual pairs of OKX,
+  Binance, Bybit, Bitget, Gate, MEXC, BingX and Hyperliquid → `data/symbols.json` (compact rows, ~280 KB gzip).
+  Per pair: symbol, exchange, spot/perp, tick size, min qty / step, contract size, max leverage (where public),
+  24h volume, spread, listing date. Fail-closed per exchange part: a part that cannot be loaded keeps its previous
+  rows and is marked "stale" with the error. Exchanges that block GitHub runners (Binance perps, Bybit) are
+  refreshed live in the browser.
+- **Browser** (`src/symbols-core.js`, shared with the job): refreshes `symbols.json` on start if older than 24 h,
+  live-refreshes stale parts; candles are only loaded for the pair that is opened.
+- **Search & filters** (`src/symbols-ui.js`): search over all pairs (ticker, name, exchange) < 50 ms, favourites and
+  recently used (local), filters exchange / spot-perp / category / minimum 24h volume – **default ≥ 1 Mio. USD**
+  (adjustable). Warnings "Hohes Risiko: geringe Liquidität / neu gelistet" for low volume, wide spread or listed
+  < 30 days.
+- **Used everywhere**: Practice (Live + Replay, "Alle Paare"), calculator (pair picker + deep link), journal
+  (suggestions + warning), Pro data (any pair as tab), markets (pair list + coin info page), learn (tip).
+  Position size is always rounded to the real step and contract size of the pair (Long and Short; stop rounded
+  away from entry, quantity rounded down – risk never above plan). Fixes: Gate step = quanto multiplier, real
+  steps for Bybit / MEXC / BingX / Hyperliquid instead of placeholders, exact Bitget tick.
+- **Coin infos from CoinGecko** (`.github/workflows/coins.yml`, `scripts/coins/`): daily job → `data/coins.json`
+  (name, logo, market cap, rank, circulating supply, category, ATH/ATL with date). Key only as GitHub secret
+  `COINGECKO_API_KEY` (never in the browser or code), rate limits respected. Tickers mapped per exchange via
+  CoinGecko's exchange tickers; same ticker for different coins (e.g. TRUMP on Gate vs MEXC) is kept apart,
+  unclear mapping → no info instead of wrong info. Shown in the chart head and on the coin info page with
+  "Daten von CoinGecko" + link + date. Without key: infos hidden, everything else works. Guide:
+  `docs/coingecko_setup.md`.
+- Service worker: `/data/` is network-first (fresh pair list, offline fallback).
+- Tests: `symbols_test.mjs` (210), `coins_test.mjs` (56), `symbols_ui_test.mjs` (600), browser section
+  "v4.1.0 pairs" (desktop + phone, RTL, outages).
+
 ## v4.0.0 – Chart patterns, candle patterns, day-trading tools, current real examples
 
 Readings of a model – **no signals, no buy/sell recommendations, no promised hit rates**. Every pattern: Long AND Short

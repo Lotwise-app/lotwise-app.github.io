@@ -64,7 +64,7 @@
 
   // ------------------------------------------------------------ market picker
   var mk = $("mkts");
-  D.MARKETS.forEach(function (m) {
+  function addTab(m) {
     var b = document.createElement("button");
     b.type = "button"; b.setAttribute("role", "tab"); b.dataset.m = m.id;
     b.textContent = m.id;
@@ -77,7 +77,46 @@
       renderMarket(false);
     });
     mk.appendChild(b);
-  });
+    return b;
+  }
+  D.MARKETS.forEach(addTab);
+  /* v4.1.0: any coin of the daily pair list (all exchanges) */
+  if (typeof LotwiseSymbols !== "undefined" && typeof LotwiseSymbolsUI !== "undefined" && D.addMarket) {
+    var TS = LotwiseSymbolsUI.L(L), symPicker = null;
+    var allBtn = document.createElement("button");
+    allBtn.type = "button"; allBtn.className = "btn ghost lwsym-btn"; allBtn.id = "proAllPairs";
+    allBtn.textContent = TS.allPairs; allBtn.setAttribute("aria-expanded", "false"); allBtn.setAttribute("aria-controls", "proPairsPop");
+    mk.parentNode.insertBefore(allBtn, mk.nextSibling);
+    var pop = document.createElement("div");
+    pop.id = "proPairsPop"; pop.className = "lwsym-pop"; pop.hidden = true; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-labelledby", "proPairsTitle");
+    pop.innerHTML = '<div class="lwsym-pop-head"><h2 id="proPairsTitle">' + esc(TS.allPairs) + '</h2><button type="button" class="btn ghost" id="proPairsClose">' + esc(TS.close) + '</button></div><div id="proPairsBox"></div><p class="lwsym-msg" id="proPairsMsg" role="status" hidden></p>';
+    allBtn.parentNode.insertBefore(pop, allBtn.nextSibling);
+    var selectAdded = function (id) {
+      var b = mk.querySelector('button[data-m="' + id + '"]');
+      if (b) b.click();
+    };
+    var togglePop = function (open) {
+      open = open == null ? pop.hidden : open;
+      pop.hidden = !open; allBtn.setAttribute("aria-expanded", String(open));
+      if (!open) { allBtn.focus(); return; }
+      if (!symPicker) symPicker = LotwiseSymbolsUI.picker($("proPairsBox"), { lang: L, type: "perp", idPrefix: "prosym", onPick: function (p) {
+        var m = D.addMarket(LotwiseSymbols.current(), p.base);
+        if (!m) { var msg = $("proPairsMsg"); msg.textContent = TS.perpOnly.replace("{ex}", p.exName); msg.hidden = false; return; }
+        if (!mk.querySelector('button[data-m="' + m.id + '"]')) addTab(m);
+        pop.hidden = true; allBtn.setAttribute("aria-expanded", "false");
+        selectAdded(m.id);
+      } });
+      setTimeout(function () { if (symPicker) symPicker.input.focus(); }, 0);
+    };
+    allBtn.addEventListener("click", function () { togglePop(); });
+    pop.addEventListener("click", function (e) { if (e.target.id === "proPairsClose") togglePop(false); });
+    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") togglePop(false); });
+    // a remembered coin from the full list: add it once the list is there
+    try {
+      var want = localStorage.getItem("lw_pro_market");
+      if (want && !D.market(want)) LotwiseSymbols.load().then(function (st) { var m = D.addMarket(st, want); if (m) { addTab(m); selectAdded(m.id); } }, function () {});
+    } catch (e) {}
+  }
   function markTabs() {
     mk.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.m === state.market ? "true" : "false"); });
   }

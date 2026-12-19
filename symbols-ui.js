@@ -583,13 +583,17 @@ var LotwiseSymbolsUI = (function() {
     function renderStatus() {
       if (!store) return;
       var lines = [fill(t.status, { n: store.pairs.length.toLocaleString(loc(lang)), t: dateTime(store.generatedAt, lang) })];
+      var counts = store.counts();
       S.EXCHANGES.forEach(function(ex) {
         var s = store.status[ex] || {};
-        if (s.live) lines.push(fill(t.live, { ex: S.EX_NAMES[ex] }));
-        else if (!s.ok) {
-          var c = store.counts()[ex];
-          lines.push(c.spot + c.perp ? fill(t.exDown, { ex: S.EX_NAMES[ex], t: dateTime(s.at_perp || s.at_spot || s.at, lang) }) : fill(t.exNever, { ex: S.EX_NAMES[ex] }));
-        }
+        [0, 1].forEach(function(type) {
+          var name = S.EX_NAMES[ex] + " " + t[type ? "perp" : "spot"];
+          if (s["live" + type]) lines.push(fill(t.live, { ex: name }));
+          else if (S.partStale(store.status, ex, type)) {
+            var n = counts[ex][type ? "perp" : "spot"];
+            lines.push(n ? fill(t.exDown, { ex: name, t: dateTime(s[type ? "at_perp" : "at_spot"] || s.at, lang) }) : fill(t.exNever, { ex: name }));
+          }
+        });
       });
       status.textContent = lines.join(" \xB7 ");
     }
@@ -732,8 +736,8 @@ var LotwiseSymbolsUI = (function() {
       [t.listed, p.listed ? esc(date(p.listed, lang)) : np]
     ]) + '<p class="lwcoin-src">' + esc(t.source) + ": " + esc(p.exName) + " (" + esc(p.sym) + ") \xB7 " + esc(t.asOf) + " " + esc(dateTime(at, lang)) + "</p></section>";
     var links = [];
-    if (opt.tradeHref) links.push('<a class="btn" href="' + esc(opt.tradeHref) + '">' + esc(t.open) + "</a>");
-    if (opt.calcHref) links.push('<a class="btn ghost" href="' + esc(opt.calcHref) + '">' + esc(t.calc) + "</a>");
+    if (opt.tradeHref) links.push('<a class="lw-btn lw-btn-primary lw-btn-sm" href="' + esc(opt.tradeHref) + '">' + esc(t.open) + "</a>");
+    if (opt.calcHref) links.push('<a class="lw-btn lw-btn-secondary lw-btn-sm" href="' + esc(opt.calcHref) + '">' + esc(t.calc) + "</a>");
     if (p.type === "spot" && !store.perp(p.ex, p.base) && opt.tradeHref === null) links.push('<p class="lwcoin-note">' + esc(fill(t.perpOnly, { ex: p.exName })) + "</p>");
     if (links.length) h += '<div class="lwcoin-actions">' + links.join("") + "</div>";
     h += '<p class="lwcoin-model">' + esc(t.model) + "</p>";
@@ -761,6 +765,28 @@ var LotwiseSymbolsUI = (function() {
       return null;
     });
   }
-  return { T, L, picker, card, chartHead, warnText, money, athDist, coinOf };
+  var TIP = {
+    en: ["Which coins are liquid enough?", "The pair search shows 24h volume, spread and warnings for newly listed coins on all exchanges. Default: only pairs with at least 1 million USD 24h volume.", "Search all pairs"],
+    de: ["Welche Coins sind liquide genug?", "Die Paar-Suche zeigt 24h-Volumen, Spread und Warnungen f\xFCr neu gelistete Coins auf allen B\xF6rsen. Standard: nur Paare ab 1 Mio. USD 24h-Volumen.", "Alle Paare durchsuchen"],
+    tr: ["Hangi coinler yeterince likit?", "Parite arama, t\xFCm borsalarda 24s hacmi, spread'i ve yeni listelenen coinler i\xE7in uyar\u0131lar\u0131 g\xF6sterir. Varsay\u0131lan: yaln\u0131zca 24s hacmi en az 1 milyon USD olan pariteler.", "T\xFCm paritelerde ara"],
+    ar: ["\u0623\u064A \u0627\u0644\u0639\u0645\u0644\u0627\u062A \u0633\u064A\u0648\u0644\u062A\u0647\u0627 \u0643\u0627\u0641\u064A\u0629\u061F", "\u064A\u0639\u0631\u0636 \u0627\u0644\u0628\u062D\u062B \u0639\u0646 \u0627\u0644\u0623\u0632\u0648\u0627\u062C \u062D\u062C\u0645 24 \u0633\u0627\u0639\u0629 \u0648\u0627\u0644\u0641\u0627\u0631\u0642 \u0627\u0644\u0633\u0639\u0631\u064A \u0648\u062A\u062D\u0630\u064A\u0631\u0627\u062A \u0644\u0644\u0639\u0645\u0644\u0627\u062A \u0627\u0644\u0645\u062F\u0631\u062C\u0629 \u062D\u062F\u064A\u062B\u064B\u0627 \u0639\u0644\u0649 \u0643\u0644 \u0627\u0644\u0645\u0646\u0635\u0627\u062A. \u0627\u0644\u0627\u0641\u062A\u0631\u0627\u0636\u064A: \u0641\u0642\u0637 \u0627\u0644\u0623\u0632\u0648\u0627\u062C \u0627\u0644\u062A\u064A \u064A\u0628\u0644\u063A \u062D\u062C\u0645\u0647\u0627 24 \u0633\u0627\u0639\u0629 \u0645\u0644\u064A\u0648\u0646 \u062F\u0648\u0644\u0627\u0631 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.", "\u0627\u0628\u062D\u062B \u0641\u064A \u0643\u0644 \u0627\u0644\u0623\u0632\u0648\u0627\u062C"],
+    es: ["\xBFQu\xE9 monedas tienen suficiente liquidez?", "La b\xFAsqueda de pares muestra el volumen de 24 h, el spread y avisos para monedas reci\xE9n listadas en todos los exchanges. Por defecto: solo pares con al menos 1 mill\xF3n de USD de volumen en 24 h.", "Buscar en todos los pares"],
+    ru: ["\u041A\u0430\u043A\u0438\u0435 \u043C\u043E\u043D\u0435\u0442\u044B \u0434\u043E\u0441\u0442\u0430\u0442\u043E\u0447\u043D\u043E \u043B\u0438\u043A\u0432\u0438\u0434\u043D\u044B?", "\u041F\u043E\u0438\u0441\u043A \u043F\u0430\u0440 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u043E\u0431\u044A\u0451\u043C \u0437\u0430 24 \u0447, \u0441\u043F\u0440\u0435\u0434 \u0438 \u043F\u0440\u0435\u0434\u0443\u043F\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u044F \u043E \u043D\u0435\u0434\u0430\u0432\u043D\u043E \u0434\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u043D\u044B\u0445 \u043C\u043E\u043D\u0435\u0442\u0430\u0445 \u043D\u0430 \u0432\u0441\u0435\u0445 \u0431\u0438\u0440\u0436\u0430\u0445. \u041F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E: \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u0430\u0440\u044B \u0441 \u043E\u0431\u044A\u0451\u043C\u043E\u043C \u043D\u0435 \u043C\u0435\u043D\u0435\u0435 1 \u043C\u043B\u043D USD \u0437\u0430 24 \u0447.", "\u0418\u0441\u043A\u0430\u0442\u044C \u043F\u043E \u0432\u0441\u0435\u043C \u043F\u0430\u0440\u0430\u043C"],
+    pt: ["Quais moedas t\xEAm liquidez suficiente?", "A busca de pares mostra volume de 24 h, spread e avisos para moedas listadas recentemente em todas as corretoras. Padr\xE3o: s\xF3 pares com pelo menos 1 milh\xE3o de USD de volume em 24 h.", "Pesquisar todos os pares"]
+  };
+  function learnTip(el, lang) {
+    var x = TIP[lang] || TIP.en;
+    el.innerHTML = '<h2 class="potw-title">' + esc(x[0]) + "</h2><p>" + esc(x[1]) + '</p><p><a class="lw-btn lw-btn-secondary lw-btn-sm" href="../markets/#pairs">' + esc(x[2]) + " \u2192</a></p>";
+    el.hidden = false;
+  }
+  if (typeof document !== "undefined") {
+    var bootTip = function() {
+      var el = document.getElementById("pairsTip");
+      if (el) learnTip(el, lng());
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootTip);
+    else bootTip();
+  }
+  return { T, L, TIP, learnTip, picker, card, chartHead, warnText, money, athDist, coinOf };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = LotwiseSymbolsUI;

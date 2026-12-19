@@ -4,7 +4,7 @@
  * Ticker mapping rule (same ticker ≠ same coin):
  * 1. Per exchange: CoinGecko's own ticker list of that exchange says which coin a pair is (base + USDT/USDC → coin_id).
  *    If the same base maps to more than one coin on that exchange → ambiguous → NO info.
- * 2. A perpetual uses the coin of the same base on the SAME exchange's spot list (prefix 1000 / 10000 / 1000000 / k
+ * 2. A perpetual uses the coin of the same base on the SAME exchange's spot list (prefix 1000 / 10000 / 100000 / 1000000
  *    removed: 1000PEPE → PEPE). If that exchange has no CoinGecko list (or no spot pair for it):
  * 3. Fallback only when the base maps to exactly ONE coin on every exchange CoinGecko knows AND at least two exchanges
  *    agree. Otherwise no info. Better no info than wrong info.
@@ -20,7 +20,7 @@ export const CATEGORIES = [
   ["layer-1", "l1"], ["layer-2", "l2"], ["decentralized-finance-defi", "defi"], ["gaming", "gaming"],
   ["real-world-assets-rwa", "rwa"], ["exchange-based-tokens", "exchange"],
 ];
-const PREFIX = /^(1000000|100000|10000|1000|1M|K)(?=[A-Z0-9]{2,})/;
+const PREFIX = /^(1000000|100000|10000|1000)(?=[A-Z][A-Z0-9]{1,})/;
 export function stripPrefix(base) { return String(base).replace(PREFIX, ""); }
 
 /** pick the CoinGecko exchange id for each of our exchanges from /exchanges/list */

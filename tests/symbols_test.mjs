@@ -166,6 +166,8 @@ ok(J2.status.binance.ok === false && J2.status.binance.at_spot === "2026-12-18T1
 eq(st2.counts().bybit, { spot: 1, perp: 2 }, "Bybit: previous rows kept (not invented, not lost)");
 ok(st2.get("bybit|perp|BTCUSDT").stale && S.warnings(st2.get("bybit|perp|BTCUSDT"), NOW).includes("stale"), "stale pairs carry a warning");
 ok(J2.status.okx.ok && st2.counts().okx.perp === 2, "other exchanges unaffected");
+ok(!st2.get("binance|spot|BTCUSDT").stale && st2.get("binance|perp|BTCUSDT").stale, "only the failed part (Binance perp) is stale, Binance spot is current");
+ok(S.partStale(J2.status, "binance", 1) && !S.partStale(J2.status, "binance", 0) && !S.partStale(J2.status, "okx", 1), "partStale per exchange part");
 r = job(["--fixtures", fix2, "--out", path.join(tmp, "s3.json"), "--prev", path.join(tmp, "none.json")]);
 const J3 = JSON.parse(fs.readFileSync(path.join(tmp, "s3.json"), "utf8"));
 eq(new S.Store(J3).counts().bybit, { spot: 0, perp: 0 }, "no previous file → Bybit empty (honest), not guessed");

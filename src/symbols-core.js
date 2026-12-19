@@ -293,7 +293,7 @@ var LotwiseSymbols = (function (root) {
     var p = {
       ex: ex, exName: EX_NAMES[ex], type: r[1] ? "perp" : "spot", base: r[2], quote: r[3], sym: r[4] || defaultSym(ex, r[1], r[2], r[3]),
       tick: r[5], step: r[6], minQty: r[7], contract: r[8], maxLev: r[9], vol: r[10], spread: r[11], listed: r[12], name: r[13] || null,
-      stale: !!(status && status[ex] && status[ex].stale)
+      stale: partStale(status, ex, r[1])
     };
     p.key = ex + "|" + p.type + "|" + p.sym;
     var c = coins ? coinFor(coins, p) : null;
@@ -302,6 +302,13 @@ var LotwiseSymbols = (function (root) {
     if (c && c.name) p.name = c.name;
     p.search = (p.base + " " + p.quote + " " + p.sym + " " + (p.name || "") + " " + p.exName).toLowerCase();
     return p;
+  }
+  /** a part (spot / perp) of an exchange is stale when the job could not load it (status.errors names the part) */
+  function partStale(status, ex, type) {
+    var s = status && status[ex];
+    if (!s || !s.stale || s["live" + type]) return false;
+    var name = type ? "perp" : "spot";
+    return !s.errors || s.errors.some(function (e) { return String(e).indexOf(name) === 0; });
   }
   /* CoinGecko mapping (coins.json): per exchange + symbol, never by ticker alone (same ticker ≠ same coin). */
   function coinFor(coins, p) {
@@ -530,6 +537,7 @@ var LotwiseSymbols = (function (root) {
           var ei = EXCHANGES.indexOf(ex);
           st.data.rows = st.data.rows.filter(function (r) { return !(r[0] === ei && r[1] === type); }).concat(rows);
           st.status[ex] = Object.assign({}, st.status[ex], { live: true });
+          st.status[ex]["live" + type] = true;
           st.status[ex][type ? "at_perp" : "at_spot"] = new Date(now).toISOString();
           state.live[ex + type] = "ok";
         }, function () { state.live[ex + type] = "fail"; }));
@@ -551,7 +559,7 @@ var LotwiseSymbols = (function (root) {
     defaultSym: defaultSym, clean: clean, validate: validate, Store: Store, pair: pair, coinFor: coinFor, warnings: warnings,
     roundQty: roundQty, roundPrice: roundPrice, sizeFor: sizeFor,
     favourites: favourites, isFav: isFav, toggleFav: toggleFav, recent: recent, touch: touch,
-    load: load, refreshStale: refreshStale, current: current, _reset: _reset
+    partStale: partStale, load: load, refreshStale: refreshStale, current: current, _reset: _reset
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   return api;
