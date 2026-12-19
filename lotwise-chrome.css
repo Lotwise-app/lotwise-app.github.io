@@ -59,3 +59,6 @@ body { padding-bottom: 72px; }
   body { padding-bottom: 96px !important; }
   main.wrap { padding-inline-end: 64px !important; }
 }
+
+/* v5.0.0: "learning aid, not a signal" line in every footer */
+.lw-foot-note { margin: 8px 0 0; font-size: 12px; line-height: 1.45; color: var(--lw-grey, #A1AAA3); }

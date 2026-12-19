@@ -76,5 +76,17 @@ const tours = [...fs.readFileSync(path.join(ROOT, "src/lotwise-guide-i18n.js"), 
 ok(sizeBtns.length === 7 && tours.length === 7, "7 order-button labels and 7 tour texts found (" + sizeBtns.length + "/" + tours.length + ")");
 sizeBtns.forEach((b, i) => ok(tours[i] && tours[i].includes(b), "tour step 'place an order' names the button \"" + b + "\""));
 
+/* 7 — every page with a footer carries the "learning aid, not a signal" line in its own language */
+const NOTE = { en: "Learning aid, not a signal", de: "Lernhilfe, kein Signal", tr: "sinyal değildir", ar: "وليست إشارة", es: "no una señal", ru: "а не сигнал", pt: "não um sinal" };
+const noNote = [];
+for (const f of pages) {
+  const h = fs.readFileSync(f, "utf8");
+  if (!h.includes("<footer")) continue;
+  const lang = ((/<html[^>]*\blang="([a-z]{2})/.exec(h) || [])[1]) || "en";
+  const m = /<p class="lw-foot-note"[^>]*>([^<]*)<\/p>/.exec(h);
+  if (!m || !m[1].includes(NOTE[lang] || NOTE.en)) noNote.push(path.relative(ROOT, f) + " (" + lang + ")");
+}
+ok(noNote.length === 0, "every footer says 'learning aid, not a signal' in the page language (" + noNote.length + ": " + noNote.slice(0, 4).join(", ") + ")");
+
 console.log(`launch_test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

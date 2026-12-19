@@ -141,3 +141,117 @@ def run_launch(pw, BASE, check, route_apis, FAKE_WS):
         check(not errs, f"first visit {lang}: no page errors ({errs[:2]})")
         ctx.close()
     b.close()
+
+
+CLICK_PAGES = ["", "trade/", "calculator/", "learn/", "learn/1/", "pro/", "journal/", "markets/", "news/", "knowledge/", "brokers/",
+               "teacher/", "storage/", "faq/", "kontakt/", "tools/paper-trading/"]
+
+MARK = """() => {
+  const sel = 'button, summary, [role=button], [role=tab], select, input:not([type=hidden]):not([type=file]), textarea';
+  let n = 0;
+  for (const e of document.querySelectorAll(sel)) { if (!e.hasAttribute('data-lwclick')) e.setAttribute('data-lwclick', String(n)); n++; }
+  return n;
+}"""
+
+
+def run_click_all(pw, BASE, check, route_apis, FAKE_WS):
+    """Point 1: every button, switch, menu and form field of the main pages is used once – no page error, no dead end."""
+    from urllib.parse import urlparse
+    b = pw.chromium.launch()
+    host = urlparse(BASE).netloc
+    for dev, lang, w, h, touch in (("desktop", "de", 1366, 900, False), ("phone", "ar", 390, 844, True)):
+        total, used, errs = 0, 0, []
+        for p in CLICK_PAGES:
+            ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=touch, is_mobile=touch, service_workers="block")
+            ctx.route(lambda u: urlparse(u).netloc not in ("", host), lambda r: r.abort())
+            route_apis(ctx)
+            ctx.add_init_script(FAKE_WS + ";window.print = function () {};")
+            pg = ctx.new_page()
+            pg.set_default_timeout(1500)
+            pg.on("pageerror", lambda e, p=p: errs.append(f"{p}: {str(e)[:140]}"))
+            pg.on("dialog", lambda d: d.dismiss())   # "really delete?" → no; prompts get no input
+            url = f"{BASE}/{lang}/{p}"
+            pg.goto(url, wait_until="load")
+            pg.wait_for_timeout(600 if p == "trade/" else 250)
+            n = pg.evaluate(MARK)
+            total += n
+            for i in range(n):
+                loc = pg.locator(f'[data-lwclick="{i}"]')
+                try:
+                    if loc.count() == 0 or not loc.is_visible() or not loc.is_enabled():
+                        continue
+                    kind = loc.evaluate("e => e.tagName + '/' + (e.type || '')")
+                    if kind.startswith("SELECT"):
+                        vals = loc.evaluate("e => [...e.options].filter(o => !o.disabled).map(o => o.value)")
+                        if len(vals) > 1:
+                            cur = loc.input_value()
+                            loc.select_option(vals[1] if vals[0] == cur else vals[0])
+                    elif kind.startswith(("INPUT", "TEXTAREA")) and not kind.endswith(("/checkbox", "/radio", "/button", "/submit", "/range", "/color")):
+                        if kind.endswith(("/date", "/datetime-local", "/time")):
+                            continue
+                        loc.fill("1")
+                    else:
+                        loc.click(timeout=1500)
+                    used += 1
+                except Exception:
+                    pass   # covered by an open menu / sheet, or removed by the click before – the next control goes on
+                try:
+                    pg.keyboard.press("Escape")
+                    pg.wait_for_timeout(60)
+                    pg.wait_for_load_state("load")
+                    marked = pg.evaluate("!!document.querySelector('[data-lwclick]')")
+                except Exception:
+                    marked = False
+                if not marked or not pg.url.startswith(url.split("#")[0]) or "/" + lang + "/" not in pg.url:
+                    # the control navigated (a link button, "To journal", language switch …) – that target must load, then back
+                    try:
+                        pg.wait_for_load_state("load")
+                    except Exception:
+                        pass
+                    pg.goto(url, wait_until="load")
+                    pg.wait_for_timeout(250)
+                    pg.evaluate(MARK)
+            ctx.close()
+        check(used >= total * 0.5, f"click all {dev}/{lang}: {used} of {total} controls used on {len(CLICK_PAGES)} pages (rest hidden until opened)")
+        check(not errs, f"click all {dev}/{lang}: no page errors ({len(errs)}: {errs[:3]})")
+    b.close()
+
+
+def run_clean_5m(pw, BASE, check, route_apis, FAKE_WS):
+    """Point 2: the v4.3 clean-chart check with every switch on, also for ETH and an altcoin (SOL) on the live 5m chart
+    (BTC 5m live and BTC / ETH / SOL 1h + 4h on real candles are in browser_v430)."""
+    from browser_v430 import MEASURE_JS
+    from clean_lib import ALL_ON_JS
+    art = os.environ.get("LW_ART_DIR")
+    b = pw.chromium.launch()
+    for dev, width, touch in (("desktop", 1366, False), ("phone", 390, True)):
+        ctx = b.new_context(viewport={"width": width, "height": 900 if width > 500 else 844}, service_workers="block",
+                            has_touch=touch, is_mobile=touch, device_scale_factor=2 if art else 1)
+        route_apis(ctx)
+        ctx.add_init_script(FAKE_WS)
+        pg = ctx.new_page()
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)[:140]))
+        for sym in ("ETH", "SOL"):
+            pg.goto(f"{BASE}/de/trade/?ex=binance&sym={sym}&tf=5m", wait_until="load")
+            pg.wait_for_selector("#clTpl", timeout=15000)
+            pg.wait_for_function("typeof chart !== 'undefined' && chart.data && chart.data.length > 100 && chart.geo && chart.tf === 300000", timeout=20000)
+            pg.select_option("#clTpl", "all")
+            pg.wait_for_timeout(300)
+            n_on = pg.evaluate(ALL_ON_JS)
+            tag = f"clean {dev} live {sym} 5m"
+            check(pg.evaluate("document.getElementById('sym').value").upper().startswith(sym), f"{tag}: market is {sym}")
+            check(n_on >= 20, f"{tag}: all overlay switches on ({n_on})")
+            m = pg.evaluate(MEASURE_JS)
+            if not m:
+                check(False, f"{tag}: chart measured")
+                continue
+            bud = m["budget"]
+            check(m["n"] <= bud["labels"] and m["overlap"] == 0 and m["onBody"] == 0 and m["outside"] == 0,
+                  f"{tag}: labels {m['n']} ≤ {bud['labels']}, overlap {m['overlap']}, on candle body {m['onBody']}, outside {m['outside']}")
+            check(m["zones"] <= bud["zones"] and m["zoneBad"] == 0, f"{tag}: zones {m['zones']} ≤ {bud['zones']}, none over volume / profile ({m['zoneBad']})")
+            if art:
+                pg.locator(".chartbox .chartwrap").first.screenshot(path=f"{art}/launch-clean-{sym}-5m-{dev}.png")
+        check(not errs, f"clean {dev}: no page errors ({errs[:2]})")
+        ctx.close()
+    b.close()
