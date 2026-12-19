@@ -3,7 +3,7 @@
 <html lang="es" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-jq2DaEfavvGlR+fzhONvo2CaWU56ah7YCI+ORyk0BSw=' 'sha256-zV0C2tKWFq/cTd2N+oXFgY0cAFwMoLXyFItJaplOiNA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-z2NxSx6kK+vZLOlb7i0l7E9t5cmmodpWUNJhflNmhPU=' 'sha256-zV0C2tKWFq/cTd2N+oXFgY0cAFwMoLXyFItJaplOiNA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -56,7 +56,7 @@ button,input,select{font:inherit;color:inherit}
 <link rel="stylesheet" href="../../lotwise-fonts.css?v=1181694d">
 <link rel="stylesheet" href="../../lotwise-rtl.css?v=b9464d18">
 <link rel="stylesheet" href="../../lotwise-chrome.css?v=2f11cffe">
-<link rel="stylesheet" href="../../lotwise-theme.css?v=ea67c295">
+<link rel="stylesheet" href="../../lotwise-theme.css?v=49d32261">
 <style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 </head>
 <body>
@@ -277,7 +277,9 @@ footer a{color:var(--ink)}
   </div>
 </footer>
 <script src="../../engine.js?v=c8d100cb"></script>
-<script src="../../paper.js?v=808fa32f"></script>
+<script src="../../paper.js?v=460eef5d"></script>
+<script src="../../symbols-core.js?v=6073702f"></script>
+<script src="../../symbols-ui.js?v=3850e046"></script>
 <script src="../../trade-card.js?v=6d5979ad"></script>
 <script src="../../lotwise-currency.js?v=35dbffb2"></script>
 <script>
@@ -481,7 +483,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
           const label2 = p === "XAU" || p === "XAG" ? p + "/USDT" : p + "/USDT";
           return '<option value="'.concat(p, '"').concat(p === pair ? " selected" : "", ">").concat(label2, "</option>");
         }).join("");
-        return fieldShell2(key, esc(t("pair")) + optMark, '<select id="i_pair">'.concat(opts, "</select>"), hintKey, hidden);
+        const allBtn = typeof LotwiseSymbolsUI !== "undefined" ? '<button type="button" class="btn ghost lwsym-btn" id="calcAllPairs" aria-expanded="false" aria-controls="calcPairsPop">'.concat(esc(LotwiseSymbolsUI.L(lang).allPairs), "</button>") : "";
+        return fieldShell2(key, esc(t("pair")) + optMark, '<select id="i_pair">'.concat(opts, "</select>").concat(allBtn), hintKey, hidden);
       }
       if (tab === "ps" && (key === "feeIn" || key === "feeOut")) {
         const feeNote = '<p class="unote" id="feeHint">'.concat(esc(t("feeDefaultHint")), "</p>");
@@ -531,6 +534,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         compute2();
       }
     });
+    const allPairsBtn = box.querySelector("#calcAllPairs");
+    if (allPairsBtn) allPairsBtn.addEventListener("click", () => calcPairsToggle2());
     const pairSel = box.querySelector("#i_pair");
     if (pairSel) pairSel.addEventListener("change", () => {
       pair = pairSel.value;
@@ -737,6 +742,83 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const s = String(tick);
     if (s.indexOf(".") < 0) return 0;
     return s.replace(/0+$/, "").split(".")[1].length;
+  }, calcSymReady2 = function() {
+    if (typeof LotwiseSymbols === "undefined") return Promise.resolve(null);
+    if (!calcSymLoaded) calcSymLoaded = LotwiseSymbols.load().catch(() => {
+      calcSymLoaded = null;
+      return null;
+    });
+    return Promise.race([calcSymLoaded, new Promise((r) => setTimeout(() => r(null), 4e3))]);
+  }, calcAddPair2 = function(base, exs, cat) {
+    const m = Paper.addMarket(base, exs, cat);
+    if (m && PAIRS.indexOf(m.id) < 0) PAIRS.push(m.id);
+    return m;
+  }, calcSelectPair2 = function(base, exId) {
+    pair = base;
+    values.ps.pair = base;
+    try {
+      localStorage.setItem("lw_pair", base);
+    } catch (e) {
+    }
+    if (exId && exchangesForPair2(base).indexOf(exId) >= 0) {
+      calcEx = exId;
+      values.ps.exchange = exId;
+      marketDataEx = exId;
+      applyExchangeFeeDefaults2(exId);
+    }
+    ensureExchangeForPair2(base);
+    renderFields2();
+    clearPsLevels2();
+    priceAwaitingLive = true;
+    netNote = t("priceLoading");
+    showNetNote2();
+    compute2();
+    loadPairSpec(base).finally(() => seedExamplePrices(base));
+  }, calcPairsToggle2 = function(open) {
+    let pop = document.getElementById("calcPairsPop");
+    if (!pop) {
+      pop = document.createElement("div");
+      pop.id = "calcPairsPop";
+      pop.className = "lwsym-pop";
+      pop.setAttribute("role", "dialog");
+      pop.hidden = true;
+      const T2 = LotwiseSymbolsUI.L(lang);
+      pop.innerHTML = '<div class="lwsym-pop-head"><h2 id="calcPairsTitle">'.concat(esc(T2.allPairs), '</h2><button type="button" class="btn ghost" id="calcPairsClose">').concat(esc(T2.close), '</button></div><div id="calcPairsBox"></div><p class="lwsym-msg" id="calcPairsMsg" role="status" hidden></p>');
+      pop.setAttribute("aria-labelledby", "calcPairsTitle");
+      $("#fields").parentNode.insertBefore(pop, $("#fields"));
+      pop.querySelector("#calcPairsClose").addEventListener("click", () => calcPairsToggle2(false));
+      pop.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") calcPairsToggle2(false);
+      });
+    }
+    open = open == null ? pop.hidden : open;
+    pop.hidden = !open;
+    const b = document.getElementById("calcAllPairs");
+    if (b) b.setAttribute("aria-expanded", String(open));
+    if (!open) {
+      if (b) b.focus();
+      return;
+    }
+    if (!calcSymPicker) {
+      calcSymPicker = LotwiseSymbolsUI.picker(pop.querySelector("#calcPairsBox"), { lang, type: "perp", idPrefix: "calcsym", onPick: (p) => {
+        const st = LotwiseSymbols.current();
+        if (!st) return;
+        const exs = st.exchangesFor(p.base);
+        const msg = pop.querySelector("#calcPairsMsg");
+        if (!exs.length) {
+          msg.textContent = LotwiseSymbolsUI.L(lang).perpOnly.replace("{ex}", p.exName);
+          msg.hidden = false;
+          return;
+        }
+        calcAddPair2(p.base, exs, p.cat);
+        pop.hidden = true;
+        calcSelectPair2(p.base, exs.indexOf(p.ex) >= 0 ? p.ex : exs[0]);
+      } });
+      calcSymPicker.ready.then((st) => {
+        if (st) calcSymLoaded = Promise.resolve(st);
+      });
+    }
+    setTimeout(() => calcSymPicker && calcSymPicker.input.focus(), 0);
   }, val2 = function(key, required) {
     var _a;
     const raw = fromInputNum2((_a = values[tab][key]) != null ? _a : "");
@@ -907,7 +989,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     renderFields2();
     compute2();
   };
-  var exchangesForPair = exchangesForPair2, ensureExchangeForPair = ensureExchangeForPair2, fmt = fmt2, fromInputNum = fromInputNum2, stripTrailZeros = stripTrailZeros2, toInputNum = toInputNum2, fmtQty = fmtQty2, riskPercentFromAmount = riskPercentFromAmount2, groupSummary = groupSummary2, fxActive = fxActive2, inFiat = inFiat2, unitLabel = unitLabel2, convertPsAmounts = convertPsAmounts2, setInCur = setInCur2, syncInCur = syncInCur2, equityUsdt = equityUsdt2, inputFxNote = inputFxNote2, updateInputFx = updateInputFx2, labelFor = labelFor2, hintFor = hintFor2, fieldShell = fieldShell2, renderFields = renderFields2, isValidStopNumber = isValidStopNumber2, syncStopCoachFromInput = syncStopCoachFromInput2, showNetNote = showNetNote2, httpErrFromRes = httpErrFromRes2, applySpecToPs = applySpecToPs2, levelsMatchAuto = levelsMatchAuto2, shouldClearStopsAfterLivePrice = shouldClearStopsAfterLivePrice2, writePsLevels = writePsLevels2, clearPsLevels = clearPsLevels2, applyFallbackLevels = applyFallbackLevels2, setRiskUnit = setRiskUnit2, applyExchangeFeeDefaults = applyExchangeFeeDefaults2, calcExchange = calcExchange2, decimalsFromTick = decimalsFromTick2, val = val2, riskPercentForPs = riskPercentForPs2, fxResultBox = fxResultBox2, compute = compute2, applyLang = applyLang2;
+  var exchangesForPair = exchangesForPair2, ensureExchangeForPair = ensureExchangeForPair2, fmt = fmt2, fromInputNum = fromInputNum2, stripTrailZeros = stripTrailZeros2, toInputNum = toInputNum2, fmtQty = fmtQty2, riskPercentFromAmount = riskPercentFromAmount2, groupSummary = groupSummary2, fxActive = fxActive2, inFiat = inFiat2, unitLabel = unitLabel2, convertPsAmounts = convertPsAmounts2, setInCur = setInCur2, syncInCur = syncInCur2, equityUsdt = equityUsdt2, inputFxNote = inputFxNote2, updateInputFx = updateInputFx2, labelFor = labelFor2, hintFor = hintFor2, fieldShell = fieldShell2, renderFields = renderFields2, isValidStopNumber = isValidStopNumber2, syncStopCoachFromInput = syncStopCoachFromInput2, showNetNote = showNetNote2, httpErrFromRes = httpErrFromRes2, applySpecToPs = applySpecToPs2, levelsMatchAuto = levelsMatchAuto2, shouldClearStopsAfterLivePrice = shouldClearStopsAfterLivePrice2, writePsLevels = writePsLevels2, clearPsLevels = clearPsLevels2, applyFallbackLevels = applyFallbackLevels2, setRiskUnit = setRiskUnit2, applyExchangeFeeDefaults = applyExchangeFeeDefaults2, calcExchange = calcExchange2, decimalsFromTick = decimalsFromTick2, calcSymReady = calcSymReady2, calcAddPair = calcAddPair2, calcSelectPair = calcSelectPair2, calcPairsToggle = calcPairsToggle2, val = val2, riskPercentForPs = riskPercentForPs2, fxResultBox = fxResultBox2, compute = compute2, applyLang = applyLang2;
   const T = {
     en: {
       navNews: "News",
@@ -2792,9 +2874,32 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (!(opts && opts.skipBlock) && !metal) Paper.setBinanceBlocked(true);
     applySpecToPs2(spec);
   }
+  var calcSymLoaded = null, calcSymPicker = null;
+  (function calcDeepPair() {
+    if (typeof LotwiseSymbols === "undefined" || typeof Paper === "undefined" || !Paper.addMarket) return;
+    let want = null, wantEx = null;
+    try {
+      const q = new URLSearchParams(location.search);
+      want = q.get("pair") || localStorage.getItem("lw_pair");
+      wantEx = q.get("ex");
+    } catch (e) {
+    }
+    if (!want || !/^[A-Za-z0-9]{1,20}$/.test(want) || PAIRS.indexOf(want.toUpperCase()) >= 0) return;
+    calcSymReady2().then((st) => {
+      if (!st) return;
+      const b = want.toUpperCase(), exs = st.exchangesFor(b);
+      if (!exs.length) return;
+      calcAddPair2(b, exs);
+      calcSelectPair2(b, exs.indexOf(wantEx) >= 0 ? wantEx : exs[0]);
+    });
+  })();
   async function loadPairSpec(base) {
     if (typeof Paper === "undefined") return;
     ensureExchangeForPair2(base);
+    {
+      const E0 = Paper.EXCHANGES[calcEx], m0 = Paper.marketById(base);
+      if (typeof LotwiseSymbols !== "undefined" && (E0 && E0.capabilities && !E0.capabilities.rest || calcEx === "hyperliquid" || m0 && m0.added)) await calcSymReady2();
+    }
     async function tryEx(exId) {
       const E = Paper.EXCHANGES[exId];
       if (!E) throw new Error("NO_EX");
