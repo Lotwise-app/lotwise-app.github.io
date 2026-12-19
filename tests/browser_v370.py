@@ -269,7 +269,9 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
           "v3.7 read: structure, highs, lows, last break, nearest zones, invalidation")
     check(not any(w.lower() in rt.lower() for w in FORBIDDEN), "v3.7 read: no signal / rating words")
     r = pg.evaluate("LotwiseChartReadUI.read()")
-    check(r and r["highs"] and len(r["highs"]) <= 2 and len(r["lows"]) <= 2, "v3.7 read: last two highs and lows")
+    # v4.2.0: the list shows exactly the swings labelled on the chart (LotwiseChartRead.SHOW_SWINGS = 3 per side)
+    n_show = pg.evaluate("LotwiseChartRead.SHOW_SWINGS")
+    check(r and r["highs"] and n_show == 3 and len(r["highs"]) <= n_show and len(r["lows"]) <= n_show, "v3.7 read: last highs and lows (as many as labelled on the chart)")
     if r and r["above"]:
         check(r["above"]["bottom"] >= r["price"] or r["above"]["dir"] == "down", "v3.7 read: zone above lies above the price")
     if r and r["below"]:
