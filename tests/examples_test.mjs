@@ -48,6 +48,17 @@ ok(/\| chart:doubleBottom \| \d+ \| \d+ \| – \(standard picture only\)/.test(r
 ok(ix.featured && ix.items[ix.featured.key].current.some((c) => c.side === ix.featured.side), "pattern of the week is a current example");
 ok(X.LANGS.every((l) => ix.featured.text[l] && ix.featured.text[l].name && ix.featured.text[l].potw && ix.featured.text[l].result), "pattern of the week texts in 7 languages");
 ok(/^\/learn\/\d+\/#[\w-]+$/.test(ix.featured.lesson), "pattern of the week links to its lesson");
+ok(NOW - ix.featured.at <= 7 * 864e5, "v4.2: pattern of the week is from the last 7 days");
+{ // v4.2: no example in the last 7 days → featured null (honest "no clear example this week"); the browser checks freshness too
+  const out2 = path.join(tmp, "examples-late");
+  execFileSync(process.execPath, [path.join(ROOT, "scripts/examples/scan-examples.mjs"), "--fixtures", FIX, "--now", String(NOW + 20 * 864e5), "--out", out2], { encoding: "utf8" });
+  const ix2 = JSON.parse(fs.readFileSync(path.join(out2, "index.json"), "utf8"));
+  ok(ix2.featured === null, "no example from the last 7 days → no pattern of the week (got " + (ix2.featured && ix2.featured.key) + ")");
+  const UI = require(path.join(ROOT, "src/learn/examples-ui.js"));
+  ok(UI.potwFresh(ix, NOW + 864e5) === true, "browser: fresh index → tile shows the example");
+  ok(UI.potwFresh(ix, NOW + 20 * 864e5) === false, "browser: index 20 days old → 'no clear example this week'");
+  ok(UI.potwFresh(ix2, NOW + 20 * 864e5) === false, "browser: featured null → 'no clear example this week'");
+}
 
 /* 2 — every published example: validator (drawn = detector, quality gate) */
 const errs = V.validateDir(out);

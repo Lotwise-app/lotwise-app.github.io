@@ -8,7 +8,7 @@ var LotwiseAcademy = (function () {
     en: {
       continueTitle: "Continue where you left off", continueBtn: "Continue: {ch}", startBtn: "Start with lesson 1.1",
       allDone: "You have finished all lessons. Repeat a stage test or practise in Replay.",
-      beginnerPath: "New to trading? Go through the stages in order, 1 → 9. Each lesson: read, look at the figures, answer the questions, then do the exercise in Replay.",
+      beginnerPath: "New to trading? Go through the stages in order, 1 → 10. Each lesson: read, look at the figures, answer the questions, then do the exercise in Replay.",
       overall: "Overall progress", chaptersDone: "{x} of {y} lessons done", testsPassed: "{x} of {y} stage tests passed",
       stNew: "Not started", stProgress: "In progress", stDone: "All lessons done", stTest: "Stage test passed", recommended: "Recommended next",
       stageLessons: "{x}/{y} lessons", lessonOf: "Lesson {id}", chDone: "Done", chOpen: "Open", chLast: "Last opened",
@@ -35,7 +35,7 @@ var LotwiseAcademy = (function () {
     de: {
       continueTitle: "Weitermachen, wo du aufgehört hast", continueBtn: "Weiter: {ch}", startBtn: "Mit Lektion 1.1 starten",
       allDone: "Du hast alle Lektionen abgeschlossen. Wiederhole einen Stufentest oder übe im Replay.",
-      beginnerPath: "Neu im Trading? Geh die Stufen der Reihe nach durch, 1 → 9. Jede Lektion: lesen, Abbildungen ansehen, Fragen beantworten, dann die Übung im Replay machen.",
+      beginnerPath: "Neu im Trading? Geh die Stufen der Reihe nach durch, 1 → 10. Jede Lektion: lesen, Abbildungen ansehen, Fragen beantworten, dann die Übung im Replay machen.",
       overall: "Gesamtfortschritt", chaptersDone: "{x} von {y} Lektionen erledigt", testsPassed: "{x} von {y} Stufentests bestanden",
       stNew: "Noch nicht begonnen", stProgress: "Begonnen", stDone: "Alle Lektionen erledigt", stTest: "Stufentest bestanden", recommended: "Als Nächstes empfohlen",
       stageLessons: "{x}/{y} Lektionen", lessonOf: "Lektion {id}", chDone: "Erledigt", chOpen: "Offen", chLast: "Zuletzt geöffnet",
@@ -62,7 +62,7 @@ var LotwiseAcademy = (function () {
     tr: {
       continueTitle: "Kaldığın yerden devam et", continueBtn: "Devam: {ch}", startBtn: "Ders 1.1 ile başla",
       allDone: "Tüm dersleri bitirdin. Bir aşama testini tekrarla veya Replay'de pratik yap.",
-      beginnerPath: "Trading'de yeni misin? Aşamaları sırayla geç, 1 → 9. Her ders: oku, şekillere bak, soruları cevapla, sonra Replay'de alıştırmayı yap.",
+      beginnerPath: "Trading'de yeni misin? Aşamaları sırayla geç, 1 → 10. Her ders: oku, şekillere bak, soruları cevapla, sonra Replay'de alıştırmayı yap.",
       overall: "Genel ilerleme", chaptersDone: "{y} dersten {x} tanesi tamam", testsPassed: "{y} aşama testinden {x} tanesi geçildi",
       stNew: "Başlanmadı", stProgress: "Devam ediyor", stDone: "Tüm dersler tamam", stTest: "Aşama testi geçildi", recommended: "Sıradaki önerilen",
       stageLessons: "{x}/{y} ders", lessonOf: "Ders {id}", chDone: "Tamam", chOpen: "Açık", chLast: "Son açılan",
@@ -89,7 +89,7 @@ var LotwiseAcademy = (function () {
     ar: {
       continueTitle: "تابع من حيث توقفت", continueBtn: "متابعة: {ch}", startBtn: "ابدأ بالدرس 1.1",
       allDone: "أنهيت كل الدروس. أعد اختبار مرحلة أو تدرّب في Replay.",
-      beginnerPath: "جديد في التداول؟ اتّبع المراحل بالترتيب من 1 إلى 7. كل درس: اقرأ، انظر إلى الأشكال، أجب عن الأسئلة، ثم نفّذ التمرين في Replay.",
+      beginnerPath: "جديد في التداول؟ اتّبع المراحل بالترتيب من 1 إلى 10. كل درس: اقرأ، انظر إلى الأشكال، أجب عن الأسئلة، ثم نفّذ التمرين في Replay.",
       overall: "التقدّم الإجمالي", chaptersDone: "أنجزت {x} من {y} درسًا", testsPassed: "نجحت في {x} من {y} اختبارات مراحل",
       stNew: "لم يبدأ", stProgress: "قيد التقدّم", stDone: "كل الدروس منجزة", stTest: "نجحت في اختبار المرحلة", recommended: "المقترح التالي",
       stageLessons: "{x}/{y} دروس", lessonOf: "الدرس {id}", chDone: "منجز", chOpen: "مفتوح", chLast: "آخر ما فُتح",
@@ -116,7 +116,7 @@ var LotwiseAcademy = (function () {
     es: {
       continueTitle: "Continúa donde lo dejaste", continueBtn: "Continuar: {ch}", startBtn: "Empezar con la lección 1.1",
       allDone: "Has terminado todas las lecciones. Repite un test de etapa o practica en Replay.",
-      beginnerPath: "¿Nuevo en el trading? Sigue las etapas en orden, 1 → 9. Cada lección: lee, mira las figuras, responde las preguntas y luego haz el ejercicio en Replay.",
+      beginnerPath: "¿Nuevo en el trading? Sigue las etapas en orden, 1 → 10. Cada lección: lee, mira las figuras, responde las preguntas y luego haz el ejercicio en Replay.",
       overall: "Progreso total", chaptersDone: "{x} de {y} lecciones hechas", testsPassed: "{x} de {y} tests de etapa aprobados",
       stNew: "Sin empezar", stProgress: "En curso", stDone: "Todas las lecciones hechas", stTest: "Test de etapa aprobado", recommended: "Siguiente recomendado",
       stageLessons: "{x}/{y} lecciones", lessonOf: "Lección {id}", chDone: "Hecha", chOpen: "Pendiente", chLast: "Abierta por última vez",
@@ -143,7 +143,7 @@ var LotwiseAcademy = (function () {
     ru: {
       continueTitle: "Продолжить с того места, где вы остановились", continueBtn: "Продолжить: {ch}", startBtn: "Начать с урока 1.1",
       allDone: "Вы прошли все уроки. Повторите тест ступени или потренируйтесь в Replay.",
-      beginnerPath: "Новичок в трейдинге? Проходите ступени по порядку, 1 → 9. Каждый урок: прочитать, посмотреть рисунки, ответить на вопросы, затем сделать упражнение в Replay.",
+      beginnerPath: "Новичок в трейдинге? Проходите ступени по порядку, 1 → 10. Каждый урок: прочитать, посмотреть рисунки, ответить на вопросы, затем сделать упражнение в Replay.",
       overall: "Общий прогресс", chaptersDone: "Пройдено уроков: {x} из {y}", testsPassed: "Сдано тестов ступеней: {x} из {y}",
       stNew: "Не начато", stProgress: "В процессе", stDone: "Все уроки пройдены", stTest: "Тест ступени сдан", recommended: "Рекомендуем дальше",
       stageLessons: "{x}/{y} уроков", lessonOf: "Урок {id}", chDone: "Пройден", chOpen: "Не пройден", chLast: "Открыт последним",
@@ -170,7 +170,7 @@ var LotwiseAcademy = (function () {
     pt: {
       continueTitle: "Continue de onde parou", continueBtn: "Continuar: {ch}", startBtn: "Começar pela lição 1.1",
       allDone: "Você concluiu todas as lições. Refaça um teste de etapa ou pratique no Replay.",
-      beginnerPath: "Novo no trading? Siga as etapas em ordem, 1 → 9. Cada lição: leia, veja as figuras, responda às perguntas e depois faça o exercício no Replay.",
+      beginnerPath: "Novo no trading? Siga as etapas em ordem, 1 → 10. Cada lição: leia, veja as figuras, responda às perguntas e depois faça o exercício no Replay.",
       overall: "Progresso geral", chaptersDone: "{x} de {y} lições concluídas", testsPassed: "{x} de {y} testes de etapa aprovados",
       stNew: "Não iniciada", stProgress: "Em andamento", stDone: "Todas as lições concluídas", stTest: "Teste de etapa aprovado", recommended: "Próxima recomendada",
       stageLessons: "{x}/{y} lições", lessonOf: "Lição {id}", chDone: "Concluída", chOpen: "Aberta", chLast: "Aberta por último",

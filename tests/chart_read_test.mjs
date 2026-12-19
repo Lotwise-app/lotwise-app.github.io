@@ -197,7 +197,7 @@ for (const side of ["long", "short"]) {
   // nearest zones: distance % from the last close
   const r = CR.read(cs, asOf);
   ok(r && (r.trend === "up" || r.trend === "down" || r.trend === "sideways"), "read: structure value");
-  ok(r.highs.length <= 2 && r.lows.length <= 2, "read: last two highs and lows");
+  ok(r.highs.length <= CR.SHOW_SWINGS && r.lows.length <= CR.SHOW_SWINGS, "read: last highs and lows (same count the chart labels)");
   if (r.above) ok(r.above.bottom >= r.price || r.above.dir === "down", "read: zone above is above the price");
   if (r.below) ok(r.below.top <= r.price || r.below.dir === "up", "read: zone below is below the price");
   if (r.long.entry != null) ok(r.long.entry > r.long.stop, "read: long scenario stop below entry");
@@ -318,6 +318,37 @@ for (const side of ["long", "short"]) {
   is(CR.shortLabel({ type: "fvg", dir: "up" }), "FVG ↑", "label text FVG ↑");
   is(CR.shortLabel({ type: "ob", dir: "down" }), "OB ↓", "label text OB ↓");
   is(CR.colorOf({ type: "sd", dir: "up" }), CR.COLORS.demand, "demand colour");
+}
+
+// v4.2: structure text from exactly the listed swings; list = chart labels (same set)
+{
+  const H = (a, b) => [{ type: "high", price: a }, { type: "high", price: b }], L = (a, b) => [{ type: "low", price: a }, { type: "low", price: b }];
+  is(CR.swingTrend(H(10, 12), L(5, 6)), "up", "HH + HL = up");
+  is(CR.swingTrend(H(12, 10), L(6, 5)), "down", "LH + LL = down");
+  is(CR.swingTrend(H(12, 10), L(5, 6)), "sideways", "LH + HL = mixed / sideways");
+  is(CR.swingTrend(H(10, 12), L(6, 5)), "sideways", "HH + LL = mixed / sideways");
+  is(CR.swingTrend(H(10, 12), [{ type: "low", price: 5 }]), "sideways", "one low only = not clear");
+  // the reported case: lows 46934.8 (HL) → 46940.0 (HL) can never read "down"
+  is(CR.swingTrend(H(47100, 47050), L(46934.8, 46940.0)), "sideways", "HL → HL with a lower high = mixed, never down");
+  const raw = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/fixtures/real/btcusdt-1h-2024q1.json"), "utf8")).candles;
+  const cs = raw.slice(0, 700).map(([t, o, h, l, c, v]) => ({ t, o, h, l, c, v }));
+  let checked = 0, bad = [], seen = { up: 0, down: 0, sideways: 0 };
+  for (let a = 120; a < cs.length; a += 7) {
+    const r = CR.read(cs, a); if (!r) continue;
+    const sh = CR.lastSwings(CR.structure(cs, a)); // what the chart labels
+    const same = (x, y) => x.length === y.length && x.every((s, k) => s.i === y[k].i && s.price === y[k].price);
+    if (!same(r.highs, sh.highs) || !same(r.lows, sh.lows)) bad.push(a + ": list ≠ chart labels");
+    if (r.trend !== CR.swingTrend(r.highs, r.lows)) bad.push(a + ": trend not from listed swings");
+    const lh = r.highs[r.highs.length - 1], ll = r.lows[r.lows.length - 1];
+    if (r.trend === "down" && ((lh.label && lh.label !== "LH") || (ll.label && ll.label !== "LL"))) bad.push(a + ": down but labels " + lh.label + "/" + ll.label);
+    if (r.trend === "up" && ((lh.label && lh.label !== "HH") || (ll.label && ll.label !== "HL"))) bad.push(a + ": up but labels " + lh.label + "/" + ll.label);
+    if (r.highs.length > CR.SHOW_SWINGS || r.lows.length > CR.SHOW_SWINGS) bad.push(a + ": too many swings");
+    seen[r.trend]++; checked++;
+  }
+  ok(checked > 60 && !bad.length, "real BTC 1h: list = chart labels and structure text = listed swings (" + checked + " points) " + bad.slice(0, 3).join("; "));
+  ok(seen.up > 0 && seen.down > 0 && seen.sideways > 0, "real data reaches all three readings " + JSON.stringify(seen));
+  const trade = fs.readFileSync(path.join(ROOT, "src/trade/index.html"), "utf8");
+  ok(/LotwiseChartRead\.lastSwings\(an\)/.test(trade), "chart labels use the same lastSwings() as the list");
 }
 
 console.log(`chart_read_test: ${pass} passed, ${failN} failed`);

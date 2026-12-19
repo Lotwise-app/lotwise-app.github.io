@@ -91,6 +91,28 @@
     return list;
   }
 
+  /**
+   * v4.2: the last confirmed swings that "Read the chart" lists AND the chart labels – one set for both.
+   * Structure text from exactly these swings: last two highs + last two lows.
+   * LH + LL = down, HH + HL = up, anything else = mixed / sideways.
+   */
+  var SHOW_SWINGS = 3;
+  function lastSwings(an, n) {
+    var k = n || SHOW_SWINGS, sw = (an && an.swings) || [];
+    return {
+      highs: sw.filter(function (s) { return s.type === "high"; }).slice(-k),
+      lows: sw.filter(function (s) { return s.type === "low"; }).slice(-k)
+    };
+  }
+  function swingTrend(highs, lows) {
+    if (!highs || !lows || highs.length < 2 || lows.length < 2) return "sideways";
+    var h1 = highs[highs.length - 2].price, h2 = highs[highs.length - 1].price;
+    var l1 = lows[lows.length - 2].price, l2 = lows[lows.length - 1].price;
+    if (h2 > h1 && l2 > l1) return "up";
+    if (h2 < h1 && l2 < l1) return "down";
+    return "sideways";
+  }
+
   /** Structure as of asOf: confirmed swings (with HH/HL/LH/LL) and BOS/CHoCH events, in the course's shapes. */
   function structure(candles, asOf, o) {
     var sw = [], br = [];
@@ -464,8 +486,7 @@
     if (e < 6) return null;
     var price = num(candles[e].c);
     var an = structure(candles, e);
-    var hs = an.swings.filter(function (s) { return s.type === "high"; }).slice(-2);
-    var ls = an.swings.filter(function (s) { return s.type === "low"; }).slice(-2);
+    var shown = lastSwings(an), hs = shown.highs, ls = shown.lows;
     var lastBreak = an.breaks.length ? an.breaks[an.breaks.length - 1] : null;
     var zs = zones(candles, e, { fvg: true, ob: true, brk: true, sd: true, density: "normal", price: price });
     var near = function (side, dir) {
@@ -492,7 +513,7 @@
     if (!(long.entry > long.stop)) { long.entry = null; long.stop = null; }
     if (!(short.entry < short.stop)) { short.entry = null; short.stop = null; }
     return {
-      asOf: e, price: price, trend: an.trend,
+      asOf: e, price: price, trend: swingTrend(hs, ls), breakTrend: an.trend,
       highs: hs.map(function (s) { return { i: s.i, price: s.price, label: s.ref ? s.label : "" }; }),
       lows: ls.map(function (s) { return { i: s.i, price: s.price, label: s.ref ? s.label : "" }; }),
       lastBreak: lastBreak ? { type: lastBreak.type, dir: lastBreak.dir, level: lastBreak.level, i: lastBreak.i, t: candles[lastBreak.i].t } : null,
@@ -564,7 +585,7 @@
 
   var api = {
     COLORS: COLORS, RGB: RGB, LESSON: LESSON, DENSITY: DENSITY, STEPS: STEPS, smc: SMC, engine: engine, snapshot: snap,
-    structure: structure, liquidity: liquidity, openLiquidity: openLiquidity, inducements: inducements, premiumDiscount: premiumDiscount, rgbOf: rgbOf,
+    structure: structure, lastSwings: lastSwings, swingTrend: swingTrend, SHOW_SWINGS: SHOW_SWINGS, liquidity: liquidity, openLiquidity: openLiquidity, inducements: inducements, premiumDiscount: premiumDiscount, rgbOf: rgbOf,
     fvgState: fvgState, allFvgs: allFvgs, items: items, merge: merge, zones: zones, rawCounts: rawCounts,
     breaks: breaks, swingsBefore: swingsBefore, explain: explain, read: read, steps: steps,
     layoutLabels: layoutLabels, shortLabel: shortLabel, colorOf: colorOf, learnMath: LM

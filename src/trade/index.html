@@ -1870,6 +1870,9 @@ Chart.prototype.draw = function () {
   // Learning aid overlay (closed candles only; cached by asOf)
   const learnAny = !!(this.learnStruct || this.learnFvg || this.learnOb || this.learnSd || this.learnBrk || this.learnLiq || this.learnPd || this.learnIdm || this.lrStep);
   if (!learnAny) { this._sdRects = []; this._lrHits = []; this._lrLabels = []; }
+  // v4.2: zones, swings and their labels stay in the price area – never on top of the volume bars
+  const priceBottom = ph - volH;
+  g.save(); g.beginPath(); g.rect(0, 0, pw, priceBottom); g.clip();
   if (learnAny && typeof LearnMath !== "undefined" && n > 4) {
     // Live: exclude forming last bar; Replay visible series is already as-of
     const asOf = (typeof mode !== "undefined" && mode === "live") ? n - 2 : n - 1;
@@ -2028,9 +2031,13 @@ Chart.prototype.draw = function () {
       if (on.swings) {
         // confirmed swings only (2 candles on each side); labels only when there is an earlier swing to compare with,
         // and only for the newest few highs / lows (markers stay for all) so the chart stays readable
-        const keepN = small ? 4 : 8, lastHs = {}, lastLs = {};
-        (an.swings || []).filter(s => s.type === "high").slice(-keepN).forEach(s => { lastHs[s.i] = 1; });
-        (an.swings || []).filter(s => s.type === "low").slice(-keepN).forEach(s => { lastLs[s.i] = 1; });
+        // v4.2: labels = exactly the swings "Read the chart" lists (LotwiseChartRead.lastSwings) – same set, same order
+        const lastHs = {}, lastLs = {};
+        const shownSw = typeof LotwiseChartRead !== "undefined" && LotwiseChartRead.lastSwings ? LotwiseChartRead.lastSwings(an)
+          : { highs: (an.swings || []).filter(s => s.type === "high").slice(-3), lows: (an.swings || []).filter(s => s.type === "low").slice(-3) };
+        shownSw.highs.forEach(s => { lastHs[s.i] = 1; });
+        shownSw.lows.forEach(s => { lastLs[s.i] = 1; });
+        this._swLabeled = { highs: shownSw.highs.filter(s => s.label && s.ref).map(s => s.price), lows: shownSw.lows.filter(s => s.label && s.ref).map(s => s.price) };
         (an.swings || []).forEach(s => {
           if (s.i < first - 2 || s.i > last + 2) return;
           const xx = xOf(s.i), yy = y(s.price);
@@ -2058,7 +2065,7 @@ Chart.prototype.draw = function () {
         });
       } catch (e) {}
       this._lrAvoid = avoid;
-      const lay = CR ? CR.layoutLabels(reqs, { w: pw, h: ph }, avoid) : { placed: [], dropped: reqs.length };
+      const lay = CR ? CR.layoutLabels(reqs, { w: pw, h: priceBottom }, avoid) : { placed: [], dropped: reqs.length };
       lay.placed.forEach(p => {
         g.fillStyle = "rgba(11,15,13,.82)";
         g.fillRect(p.x, p.y, p.w, p.h);
@@ -2075,6 +2082,7 @@ Chart.prototype.draw = function () {
       g.font = "11px ui-monospace,Menlo,monospace";
     }
   }
+  g.restore();
   // boundary between borrowed history and live candles
   if (this.histBoundary != null && this.histBoundary >= 0 && this.histBoundary < n) {
     const bi = this.histBoundary;
@@ -2107,7 +2115,7 @@ Chart.prototype.draw = function () {
     g.fillStyle = l.color; g.fillRect(pw, yy - 9, 70, 18); g.fillStyle = "#101412"; g.fillText(l.price.toFixed(dec), pw + 4, yy);
     if (l.label) { g.fillStyle = l.color; g.textAlign = "right"; g.fillText(l.label, pw - 6, yy - 8); g.textAlign = "left"; }
   });
-  this.geo = { xOf: xOf, y: y, hi: hi, lo: lo, top: top, h: h, pw: pw, ph: ph, volH: volH, n: n, first: first, last: last, dec: dec, W: W, H: H };
+  this.geo = { xOf: xOf, y: y, hi: hi, lo: lo, top: top, h: h, pw: pw, ph: ph, volH: volH, priceBottom: priceBottom, n: n, first: first, last: last, dec: dec, W: W, H: H };
   if (this.layers) for (const f of this.layers) { try { f(g, this.geo); } catch (e) { /* an optional layer must never break the chart */ } }
   if (this.afterDraw) { try { this.afterDraw(g, this.geo); } catch (e) { /* tool layer must never break the chart */ } }
   // crosshair + legend

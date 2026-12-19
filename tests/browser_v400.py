@@ -5,6 +5,7 @@ patterns as the Node tests. Default off, at most 2 chart patterns, "Why?" card w
 "Plan in the calculator" fills entry / stop / target / side, candle symbols with filter, day lines, sessions, ORB note,
 liquidity window, honest news note, 7 languages, Arabic RTL, no signal words, no page errors.
 """
+import datetime
 import json
 import pathlib
 import re
@@ -320,7 +321,9 @@ def run_examples(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
         pg.goto(f"{BASE}/de/learn/10/?r=2#pat-doubleBottom")  # new load (a hash change alone does not reload)
         pg.wait_for_selector("#pat-doubleBottom[open] .ex-slot .ex-none", timeout=20000)
         check(pg.locator("#pat-doubleBottom .pl-body svg").count() >= 1, f"examples {dev}: no example → standard picture still shown + 'kein klares Beispiel'")
-        # pattern of the week: home + learn overview
+        # pattern of the week: home + learn overview (v4.2: the tile only shows an example from the last 7 days → the
+        # browser clock is set to the fixture scan date, 2025-01-01)
+        pg.clock.set_system_time(datetime.datetime(2025, 1, 2, tzinfo=datetime.timezone.utc))
         for path in ("/de/", "/de/learn/", "/ar/"):
             pg.goto(BASE + path)
             pg.wait_for_selector("#potw .potw-card", timeout=20000)
@@ -330,6 +333,14 @@ def run_examples(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
             check(pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 1, f"examples {dev} {path}: no overflow")
             if art_dir and path == "/de/":
                 pg.locator("#potw").screenshot(path=str(pathlib.Path(art_dir) / f"v400_potw_{dev}.png"))
+        # v4.2: an old index (job did not run, or the example is older than a week) → honest "no clear example this week"
+        pg.clock.set_system_time(datetime.datetime(2025, 1, 25, tzinfo=datetime.timezone.utc))
+        pg.goto(BASE + "/de/")
+        pg.wait_for_selector("#potw .potw-none", timeout=20000)
+        tt = pg.evaluate("document.querySelector('#potw').innerText")
+        check("Diese Woche kein klares Beispiel" in tt and "Letzter Scan: 01.01.2025" in tt, f"examples {dev}: stale week → 'kein klares Beispiel' + date of the last scan ({tt[:70]!r})")
+        if art_dir:
+            pg.locator("#potw").screenshot(path=str(pathlib.Path(art_dir) / f"v420_potw_none_{dev}.png"))
         # data unavailable → honest note
         mode["v"] = "down"
         ctx.clear_cookies()

@@ -103,17 +103,32 @@ var LotwiseExamplesUI = (function (root) {
   /** "Pattern of the week" tile: only the stored 7-language texts, no detector code (light on the home page). */
   var POTW_NA = { en: "Pattern of the week: data currently unavailable.", de: "Muster der Woche: Daten gerade nicht verfügbar.", tr: "Haftanın formasyonu: veriler şu anda kullanılamıyor.",
     ar: "نمط الأسبوع: البيانات غير متاحة حاليًا.", es: "Patrón de la semana: datos no disponibles ahora.", ru: "Паттерн недели: данные сейчас недоступны.", pt: "Padrão da semana: dados indisponíveis no momento." };
-  function potw(el, l) {
+  // v4.2: the tile only shows an example from the last 7 days (and only from an index at most 9 days old);
+  // otherwise it says so honestly, with the date of the last scan.
+  var POTW_NONE = { en: "Pattern of the week: no clear example this week.", de: "Muster der Woche: Diese Woche kein klares Beispiel.",
+    tr: "Haftanın formasyonu: bu hafta net bir örnek yok.", ar: "نمط الأسبوع: لا يوجد مثال واضح هذا الأسبوع.",
+    es: "Patrón de la semana: esta semana no hay un ejemplo claro.", ru: "Паттерн недели: на этой неделе нет чёткого примера.",
+    pt: "Padrão da semana: nenhum exemplo claro esta semana." };
+  var POTW_ASOF = { en: "Last scan: {d}", de: "Letzter Scan: {d}", tr: "Son tarama: {d}", ar: "آخر فحص: {d}", es: "Último análisis: {d}", ru: "Последняя проверка: {d}", pt: "Última análise: {d}" };
+  var WEEK = 7 * 864e5;
+  function potwFresh(ix, now) {
+    var f = ix && ix.featured, g = ix && Date.parse(ix.generatedAt);
+    return !!(f && isFinite(f.at) && isFinite(g) && now - g <= 9 * 864e5 && g - f.at <= WEEK && now - f.at <= WEEK + 2 * 864e5);
+  }
+  function potw(el, l, nowMs) {
     if (!el) return Promise.resolve();
     var L = POTW_NA[l] ? l : "en";
     return index().then(function (ix) {
-      var f = ix && ix.featured, tx = f && f.text && (f.text[L] || f.text.en);
-      if (!tx) { el.innerHTML = '<p class="muted">' + esc(POTW_NA[L]) + "</p>"; el.hidden = false; return; }
+      var now = nowMs || Date.now();
+      if (!ix) { el.innerHTML = '<p class="muted">' + esc(POTW_NA[L]) + "</p>"; el.hidden = false; return; }
+      var asof = ""; try { asof = new Date(Date.parse(ix.generatedAt)).toLocaleDateString(L === "pt" ? "pt-BR" : L, { year: "numeric", month: "2-digit", day: "2-digit" }); } catch (e) { asof = String(ix.generatedAt).slice(0, 10); }
+      var f = potwFresh(ix, now) ? ix.featured : null, tx = f && f.text && (f.text[L] || f.text.en);
+      if (!tx) { el.innerHTML = '<p class="muted potw-none">' + esc(POTW_NONE[L]) + ' <span class="potw-asof">' + esc(POTW_ASOF[L].replace("{d}", asof)) + "</span></p>"; el.hidden = false; return; }
       var when; try { when = new Date(f.at).toLocaleString(L === "pt" ? "pt-BR" : L, { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch (e) { when = new Date(f.at).toISOString(); }
       var href = /^\/learn\/\d+\/(#[\w-]+)?$/.test(f.lesson) ? f.lesson : "/learn/";
       el.innerHTML = '<a class="potw-card" href="' + esc(href) + '"><span class="potw-k">' + esc(tx.potw) + '</span><strong class="potw-n">' + esc(tx.name) + "</strong>" +
         '<span class="potw-m">' + esc(f.market + " · " + f.exchange + " · " + f.tf + " · " + when) + "</span>" +
-        '<span class="potw-r">' + esc((tx.side ? tx.side + " · " : "") + tx.result) + '</span><span class="potw-a muted">' + esc(tx.auto) + "</span></a>";
+        '<span class="potw-r">' + esc((tx.side ? tx.side + " · " : "") + tx.result) + '</span><span class="potw-a muted">' + esc(tx.auto) + " · " + esc(POTW_ASOF[L].replace("{d}", asof)) + "</span></a>";
       el.hidden = false;
     });
   }
@@ -150,6 +165,6 @@ var LotwiseExamplesUI = (function (root) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
   }
 
-  return { BASE: BASE, index: index, load: load, slotHtml: slotHtml, chapterHtml: chapterHtml, fill: fill, fillAll: fillAll, potw: potw, teacher: teacher, exCard: exCard };
+  return { BASE: BASE, index: index, load: load, slotHtml: slotHtml, chapterHtml: chapterHtml, fill: fill, fillAll: fillAll, potw: potw, potwFresh: potwFresh, teacher: teacher, exCard: exCard };
 })(typeof window !== "undefined" ? window : globalThis);
 if (typeof module !== "undefined" && module.exports) module.exports = LotwiseExamplesUI;
