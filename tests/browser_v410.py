@@ -294,6 +294,7 @@ def run_v410(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
     ctx.route("**/data/symbols.json*", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(sym2)))
     pg.goto(f"{BASE}/de/markets/#pairs")
     pg.wait_for_selector("#pairsBox .lwsym-row", timeout=10000)
+    pg.click("#pairsBox input[type=search], #pairsBox input")  # using the search starts the live refresh of failed parts
     pg.wait_for_function("document.querySelector('#pairsBox .lwsym-status').textContent.includes('Bybit')", timeout=10000)
     s = pg.inner_text("#pairsBox .lwsym-status")
     check("Bybit Perpetual: gerade nicht verfügbar" in s and "Quelle: öffentliche Börsenlisten" in s, f"exchange outage: honest status ({s[-120:]})")

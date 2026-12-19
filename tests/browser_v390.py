@@ -174,7 +174,8 @@ def run_v390_pro(pw, BASE, check, route_pro, art_dir=None):
 
     def macro(route, req):
         if state["macro"] is None:
-            return route.continue_()  # the real committed file
+            # an empty file, as committed before the first job run (the real file is filled by the daily job now)
+            return route.fulfill(status=200, content_type="application/json", body=json.dumps({"version": 1, "generatedAt": None, "series": []}))
         route.fulfill(status=200, content_type="application/json", body=json.dumps(state["macro"]))
 
     b = pw.chromium.launch()

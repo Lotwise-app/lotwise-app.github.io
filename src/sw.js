@@ -227,14 +227,9 @@ self.addEventListener("fetch", function (event) {
   try { origin = new URL(req.url).origin; } catch (e) { return; }
   if (origin !== self.location.origin) return; // third-party requests bypass the worker and are never cached
 
-  // v4.1.0: daily data files (pairs, coin infos, news, examples) – network first, the cached copy only offline
-  if (new URL(req.url).pathname.indexOf("/data/") === 0) {
-    event.respondWith(fetch(req).then(function (res) {
-      if (res && res.ok && res.type === "basic") { var c2 = res.clone(); caches.open(CACHE).then(function (cache) { cache.put(req, c2); }); }
-      return res;
-    }).catch(function () { return caches.match(req, { ignoreSearch: true }).then(function (m) { return m || Response.error(); }); }));
-    return;
-  }
+  // v4.1.0: daily data files (pairs, coin infos, news, macro, examples) bypass the worker – always fresh from the network,
+  // never an old cached copy (the pages say "Daten gerade nicht verfügbar" when a file can not be loaded)
+  if (new URL(req.url).pathname.indexOf("/data/") === 0) return;
   event.respondWith(
     caches.match(req).then(function (cached) {
       function network() {
