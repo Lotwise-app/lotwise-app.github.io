@@ -147,7 +147,9 @@ def run_v350(pw, BASE, check, art_dir=None):
         lab = pg.inner_text("label:has(#learnSd)")
         check("Angebot" in lab and "Nachfrage" in lab, f"{tag} trade: checkbox label translated ({lab!r})")
         pg.evaluate("(d) => { chart.setData(d, 3600000); lastPrice = d[d.length - 1].c; chart.offset = 0; chart.draw(); }", series(PLAN))
-        pg.locator("label:has(#learnSd)").click()
+        # v5.1: new visitors start with the template "Beginner" (structure + supply/demand already on) – on a phone the
+        # switch sits in the "⚙ Display" sheet; pg.check opens it like a user
+        pg.check("#learnSd")
         pg.wait_for_timeout(200)
         zones = pg.evaluate("LotwiseSdOverlay.zones()")
         kinds = sorted((z["kind"], z["type"], z["status"]) for z in zones)
@@ -197,7 +199,7 @@ def run_v350(pw, BASE, check, art_dir=None):
         check(pg.evaluate("LotwiseSdOverlay.zones().length") == 0 and pg.evaluate("LearnMath.findSDZones(chart.data, chart.data.length - 2)[0].status") == "invalid",
               f"{tag} trade: an invalid zone (close beyond distal) is hidden")
         # off → nothing drawn
-        pg.locator("label:has(#learnSd)").click()
+        pg.uncheck("#learnSd")
         pg.wait_for_timeout(100)
         check(pg.evaluate("(chart._sdRects || []).length") == 0 and not pg.is_visible("#sdTip"), f"{tag} trade: overlay off → no zones, no tooltip")
         check(errors == [], f"{tag} trade: no page errors {errors[:2]}")

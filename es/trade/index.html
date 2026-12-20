@@ -3,7 +3,7 @@
 <html lang="es" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-6WgA0lm7Ps2VihhW1O45pU6J38HFKld6zgz2MP/wJe4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-zJa4/AobBoRlcOy+ygg/092KJEhkBA7GpBfyhLGX1jI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -141,7 +141,12 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 @media (pointer:coarse){.sd-tip .btn{min-height:44px}}
 .learn-note{color:var(--muted);flex:1 1 180px}
 .learn-link{color:#7FE0B0;font-weight:600;text-decoration:none;white-space:nowrap}
-@media(max-width:600px){#chart{height:62vh;height:62svh}}
+/* v5.1: the touch hint is part of the page (paints at once, no layout shift); hidden with a mouse */
+.lw-touch-hint{display:none;font-size:12px;color:var(--muted,#A1AAA3);margin:4px 8px}
+@media (pointer:coarse){.lw-touch-hint{display:block}}
+@media(max-width:600px){#chart{height:62vh;height:62svh}
+/* v5.1: on a phone the tour offer sits in its place below the order panel instead of covering the chart */
+@media (max-width:600px){#lwgTourBar .lwg-offer{position:static;box-shadow:none;border-top:0;background:none;padding:6px 0;justify-content:flex-start}}}
 /* v5.1.0 phone first (≤ 600 px): title + "⚙ Display" → market · timeframe · all pairs in one row → CHART → order panel → the rest.
    The wrappers (.bar, .layout, .stack) dissolve into one grid; the order of the page source (and of screen readers) stays as it is. */
 .chart-ctrls{display:block}
@@ -151,7 +156,7 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
   main.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:6px;row-gap:8px;align-items:center}
   main.wrap>*,main.wrap .bar>*,main.wrap .layout>*,main.wrap .stack>*{grid-column:1/-1;margin-top:0;margin-bottom:0}
   main.wrap .bar,main.wrap .layout,main.wrap .stack{display:contents}
-  main.wrap>h1{order:1;grid-row:1;grid-column:1/3;font-size:15px;line-height:1.25;margin:10px 0 0;align-self:center}
+  main.wrap>h1{order:1;grid-row:1;grid-column:1/3;font-size:15px;line-height:1.25;margin:10px 0 0;align-self:center;min-height:44px;display:flex;align-items:center}
   #ccOpen{order:1;grid-row:1;grid-column:3;display:inline-flex;align-items:center;justify-content:center;gap:2px;min-height:44px;padding:6px 10px;font-size:13px;white-space:nowrap;margin-top:10px}
   main.wrap .bar>.b-sym{order:2;grid-row:2;grid-column:1;min-width:0}
   main.wrap .bar>.b-tf{order:2;grid-row:2;grid-column:2}
@@ -338,6 +343,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
         <div class="legend num" id="legend"></div>
         <div class="chart-state" id="chartState" hidden></div>
       </div>
+      <p class="lw-touch-hint" id="lwTouchHint" data-i18n="touchHint">Pinch to zoom · swipe to move · double tap to reset</p>
       <div class="rbar ronly" hidden>
         <button class="btn" id="rback" data-i18n="back">◀ Atrás</button>
         <button class="btn primary" id="rplay" data-i18n="play">▶ Reproducir</button>
@@ -438,7 +444,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <script src="../../smc.js?v=86024c67"></script>
 <script src="../../chart-read.js?v=4ed9b1da"></script>
 <script src="../../chart-clean.js?v=71ce57d1"></script>
-<script src="../../chart-touch.js?v=3cb0e6a7"></script>
+<script src="../../chart-touch.js?v=2eec245c"></script>
 <script src="/trade/orders-i18n.js?v=9e2a9114"></script>
 <script>
 const T = {
@@ -462,6 +468,7 @@ const T = {
     learnAidNote: "Detected automatically – learning aid, not a signal.",
     learnMore: "Learn →",
     title: "Practice trading with virtual money",
+    touchHint: "Pinch to zoom · swipe to move · double tap to reset",
     lead: "Live charts from Binance, OKX, Bybit and others, paper trading with fees, slippage and funding, and replay of past markets – without risking real money.",
     notice: "Virtual money only. This page cannot place real orders: it has no access to any exchange account and needs no API key.",
     live: "Live",
@@ -641,6 +648,7 @@ const T = {
     learnAidNote: "Automatisch erkannt – Lernhilfe, kein Signal.",
     learnMore: "Lernen →",
     title: "Trading üben mit virtuellem Geld",
+    touchHint: "Zwei Finger = Zoom · Wischen = Verschieben · Doppeltipp = Zurücksetzen",
     lead: "Live-Charts von Binance, OKX, Bybit und weitere, Paper Trading mit Gebühren, Slippage und Funding und Replay vergangener Märkte – ohne echtes Geld zu riskieren.",
     notice: "Nur virtuelles Geld. Diese Seite kann keine echten Orders senden: Sie hat keinen Zugriff auf ein Börsenkonto und braucht keinen API-Schlüssel.",
     live: "Live",
@@ -820,6 +828,7 @@ const T = {
     learnAidNote: "Otomatik tespit – öğrenme yardımı, sinyal değil.",
     learnMore: "Öğren →",
     title: "Sanal parayla trading pratiği",
+    touchHint: "İki parmak = yakınlaştır · kaydır = taşı · çift dokunma = sıfırla",
     lead: "Binance, OKX, Bybit ve diğer borsalardan canlı grafikler, komisyon, kayma ve funding dahil kâğıt üzerinde işlem ve geçmiş piyasaların tekrarı – gerçek para riske atmadan.",
     notice: "Sadece sanal para. Bu sayfa gerçek emir gönderemez: hiçbir borsa hesabına erişimi yoktur ve API anahtarı gerekmez.",
     live: "Canlı",
@@ -999,6 +1008,7 @@ const T = {
     learnAidNote: "يُكتشف تلقائيًا – مساعدة تعلّم وليست إشارة.",
     learnMore: "تعلّم →",
     title: "تدرّب على التداول بأموال افتراضية",
+    touchHint: "Pinch to zoom · swipe to move · double tap to reset",
     lead: "رسوم بيانية مباشرة من Binance وOKX وBybit وغيرها، Paper trading مع رسوم وSlippage وFunding، وReplay لأسواق سابقة — دون المخاطرة بأموال حقيقية.",
     notice: "أموال افتراضية فقط. لا يمكن لهذه الصفحة إرسال أوامر حقيقية: لا وصول لأي حساب على المنصة ولا حاجة لمفتاح API.",
     live: "مباشر",
@@ -1200,6 +1210,7 @@ const T = {
     learnAidNote: "Detectado automáticamente – ayuda de aprendizaje, no una señal.",
     learnMore: "Aprender →",
     title: "Practica trading con dinero virtual",
+    touchHint: "Pinch to zoom · swipe to move · double tap to reset",
     lead: "Gráficos en vivo de Binance, OKX, Bybit y otros, paper trading con comisiones, deslizamiento y funding, y replay de mercados pasados — sin arriesgar dinero real.",
     notice: "Solo dinero virtual. Esta página no puede enviar órdenes reales: no tiene acceso a ninguna cuenta del exchange ni necesita API key.",
     live: "En vivo",
@@ -1401,6 +1412,7 @@ const T = {
     learnAidNote: "Определяется автоматически – подсказка обучения, не сигнал.",
     learnMore: "Обучение →",
     title: "Практикуйтесь с виртуальными деньгами",
+    touchHint: "Pinch to zoom · swipe to move · double tap to reset",
     lead: "Графики в реальном времени с Binance, OKX, Bybit и др., бумажная торговля с комиссиями, проскальзыванием и funding, и Replay прошлых рынков — без риска реальных денег.",
     notice: "Только виртуальные деньги. Страница не может отправлять реальные ордера: нет доступа к счёту биржи и не нужен API-ключ.",
     live: "Live",
@@ -1602,6 +1614,7 @@ const T = {
     learnAidNote: "Detectado automaticamente – ajuda de aprendizado, não um sinal.",
     learnMore: "Aprender →",
     title: "Pratique trading com dinheiro virtual",
+    touchHint: "Pinch to zoom · swipe to move · double tap to reset",
     lead: "Gráficos ao vivo da Binance, OKX, Bybit e outros, paper trading com taxas, slippage e funding, e replay de mercados passados — sem arriscar dinheiro real.",
     notice: "Somente dinheiro virtual. Esta página não envia ordens reais: não acessa conta em exchange e não precisa de API key.",
     live: "Ao vivo",

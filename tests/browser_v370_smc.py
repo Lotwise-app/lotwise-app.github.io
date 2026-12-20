@@ -82,7 +82,8 @@ def run_v370_smc(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
     ctx, pg, errs = new_page()
     ready(pg)
     st = pg.evaluate("[chart.learnStruct, chart.learnFvg, chart.learnOb, !!chart.learnBrk, !!chart.learnLiq, !!chart.learnPd, !!chart.learnIdm, !!chart.learnSd]")
-    check(st == [True, True, True, False, False, False, False, False], f"v3.7 SMC: first visit shows only Structure + FVG + OB ({st})")
+    # v5.1: new visitors start with the template "Beginner" = structure + supply/demand (fewer labels)
+    check(st == [True, False, False, False, False, False, False, True], f"v3.7 SMC: first visit = template 'Anfänger' (structure + S/D) ({st})")
     check(pg.is_visible("#learnMoreOv"), "v3.7 SMC: overlay menu '＋ Overlays' visible")
     pg.click("#learnMoreOvL")
     for i in ["learnBrk", "learnLiq", "learnPd", "learnIdm"]:
@@ -94,7 +95,7 @@ def run_v370_smc(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
     check(pg.evaluate("JSON.parse(localStorage.getItem('lw_learn_overlay')).liq === true"), "v3.7 SMC: switch is saved locally")
     pg.reload(wait_until="load")
     pg.wait_for_function("typeof chart !== 'undefined' && chart.data.length > 100", timeout=20000)
-    check(pg.evaluate("chart.learnLiq === true && chart.learnFvg === true"), "v3.7 SMC: saved choice kept after reload")
+    check(pg.evaluate("chart.learnLiq === true && chart.learnStruct === true && chart.learnSd === true"), "v3.7 SMC: saved choice kept after reload")
     check(errs == [], "v3.7 SMC default: no page errors " + str(errs[:2]))
     ctx.close()
 
@@ -121,6 +122,12 @@ def run_v370_smc(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
             if kind not in kinds:
                 # v4.3 budget: a kind crowded out with every layer on is shown alone
                 prev = isolate(pg, kind)
+                if kind in ("ob", "brk", "fvg") and kind not in set(pg.evaluate("LotwiseChartReadUI.hits().map(h => h.kind)")):
+                    # v5.1: zones start at their origin candle – scroll back like a user until the newest one is in view
+                    pg.evaluate("""(k) => { const M = (chart._lrMerged || []).filter(z => (z.members || [z]).some(m => m.type === k));
+                      if (!M.length) return; const s = Math.max(...M.map(z => z.start)), g = chart.geo;
+                      if (s < g.first) { chart.offset = Math.max(0, chart.offset + (g.first - s) + 5); chart.draw(); } }""", kind)
+                    pg.wait_for_timeout(200)
                 if kind not in set(pg.evaluate("LotwiseChartReadUI.hits().map(h => h.kind)")):
                     restore(pg, prev)
                     continue
@@ -147,6 +154,7 @@ def run_v370_smc(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
                 shot(pg, f"v370smc_why_{kind}", "#lrWhy")
             pg.click("#lrWhyClose")
             restore(pg, prev)
+            pg.evaluate("chart.offset = 0; chart.draw()")
         seen |= kinds & {"fvg", "ob", "brk", "liq", "idm", "pd", "bos", "choch"}
         check(len(seen) >= 6, f"v3.7 SMC {tf}: at least 6 SMC types on the chart ({sorted(seen)})")
         # read box: P/D and open liquidity, long AND short

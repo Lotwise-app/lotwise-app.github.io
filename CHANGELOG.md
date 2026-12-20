@@ -30,6 +30,10 @@ No new features – layout, polish, small fixes. Learning aid, a model's reading
 - **Binance Perpetual / Bybit in the pair list:** the daily list job gets HTTP 451 / 403 – the exchanges block the
   job's server region. The browser loads the list live; if that fails too, the list says "may not be available in
   your region" (7 languages).
+- **Phone loading stays calm (Lighthouse):** the touch hint ("Pinch to zoom · …") is part of the page from the start
+  instead of being inserted later, the "start tour" offer sits in its place below the chart instead of a fixed bar,
+  and the first row (title + "⚙ Display") keeps its height when the button appears. Layout shift on /trade/ 0.009
+  (main: 0.004, limit 0.1); Lighthouse performance unchanged at 99–100.
 
 ## v5.0.1 – Imprint: postal code
 

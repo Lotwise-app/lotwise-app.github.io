@@ -93,7 +93,7 @@ var PRECACHE = [
   "/cfd-i18n.js?v=259a8dff",
   "/cfd-calc-ui.js?v=c1bdaeaf",
   "/refdata.js?v=6cdbb5be",
-  "/chart-touch.js?v=3cb0e6a7",
+  "/chart-touch.js?v=2eec245c",
   "/trade/chart-mobile.js",
   "/engine.js?v=c8d100cb",
   "/paper.js?v=26843dbc",

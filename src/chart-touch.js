@@ -172,6 +172,9 @@ var LotwiseChartTouch = (function () {
   /** A small grey hint line for touch devices (hidden with a mouse). */
   function hint(parent, before) {
     ensureCss();
+    // v5.1: a page may already hold the hint (static, translated by the page) – reuse it
+    var own = parent && parent.querySelector ? parent.querySelector(".lw-touch-hint") : null;
+    if (own) return own;
     var p = document.createElement("p");
     p.className = "lw-touch-hint";
     p.textContent = t("hint");
