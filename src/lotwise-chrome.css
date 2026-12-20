@@ -42,6 +42,7 @@
     min-height: 44px !important;
   }
   button, [role="button"], [role="tab"], .lwg-icon, .qbtn, .hbtn { min-width: 44px !important; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="color"]) { min-width: 44px; }
   button.lwg-tojournal, button.lw-card-btn { min-height: 44px !important; }
   label.lw-check { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
   .qbtn, .hbtn { display: inline-flex !important; align-items: center; justify-content: center; }

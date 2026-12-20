@@ -15,6 +15,10 @@ PAGES = ["", "trade/", "calculator/", "learn/", "learn/1/", "pro/", "journal/", 
          "teacher/", "storage/", "about/", "faq/", "kontakt/", "datenschutz/", "legal/"]
 
 MEASURE = """() => {
+  // sections with content-visibility:auto (course chapters) are not laid out off screen and report placeholder boxes –
+  // force the real layout for the measurement
+  const cv = document.createElement('style'); cv.textContent = '*{content-visibility:visible!important}'; document.head.appendChild(cv);
+  document.body.getBoundingClientRect();
   const out = { overflow: document.documentElement.scrollWidth - innerWidth, small: [], overlap: [] };
   const sel = 'button, select, input:not([type=hidden]), textarea, summary, [role=button], [role=tab], a.btn, nav a';
   const boxes = [];
@@ -40,6 +44,7 @@ MEASURE = """() => {
     const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
     if (w > 4 && h > 4) out.overlap.push(na + ' / ' + nb);
   }
+  cv.remove();
   return out;
 }"""
 
@@ -177,7 +182,7 @@ def run_click_all(pw, BASE, check, route_apis, FAKE_WS):
     b = pw.chromium.launch()
     host = urlparse(BASE).netloc
     for dev, lang, w, h, touch in (("desktop", "de", 1366, 900, False), ("phone", "ar", 390, 844, True)):
-        total, used, errs = 0, 0, []
+        total, used, usable, errs = 0, 0, 0, []
         for p in CLICK_PAGES:
             ctx = b.new_context(viewport={"width": w, "height": h}, has_touch=touch, is_mobile=touch, service_workers="block")
             ctx.route(lambda u: urlparse(u).netloc not in ("", host), lambda r: r.abort())
@@ -197,6 +202,7 @@ def run_click_all(pw, BASE, check, route_apis, FAKE_WS):
                 try:
                     if loc.count() == 0 or not loc.is_visible() or not loc.is_enabled():
                         continue
+                    usable += 1
                     kind = loc.evaluate("e => e.tagName + '/' + (e.type || '')")
                     if kind.startswith("SELECT"):
                         vals = loc.evaluate("e => [...e.options].filter(o => !o.disabled).map(o => o.value)")
@@ -229,7 +235,10 @@ def run_click_all(pw, BASE, check, route_apis, FAKE_WS):
                     pg.wait_for_timeout(250)
                     pg.evaluate(MARK)
             ctx.close()
-        check(used >= total * 0.5, f"click all {dev}/{lang}: {used} of {total} controls used on {len(CLICK_PAGES)} pages (rest hidden until opened)")
+        # controls hidden until a menu / dialog / mode is opened are not usable at that moment; of the usable ones a few
+        # can be covered by a sheet that the click before opened – the rest must work
+        check(usable > total * 0.3 and used >= usable * 0.9,
+              f"click all {dev}/{lang}: {used} of {usable} usable controls used ({total} on {len(CLICK_PAGES)} pages, the rest hidden until opened)")
         check(not errs, f"click all {dev}/{lang}: no page errors ({len(errs)}: {errs[:3]})")
     b.close()
 

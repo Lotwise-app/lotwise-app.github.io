@@ -588,10 +588,10 @@ noted). `npm test`: all passed (new `launch_test.mjs` 18). Playwright: new secti
 | 208 | No horizontal overflow, no overlapping controls, one-finger pan + double tap | P | PASS | PASS | `bt: v5.0.0 launch` |
 | 209 | Lighthouse phone (perf/a11y/bp/seo) | D | `/` 99 · trade 77–79 · learn 81–93 · calc 88–96 | `/` 98 · trade 100 · learn 98 · calc 100; a11y/seo 100, bp 96 (sandbox blocks exchange hosts) | local Lighthouse |
 | 210 | First visit: home → trade with stop-loss → journal | P | 7 steps, tour named "Größe" | 7 steps, tour names the real button (7 languages) | `bt: v5.0.0 launch`, `launch_test` |
-| 211 | Every control used once on 16 pages (de desktop, ar phone) | D P | – | 564 + 562 used, 0 page errors | `bt: v5.0.0 click all` |
+| 211 | Every control used once on 16 pages (de desktop, ar phone) | D P | – | 563 of 566 / 562 of 565 usable controls used, 0 page errors | `bt: v5.0.0 click all` |
 | 212 | Clean chart ETH / SOL live 5m, every switch on | D P | – | labels ≤ budget, 0 overlap, zones ≤ budget | `bt: v5.0.0 clean 5m` |
 | 213 | My data: export → delete → import | P | – | same journal + practice trade back | `bt: v5.0.0 user data` |
 | 214 | "Learning aid, not a signal" in every footer (7 languages); no dead links; footer version = app version | – | missing on 7 page types; trust footers v4.0.0 | PASS | `launch_test.mjs` |
 | 215 | Imprint complete (address + e-mail of the operator) | – | missing | **open** – operator data needed in `config/operator.json` | `docs/LAUNCH_CHECK.md` §7 |
-| 216 | Full Playwright suite | D P | – | PASS | 3,798 OK on the first run; 1 failure (Pro 8×8 matrix wider than 390 px after the 44 px rule) fixed, sections `v2.0.0 pro` + `v5.0.0 launch` re-run green |
+| 216 | Full Playwright suite | D P | – | PASS | 3,798 OK on the first run; 1 failure (Pro 8×8 matrix wider than 390 px after the 44 px rule) fixed, sections `v2.0.0 pro` + `v5.0.0 launch` re-run green. CI (other fonts) found 3 more: `#oqty` 38 px wide on 360 px (now min-width 44), placeholder boxes of `content-visibility:auto` chapters counted as overlap (test now forces real layout), click-all ratio now of usable controls |
 

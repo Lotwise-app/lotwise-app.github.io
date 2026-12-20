@@ -32,8 +32,8 @@ Desktop/Handy).
 - **Alles anklicken:** 16 Seiten, auf Deutsch am Desktop und auf Arabisch am Handy (RTL). Jeder sichtbare Knopf,
   `summary`, jeder Tab, Schalter und jedes Auswahlfeld wird bedient, jedes Textfeld ausgefüllt. Führt ein Element auf
   eine andere Seite, wird diese geladen und dann zurückgekehrt.
-  - Bedient: Desktop 564 von 1064, Handy 562 von 1059 Elementen. Die übrigen sind erst sichtbar, wenn ein Menü,
-    Dialog oder Modus geöffnet ist; diese Zustände decken die Fachtests der Suite ab.
+  - Bedient: Desktop 563 von 566 bedienbaren (1064 insgesamt), Handy 562 von 565 (1059 insgesamt). Die übrigen sind
+    erst sichtbar, wenn ein Menü, Dialog oder Modus geöffnet ist; diese Zustände decken die Fachtests der Suite ab.
   - Ergebnis: 0 Seitenfehler (`tests/browser_launch.py`, `run_click_all`).
 - **Tote Links:** 0. Geprüft werden alle internen `href`/`src` in allen gebauten Seiten (`tests/launch_test.mjs`).
   Live-Kontrolle: Abruf aller eigenen Links von de/en/tr. Der einzige 404 betraf `/tools/`; das ist keine Seite und
