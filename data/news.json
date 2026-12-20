@@ -1,7 +1,128 @@
 {
-  "fetchedAt": "2026-12-20T14:03:22.666Z",
+  "fetchedAt": "2026-12-20T18:42:41.116Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin’de Kuantum Koruması İçin İki Öneri: Hashstone ve Waystone Nerede Ayrışıyor?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-kuantum-korumasi-icin-iki-oneri-hashstone-ve-waystone-nerede-ayrisiyor-295598.html",
+      "publishedAt": "2026-12-20T18:19:49.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin developers clash over Hashstone quantum upgrade as Waystone co-author warns of ‘systemic risk’",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-20-bitcoin-developers-clash-over-hashstone-quantum-upgrade-as-waystone-co-author-warns-of-systemic-risk-456236",
+      "publishedAt": "2026-12-20T18:12:08.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Darf man Satoshis Bitcoin einfach einfrieren? Das sagt die BTC-ECHO-Redaktion",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/darf-man-satoshis-bitcoin-einfach-einfrieren-das-sagt-die-btc-echo-redaktion-242699",
+      "publishedAt": "2026-12-20T18:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin suma otra propuesta poscuántica y crece el desacuerdo entre desarrolladores",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/nueva-propuesta-postcuantica-bitcoin",
+      "publishedAt": "2026-12-20T16:50:42.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Saylor Bitcoin’de Kuantum Koruması İçin Ne Öneriyor? Hard Fork Olmadan İlerleme",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/saylor-bitcoinde-kuantum-korumasi-icin-ne-oneriyor-hard-fork-olmadan-ilerleme-295594.html",
+      "publishedAt": "2026-12-20T16:12:18.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Konsumklima auf Tiefstand: Fehlt Anlegern jetzt das Geld für Bitcoin und Krypto?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/fehlt-anlegern-jetzt-das-geld-fuer-bitcoin-und-krypto-242814",
+      "publishedAt": "2026-12-20T16:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Proponen frases de recuperación de hasta 48 palabras para wallets de Bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/proponen-frases-recuperacion-hasta-48-palabras-wallets-bitcoin",
+      "publishedAt": "2026-12-20T15:55:31.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "North Korea Can Drain a Crypto Exchange in Minutes. Cashing Out Still Takes Months",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/385402/north-korea-drain-crypto-exchange-minutes-cashing-takes-months",
+      "publishedAt": "2026-12-20T15:01:04.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Central Banks Own Tons of Gold. Should Your Retirement Account Own Any?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/20/central-banks-own-tons-of-gold-should-your-retirement-account-own-any/?.tsrc=rss",
+      "publishedAt": "2026-12-20T15:00:50.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Coldcard Hırsızlıklarından Beş Ay Sonra: Çalınan Bitcoin’in Yüzde 73’ü Hâlâ Harcanmadı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/coldcard-hirsizliklarindan-bes-ay-sonra-calinan-bitcoinin-yuzde-73u-hala-harcanmadi-295585.html",
+      "publishedAt": "2026-12-20T14:59:29.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Senate confirms SEC and CFTC commissioners as crypto, prediction markets oversight looms",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/regulation/2026-12-20-senate-confirms-sec-cftc-commissioners-crypto-prediction-markets-oversight-looms-451179",
+      "publishedAt": "2026-12-20T14:53:50.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
     {
       "title": "Binance Research testa agentes de IA em 40 reuniões do Fed e mostra quais sinais funcionam melhor",
       "source": "Livecoins",
@@ -988,128 +1109,6 @@
       "lang": "en",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "Glassnode: Bitcoin’de Maliyet Altındaki Hareket 14 Gündür Sürüyor",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/glassnode-bitcoinde-maliyet-altindaki-hareket-14-gundur-suruyor-295492.html",
-      "publishedAt": "2026-12-18T16:20:55.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "This Little-Known AI Chip Company Could Be Sitting on a Gold Mine",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/investing/2026/12/18/this-little-known-ai-chip-company-could-be-sitting-on-a-gold-mine/?.tsrc=rss",
-      "publishedAt": "2026-12-18T16:17:25.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Quantencomputer: Mehr als 41 Milliarden XRP potenziell gefährdet",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/quantencomputer-mehr-als-41-milliarden-xrp-potenziell-gefaehrdet-242748",
-      "publishedAt": "2026-12-18T16:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Before the bell: Bitcoin struggles in a world of tighter money",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.thestreet.com/crypto/markets/before-the-bell-bitcoin-struggles-in-a-world-of-tighter-money?.tsrc=rss",
-      "publishedAt": "2026-12-18T15:46:07.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Newmont Is Down 23% From Its August High. Is Gold’s Slump “The Opportunity of a Generation”?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.tikr.com/blog/newmont-is-down-23-from-its-august-high-is-golds-slump-the-opportunity-of-a-generation?ref=yahoofinance&tlnk=yf-261218-j4ff2wjp&.tsrc=rss",
-      "publishedAt": "2026-12-18T15:31:32.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Amazon-Tochter AWS setzt bei der Tokenisierung auf Chainlink",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/amazon-tochter-aws-setzt-bei-der-tokenisierung-auf-chainlink-242777",
-      "publishedAt": "2026-12-18T15:31:20.000Z",
-      "lang": "de",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Hecla Mining Stock Swings Harder Than Silver, Both Ways",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.trefis.com/stock/hl/articles/636727/is-hecla-mining-stock-a-buy-if-silver-slips/2026-12-18?.tsrc=rss",
-      "publishedAt": "2026-12-18T15:26:21.000Z",
-      "lang": "en",
-      "topics": [
-        "silver"
-      ]
-    },
-    {
-      "title": "The Gold Coin That Can Go in Your IRA and the Nearly Identical One That Can’t",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/18/the-gold-coin-that-can-go-in-your-ira-and-the-nearly-identical-one-that-cant/?.tsrc=rss",
-      "publishedAt": "2026-12-18T15:00:50.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "BC-Gold Futures",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-futures-150032097.html?.tsrc=rss",
-      "publishedAt": "2026-12-18T15:00:32.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Memecoin perde 85% de seu valor após ser removida da Binance Alpha",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/memecoin-perde-85-de-seu-valor-apos-ser-removida-da-binance-alpha",
-      "publishedAt": "2026-12-18T14:57:42.000Z",
-      "lang": "pt",
-      "topics": [
-        "memecoins",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin se balancea sobre la cuerda floja del apalancamiento",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/bitcoin-se-balancea-sobre-cuerda-floja-apalancamiento",
-      "publishedAt": "2026-12-18T14:48:43.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
       ]
     },
     {
