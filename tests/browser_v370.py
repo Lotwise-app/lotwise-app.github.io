@@ -7,6 +7,7 @@ on the phone), "Why?" panel for every type (FVG, OB, S&D, BOS, CHoCH) with the c
 Market data: the sandbox has no exchange access, so BTCUSDT is served from a seeded, BTC-like random walk
 (volatility clusters, impulse candles) for 15m / 1h / 4h.
 """
+from sheet_lib import wrap
 import json
 import random
 from clean_lib import isolate, restore
@@ -91,7 +92,7 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
         btc_route(ctx, now)
         ctx.add_init_script(FAKE_WS)
         ctx.add_init_script(QUIET + init)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: d.accept())
@@ -155,6 +156,13 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
         vis = pg.is_visible("#lrWhy")
         return (pg.get_attribute("#lrWhy", "data-kind") if vis else None), h
 
+    def pan_to(pg, kind):
+        """v5.1: zones start at their origin candle – scroll back like a user until the newest one of this kind is in view."""
+        pg.evaluate("""(k) => { const M = (chart._lrMerged || []).filter(z => (z.members || [z]).some(m => m.type === k));
+          if (!M.length) return; const s = Math.max(...M.map(z => z.start)); const g = chart.geo;
+          if (s >= g.first) return; chart.offset = Math.max(0, chart.offset + (g.first - s) + 5); chart.draw(); }""", kind)
+        pg.wait_for_timeout(200)
+
     def ensure_kinds(pg):
         """Make sure every type is on the chart: if a type has no active zone here, show history for it."""
         kinds = set(pg.evaluate("LotwiseChartReadUI.hits().map(h => h.kind)"))
@@ -199,8 +207,13 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
             # v4.3 budget: with every layer on a kind can be crowded out – show only this layer
             prev = isolate(pg, kind)
             kinds = set(pg.evaluate("LotwiseChartReadUI.hits().map(h => h.kind)"))
+        if kind not in kinds and kind in ("ob", "sd", "fvg"):
+            # v5.1: zones start at their origin candle – scroll back like a user until the newest one of this kind is in view
+            pan_to(pg, kind)
+            kinds = set(pg.evaluate("LotwiseChartReadUI.hits().map(h => h.kind)"))
         if kind not in kinds:
-            check(False, f"v3.7 desktop: test data has a {kind} on the chart")
+            dbg = pg.evaluate("(() => { const g = chart.geo, M = chart._lrMerged || []; const by = {}; M.forEach(z => { const k = z.kind || z.type; by[k] = by[k] || []; by[k].push(z.start); }); return { first: g.first, last: g.last, n: chart.data.length, by }; })()")
+            check(False, f"v3.7 desktop: test data has a {kind} on the chart {str(dbg)[:300]}")
             restore(pg, prev)
             continue
         got, h = click_kind(pg, kind)
@@ -359,6 +372,8 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
                 if pg.is_visible("#lrWhy"):
                     pg.click("#lrWhyClose")
                 prev = isolate(pg, kind)
+                if kind in ("ob", "sd", "fvg") and kind not in set(pg.evaluate("LotwiseChartReadUI.hits().filter(h => h.label).map(h => h.kind)")):
+                    pan_to(pg, kind)
             got, h = click_kind(pg, kind, touch=True)
             if h == "no label":
                 restore(pg, prev)
@@ -454,7 +469,7 @@ def run_v370_compare(pw, BASE, before_dir, route_apis, FAKE_WS, art_dir, now):
                 btc_route(ctx, now)
                 ctx.add_init_script(FAKE_WS)
                 ctx.add_init_script(QUIET + ALL_ON)
-                pg = ctx.new_page()
+                pg = wrap(ctx.new_page())
                 pg.goto(base + "/de/trade/", wait_until="load")
                 pg.wait_for_function("typeof mode !== 'undefined' && mode === 'live' && chart.data.length > 100", timeout=20000)
                 pg.select_option("#tf", tf)

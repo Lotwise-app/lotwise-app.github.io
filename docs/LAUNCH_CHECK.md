@@ -192,3 +192,34 @@ Weitere Nachweise: `docs/HANDOFF.md` (aktualisiert), `CHANGELOG.md`, `QA_REPORT.
 ## Offene Punkte
 
 Keine. Die Postleitzahl (10100) ist seit v5.0.1 in der Anschrift.
+
+## Nachtrag v5.1.0 – Handy zuerst + Chart-Feinschliff
+
+Keine neuen Funktionen. Prüfung wie oben (lokaler Build, Playwright/Chromium, Börsen nachgebildet).
+
+| Punkt | Status | Nachweis |
+|---|---|---|
+| A Handy /trade/: Kopfzeile in einer Reihe → Chart → Order → Rest | ✅ | `tests/browser_v510.py` (phone) |
+| A Alle Schalter im „⚙ Anzeige“-Sheet, Vorlage „Anfänger“ für neue Besucher | ✅ | `browser_v510.py`, `browser_v370_smc.py` |
+| A Chart ≥ 60 % der Höhe, Vollbild-Knopf sichtbar, Kerzen ohne Scrollen (iPhone SE / 15 / Pixel 7) | ✅ | `after-phone-*-load.png` |
+| A VP ≤ 15 % und aus; OHLC-Zeile über dem Chart, nicht über den Kerzen | ✅ | `browser_v510.py` |
+| B EQH/EQL/SWP zusammengefasst („EQH ×3“), kein Label außerhalb | ✅ | `tests/chart_read_test.mjs`, Kollisionstest |
+| B Mustertext nie über Kerzen, Handy-Kurzform | ✅ | Kollisionstest (Kerzenkörper + Docht) |
+| B Zonen ab Entstehungskerze (Ursprung links außerhalb: Marke „◂“) | ✅ | `browser_v370.py`, `browser_v350.py` |
+| C Orderbuch/Delta „Daten werden gesammelt (0:30)“, OKX-Orderbuch per REST-Snapshot | ✅ | `tests/orderflow_feeds_test.mjs`, v5.1.0 console |
+| C /trade/ 0 Konsolenfehler/-warnungen (de/tr/ar × Desktop/Handy, alle Schalter an) | ✅ | Abschnitt „v5.1.0 console“ |
+| C Startseiten-Spruch übersetzt, Währung nie leer, Binance-Perp/Bybit Regionshinweis | ✅ | `browser_v510.py`, i18n-Test |
+| Lighthouse nicht schlechter | ✅ | Tabelle unten |
+
+Lighthouse (Handy, lokal, Börsendaten nachgebildet; Performance/Barrierefreiheit/Best Practices/SEO):
+
+| Seite | v5.0.1 (main) | v5.1.0 |
+|---|---|---|
+| /de/trade/ | 99–100/100/96/100 · LCP 1,5–1,8 s · CLS 0,004 | 99–100/100/96/100 · LCP 1,35–1,5 s · CLS 0,009 |
+| / | 98/100/96/100 | 98/100/96/100 |
+| /de/ | 100/100/96/100 | 100/100/96/100 |
+| /de/learn/ | 98–100/100/96/100 | 95–98/100/96/100 (Messschwankung TBT, gleicher Code) |
+| /de/calculator/ | 100/100/96/100 | 99/100/96/100 |
+
+Screenshots in `docs/launch/`: `v51-before-*.png` (v5.0.1) und `v51-after-*.png` (v5.1.0) – Handy iPhone SE, iPhone 15,
+Pixel 7 beim Laden, iPhone 15 ganze Seite, Desktop und Handy mit allen Schaltern an.

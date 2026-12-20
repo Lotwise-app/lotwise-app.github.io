@@ -164,6 +164,44 @@
     return out;
   }
 
+  /**
+   * v5.1.0: liquidity labels that sit at (almost) the same price become ONE label ("EQH ×3"): same kind (EQH / EQL / SWP),
+   * levels within tol of each other (chain of neighbours, sorted by price). Every member keeps its own line; the newest
+   * member of a group carries the label: z.labelHere = true, z.labelN = number of members (others: labelHere = false).
+   */
+  function mergeLiquidity(list, tol) {
+    var t = isFinite(tol) && tol > 0 ? tol : 0;
+    ["EQH", "EQL", "SWP"].forEach(function (k) {
+      var xs = list.filter(function (z) { return z.sub === k; }).sort(function (a, b) { return a.level - b.level; });
+      var grp = [];
+      var flush = function () {
+        if (!grp.length) return;
+        var rep = grp[0];
+        grp.forEach(function (z) { if (z.end > rep.end || (z.end === rep.end && z.active && !rep.active)) rep = z; });
+        grp.forEach(function (z) { z.labelHere = z === rep; z.labelN = grp.length; });
+        grp = [];
+      };
+      xs.forEach(function (z) {
+        if (grp.length && Math.abs(z.level - grp[grp.length - 1].level) > t) flush();
+        grp.push(z);
+      });
+      flush();
+    });
+    return list;
+  }
+  /** Tolerance for "the same level": 0.1 % of the price, at least a quarter of the ATR(14) as of asOf. */
+  function liqTolerance(candles, asOf) {
+    var e = end(candles, asOf);
+    if (e < 1) return 0;
+    var sum = 0, n = 0;
+    for (var i = Math.max(1, e - 13); i <= e; i++) {
+      var c = candles[i], p = num(candles[i - 1].c), h = num(c.h), l = num(c.l);
+      sum += Math.max(h - l, Math.abs(h - p), Math.abs(l - p)); n++;
+    }
+    var atr = n ? sum / n : 0;
+    return Math.max(Math.abs(num(candles[e].c)) * 0.001, atr * 0.25);
+  }
+
   /** Nearest open liquidity above / below the price: equal highs/lows first, else the nearest open swing. */
   function openLiquidity(candles, asOf, o) {
     var e = end(candles, asOf), price = num(candles[e].c), s = snap(candles, e, o);
@@ -585,7 +623,7 @@
 
   var api = {
     COLORS: COLORS, RGB: RGB, LESSON: LESSON, DENSITY: DENSITY, STEPS: STEPS, smc: SMC, engine: engine, snapshot: snap,
-    structure: structure, lastSwings: lastSwings, swingTrend: swingTrend, SHOW_SWINGS: SHOW_SWINGS, liquidity: liquidity, openLiquidity: openLiquidity, inducements: inducements, premiumDiscount: premiumDiscount, rgbOf: rgbOf,
+    structure: structure, lastSwings: lastSwings, swingTrend: swingTrend, SHOW_SWINGS: SHOW_SWINGS, liquidity: liquidity, mergeLiquidity: mergeLiquidity, liqTolerance: liqTolerance, openLiquidity: openLiquidity, inducements: inducements, premiumDiscount: premiumDiscount, rgbOf: rgbOf,
     fvgState: fvgState, allFvgs: allFvgs, items: items, merge: merge, zones: zones, rawCounts: rawCounts,
     breaks: breaks, swingsBefore: swingsBefore, explain: explain, read: read, steps: steps,
     layoutLabels: layoutLabels, shortLabel: shortLabel, colorOf: colorOf, learnMath: LM

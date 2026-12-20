@@ -6,6 +6,7 @@ broker trading hours are predictable. Covers per provider: symbol search, chart,
 open/close with spread + commission, calculator, replay; plus closed-market refusal, separate CFD accounts,
 the /brokers/ page and its compatibility table, 390/768/1440 px, Arabic RTL and no page errors.
 """
+from sheet_lib import wrap
 import json
 import os
 import math
@@ -156,7 +157,7 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
         ctx.add_init_script("try{localStorage.setItem('lw_tour_calc','no');localStorage.setItem('lw_tour_practice','no');"
                             "localStorage.setItem('tc_lang_chosen','1');localStorage.setItem('lw_migrate_hint_seen','1');"
                             "localStorage.setItem('lw_install_dismiss_until', String(Date.now() + 864e5));}catch(e){}" + init)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         if when is not None:
             pg.clock.install(time=when)
         errs = []

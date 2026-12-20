@@ -82,6 +82,16 @@
 
   /* ------------------------------------------- public streams (v4.3: Binance Futures, OKX, Bitget, Gate – orderflow-feeds.js) */
   var streams = { trade: null, depth: null }, pings = { trade: 0, depth: 0 }, fp = null, fpKey = "", fpSince = 0, book = null, bookAt = 0, tradeAt = 0;
+  // v5.1: while a stream connects/collects the pane shows "collecting data (m:ss)"; only after a real failure "not available"
+  var depthSince = 0, fails = { trade: 0, depth: 0 }, bookVia = "", restAt = 0, restBusy = false;
+  var WAIT_MS = 60000, REST_AFTER = 8000, REST_EVERY = 5000;
+  function mmss(ms) { var x = Math.max(0, Math.floor(ms / 1000)); return Math.floor(x / 60) + ":" + (x % 60 < 10 ? "0" : "") + (x % 60); }
+  /** message for a pane that has no data yet: counter while waiting, honest "not available" (+ region hint) after that */
+  function waitMsg(k, since) {
+    var el = Date.now() - (since || Date.now());
+    if (el < WAIT_MS) return t("gathering", { s: mmss(el) });
+    return fails[k] >= 2 ? t("regionHint", { ex: exName() }) : t("unavailable");
+  }
   /** contract size of the perpetual (OKX, Gate trade in contracts) from data/symbols.json; null = unknown */
   function contract() {
     var f = feed(); if (!f || !f.needsContract) return 1;
@@ -113,7 +123,7 @@
       if (f.ping) pings[k] = setInterval(function () { try { if (streams[k] === s) s.send(typeof f.ping.msg === "function" ? f.ping.msg() : f.ping.msg); } catch (e) {} }, f.ping.every);
     };
     s.onmessage = function (ev) { if (streams[k] !== s) return; try { onmsg(f, ev.data, ctx, state); } catch (e) {} };
-    s.onclose = function () { if (streams[k] === s) { close(k); setTimeout(sync, 3000); } };
+    s.onclose = function () { if (streams[k] === s) { if (k === "depth" ? !book : !fp) fails[k]++; close(k); setTimeout(sync, 3000); } };
   }
   function tickFor(p) {
     var raw = p * 0.0004, m = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), f = raw / m;
@@ -121,7 +131,8 @@
   }
   var lastKey = "";
   /** v4.3: volume profile on → the chart gets a column on the right for it (the candle area gets narrower) */
-  function sideCol() { var w = cfg.vp ? (isPhone() ? 44 : 72) : 0; if ((chart.sideCol || 0) !== w) { chart.sideCol = w; chart.draw(); } }
+  // v5.1: on a phone the profile column is at most 15 % of the chart width
+  function sideCol() { var w = cfg.vp ? (isPhone() ? Math.min(44, Math.floor((chart.cv.clientWidth || 400) * 0.15)) : 72) : 0; if ((chart.sideCol || 0) !== w) { chart.sideCol = w; chart.draw(); } }
   function sync() {
     sideCol();
     // market, mode or timeframe changed → old data no longer belongs to the chart; switching one layer never resets another
@@ -130,11 +141,14 @@
     if (key !== lastKey) {
       lastKey = key;
       close("trade"); close("depth"); fp = null; book = null;
+      fpSince = 0; depthSince = 0; fails.trade = 0; fails.depth = 0; bookVia = ""; restAt = 0;
     }
     if (!wantT && fp) fp = null;
     if (!wantD && book) book = null;
+    if (!wantT) fpSince = 0;
+    if (!wantD) { depthSince = 0; bookVia = ""; }
     if (wantT && !streams.trade) {
-      fpSince = Date.now(); tradeAt = 0;
+      if (!fpSince) fpSince = Date.now(); tradeAt = 0;
       open("trade", "trade", function (f, raw, ctx) {
         var list = (f.trades(raw, ctx) || []).filter(FEEDS.valid); if (!list.length) return;
         if (!fp) { fp = OF.footprint(tfMs(), tickFor(list[0].p)); fpKey = key; }
@@ -143,11 +157,13 @@
     }
     if (!wantT) close("trade");
     if (wantD && !streams.depth) {
+      if (!depthSince) depthSince = Date.now();
       open("depth", "book", function (f, raw, ctx, state) {
         var r = f.book(raw, ctx, state); if (!r || !r.b.length || !r.a.length) return;
-        book = OF.bookStats(r.b, r.a, 1); bookAt = Date.now(); drawPanes(); schedule();
+        book = OF.bookStats(r.b, r.a, 1); bookAt = Date.now(); bookVia = "ws"; fails.depth = 0; drawPanes(); schedule();
       });
     }
+    if (wantD) restBook(key);
     if (!wantD) close("depth");
     // panes + honest notes
     var phoneShown = 0;
@@ -159,6 +175,20 @@
     if ((cfg.fp || cfg.cvd || cfg.book) && !liveMode()) note = t("liveOnly");
     else if ((cfg.fp || cfg.cvd || cfg.book) && !feedOk()) note = t(feed() ? "contractUnknown" : "feedNone", { ex: exName() });
     say(note);
+  }
+  /** public REST snapshot (OKX) when the WebSocket book has been silent for a few seconds – same numbers, polled */
+  function restBook(key) {
+    var f = feed(), now = Date.now();
+    if (!f || !f.rest || !f.rest.book || restBusy || typeof fetch !== "function") return;
+    if (now - (book && bookVia === "ws" ? bookAt : depthSince) < REST_AFTER || now - restAt < REST_EVERY) return;
+    var ctx = { contract: contract() }; if (ctx.contract == null) return;
+    restBusy = true; restAt = now;
+    fetch(f.rest.book(sym()), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      restBusy = false; if (key !== lastKey || !needDepth()) return;
+      if (book && bookVia === "ws" && Date.now() - bookAt < REST_AFTER) return;
+      var r = j && f.rest.parse(j, ctx); if (!r || !r.b.length || !r.a.length) return;
+      book = OF.bookStats(r.b, r.a, 1); bookAt = Date.now(); bookVia = "rest"; drawPanes(); schedule();
+    }, function () { restBusy = false; });
   }
   var pending = false;
   function schedule() { if (pending) return; pending = true; requestAnimationFrame(function () { pending = false; chart.draw(); }); }
@@ -263,7 +293,7 @@
       var C = sizeCv(document.getElementById("ofCv_cvd"), H), g = C.g;
       var src = document.getElementById("ofSrc_cvd");
       if (!liveMode() || !feedOk()) { paneMsg("cvd", liveMode() ? t(feed() ? "contractUnknown" : "feedNone", { ex: exName() }) : t("liveOnly")); src.textContent = ""; }
-      else if (!fp || !geo) { paneMsg("cvd", t("collecting", { time: clock(fpSince || Date.now()) })); src.textContent = ""; }
+      else if (!fp || !geo) { paneMsg("cvd", waitMsg("trade", fpSince)); src.textContent = ""; }
       else {
         paneMsg("cvd", "");
         src.textContent = t("source", { src: srcName() + " " + feed().label.trade, time: clock(tradeAt) });
@@ -288,10 +318,10 @@
     if (cfg.book && !document.getElementById("ofPane_book").hidden) {
       var B = sizeCv(document.getElementById("ofCv_book"), H), g2 = B.g, src2 = document.getElementById("ofSrc_book");
       if (!liveMode() || !feedOk()) { paneMsg("book", liveMode() ? t(feed() ? "contractUnknown" : "feedNone", { ex: exName() }) : t("liveOnly")); src2.textContent = ""; }
-      else if (!book) { paneMsg("book", streams.depth ? t("collecting", { time: clock(Date.now()) }) : t("unavailable")); src2.textContent = ""; }
+      else if (!book) { paneMsg("book", waitMsg("depth", depthSince)); src2.textContent = ""; }
       else {
         paneMsg("book", "");
-        src2.textContent = t("source", { src: srcName() + " " + feed().label.book, time: clock(bookAt) });
+        src2.textContent = t("source", { src: srcName() + " " + (bookVia === "rest" && feed().rest ? feed().rest.label : feed().label.book), time: clock(bookAt) });
         var lo = book.mid * 0.99, hi = book.mid * 1.01, Wp = Math.min(B.W, geo ? geo.pw : B.W) - 4;
         var X = function (p) { return 2 + Wp * (p - lo) / (hi - lo); };
         var qmax = 0; book.cumBids.concat(book.cumAsks).forEach(function (x) { if (x[0] >= lo && x[0] <= hi) qmax = Math.max(qmax, x[1]); });

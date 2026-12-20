@@ -5,6 +5,7 @@ For every tool: draw → move → restyle → delete → undo. Plus: position to
 "show on all timeframes", object list, JSON export/import, migration of old lw_draw_* drawings, phone magnifier,
 ≥ 44 px handles, long-press menu, no page scroll while drawing, teacher attaches drawings to a task.
 """
+from sheet_lib import wrap
 import json
 import math
 
@@ -40,7 +41,7 @@ def run_v360(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
         route_apis(ctx)
         ctx.add_init_script(FAKE_WS)
         ctx.add_init_script(QUIET + init)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: d.accept("Notiz Test") if d.type == "prompt" else d.accept())

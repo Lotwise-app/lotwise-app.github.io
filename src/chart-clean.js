@@ -72,7 +72,7 @@
           if (box.y < 1 || box.y + box.h > area.h - 1) continue;
           if (placed.some(function (p) { return overlap(box, p, 2); })) continue;
           if (obs.some(function (o) { return overlap(box, o, 1); })) continue;
-          if (blocked && blocked(box)) continue;
+          if (blocked && blocked(box, r)) continue;
           ok = box;
         }
       }
@@ -89,7 +89,7 @@
             if (dd >= bestD) continue;
             if (placed.some(function (p) { return overlap(bx2, p, 2); })) continue;
             if (obs.some(function (o) { return overlap(bx2, o, 1); })) continue;
-            if (blocked && blocked(bx2)) continue;
+            if (blocked && blocked(bx2, r)) continue;
             best = bx2; bestD = dd;
           }
         }

@@ -39,6 +39,17 @@ var LotwiseCleanI18n = (function () {
       lgVp: "Perfil de volume (coluna direita)", lgAsia: "Ásia", lgLondon: "Londres", lgNy: "Nova York", lgSes: "Sessões (faixa no eixo do tempo):", lgMerged: "FVG + OB = zonas sobrepostas unidas" }
   };
   function lang() { var l = (document.documentElement.lang || "en").slice(0, 2); return T[l] ? l : "en"; }
+  // v5.1.0: phone – every chart switch behind one "⚙ Display" button (bottom sheet)
+  var V51 = {
+    en: { ccOpen: "Display", ccTitle: "Chart display", ccDone: "Done" },
+    de: { ccOpen: "Anzeige", ccTitle: "Chart-Anzeige", ccDone: "Fertig" },
+    tr: { ccOpen: "Görünüm", ccTitle: "Grafik görünümü", ccDone: "Tamam" },
+    ar: { ccOpen: "العرض", ccTitle: "عرض الرسم البياني", ccDone: "تم" },
+    es: { ccOpen: "Vista", ccTitle: "Vista del gráfico", ccDone: "Listo" },
+    ru: { ccOpen: "Вид", ccTitle: "Вид графика", ccDone: "Готово" },
+    pt: { ccOpen: "Exibição", ccTitle: "Exibição do gráfico", ccDone: "Concluir" }
+  };
+  Object.keys(V51).forEach(function (l) { if (T[l]) Object.keys(V51[l]).forEach(function (k) { T[l][k] = V51[l][k]; }); });
   function t(k, vars) {
     var s = (T[lang()] && T[lang()][k]) || T.en[k] || k;
     if (vars) Object.keys(vars).forEach(function (v) { s = s.split("{" + v + "}").join(String(vars[v])); });

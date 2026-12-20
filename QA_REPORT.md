@@ -612,3 +612,18 @@ The operator supplied address and e-mail; row 215 of the v4.3.1 addendum is now 
 | # | Check | View | Before | After | Evidence |
 |---|---|---|---|---|---|
 | 220 | Imprint and privacy page show the full address with postal code 10100 (7 languages) | – | no postal code | PASS | `launch_test.mjs` |
+
+## Addendum v5.1.0 – Phone first + chart polish
+
+| # | Check | View | Before | After | Evidence |
+|---|---|---|---|---|---|
+| 221 | Phone /trade/: header row → chart → order panel; candles visible without scrolling (iPhone SE / 15 / Pixel 7) | P | chart below intro + controls | PASS | `browser_v510.py` |
+| 222 | All chart switches in the "⚙ Display" sheet; template "Beginner" for new visitors only | P | long switch list above the chart | PASS | `browser_v510.py`, `browser_v370_smc.py` |
+| 223 | Chart ≥ 60 % screen height, full-screen button visible, VP ≤ 15 % and off, OHLC not over candles | P | – | PASS | `browser_v510.py` |
+| 224 | Liquidity labels merged ("EQH ×3"), none outside the chart; pattern texts never over candles | D P | separate labels | PASS | `chart_read_test.mjs`, collision test |
+| 225 | Zones start at their origin candle ("◂" when the origin is scrolled out) | D P | left edge | PASS | `browser_v370.py`, `browser_v350.py` |
+| 226 | Order book / delta: "Collecting data (0:30)"; OKX book via REST snapshot when the stream is silent | D P | "not available" | PASS | `orderflow_feeds_test.mjs`, v5.1.0 console |
+| 227 | /trade/ 0 console errors / warnings, all switches on (de/tr/ar × desktop/phone) | D P | – | PASS | v5.1.0 console |
+| 228 | Home main line translated; header currency never empty; Binance Perp / Bybit region hint | D P | English line; empty select | PASS | `browser_v510.py`, i18n test |
+| 229 | Lighthouse phone not worse than v5.0.1 (trade, home, learn, calculator) | P | 99–100 / CLS 0.004 | PASS – 99–100 / CLS 0.009 | `docs/LAUNCH_CHECK.md` |
+| 230 | `npm test`, Playwright (affected sections + full suite in CI) | D P | – | PASS | local 475 OK / 0 FAIL (affected sections), earlier full run fixed; CI on PR |

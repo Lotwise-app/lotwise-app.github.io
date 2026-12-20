@@ -155,6 +155,12 @@
     texts();
     if (window.LotwiseLegend) window.LotwiseLegend.render();
   });
+  var fresh = false;
+  try {
+    fresh = localStorage.getItem("lw_tpl") === null && localStorage.getItem("lw_learn_overlay") === null && localStorage.getItem("lw_chart_read") === null && localStorage.getItem("lw_of") === null;
+  } catch (e) {
+  }
+  if (fresh && !/[?&](from|learn|task|ov)=/.test(location.search || "")) apply("beginner");
   sel.value = matching() || "";
   if (window.LotwiseLegend) window.LotwiseLegend.render();
   chart.draw();

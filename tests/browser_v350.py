@@ -8,6 +8,7 @@
   "Plan" fills side, limit price (proximal) and stop (distal ± buffer) – no order is placed.
 - Teacher template "mark 2 demand and 2 supply zones".
 """
+from sheet_lib import wrap
 import json
 
 LANGS = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
@@ -51,7 +52,7 @@ def run_v350(pw, BASE, check, art_dir=None):
 
     # ——— Learn stage 5, every language, desktop + phone ———
     for (w, h, touch, tag) in ((1440, 900, False, "desktop"), (390, 844, True, "phone")):
-        ctx = ctx_for(w, h, touch); pg = ctx.new_page()
+        ctx = ctx_for(w, h, touch); pg = wrap(ctx.new_page())
         errors = []
         pg.on("pageerror", lambda e: errors.append(str(e)))
         for lang in LANGS:
@@ -100,7 +101,7 @@ def run_v350(pw, BASE, check, art_dir=None):
         ctx.close()
 
     # ——— knowledge lesson → stage 5, lexicon → lesson ———
-    ctx = ctx_for(1440, 900); pg = ctx.new_page()
+    ctx = ctx_for(1440, 900); pg = wrap(ctx.new_page())
     for lang in LANGS:
         pg.goto(f"{BASE}/{lang}knowledge/supply-demand-zones/", wait_until="load")
         a = pg.query_selector("a[data-learn-stage='5']")
@@ -116,7 +117,7 @@ def run_v350(pw, BASE, check, art_dir=None):
     ctx.close()
 
     # ——— progress migration: old stage 5–7 data → 6–8, nothing lost ———
-    ctx = ctx_for(1440, 900); pg = ctx.new_page()
+    ctx = ctx_for(1440, 900); pg = wrap(ctx.new_page())
     pg.goto(f"{BASE}/learn/", wait_until="load")
     old = {"completed": {"1.1": True, "4.9": True, "5.2": True, "6.3": True, "7.4": True}, "stageTests": {"4": {"score": 90, "passed": True}, "5": {"score": 80, "passed": True}, "7": {"score": 60, "passed": False}}}
     pg.evaluate("(o) => { localStorage.setItem('lw_learn_progress', JSON.stringify(o)); localStorage.setItem('lw_learn_last', JSON.stringify({ ch: '6.3', at: '2026-01-01T00:00:00Z' })); }", old)
@@ -137,7 +138,7 @@ def run_v350(pw, BASE, check, art_dir=None):
 
     # ——— /trade/ overlay: zones, tooltip, Plan (desktop hover + phone tap) ———
     for (w, h, touch, tag) in ((1440, 900, False, "desktop"), (390, 844, True, "phone")):
-        ctx = ctx_for(w, h, touch); pg = ctx.new_page()
+        ctx = ctx_for(w, h, touch); pg = wrap(ctx.new_page())
         errors = []
         pg.on("pageerror", lambda e: errors.append(str(e)))
         pg.goto(f"{BASE}/de/trade/", wait_until="load")
@@ -146,7 +147,9 @@ def run_v350(pw, BASE, check, art_dir=None):
         lab = pg.inner_text("label:has(#learnSd)")
         check("Angebot" in lab and "Nachfrage" in lab, f"{tag} trade: checkbox label translated ({lab!r})")
         pg.evaluate("(d) => { chart.setData(d, 3600000); lastPrice = d[d.length - 1].c; chart.offset = 0; chart.draw(); }", series(PLAN))
-        pg.locator("label:has(#learnSd)").click()
+        # v5.1: new visitors start with the template "Beginner" (structure + supply/demand already on) – on a phone the
+        # switch sits in the "⚙ Display" sheet; pg.check opens it like a user
+        pg.check("#learnSd")
         pg.wait_for_timeout(200)
         zones = pg.evaluate("LotwiseSdOverlay.zones()")
         kinds = sorted((z["kind"], z["type"], z["status"]) for z in zones)
@@ -196,14 +199,14 @@ def run_v350(pw, BASE, check, art_dir=None):
         check(pg.evaluate("LotwiseSdOverlay.zones().length") == 0 and pg.evaluate("LearnMath.findSDZones(chart.data, chart.data.length - 2)[0].status") == "invalid",
               f"{tag} trade: an invalid zone (close beyond distal) is hidden")
         # off → nothing drawn
-        pg.locator("label:has(#learnSd)").click()
+        pg.uncheck("#learnSd")
         pg.wait_for_timeout(100)
         check(pg.evaluate("(chart._sdRects || []).length") == 0 and not pg.is_visible("#sdTip"), f"{tag} trade: overlay off → no zones, no tooltip")
         check(errors == [], f"{tag} trade: no page errors {errors[:2]}")
         ctx.close()
 
     # ——— teacher template ———
-    ctx = ctx_for(1440, 900); pg = ctx.new_page()
+    ctx = ctx_for(1440, 900); pg = wrap(ctx.new_page())
     pg.goto(f"{BASE}/de/teacher/", wait_until="load")
     pg.wait_for_selector("#tplSd", timeout=10000)
     check("Markiere 2 Nachfrage- und 2 Angebotszonen im Replay" in pg.inner_text("#tplSd"), "teacher: template button (de)")
