@@ -6,6 +6,7 @@ broker trading hours are predictable. Covers per provider: symbol search, chart,
 open/close with spread + commission, calculator, replay; plus closed-market refusal, separate CFD accounts,
 the /brokers/ page and its compatibility table, 390/768/1440 px, Arabic RTL and no page errors.
 """
+from sheet_lib import wrap
 import json
 import os
 import math
@@ -156,7 +157,7 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
         ctx.add_init_script("try{localStorage.setItem('lw_tour_calc','no');localStorage.setItem('lw_tour_practice','no');"
                             "localStorage.setItem('tc_lang_chosen','1');localStorage.setItem('lw_migrate_hint_seen','1');"
                             "localStorage.setItem('lw_install_dismiss_until', String(Date.now() + 864e5));}catch(e){}" + init)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         if when is not None:
             pg.clock.install(time=when)
         errs = []
@@ -519,8 +520,14 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
     for ex in CRYPTO:
         has = pg.evaluate("(x) => [...document.querySelectorAll('#i_exchange option')].some(o => o.value === x)", ex)
         if has:
-            pg.select_option("#i_exchange", ex); pg.wait_for_timeout(150)
-        pc(ex, "calc", has and pg.input_value("#i_feeIn") != "" and pg.query_selector("#out .big") is not None, f"v310 crypto {ex}: futures calculator preset")
+            pg.select_option("#i_exchange", ex)
+            try:   # wait for the preset instead of a fixed 150 ms (CI runners are slower) – the check below is unchanged
+                pg.wait_for_function("document.getElementById('i_feeIn').value !== '' && !!document.querySelector('#out .big')", timeout=15000)   # WS ticker (Hyperliquid) may take up to 8 s
+            except Exception:
+                pass
+        _ok = has and pg.input_value("#i_feeIn") != "" and pg.query_selector("#out .big") is not None
+        _why = "" if _ok else " " + str(pg.evaluate("() => { const g = (s) => { const e = document.querySelector(s); return e ? (e.value !== undefined && e.tagName !== 'DIV' ? e.value : e.textContent.trim().slice(0, 90)) : null; }; return { fee: g('#i_feeIn'), entry: g('#i_entry'), stop: g('#i_stop'), out: g('#out'), note: [g('#net_pair'), g('#net_entry'), g('#net_stop')].filter(Boolean).join(' | ') }; }"))
+        pc(ex, "calc", _ok, f"v310 crypto {ex}: futures calculator preset{_why}")
     ctx.close()
 
     # —— results for the /brokers/ compatibility table (scripts/provider-status.mjs) ——

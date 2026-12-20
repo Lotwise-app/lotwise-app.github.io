@@ -2,6 +2,19 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v5.0.0 Launch version (texts only)
+
+| Language | Key / place | Note |
+|---|---|---|
+| all | `scripts/chrome.mjs` `CTRL_I18N` | New privacy-policy section "Controller" (Art. 4(7) GDPR): heading, one intro sentence, labels Name / Address / E-mail, link to the imprint. Legal terms follow the official GDPR wording of each language (tr KVKK term "veri sorumlusu", ar "المسؤول عن البيانات"; pt "Controlador" follows pt-BR (LGPD)). Not legally reviewed. |
+
+## v4.3.1 Launch check (texts only)
+
+| Language | Key / place | Note |
+|---|---|---|
+| all | `scripts/chrome.mjs` `footNote` | New footer line "Learning aid, not a signal: no buy or sell recommendation, no investment advice." – de "Lernhilfe, kein Signal …", ar "أداة تعلّم وليست إشارة …", tr "Öğrenme aracıdır, sinyal değildir …"; pt follows pt-BR ("consultoria de investimento"). Not legally reviewed. |
+| all | `lotwise-guide-i18n.js` `tp4p` | Tour step "Place an order" rewritten as 3 numbered steps that quote the real button label of each language (`sizeBtn`); a test checks the quote. |
+
 ## v4.3.0 Clean chart, templates, volume plausibility, order flow feeds
 
 | Language | Key / place | Note |
@@ -246,3 +259,12 @@ Honest flags for human review before shipping ar / es / ru / pt locales.
 | all | `journal.setup*` | SMC pattern names | Sweep → CHoCH → Retest, BOS, FVG… kept EN | EN | Intentional: community terms; no official ar/es/ru/pt gloss from exchanges. |
 | all | `calc.l6p` | maintenance in formula | صيانة / mantenimiento / maintenance / manutenção | Wartungsmargin | Simplified *maintenance* vs full *maintenance margin rate* label. |
 | ar | `trade.uncertainTip` | "worse case was taken" | أسوأ الحالتين | schlechterer Fall | Same-candle SL/TP ambiguity wording; not exchange-specific fill rule text. |
+### v5.1.0
+
+| Language | Key | Original (EN) | Translation | Reason |
+|----------|-----|---------------|-------------|--------|
+| all | `ccOpen` / `ccTitle` / `ccDone` | Display / Chart display / Done | de Anzeige · tr Görünüm · ar العرض · es Vista · ru Вид · pt Exibição | Short button label for the phone bottom sheet; must fit next to the header row. |
+| all | patterns short form (phone) | "Double top?" | pattern name + `?` / `✓` / `✗` | Symbols instead of words so the label stays short in every language. |
+| all | `gathering` | "Collecting data ({s})" | de Daten werden gesammelt · tr Veriler toplanıyor · ar جارٍ جمع البيانات · es Recopilando datos · ru Собираем данные · pt Coletando dados | {s} is a m:ss counter, Latin digits in every language. |
+| all | `regionHint` / `exRegion` | "may not be available in your region" | de „in deiner Region evtl. nicht verfügbar“ (wording given by the operator) | Honest: we only know the exchange refused, not why for this user. |
+| all | `heroTag` | "Learn. Practice. Improve." | de Lernen. Üben. Besser werden. · tr Öğren. Pratik yap. Geliş. · ar تعلّم. تدرّب. تطوّر. · es Aprende. Practica. Mejora. · ru Учись. Практикуйся. Расти. · pt Aprenda. Pratique. Evolua. | English kept as a small slogan below; tr/ru shortened for one line on phones. |

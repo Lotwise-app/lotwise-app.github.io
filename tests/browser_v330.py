@@ -6,6 +6,7 @@ and the backup roundtrip of lw_knowledge, live calculators, term popovers by key
 brokers, trade and journal, the supply & demand drawing exercise in Replay, search + help + lexicon links.
 CSP violations are collected by csp_harness for the whole suite.
 """
+from sheet_lib import wrap
 import json
 import os
 
@@ -35,7 +36,7 @@ def run_v330(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
         route_ref(ctx, route_apis, hyperliquid)
         ctx.add_init_script(FAKE_WS + FAKE_WS_REF)
         ctx.add_init_script(QUIET + init)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: d.accept())

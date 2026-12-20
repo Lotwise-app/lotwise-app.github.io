@@ -87,6 +87,8 @@ canvas.hist{height:190px}
   .corr th{padding:1px;font-size:9px;letter-spacing:-.3px}
   #corr.card{padding:12px}
   .corr td button{width:28px;height:28px;font-size:8.5px;letter-spacing:-.4px;padding:0}
+  /* v5.0.0: the 8×8 matrix is a dense data grid – 28 px cells (≥ 24 px, WCAG 2.5.8) instead of the 44 px phone rule */
+  .corr td button{min-width:0!important;min-height:0!important}
 }
 #macroTable td:first-child{white-space:normal;min-width:160px}
 #macroTable a{color:var(--muted)}
@@ -115,6 +117,7 @@ footer a{color:var(--ink)}
 </header>
 <main class="wrap">
   <h1 data-i18n="title">Pro data</h1>
+  <div class="lwg-tourbar" id="lwgTourBar"></div>
   <p class="lead" data-i18n="lead">Funding, open interest, long/short ratio, liquidations, basis, volatility and correlation for BTC, ETH, SOL, XRP, BNB, DOGE, gold and silver – straight from public exchange data. Every number shows its source and time.</p>
   <p class="disclaimer" data-i18n="disclaimer">Data and tools only – no signals, no buy or sell recommendations, no forecasts. Data comes directly from the exchanges into your browser; no account, no API key.</p>
 
@@ -180,7 +183,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v4.3.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v5.1.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script>

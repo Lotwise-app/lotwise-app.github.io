@@ -77,6 +77,21 @@ var LotwiseOFFeeds = (function() {
         return JSON.stringify({ op: "subscribe", args: [{ channel: kind === "trade" ? "trades" : "books", instId: this.inst(base) }] });
       },
       label: { trade: "trades", book: "books" },
+      // v5.1: public REST snapshot as a fallback when the WebSocket book stays silent (same data, polled)
+      rest: {
+        book: function(base) {
+          return "https://www.okx.com/api/v5/market/books?instId=" + base.toUpperCase() + "-USDT-SWAP&sz=" + DEPTH;
+        },
+        label: "market/books",
+        parse: function(j, ctx) {
+          var d = j && j.code === "0" && j.data && j.data[0];
+          if (!d) return null;
+          var f = function(l) {
+            return [n(l[0]), n(l[1]) * ctx.contract];
+          };
+          return { b: top((d.bids || []).map(f), true), a: top((d.asks || []).map(f), false) };
+        }
+      },
       trades: function(raw, ctx) {
         var m = json(raw);
         if (!m || !m.arg || m.arg.channel !== "trades" || !m.data) return null;

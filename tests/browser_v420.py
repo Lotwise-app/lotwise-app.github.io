@@ -5,6 +5,7 @@
 3. Zones / patterns never paint into the volume pane (pixels of the volume strip identical with and without layers).
 4. Learn start page "1 → 10"; stage 9 has 12 lessons, stage 10 has 28.
 """
+from sheet_lib import wrap
 
 
 def run_v420(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
@@ -15,7 +16,7 @@ def run_v420(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
                             has_touch=touch, is_mobile=touch, device_scale_factor=2 if art_dir else 1)
         route_apis(ctx)
         ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: d.accept())

@@ -11,6 +11,8 @@ csp_harness.install()
 from browser_currency import route_fx, fx_okx, run_v220_currency  # noqa: E402
 from browser_v300 import run_v300  # noqa: E402
 from browser_v310 import run_v310  # noqa: E402
+from sheet_lib import wrap
+from browser_v510 import shots as shots_v510, run as run_v510, run_chart as run_v510_chart, run_console as run_v510_console  # noqa: E402
 from browser_v320 import run_v320  # noqa: E402
 from browser_v330 import run_v330  # noqa: E402
 from browser_v340 import run_v340  # noqa: E402
@@ -28,6 +30,7 @@ from browser_v410 import run_v410  # noqa: E402
 from browser_v420 import run_v420  # noqa: E402
 from browser_v430 import run_v430  # noqa: E402
 from browser_console import run_console  # noqa: E402
+from browser_launch import run_launch, run_click_all, run_clean_5m, run_user_data  # noqa: E402
 
 # Repo root = parent of tests/; serve built pages via a tiny local server
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,6 +156,11 @@ def okx(route, req):
         return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps({"code":"0","data":[{"ctVal":"0.01","lotSz":"0.1","minSz":"0.1","tickSz":"0.1"}]}))
     if u.path.endswith("/funding-rate"):
         return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps({"code":"0","data":[{"fundingRate":"0.0002","fundingTime":str(NOW+3600000)}]}))
+    if u.path.endswith("/market/books"):
+        px = float(price(NOW)); sz = int(q.get("sz", 20))
+        bids = [[f"{px - 0.5 - i * 2:.1f}", str(10 + i), "0", "3"] for i in range(sz)]
+        asks = [[f"{px + 0.5 + i * 2:.1f}", str(12 + i), "0", "3"] for i in range(sz)]
+        return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps({"code":"0","data":[{"bids":bids,"asks":asks,"ts":str(NOW)}]}))
     if u.path.endswith("/funding-rate-history"):
         return route.fulfill(status=200, content_type="application/json", headers=hdr, body=json.dumps({"code":"0","data":[]}))
     route.fulfill(status=404, body="")
@@ -267,6 +275,9 @@ window.WebSocket = function (url) { throw new Error("WS fail"); };
 
 def ct_pick(pg, tool):
     """Choose a drawing tool like a user: a top-level button, or open its group (Lines / Shapes / Fib / Text) and pick it there."""
+    # v5.1: on a phone the tools sit in the "⚙ Display" sheet – open it like a user (picking a tool closes it again)
+    if pg.is_visible("#ccOpen") and not pg.evaluate("document.getElementById('chartCtrls').classList.contains('cc-open')"):
+        pg.click("#ccOpen"); pg.wait_for_selector("#chartCtrls.cc-open", timeout=5000)
     if pg.is_visible(f"#ctBar > [data-tool='{tool}']"):
         pg.click(f"#ctBar > [data-tool='{tool}']")
         return
@@ -295,7 +306,7 @@ def run(old=False, shots=False):
         ctx = b.new_context(viewport={"width": 1366, "height": 900})
         route_apis(ctx)
         ctx.add_init_script(FAKE_WS + ("delete window.BigInt;" if old else ""))
-        pg = ctx.new_page(); errs = []
+        pg = wrap(ctx.new_page()); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: d.accept())
         pg.goto(SITE); pg.wait_for_function("document.getElementById('status').textContent.indexOf('Live') === 0", timeout=10000)
@@ -380,7 +391,7 @@ def run_ws_fallback():
         ctx = b.new_context(viewport={"width": 1366, "height": 900})
         route_apis(ctx)
         ctx.add_init_script(FAKE_WS_THROW)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.on("dialog", lambda d: d.accept())
         pg.goto(SITE)
         pg.wait_for_function(
@@ -409,7 +420,7 @@ def run_binance_network_fail():
         ctx.route("https://fapi.binance.com/**", lambda route, req: route.abort())
         ctx.route("https://www.okx.com/**", okx)
         ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.on("dialog", lambda d: d.accept())
         pg.goto(SITE)
         pg.wait_for_function(
@@ -450,7 +461,7 @@ def run_both_exchanges_fail():
         ctx.route("https://fapi.binance.com/**", lambda route, req: route.abort())
         ctx.route("https://www.okx.com/**", lambda route, req: route.abort())
         ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.on("dialog", lambda d: d.accept())
         pg.goto(SITE)
         pg.wait_for_function(
@@ -479,7 +490,7 @@ def run_live_price_clears_examples():
         b = pw.chromium.launch()
         ctx = b.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2)
         route_apis(ctx)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC_DE)
         pg.wait_for_selector("#livePriceBtn")
         pg.wait_for_function(JS_ENTRY_GT, arg=1000, timeout=8000)
@@ -526,7 +537,7 @@ def run_live_price_clears_examples():
 
         ctx = b.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2)
         route_apis(ctx)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC_TR)
         pg.wait_for_selector("#livePriceBtn")
         layout_tr = pg.evaluate("""() => {
@@ -563,7 +574,7 @@ def run_binance_manual_reselect():
         ctx.add_init_script(FAKE_WS)
         # Seed as if a previous session blocked Binance
         ctx.add_init_script("try { localStorage.setItem('lw_binance_blocked','1'); } catch (e) {}")
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.on("dialog", lambda d: d.accept())
         pg.goto(SITE)
         # Auto-start should prefer OKX because marker is set
@@ -594,7 +605,7 @@ def run_tab_shots_375():
             ctx = b.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2)
             route_apis(ctx)
             ctx.add_init_script(FAKE_WS)
-            pg = ctx.new_page()
+            pg = wrap(ctx.new_page())
             # Journal tabs – most labels
             url = { "en": JOURNAL, "de": JOURNAL_DE, "tr": JOURNAL_TR }[lang]
             pg.goto(url)
@@ -616,14 +627,14 @@ def run_tab_shots_375():
 
         ctx = b.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2)
         route_apis(ctx); ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC_DE); pg.wait_for_timeout(300)
         pg.screenshot(path=str(SHOT_DIR / "calc_375_de.png"), full_page=True)
         ctx.close()
 
         ctx = b.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2)
         route_apis(ctx); ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(SITE_DE)
         pg.wait_for_function("document.getElementById('status').textContent.indexOf('Live') === 0", timeout=10000)
         pg.wait_for_timeout(300)
@@ -651,7 +662,7 @@ def run_journal_ux():
         desk.close()
 
         ctx = b.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.on("dialog", lambda d: d.accept("Liquidity grab"))
         pg.goto(JOURNAL_DE)
         pg.wait_for_selector("#saveBtn")
@@ -705,7 +716,7 @@ def run_calc_seed_pair_and_fallback():
         b = pw.chromium.launch()
         ctx = b.new_context(viewport={"width": 1280, "height": 900})
         route_apis(ctx)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC)
         pg.wait_for_function(JS_ENTRY_GT, arg=1000, timeout=8000)
         e1 = num(pg.input_value("#i_entry"))
@@ -731,7 +742,7 @@ def run_calc_seed_pair_and_fallback():
         ctx = b.new_context(viewport={"width": 1280, "height": 900})
         ctx.route("https://fapi.binance.com/**", lambda route, req: route.abort())
         ctx.route("https://www.okx.com/**", lambda route, req: route.abort())
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC)
         pg.wait_for_function(
             "(() => { const n = document.getElementById('net_entry'); return n && !n.hidden && n.textContent.length > 3; })()",
@@ -755,7 +766,7 @@ def run_lessons_and_locale_pages():
         b = pw.chromium.launch()
         ctx = b.new_context(viewport={"width": 1280, "height": 900})
         route_apis(ctx)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC)
         for n in range(1, 11):
             check(pg.query_selector(f"#lesson{n}") is not None, f"lesson {n} present")
@@ -807,7 +818,7 @@ def run_new_exchanges():
         for ex_id, label in (("bitget", "Bitget"), ("gate", "Gate"), ("hyperliquid", "Hyperliquid")):
             ctx = b.new_context(viewport={"width": 1366, "height": 900})
             route_apis(ctx); ctx.add_init_script(FAKE_WS)
-            pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+            pg = wrap(ctx.new_page()); pg.on("dialog", lambda d: d.accept())
             pg.goto(SITE)
             pg.select_option("#ex", ex_id)
             pg.wait_for_function(
@@ -825,7 +836,7 @@ def run_new_exchanges():
         for ex_id in ("bybit", "mexc", "bingx"):
             ctx = b.new_context(viewport={"width": 1366, "height": 900})
             route_apis(ctx); ctx.add_init_script(FAKE_WS)
-            pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+            pg = wrap(ctx.new_page()); pg.on("dialog", lambda d: d.accept())
             pg.goto(SITE)
             pg.select_option("#ex", ex_id)
             pg.wait_for_timeout(800)
@@ -839,7 +850,7 @@ def run_new_exchanges():
         ctx = b.new_context(viewport={"width": 1366, "height": 900})
         route_apis(ctx); ctx.add_init_script(FAKE_WS)
         ctx.add_init_script("try { localStorage.setItem('lw_ex_blocked_bitget','1'); } catch (e) {}")
-        pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+        pg = wrap(ctx.new_page()); pg.on("dialog", lambda d: d.accept())
         pg.goto(SITE)
         # Select bitget then reload startLive by changing tf or selecting again
         pg.select_option("#ex", "bitget")
@@ -859,7 +870,7 @@ def run_new_exchanges():
         # Calculator fee defaults change with exchange
         ctx = b.new_context(viewport={"width": 1280, "height": 900})
         route_apis(ctx); ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC)
         pg.wait_for_selector("#i_exchange")
         pg.select_option("#i_exchange", "bitget")
@@ -871,7 +882,7 @@ def run_new_exchanges():
 
         # Journal lists new exchanges + Other
         ctx = b.new_context(viewport={"width": 400, "height": 800})
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(JOURNAL)
         opts = pg.evaluate("([...document.querySelector('#exchange').options].map(o => o.value || o.textContent))")
         for name in ("Binance", "OKX", "Bybit", "Bitget", "Gate", "MEXC", "BingX", "Hyperliquid", "__other__"):
@@ -908,7 +919,7 @@ def run_polish_v13():
         # Calculator: form above ticket at 390px
         ctx = b.new_context(viewport={"width": 390, "height": 844})
         route_apis(ctx); ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC)
         pg.wait_for_selector("#form")
         order = pg.evaluate("""() => {
@@ -930,7 +941,7 @@ def run_polish_v13():
         # Live-only menu label
         ctx = b.new_context(viewport={"width": 1366, "height": 900})
         route_apis(ctx); ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+        pg = wrap(ctx.new_page()); pg.on("dialog", lambda d: d.accept())
         pg.goto(SITE)
         label = pg.evaluate("document.querySelector('#ex option[value=bybit]').textContent")
         check("live only" in label.lower() or "nur live" in label.lower() or "sadece" in label.lower() or "(" in label,
@@ -969,7 +980,7 @@ window.WebSocket.prototype.close = function () {};
         # Hyperliquid USDC label
         ctx = b.new_context(viewport={"width": 1366, "height": 900})
         route_apis(ctx); ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+        pg = wrap(ctx.new_page()); pg.on("dialog", lambda d: d.accept())
         pg.goto(SITE)
         pg.select_option("#ex", "hyperliquid")
         pg.wait_for_timeout(500)
@@ -992,7 +1003,7 @@ window.WebSocket.prototype.close = function () {};
         ctx.route("https://api.gateio.ws/**", gate)
         ctx.route("https://api.hyperliquid.xyz/**", hyperliquid)
         ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+        pg = wrap(ctx.new_page()); pg.on("dialog", lambda d: d.accept())
         pg.goto(SITE)
         pg.select_option("#ex", "bitget")
         pg.wait_for_function("""() => {
@@ -1019,7 +1030,7 @@ def run_live_only_history():
         for ex_id, name in (("bybit", "Bybit"), ("mexc", "MEXC"), ("bingx", "BingX")):
             ctx = b.new_context(viewport={"width": 1366, "height": 900})
             route_apis(ctx); ctx.add_init_script(FAKE_WS)
-            pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+            pg = wrap(ctx.new_page()); pg.on("dialog", lambda d: d.accept())
             pg.goto(SITE)
             pg.select_option("#ex", ex_id)
             pg.wait_for_function("chart.data.length >= 200 && histMeta && histMeta.source === 'okx'", timeout=15000)
@@ -1094,7 +1105,7 @@ def run_v14_b_small():
         ctx = b.new_context(viewport={"width": 1280, "height": 900})
         route_apis(ctx); ctx.add_init_script(FAKE_WS)
         ctx.add_init_script("try { localStorage.setItem('lw_ex_blocked_bitget','1'); } catch (e) {}")
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC)
         pg.wait_for_selector("#i_exchange")
         pg.select_option("#i_exchange", "bitget")
@@ -1105,7 +1116,7 @@ def run_v14_b_small():
 
         ctx = b.new_context(viewport={"width": 1366, "height": 900})
         route_apis(ctx); ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page(); pg.on("dialog", lambda d: d.accept())
+        pg = wrap(ctx.new_page()); pg.on("dialog", lambda d: d.accept())
         pg.goto(SITE)
         pg.select_option("#ex", "hyperliquid")
         pg.wait_for_function(
@@ -1127,7 +1138,7 @@ def run_v14_c_chat():
         b = pw.chromium.launch()
         # --- unset / empty ---
         ctx = b.new_context(viewport={"width": 390, "height": 800})
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC)
         check(pg.evaluate("""() => {
           const c = LOTWISE_CONFIG;
@@ -1153,7 +1164,7 @@ def run_v14_c_chat():
         # --- with test override ---
         ctx = b.new_context(viewport={"width": 390, "height": 800})
         ctx.add_init_script("window.__LW_TAWK_ID = 'testprop/testwidget';")
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC)
         check(pg.evaluate("window.LotwiseChat && LotwiseChat.available()"), "available with __LW_TAWK_ID")
         pg.click("#lwHelpBtn")
@@ -1200,7 +1211,7 @@ def run_v14_d_pwa():
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         ctx = b.new_context(viewport={"width": 390, "height": 844})
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC)
         check(pg.query_selector('link[rel="manifest"]') is not None, "manifest link on home")
         check(pg.query_selector('link[rel="apple-touch-icon"]') is not None, "apple-touch-icon link")
@@ -1242,7 +1253,7 @@ def run_v14_help():
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         ctx = b.new_context(viewport={"width": 390, "height": 844})
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC)
         pg.wait_for_function("typeof LotwiseHelp !== 'undefined' && LotwiseHelp.dataCount() >= 30", timeout=8000)
         check(pg.evaluate("LotwiseHelp.dataCount() >= 30"), ">=30 help entries")
@@ -1315,7 +1326,7 @@ def run_v14_0_live_fixes():
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         ctx = b.new_context(viewport={"width": 390, "height": 844})
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC)
         pg.wait_for_selector("#i_entry")
         pg.wait_for_timeout(500)
@@ -1475,7 +1486,7 @@ def run_v15_markets():
         # Offline calendar: block market hosts, allow local
         ctx.route("https://www.okx.com/**", lambda route, req: route.abort())
         ctx.route("https://fapi.binance.com/**", lambda route, req: route.abort())
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(MARKETS)
         pg.wait_for_selector("#calBox")
         pg.wait_for_timeout(400)
@@ -1535,7 +1546,7 @@ def run_v151_live_fixes():
         ):
             ctx = b.new_context(viewport={"width": 390, "height": 844})
             route_apis(ctx)
-            pg = ctx.new_page()
+            pg = wrap(ctx.new_page())
             pg.goto(path)
             pg.wait_for_timeout(350)
             overflow = pg.evaluate("""() => {
@@ -1554,7 +1565,7 @@ def run_v151_live_fixes():
         # Markets: single disclaimer, labeled rows, DE deep-link
         ctx = b.new_context(viewport={"width": 390, "height": 900})
         route_apis(ctx)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(MARKETS_DE)
         pg.wait_for_selector('[data-market="BTC"] a.btn', timeout=15000)
         pg.wait_for_timeout(400)
@@ -1613,7 +1624,7 @@ def run_v15_languages():
         ):
             ctx = b.new_context(viewport={"width": 390, "height": 844})
             route_apis(ctx)
-            pg = ctx.new_page()
+            pg = wrap(ctx.new_page())
             pg.goto(url)
             pg.wait_for_selector("#i_entry")
             check(pg.evaluate("document.documentElement.lang") == lang, f"{lang} html lang")
@@ -1660,7 +1671,7 @@ def run_v15_languages():
         # Comma and dot inputs compute the same on PT page
         ctx = b.new_context(viewport={"width": 1100, "height": 800})
         route_apis(ctx)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC_PT)
         pg.wait_for_selector("#i_entry")
         pg.fill("#i_equity", "10000")
@@ -1728,7 +1739,7 @@ def run_calc_metal_pair_query():
         for metal in ("XAU", "XAG"):
             ctx = b.new_context()
             route_apis(ctx)
-            pg = ctx.new_page()
+            pg = wrap(ctx.new_page())
             pg.goto(f"{CALC}?pair={metal}")
             pg.wait_for_selector("#i_pair")
             pg.wait_for_timeout(400)
@@ -1763,7 +1774,7 @@ def run_v164_position_panel_and_rtl():
           window.__push({e:'kline',k:{t:now,o:px,h:px,l:px,c:px,v:'1',x:false}});
         }, 200);
         """)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(SITE)
         pg.wait_for_function("document.getElementById('status') && document.getElementById('status').textContent.indexOf('Live') === 0", timeout=12000)
         last = pg.evaluate("chart.data[chart.data.length-1].c")
@@ -1799,7 +1810,7 @@ def run_v164_position_panel_and_rtl():
         for url in ar_pages:
             ctx = b.new_context(viewport={"width": 390, "height": 844})
             route_apis(ctx)
-            pg = ctx.new_page()
+            pg = wrap(ctx.new_page())
             pg.goto(url)
             pg.wait_for_timeout(500)
             overflow = pg.evaluate("""() => {
@@ -1818,7 +1829,7 @@ def run_v165_remembered_pair_and_sessions():
         ctx = b.new_context(viewport={"width": 1280, "height": 900})
         route_apis(ctx)
         ctx.add_init_script("localStorage.setItem('lw_pair', 'XAG');")
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC)
         # While loading or after fail/success, entry must never be BTC 47000
         pg.wait_for_function(
@@ -1843,7 +1854,7 @@ def run_v165_remembered_pair_and_sessions():
         # Sessions in Europe/Istanbul → Asia 03–11, London 10–19, New York 16–01
         ctx = b.new_context(viewport={"width": 1280, "height": 900}, timezone_id="Europe/Istanbul")
         route_apis(ctx)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(MARKETS)
         pg.wait_for_selector(".sess", timeout=15000)
         labels = pg.eval_on_selector_all(".sess strong", "els => els.map(e => e.textContent)")
@@ -1864,7 +1875,7 @@ def run_v166_help_console():
         b = pw.chromium.launch()
         # Live-Chat submit → German unavailable sentence + contact link
         ctx = b.new_context(viewport={"width": 390, "height": 800})
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(CALC_DE)
         pg.wait_for_function("typeof LotwiseHelp !== 'undefined'", timeout=8000)
         pg.click("#lwHelpBtn")
@@ -1898,7 +1909,7 @@ def run_v166_help_console():
             ctx = b.new_context(viewport={"width": 1280, "height": 900})
             route_apis(ctx)
             ctx.add_init_script("try { localStorage.setItem('lw_binance_blocked','1'); } catch (e) {}")
-            pg = ctx.new_page()
+            pg = wrap(ctx.new_page())
             pg.on("pageerror", lambda e: errs.append(str(e)))
             pg.goto(BASE + path)
             pg.wait_for_timeout(1200)
@@ -1936,7 +1947,7 @@ def run_v180_learn():
             errors = []
             ctx = b.new_context(viewport={"width": 390, "height": 844})
             route_apis(ctx)
-            pg = ctx.new_page()
+            pg = wrap(ctx.new_page())
             pg.on("pageerror", lambda e: errors.append(str(e)))
             pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
             for stage in [""] + [f"{n}/" for n in range(1, 10)]:
@@ -1957,7 +1968,7 @@ def run_v180_learn():
 
         ctx = b.new_context(viewport={"width": 1280, "height": 900})
         route_apis(ctx)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         pg.goto(BASE + "/learn/")
         pg.wait_for_selector(".stage-card", timeout=8000)
         check(len(pg.query_selector_all(".stage-card")) == 10, "10 stage cards (v4.0.0: stage 10 chart & candle patterns)")
@@ -2016,7 +2027,7 @@ def run_v181_learn():
             errors = []
             ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
             route_apis(ctx)
-            pg = ctx.new_page()
+            pg = wrap(ctx.new_page())
             pg.on("pageerror", lambda e: errors.append(str(e)))
             pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
             for n in range(1, 10):
@@ -2061,24 +2072,26 @@ def run_v181_learn():
             errors = []
             ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
             route_apis(ctx)
-            pg = ctx.new_page()
+            pg = wrap(ctx.new_page())
             pg.on("pageerror", lambda e: errors.append(str(e)))
             pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
             pg.goto(BASE + f"/{lang}trade/?learn=1", wait_until="domcontentloaded", timeout=45000)
-            pg.wait_for_selector("#learnStruct", timeout=12000)
+            pg.wait_for_selector("#learnStruct", state="attached", timeout=12000)
             pg.wait_for_timeout(1200)
+            # v5.1: on a phone the learning-aid bar sits in the "⚙ Display" sheet, the OHLC line in its own row
             g = pg.evaluate("""() => {
               const bar = document.querySelector('.learn-bar').getBoundingClientRect();
+              const inSheet = !!document.querySelector('#chartCtrls .learn-bar') && !!document.getElementById('ccOpen');
               const cv = document.getElementById('chart').getBoundingClientRect();
               const lg = document.getElementById('legend').getBoundingClientRect();
               const aria = document.querySelector('.learn-toggles').getAttribute('aria-label');
               const d = document.documentElement;
-              return { barBottom: bar.bottom, cvTop: cv.top, lgTop: lg.top, aria, over: d.scrollWidth - d.clientWidth,
+              return { inSheet, lgBottom: lg.bottom, barBottom: bar.bottom, cvTop: cv.top, lgTop: lg.top, aria, over: d.scrollWidth - d.clientWidth,
                        labels: (typeof chart !== 'undefined' && chart._learnLabels) || 0, n: (typeof chart !== 'undefined' && chart.data) ? chart.data.length : 0 };
             }""")
             tag = f"{lang or 'en/'}trade overlay"
-            check(g["barBottom"] <= g["cvTop"] + 1, f"{tag}: learn bar above chart")
-            check(g["lgTop"] >= g["barBottom"] - 1, f"{tag}: OHLC legend does not cover the learn bar")
+            check(g["inSheet"], f"{tag}: learn bar in the '⚙ Display' sheet (v5.1)")
+            check(g["lgBottom"] <= g["cvTop"] + 1, f"{tag}: OHLC legend in its own row, not over the chart")
             check(g["over"] <= 1, f"{tag}: 390px no horizontal overflow")
             if lang:
                 check(g["aria"] != "Learning aid", f"{tag}: 'Learning aid' translated ({g['aria']})")
@@ -2264,7 +2277,7 @@ def run_v190_teacher():
             errs = []
             ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
             route_apis(ctx)
-            pg = ctx.new_page()
+            pg = wrap(ctx.new_page())
             pg.on("pageerror", lambda e: errs.append(str(e)))
             pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
             pg.goto(BASE + f"/{lang}teacher/", wait_until="domcontentloaded", timeout=45000)
@@ -2449,7 +2462,7 @@ def run_v200_pro():
         # —— /pro/ cold load with Bybit failing ——
         ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
         route_pro(ctx); ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page(); errs = []
+        pg = wrap(ctx.new_page()); errs = []
         pg.on("pageerror", lambda e: errs.append("PAGEERR " + str(e)))
         pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
         pg.goto(BASE + "/pro/", wait_until="domcontentloaded")
@@ -2522,7 +2535,7 @@ def run_v200_pro():
         PRO_FAIL.clear()
         ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
         route_apis(ctx); ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page(); errs = []
+        pg = wrap(ctx.new_page()); errs = []
         pg.on("pageerror", lambda e: errs.append("PAGEERR " + str(e)))
         pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
         pg.on("dialog", lambda d: d.accept())
@@ -2549,7 +2562,7 @@ def run_v200_pro():
             cb = pg.query_selector(f"[data-ind='{ind}']")
             if cb:
                 pg.click("#ctInd summary") if not pg.evaluate("document.getElementById('ctInd').open") else None
-                cb.check()
+                pg.check(f"[data-ind='{ind}']")
         pg.click("#mode_replay")
         start = NOW - 3*86400000; start_local = time.strftime("%Y-%m-%dT%H:%M", time.localtime(start/1000))
         pg.fill("#rstart", start_local); pg.click("#rload")
@@ -2594,7 +2607,7 @@ def run_v200_pro():
         for lang in ["", "de/", "ar/"]:
             ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1)
             route_pro(ctx); ctx.add_init_script(FAKE_WS)
-            pg = ctx.new_page(); errs = []
+            pg = wrap(ctx.new_page()); errs = []
             pg.on("pageerror", lambda e: errs.append("PAGEERR " + str(e)))
             pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
             tag = f"{lang or 'en/'}calc pro"
@@ -2621,7 +2634,7 @@ def run_v200_pro():
         for lang in ["", "de/", "ar/"]:
             ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, accept_downloads=True)
             route_pro(ctx)
-            pg = ctx.new_page(); errs = []
+            pg = wrap(ctx.new_page()); errs = []
             pg.on("pageerror", lambda e: errs.append("PAGEERR " + str(e)))
             pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
             tag = f"{lang or 'en/'}journal pro"
@@ -2687,7 +2700,7 @@ def run_v210():
         if routes == "pro": route_pro(ctx)
         else: route_apis(ctx)
         ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page(); errs = []
+        pg = wrap(ctx.new_page()); errs = []
         pg.on("pageerror", lambda e: errs.append("PAGEERR " + str(e)))
         pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
         pg.on("dialog", lambda d: d.accept())
@@ -3058,6 +3071,15 @@ with sync_playwright() as _pw:
     if _want("v4.2.0 fixes"): print("=== v4.2.0 fixes"); _safe(lambda: run_v420(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v4.3.0 clean chart"): print("=== v4.3.0 clean chart"); _safe(lambda: run_v430(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v4.3.0 console"): print("=== v4.3.0 console"); _safe(lambda: run_console(_pw, BASE, check, route_apis, FAKE_WS))
+    if _want("v5.0.0 launch"): print("=== v5.0.0 launch"); _safe(lambda: run_launch(_pw, BASE, check, route_apis, FAKE_WS))
+    if _want("v5.0.0 clean 5m"): print("=== v5.0.0 clean 5m"); _safe(lambda: run_clean_5m(_pw, BASE, check, route_apis, FAKE_WS))
+    if _want("v5.0.0 user data"): print("=== v5.0.0 user data"); _safe(lambda: run_user_data(_pw, BASE, check, route_apis, FAKE_WS))
+    if _want("v5.0.0 click all"): print("=== v5.0.0 click all"); _safe(lambda: run_click_all(_pw, BASE, check, route_apis, FAKE_WS))
+    if _want("v5.1.0 chart"): print("=== v5.1.0 chart"); _safe(lambda: run_v510_chart(_pw, BASE, check, route_apis, FAKE_WS))
+    if _want("v5.1.0 phone"): print("=== v5.1.0 phone"); _safe(lambda: run_v510(_pw, BASE, check, route_apis, FAKE_WS))
+    if _want("v5.1.0 console"): print("=== v5.1.0 console"); _safe(lambda: run_v510_console(_pw, BASE, check, route_apis, FAKE_WS))
+    if os.environ.get("LW_V51_SHOTS") and ART_DIR:  # report only: before / after screenshots of v5.1.0
+        print("=== v5.1.0 shots"); _safe(lambda: shots_v510(_pw, BASE, route_apis, FAKE_WS, ART_DIR, os.environ["LW_V51_SHOTS"]))
     if _want("v3.7.0 SMC"): print("=== v3.7.0 SMC"); _safe(lambda: run_v370_smc(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR, NOW))
     if _want("v3.7.0 orders"): print("=== v3.7.0 orders"); _safe(lambda: run_v370_orders(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if os.environ.get("LW_BEFORE_DIR") and ART_DIR:  # report only: before/after zone counts + screenshots

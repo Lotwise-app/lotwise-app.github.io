@@ -216,6 +216,8 @@ var LotwiseChartTouch = (function() {
   }
   function hint(parent, before) {
     ensureCss();
+    var own = parent && parent.querySelector ? parent.querySelector(".lw-touch-hint") : null;
+    if (own) return own;
     var p = document.createElement("p");
     p.className = "lw-touch-hint";
     p.textContent = t("hint");

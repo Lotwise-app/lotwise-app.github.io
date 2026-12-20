@@ -5,6 +5,7 @@ equity, profit factor, avg R, per-setup table, psychology tags) at 390 and 1440 
 and the Replay deep link; markets/news cards with fresh, stale and failing sources; the trust pages in 7
 languages; the help assistant in 7 languages; the migration banner logic; v3.1.0 data intact after the upgrade.
 """
+from sheet_lib import wrap
 import json
 import time
 from datetime import datetime, timezone
@@ -59,7 +60,7 @@ def run_v320(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
             route_ref(ctx, route_apis, hyperliquid)
         ctx.add_init_script(FAKE_WS + FAKE_WS_REF)
         ctx.add_init_script(quiet + init)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         if when is not None:
             pg.clock.install(time=when)
         errs = []
@@ -307,7 +308,14 @@ def run_v320(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
     check(pg.evaluate("document.querySelectorAll('[data-placeholder]').length") == 0, "legal: no placeholder boxes left")
     op = pg.inner_text("#operator")
     check("Operator: Deniz Yaman · Contact via the contact page." in op, f"legal: operator statement ({op[:80]})")
-    check(pg.evaluate("!document.querySelector('[data-operator-extra]')"), "legal: no further operator details while config/operator.json is empty (nothing invented)")
+    _opj = json.loads((Path(__file__).resolve().parent.parent / "config" / "operator.json").read_text(encoding="utf-8"))
+    _opv = [str(_opj.get(k) or "").strip() for k in ("address", "email", "phone")]
+    _opv = [v for v in _opv if v]
+    _extra = pg.evaluate("(document.querySelector('[data-operator-extra]') || {}).innerText || ''")
+    if _opv:   # v5.0.0: exactly the operator's own data from config/operator.json, nothing else
+        check(all(v in _extra for v in _opv) and len([x for x in _extra.splitlines() if x.strip()]) == len(_opv), f"legal: operator details = config/operator.json ({_extra[:80]})")
+    else:
+        check(_extra == "", "legal: no further operator details while config/operator.json is empty (nothing invented)")
     lic = pg.inner_text("#license")
     check("MIT" in lic and "Copyright (c) 2026 Deniz Yaman" in lic, f"legal: MIT licence, Copyright (c) 2026 Deniz Yaman ({lic[:80]})")
     foot = pg.inner_text("footer")

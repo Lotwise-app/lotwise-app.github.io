@@ -5,6 +5,7 @@ trailing stop in % (stop follows the high, never goes back, closes the position)
 percentage (several exits, average exit price in the trade), OCO (SL + TP on one position, one exit cancels the other),
 journal hand-off with exits, CSV round trip in /journal/, 7 languages for the new labels, no page errors.
 """
+from sheet_lib import wrap
 import json
 
 
@@ -17,7 +18,7 @@ def run_v370_orders(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
                             has_touch=touch, is_mobile=touch, device_scale_factor=2 if art_dir else 1)
         route_apis(ctx)
         ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: d.accept())

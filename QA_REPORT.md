@@ -575,3 +575,55 @@ and `v4.3.0 console`; full suite see row 205. Lighthouse: local, main (v4.2.0) v
 | 204 | v4.0.0 points re-checked: structure text = swings, finished pattern lines end, "Stufen 1 → 10", pattern of the week current (scan 19.12.2026), stages 9 + 10 | D P | PASS (v4.2.0) | PASS | `bt: v4.2.0 fixes`, `stage_count_test`, `examples_test` |
 | 205 | Full Playwright suite | D P | – | PASS | 3,740 checks OK; 4 first-run failures fixed and re-run green (2 version checks ran before the rebuild after the version bump; the v4.0 news test now expects the disabled switch with "Makro-Daten gerade nicht verfügbar" instead of the old silent note); 0 CSP violations, 0 page errors |
 | 206 | Lighthouse not worse than v4.2.0 (local, 2 runs each, perf/a11y/bp/seo) | D | `/` 99 · de/trade 77–79 · de/learn 87–93 · de/calculator 88 | PASS | this branch: `/` 99 · de/trade 77–79 · de/learn 90–92 · de/calculator 88–96; accessibility 100, SEO 100 everywhere |
+
+## Addendum v4.3.1 – Launch check (feature freeze)
+
+Views: D = desktop 1366 px, P = phones iPhone SE 375×667 / iPhone 15 393×852 / Android 360×640 with touch (390×844 where
+noted). `npm test`: all passed (new `launch_test.mjs` 18). Playwright: new sections `v5.0.0 launch`, `v5.0.0 clean 5m`,
+`v5.0.0 user data`, `v5.0.0 click all`. Report with ✅/❌ per point: `docs/LAUNCH_CHECK.md`.
+
+| # | Check | View | Before | After | Evidence |
+|---|---|---|---|---|---|
+| 207 | Controls ≥ 44 × 44 px on 18 pages × 3 phones (8×8 matrix cells ≥ 24 px) | P | journal 17, trust pages 6, markets 1 too small | 0 | `bt: v5.0.0 launch` |
+| 208 | No horizontal overflow, no overlapping controls, one-finger pan + double tap | P | PASS | PASS | `bt: v5.0.0 launch` |
+| 209 | Lighthouse phone (perf/a11y/bp/seo) | D | `/` 99 · trade 77–79 · learn 81–93 · calc 88–96 | `/` 98 · trade 100 · learn 98 · calc 100; a11y/seo 100, bp 96 (sandbox blocks exchange hosts) | local Lighthouse |
+| 210 | First visit: home → trade with stop-loss → journal | P | 7 steps, tour named "Größe" | 7 steps, tour names the real button (7 languages) | `bt: v5.0.0 launch`, `launch_test` |
+| 211 | Every control used once on 16 pages (de desktop, ar phone) | D P | – | 563 of 566 / 562 of 565 usable controls used, 0 page errors | `bt: v5.0.0 click all` |
+| 212 | Clean chart ETH / SOL live 5m, every switch on | D P | – | labels ≤ budget, 0 overlap, zones ≤ budget | `bt: v5.0.0 clean 5m` |
+| 213 | My data: export → delete → import | P | – | same journal + practice trade back | `bt: v5.0.0 user data` |
+| 214 | "Learning aid, not a signal" in every footer (7 languages); no dead links; footer version = app version | – | missing on 7 page types; trust footers v4.0.0 | PASS | `launch_test.mjs` |
+| 215 | Imprint complete (address + e-mail of the operator) | – | missing | **open** – operator data needed in `config/operator.json` | `docs/LAUNCH_CHECK.md` §7 |
+| 216 | Full Playwright suite | D P | – | PASS | 3,798 OK on the first run; 1 failure (Pro 8×8 matrix wider than 390 px after the 44 px rule) fixed, sections `v2.0.0 pro` + `v5.0.0 launch` re-run green. CI (other fonts) found 3 more: `#oqty` 38 px wide on 360 px (now min-width 44), placeholder boxes of `content-visibility:auto` chapters counted as overlap (test now forces real layout), click-all ratio now of usable controls; CI run 2: `v310 crypto bybit: futures calculator preset` timing flake (fixed 150 ms wait → wait for the preset, check unchanged) |
+
+## Addendum v5.0.0 – Launch version
+
+The operator supplied address and e-mail; row 215 of the v4.3.1 addendum is now PASS. Report: `docs/LAUNCH_CHECK.md`
+(10 of 10 ✅).
+
+| # | Check | View | Before | After | Evidence |
+|---|---|---|---|---|---|
+| 215 | Imprint complete (address + e-mail of the operator) | – | missing | PASS – `/legal/#operator`, 7 languages | `launch_test.mjs` |
+| 217 | Privacy policy names the controller (name, address, e-mail, link to imprint) | – | missing | PASS – `/datenschutz/#controller`, 7 languages | `launch_test.mjs` |
+| 218 | Version 5.0.0 in footers, service worker, guide, knowledge file | – | 4.3.1 | PASS | `launch_test.mjs` |
+| 219 | `npm test`, full Playwright suite, CI | D P | – | PASS | local: 3,798 OK, 1 failure – old check "no operator details while operator.json is empty" now checks the details equal `config/operator.json`; CI run 1 also: `v310 crypto hyperliquid: futures calculator preset` (preset waits for the WS ticker, up to 8 s – wait 5 s → 15 s, check unchanged); both sections re-run green |
+
+## Addendum v5.0.1 – Imprint postal code
+
+| # | Check | View | Before | After | Evidence |
+|---|---|---|---|---|---|
+| 220 | Imprint and privacy page show the full address with postal code 10100 (7 languages) | – | no postal code | PASS | `launch_test.mjs` |
+
+## Addendum v5.1.0 – Phone first + chart polish
+
+| # | Check | View | Before | After | Evidence |
+|---|---|---|---|---|---|
+| 221 | Phone /trade/: header row → chart → order panel; candles visible without scrolling (iPhone SE / 15 / Pixel 7) | P | chart below intro + controls | PASS | `browser_v510.py` |
+| 222 | All chart switches in the "⚙ Display" sheet; template "Beginner" for new visitors only | P | long switch list above the chart | PASS | `browser_v510.py`, `browser_v370_smc.py` |
+| 223 | Chart ≥ 60 % screen height, full-screen button visible, VP ≤ 15 % and off, OHLC not over candles | P | – | PASS | `browser_v510.py` |
+| 224 | Liquidity labels merged ("EQH ×3"), none outside the chart; pattern texts never over candles | D P | separate labels | PASS | `chart_read_test.mjs`, collision test |
+| 225 | Zones start at their origin candle ("◂" when the origin is scrolled out) | D P | left edge | PASS | `browser_v370.py`, `browser_v350.py` |
+| 226 | Order book / delta: "Collecting data (0:30)"; OKX book via REST snapshot when the stream is silent | D P | "not available" | PASS | `orderflow_feeds_test.mjs`, v5.1.0 console |
+| 227 | /trade/ 0 console errors / warnings, all switches on (de/tr/ar × desktop/phone) | D P | – | PASS | v5.1.0 console |
+| 228 | Home main line translated; header currency never empty; Binance Perp / Bybit region hint | D P | English line; empty select | PASS | `browser_v510.py`, i18n test |
+| 229 | Lighthouse phone not worse than v5.0.1 (trade, home, learn, calculator) | P | 99–100 / CLS 0.004 | PASS – 99–100 / CLS 0.009 | `docs/LAUNCH_CHECK.md` |
+| 230 | `npm test`, Playwright (affected sections + full suite in CI) | D P | – | PASS | local 475 OK / 0 FAIL (affected sections), earlier full run fixed; CI on PR |

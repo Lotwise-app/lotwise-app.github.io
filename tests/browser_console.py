@@ -4,6 +4,7 @@ Exchange / FX APIs are faked (route_apis, FAKE_WS) as in the rest of the suite, 
 page, not of the sandbox network. Only 'Failed to load resource' for hosts the sandbox cannot reach is ignored when
 the request went to a third-party host (the page must then show an honest 'unavailable' note, tested elsewhere).
 """
+from sheet_lib import wrap
 from urllib.parse import urlparse
 
 LANGS = ["de", "en", "tr", "ar", "es", "ru", "pt"]
@@ -23,7 +24,7 @@ def run_console(pw, BASE, check, route_apis, FAKE_WS):
         ctx.route(lambda u: urlparse(u).netloc not in ("", host), lambda r: r.abort())
         route_apis(ctx)
         ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         bad = []
         cur = {"url": ""}
         third = []

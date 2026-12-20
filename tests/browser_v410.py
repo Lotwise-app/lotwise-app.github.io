@@ -6,6 +6,7 @@ Checks: search (name, ticker, exchange), default 1 Mio. volume filter, warnings 
 favourites + recently used, coin info with source, date and "Data from CoinGecko", search < 50 ms on the real list,
 Practice / calculator / journal / pro / learn use the list, real step sizes, outage → honest message, RTL, no page errors.
 """
+from sheet_lib import wrap
 import json
 import pathlib
 import subprocess
@@ -59,7 +60,7 @@ def run_v410(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
         ctx.route("**/data/coins.json*", lambda r: r.fulfill(status=404, body="") if no_coins else r.fulfill(status=200, content_type="application/json", body=json.dumps(coins)))
         ctx.route("https://coin-images.coingecko.com/**", lambda r: r.fulfill(status=200, content_type="image/png", body=PNG))
         ctx.route("https://api.bybit.com/**", lambda r: r.fulfill(status=403, body="blocked"))
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: d.accept())
@@ -308,7 +309,8 @@ def run_v410(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
     pg.click("#pairsBox input[type=search], #pairsBox input")  # using the search starts the live refresh of failed parts
     pg.wait_for_function("document.querySelector('#pairsBox .lwsym-status').textContent.includes('Bybit')", timeout=10000)
     s = pg.inner_text("#pairsBox .lwsym-status")
-    check("Bybit Perpetual: gerade nicht verfügbar" in s and "Quelle: öffentliche Börsenlisten" in s, f"exchange outage: honest status ({s[-120:]})")
+    # v5.1: HTTP 403 / 451 = the exchange blocks the region → say so instead of a bare "not available"
+    check("Bybit Perpetual: in deiner Region evtl. nicht verfügbar" in s and "Quelle: öffentliche Börsenlisten" in s, f"exchange outage: honest status with region hint ({s[-120:]})")
     check(len(rows(pg, "#pairsBox")) > 3, "exchange outage: other exchanges still listed")
     check(not errs, f"exchange outage: no page errors {errs[:2]}")
     ctx.close()

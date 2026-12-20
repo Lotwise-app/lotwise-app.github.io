@@ -3,7 +3,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-m27S8K8o9WvhrtCsg9PIXiB4QP1GpeKqPCYY1tVmYMw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-zJa4/AobBoRlcOy+ygg/092KJEhkBA7GpBfyhLGX1jI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -62,7 +62,10 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .btn{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;min-height:40px;color:var(--ink)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#101412}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.status{font-size:13px;color:var(--muted);margin-left:auto;align-self:center}
+.status{font-size:13px;color:var(--muted);margin-left:auto;align-self:center;min-height:20px}
+@media (max-width:700px){.status{flex:1 1 100%;margin-left:0;min-height:39px;display:flex;align-items:center}}
+/* v5.0.0: fixed two-column rows on phones – the menus fill after load and must not re-wrap the bar (layout shift) */
+@media (max-width:700px){.bar .sym-search{flex:1 1 100%;max-width:none}.bar>label,.bar>#allPairsBtn,.bar>#rload{flex:1 1 calc(50% - 4px);min-width:0}.bar>label>select,.bar>label>input{width:100%;min-width:0;box-sizing:border-box}}
 .sym-search{position:relative;flex:1 1 200px;max-width:280px}
 .sym-search label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
 .sym-search input{width:100%}.sym-results{position:absolute;z-index:30;top:100%;left:0;right:0;min-width:240px;margin-top:4px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;max-height:320px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.4)}
@@ -138,7 +141,61 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 @media (pointer:coarse){.sd-tip .btn{min-height:44px}}
 .learn-note{color:var(--muted);flex:1 1 180px}
 .learn-link{color:#7FE0B0;font-weight:600;text-decoration:none;white-space:nowrap}
-@media(max-width:600px){#chart{height:52vh}}
+/* v5.1: the touch hint is part of the page (paints at once, no layout shift); hidden with a mouse */
+.lw-touch-hint{display:none;font-size:12px;color:var(--muted,#A1AAA3);margin:4px 8px}
+@media (pointer:coarse){.lw-touch-hint{display:block}}
+@media(max-width:600px){#chart{height:62vh;height:62svh}
+/* v5.1: on a phone the tour offer sits in its place below the order panel instead of covering the chart */
+@media (max-width:600px){#lwgTourBar .lwg-offer{position:static;box-shadow:none;border-top:0;background:none;padding:6px 0;justify-content:flex-start}}}
+/* v5.1.0 phone first (≤ 600 px): title + "⚙ Display" → market · timeframe · all pairs in one row → CHART → order panel → the rest.
+   The wrappers (.bar, .layout, .stack) dissolve into one grid; the order of the page source (and of screen readers) stays as it is. */
+.chart-ctrls{display:block}
+.cc-open,.cc-back{display:none}
+.cc-head[hidden]{display:none}
+@media (max-width:600px){
+  main.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:6px;row-gap:8px;align-items:center}
+  main.wrap>*,main.wrap .bar>*,main.wrap .layout>*,main.wrap .stack>*{grid-column:1/-1;margin-top:0;margin-bottom:0}
+  main.wrap .bar,main.wrap .layout,main.wrap .stack{display:contents}
+  main.wrap>h1{order:1;grid-row:1;grid-column:1/3;font-size:15px;line-height:1.25;margin:10px 0 0;align-self:center;min-height:44px;display:flex;align-items:center}
+  #ccOpen{order:1;grid-row:1;grid-column:3;display:inline-flex;align-items:center;justify-content:center;gap:2px;min-height:44px;padding:6px 10px;font-size:13px;white-space:nowrap;margin-top:10px}
+  main.wrap .bar>.b-sym{order:2;grid-row:2;grid-column:1;min-width:0}
+  main.wrap .bar>.b-tf{order:2;grid-row:2;grid-column:2}
+  main.wrap .bar>#allPairsBtn{order:2;grid-row:2;grid-column:3;min-height:44px;padding:6px 10px;font-size:13px;white-space:nowrap}
+  main.wrap .bar>.b-sym>span,main.wrap .bar>.b-tf>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  main.wrap .bar>.b-sym>select,main.wrap .bar>.b-tf>select{width:100%;min-width:0;min-height:44px}
+  main.wrap .bar>.b-tf>select{width:auto;min-width:68px}
+  #allPairsPop,main.wrap .bar>.ronly{order:3}
+  main.wrap .layout>.chartbox{order:4;margin-inline-end:-48px}
+  main.wrap .bar>.status,#cfdBar{order:5}
+  main.wrap .stack>#orderCard,main.wrap .stack>#posCard{order:6}
+  .modes,#replayNote{order:10}
+  main.wrap .bar>.b-ex,main.wrap .bar>.sym-search{order:11}
+  main.wrap .bar>.b-ex>select{width:100%}
+  #coinHead{order:12}
+  #lwgTourBar{order:13}
+  main.wrap>.lead{order:14;font-size:13px;line-height:1.45}
+  main.wrap>.notice{order:15;font-size:12px;padding:6px 10px}
+  main.wrap .stack>#accCard{order:20}
+  main.wrap>.journal{order:21}
+  /* every chart switch: bottom sheet behind "⚙ Display" */
+  .chart-ctrls{display:none}
+  .chart-ctrls.cc-open{display:block;position:fixed;left:0;right:0;bottom:0;z-index:10001;max-height:80vh;max-height:80dvh;overflow:auto;overscroll-behavior:contain;
+    background:var(--panel);border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.55);padding:0 12px 18px}
+  .cc-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;margin-bottom:6px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .cc-head b{font-size:15px}
+  .cc-head .btn{min-height:44px;min-width:88px}
+  .chart-ctrls.cc-open .learn-bar{border:1px solid var(--line);border-radius:10px}
+  .chart-ctrls.cc-open details>summary{list-style:none;gap:6px}
+  .chart-ctrls.cc-open details>summary::-webkit-details-marker{display:none}
+  .chart-ctrls.cc-open details>summary::before{content:"▸";display:inline-block;width:1em;color:var(--muted)}
+  .chart-ctrls.cc-open details[open]>summary::before{content:"▾"}
+  .cc-back:not([hidden]){display:block;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.5)}
+  html.cc-lock,html.cc-lock body{overflow:hidden}
+  /* OHLC line: its own row above the chart, never over the candles */
+  .chartwrap{display:flex;flex-direction:column}
+  .chartwrap>.lw-fs-corner{top:37px}
+  .chartwrap>.legend{order:-1;position:static;max-width:none;padding:2px 2px 4px;font-size:11px;line-height:1.35;height:31px;white-space:nowrap;overflow:hidden}
+}
 .chartwrap{position:relative}
 .legend{position:absolute;left:10px;top:8px;max-width:calc(100% - 70px);font-size:12px;color:var(--muted);pointer-events:none;line-height:1.4}
 .legend b{color:var(--ink)}
@@ -216,8 +273,8 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="../../lotwise-fonts.css?v=1181694d">
 <link rel="stylesheet" href="../../lotwise-rtl.css?v=b9464d18">
-<link rel="stylesheet" href="../../lotwise-chrome.css?v=2f11cffe">
-<link rel="stylesheet" href="../../lotwise-theme.css?v=4a8ee58b">
+<link rel="stylesheet" href="../../lotwise-chrome.css?v=5aee2cf5">
+<link rel="stylesheet" href="../../lotwise-theme.css?v=241b6a45">
 <style>.lang-select{appearance:none;background:var(--panel2,#1B2420);border:1px solid var(--line,#2A3630);border-radius:8px;color:var(--ink,#E4E8E5);padding:6px 28px 6px 10px;font:600 13px/1.2 Inter,system-ui,sans-serif;min-height:36px;cursor:pointer}.lang{background:transparent;border:0;padding:0}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}</style>
 </head>
 <body>
@@ -227,6 +284,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 
 <main class="wrap">
   <h1 data-i18n="title">تدرّب على التداول بأموال افتراضية</h1>
+  <div class="lwg-tourbar" id="lwgTourBar"></div>
   <p class="lead" data-i18n="lead">رسوم بيانية مباشرة من Binance وOKX وBybit وغيرها، Paper trading مع رسوم وSlippage وFunding، وReplay لأسواق سابقة — دون المخاطرة بأموال حقيقية.</p>
   <div class="notice" data-i18n="notice">أموال افتراضية فقط. لا يمكن لهذه الصفحة إرسال أوامر حقيقية: لا وصول لأي حساب على المنصة ولا حاجة لمفتاح API.</div>
 
@@ -239,10 +297,10 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
   <div class="bar">
     <div class="sym-search"><label><span id="symSearchLabel">Symbol search</span><input id="symSearch" type="search" autocomplete="off" spellcheck="false" aria-controls="symResults" aria-autocomplete="list"></label>
       <div class="sym-results" id="symResults" role="listbox" hidden></div></div>
-    <label><span data-i18n="exchange">المنصة</span><select id="ex"></select></label>
-    <label><span data-i18n="symbol">السوق</span><select id="sym"></select></label>
+    <label class="b-ex"><span data-i18n="exchange">المنصة</span><select id="ex"></select></label>
+    <label class="b-sym"><span data-i18n="symbol">السوق</span><select id="sym"></select></label>
     <button type="button" class="btn lwsym-btn" id="allPairsBtn" aria-expanded="false" aria-controls="allPairsPop">All pairs</button>
-    <label><span data-i18n="tf">الإطار الزمني</span><select id="tf"><option>1m</option><option>3m</option><option selected>5m</option><option>15m</option><option>30m</option><option>1h</option><option>2h</option><option>4h</option><option>1d</option><option>1w</option></select></label>
+    <label class="b-tf"><span data-i18n="tf">الإطار الزمني</span><select id="tf"><option>1m</option><option>3m</option><option selected>5m</option><option>15m</option><option>30m</option><option>1h</option><option>2h</option><option>4h</option><option>1d</option><option>1w</option></select></label>
     <label class="ronly" hidden><span data-i18n="start">وقت البداية</span><input id="rstart" type="datetime-local"></label>
     <button class="btn primary ronly" id="rload" hidden data-i18n="load">تحميل</button>
     <span class="status" id="status" aria-live="polite"></span>
@@ -261,6 +319,8 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 
   <div class="layout">
     <section class="card chartbox">
+      <div class="chart-ctrls" id="chartCtrls">
+      <div class="cc-head" id="ccHead" hidden><b id="ccTitle">Display</b><button type="button" class="btn" id="ccClose">Done</button></div>
       <div class="learn-bar">
         <span class="learn-toggles" role="group" aria-label="مساعدة تعلّم" data-i18n-aria="learnAidGroup">
           <label class="learn-toggle"><input type="checkbox" id="learnStruct"> <span data-i18n="learnAidStruct">الهيكل</span></label>
@@ -277,11 +337,13 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
         <span class="learn-note" data-i18n="learnAidNote">يُكتشف تلقائيًا – مساعدة تعلّم وليست إشارة.</span>
         <a class="learn-link" href="../learn/" data-i18n="learnMore">تعلّم →</a>
       </div>
+      </div>
       <div class="chartwrap">
         <canvas id="chart" aria-label="Price chart"></canvas>
         <div class="legend num" id="legend"></div>
         <div class="chart-state" id="chartState" hidden></div>
       </div>
+      <p class="lw-touch-hint" id="lwTouchHint" data-i18n="touchHint">Pinch to zoom · swipe to move · double tap to reset</p>
       <div class="rbar ronly" hidden>
         <button class="btn" id="rback" data-i18n="back">◀ رجوع</button>
         <button class="btn primary" id="rplay" data-i18n="play">▶ تشغيل</button>
@@ -362,27 +424,27 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">محاكاة للتعلم. لا إشارات ولا نصائح استثمارية. التنفيذ والرسوم وقواعد التصفية الفعلية تختلف حسب المنصة. بيانات سوق عامة من Binance وOKX وBybit ومنصات أخرى.</p>
-    <p>Lotwise v4.3.0 · <a href="../calculator/" data-i18n="navCalc">الحاسبة</a> · <a href="../trade/" data-i18n="navTrade">التدريب</a> · <a href="../journal/" data-i18n="navJournal">اليومية</a> · <a href="../learn/" data-i18n="navLearn">تعلّم</a> · <a href="../markets/" data-i18n="navMarkets">الأسواق اليوم</a> · <a href="../news/" data-i18n="navNews">الأخبار</a> · <a href="../pro/" data-i18n="navPro">بيانات Pro</a> · <a href="../knowledge/" data-foot="knowledge">مركز المعرفة</a> · <a href="../brokers/" data-foot="brokers">الوسطاء والمنصات</a> · <a href="../about/" data-foot="about">عن Lotwise</a> · <a href="../faq/" data-foot="faq">الأسئلة الشائعة</a> · <a href="../storage/" data-foot="storage">بياناتك</a> · <a href="../legal/" data-foot="legal">معلومات قانونية</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">للمعلّمين</a> · <a href="../kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="../datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">الإبلاغ عن خلل</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">الإبلاغ عن مشكلة في الترجمة</a></p>
-  </div>
+    <p>Lotwise v5.1.0 · <a href="../calculator/" data-i18n="navCalc">الحاسبة</a> · <a href="../trade/" data-i18n="navTrade">التدريب</a> · <a href="../journal/" data-i18n="navJournal">اليومية</a> · <a href="../learn/" data-i18n="navLearn">تعلّم</a> · <a href="../markets/" data-i18n="navMarkets">الأسواق اليوم</a> · <a href="../news/" data-i18n="navNews">الأخبار</a> · <a href="../pro/" data-i18n="navPro">بيانات Pro</a> · <a href="../knowledge/" data-foot="knowledge">مركز المعرفة</a> · <a href="../brokers/" data-foot="brokers">الوسطاء والمنصات</a> · <a href="../about/" data-foot="about">عن Lotwise</a> · <a href="../faq/" data-foot="faq">الأسئلة الشائعة</a> · <a href="../storage/" data-foot="storage">بياناتك</a> · <a href="../legal/" data-foot="legal">معلومات قانونية</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">للمعلّمين</a> · <a href="../kontakt/" data-i18n="navContact">اتصل بنا</a> · <a href="../datenschutz/" data-i18n="navPrivacy">الخصوصية</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">الإبلاغ عن خلل</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">الإبلاغ عن مشكلة في الترجمة</a></p>
+  <p class="lw-foot-note" data-foot="note">أداة تعلّم وليست إشارة: لا توصية بالشراء أو البيع، ولا استشارة استثمارية.</p></div>
 </footer>
 
 <script src="../../lotwise-state.js?v=6b73d495"></script>
 <script src="../../engine.js?v=c8d100cb"></script>
 <script src="../../paper.js?v=26843dbc"></script>
 <script src="../../symbols-core.js?v=e4cb1cbb"></script>
-<script src="../../symbols-ui.js?v=bbd4d88b"></script>
+<script src="../../symbols-ui.js?v=3679a40f"></script>
 <script src="../../trade-card.js?v=e48ceff1"></script>
 <script src="../../brokers-data.js?v=bf4ec672"></script>
 <script src="../../cfd-math.js?v=1268b85a"></script>
 <script src="../../refdata.js?v=6cdbb5be"></script>
 <script src="../../cfd-i18n.js?v=259a8dff"></script>
-<script src="../../lotwise-currency.js?v=cf63ba97"></script>
+<script src="../../lotwise-currency.js?v=51e46b6f"></script>
 <script src="../../migrate.js?v=76c3bda3"></script>
 <script src="../../learn-math.js?v=9f8d3fe2"></script>
 <script src="../../smc.js?v=86024c67"></script>
-<script src="../../chart-read.js?v=434228cf"></script>
-<script src="../../chart-clean.js?v=235024fc"></script>
-<script src="../../chart-touch.js?v=3cb0e6a7"></script>
+<script src="../../chart-read.js?v=4ed9b1da"></script>
+<script src="../../chart-clean.js?v=71ce57d1"></script>
+<script src="../../chart-touch.js?v=2eec245c"></script>
 <script src="/trade/orders-i18n.js?v=9e2a9114"></script>
 <script>
 const T = {
@@ -406,6 +468,7 @@ const T = {
     learnAidNote: "Detected automatically – learning aid, not a signal.",
     learnMore: "Learn →",
     title: "Practice trading with virtual money",
+    touchHint: "Pinch to zoom · swipe to move · double tap to reset",
     lead: "Live charts from Binance, OKX, Bybit and others, paper trading with fees, slippage and funding, and replay of past markets – without risking real money.",
     notice: "Virtual money only. This page cannot place real orders: it has no access to any exchange account and needs no API key.",
     live: "Live",
@@ -585,6 +648,7 @@ const T = {
     learnAidNote: "Automatisch erkannt – Lernhilfe, kein Signal.",
     learnMore: "Lernen →",
     title: "Trading üben mit virtuellem Geld",
+    touchHint: "Zwei Finger = Zoom · Wischen = Verschieben · Doppeltipp = Zurücksetzen",
     lead: "Live-Charts von Binance, OKX, Bybit und weitere, Paper Trading mit Gebühren, Slippage und Funding und Replay vergangener Märkte – ohne echtes Geld zu riskieren.",
     notice: "Nur virtuelles Geld. Diese Seite kann keine echten Orders senden: Sie hat keinen Zugriff auf ein Börsenkonto und braucht keinen API-Schlüssel.",
     live: "Live",
@@ -764,6 +828,7 @@ const T = {
     learnAidNote: "Otomatik tespit – öğrenme yardımı, sinyal değil.",
     learnMore: "Öğren →",
     title: "Sanal parayla trading pratiği",
+    touchHint: "İki parmak = yakınlaştır · kaydır = taşı · çift dokunma = sıfırla",
     lead: "Binance, OKX, Bybit ve diğer borsalardan canlı grafikler, komisyon, kayma ve funding dahil kâğıt üzerinde işlem ve geçmiş piyasaların tekrarı – gerçek para riske atmadan.",
     notice: "Sadece sanal para. Bu sayfa gerçek emir gönderemez: hiçbir borsa hesabına erişimi yoktur ve API anahtarı gerekmez.",
     live: "Canlı",
@@ -943,6 +1008,7 @@ const T = {
     learnAidNote: "يُكتشف تلقائيًا – مساعدة تعلّم وليست إشارة.",
     learnMore: "تعلّم →",
     title: "تدرّب على التداول بأموال افتراضية",
+    touchHint: "Pinch to zoom · swipe to move · double tap to reset",
     lead: "رسوم بيانية مباشرة من Binance وOKX وBybit وغيرها، Paper trading مع رسوم وSlippage وFunding، وReplay لأسواق سابقة — دون المخاطرة بأموال حقيقية.",
     notice: "أموال افتراضية فقط. لا يمكن لهذه الصفحة إرسال أوامر حقيقية: لا وصول لأي حساب على المنصة ولا حاجة لمفتاح API.",
     live: "مباشر",
@@ -1144,6 +1210,7 @@ const T = {
     learnAidNote: "Detectado automáticamente – ayuda de aprendizaje, no una señal.",
     learnMore: "Aprender →",
     title: "Practica trading con dinero virtual",
+    touchHint: "Pinch to zoom · swipe to move · double tap to reset",
     lead: "Gráficos en vivo de Binance, OKX, Bybit y otros, paper trading con comisiones, deslizamiento y funding, y replay de mercados pasados — sin arriesgar dinero real.",
     notice: "Solo dinero virtual. Esta página no puede enviar órdenes reales: no tiene acceso a ninguna cuenta del exchange ni necesita API key.",
     live: "En vivo",
@@ -1345,6 +1412,7 @@ const T = {
     learnAidNote: "Определяется автоматически – подсказка обучения, не сигнал.",
     learnMore: "Обучение →",
     title: "Практикуйтесь с виртуальными деньгами",
+    touchHint: "Pinch to zoom · swipe to move · double tap to reset",
     lead: "Графики в реальном времени с Binance, OKX, Bybit и др., бумажная торговля с комиссиями, проскальзыванием и funding, и Replay прошлых рынков — без риска реальных денег.",
     notice: "Только виртуальные деньги. Страница не может отправлять реальные ордера: нет доступа к счёту биржи и не нужен API-ключ.",
     live: "Live",
@@ -1546,6 +1614,7 @@ const T = {
     learnAidNote: "Detectado automaticamente – ajuda de aprendizado, não um sinal.",
     learnMore: "Aprender →",
     title: "Pratique trading com dinheiro virtual",
+    touchHint: "Pinch to zoom · swipe to move · double tap to reset",
     lead: "Gráficos ao vivo da Binance, OKX, Bybit e outros, paper trading com taxas, slippage e funding, e replay de mercados passados — sem arriscar dinheiro real.",
     notice: "Somente dinheiro virtual. Esta página não envia ordens reais: não acessa conta em exchange e não precisa de API key.",
     live: "Ao vivo",
@@ -2189,10 +2258,18 @@ Chart.prototype.draw = function() {
         const zk = [asOf, n, this.data[asOf].t, on.fvg, on.ob, on.brk, on.sd, dens, !!this.lrHistory, BUD.zones].join(":");
         if (this._lrKey !== zk) {
           const raw = CR.zones(this.data, asOf, { fvg: on.fvg, ob: on.ob, brk: on.brk, sd: on.sd, density: "all", history: !!this.lrHistory });
-          const merged = CL ? CL.mergeZones(raw) : raw.map((z) => Object.assign({ members: [z], label: CR.shortLabel(z), lead: z }, z));
-          this._lrZones = CL ? CL.pickZones(merged, this.data[asOf].c, BUD.zones) : merged;
+          this._lrMerged = CL ? CL.mergeZones(raw) : raw.map((z) => Object.assign({ members: [z], label: CR.shortLabel(z), lead: z }, z));
           this._lrKey = zk;
         }
+        const firstVis = Math.max(0, Math.ceil(n - 1 - this.offset - (pw - this.rightPad()) / this.bw));
+        const allZ = this._lrMerged || [];
+        allZ.forEach((z) => {
+          z.off = z.start < firstVis;
+        });
+        const seen = allZ.filter((z) => !z.off), px = this.data[asOf].c;
+        let pick = CL ? CL.pickZones(seen, px, BUD.zones) : seen;
+        if (CL && pick.length < BUD.zones) pick = pick.concat(CL.pickZones(allZ.filter((z) => z.off && z.active), px, BUD.zones - pick.length));
+        this._lrZones = pick;
         (this._lrZones || []).forEach((z, k) => {
           const x0 = xOf(z.start) - bwid / 2;
           const x1 = (z.end >= asOf ? xOf(lastI) : xOf(z.end)) + bwid / 2;
@@ -2213,13 +2290,23 @@ Chart.prototype.draw = function() {
           g.strokeRect(Math.round(x0) + 0.5, Math.round(yy0) + 0.5, Math.round(w), Math.round(hh));
           g.setLineDash([]);
           g.lineWidth = 1;
+          if (z.off) {
+            g.fillStyle = "rgba(" + rgb + ",.85)";
+            const my = yy0 + hh / 2;
+            g.beginPath();
+            g.moveTo(1, my);
+            g.lineTo(7, my - 4);
+            g.lineTo(7, my + 4);
+            g.closePath();
+            g.fill();
+          }
           frame.zoneBoxes.push(clipBox({ x: x0, y: yy0, w, h: hh, label: z.label }));
           const hit = { kind: lead.type, id: lead.id, z: lead, x: x0, y: yy0, w, h: hh };
           hits.push(hit);
           (z.members || [lead]).forEach((m) => {
             if (m.type === "sd") this._sdRects.push({ z: m.src, x: x0, y: yy0, w, h: hh });
           });
-          const txt = z.label || CR.shortLabel(lead);
+          const txt = (z.off ? "◂ " : "") + (z.label || CR.shortLabel(lead));
           const prio = !z.active ? 5 : k < 2 ? 1 : 2;
           const up = lead.dir === "up";
           addLabel({
@@ -2238,7 +2325,10 @@ Chart.prototype.draw = function() {
         });
       }
       if (CR && on.liq && CR.liquidity) {
-        CR.liquidity(this.data, asOf, { density: dens, history: !!this.lrHistory }).forEach((z) => {
+        const liqs = CR.liquidity(this.data, asOf, { density: dens, history: !!this.lrHistory });
+        if (CR.mergeLiquidity) CR.mergeLiquidity(liqs, CR.liqTolerance(this.data, asOf));
+        const liqText = (z) => z.sub + (z.labelN > 1 ? " ×" + z.labelN : "");
+        liqs.forEach((z) => {
           const col = COL.liq, yy = Math.round(y(z.level)) + 0.5;
           if (z.sub === "SWP") {
             const xx = xOf(z.end), wy = y(z.src.wick);
@@ -2260,7 +2350,8 @@ Chart.prototype.draw = function() {
             g.setLineDash([]);
             const hit2 = { kind: "liq", id: z.id, z, x: xx - 8, y: Math.min(wy, yy) - 8, w: 16, h: Math.abs(wy - yy) + 16 };
             hits.push(hit2);
-            addLabel({ text: "SWP", ax: xx, ay: wy, dir: z.dir === "down" ? -1 : 1, by: z.dir === "down" ? wy - lh - 6 : wy + 6, prio: 2, order: z.end, col, cat: "liq", onPlace: hitLabel(hit2) });
+            if (z.labelHere === false) return;
+            addLabel({ text: liqText(z), ax: xx, ay: wy, dir: z.dir === "down" ? -1 : 1, by: z.dir === "down" ? wy - lh - 6 : wy + 6, prio: 2, order: z.end, col, cat: "liq", onPlace: hitLabel(hit2) });
             return;
           }
           const x0 = xOf(z.start), x1 = z.end >= asOf ? xOf(lastI) + bwid / 2 : xOf(z.end);
@@ -2276,9 +2367,10 @@ Chart.prototype.draw = function() {
           const hit = { kind: "liq", id: z.id, z, x: Math.min(x0, x1), y: yy - 7, w: Math.abs(x1 - x0) + 4, h: 14 };
           hits.push(hit);
           const eqh = z.sub === "EQH";
+          if (z.labelHere === false) return;
           addLabel({
-            text: z.sub,
-            bx: Math.min(pw - 40, Math.max(4, x1 - 40)),
+            text: liqText(z),
+            bx: Math.min(pw - 56, Math.max(4, x1 - 56)),
             by: eqh ? yy - lh - 2 : yy + 2,
             ax: x1,
             ay: yy,
@@ -2464,12 +2556,13 @@ Chart.prototype._layoutLabels = function(g, geo) {
   }
   this._lrAvoid = avoid;
   const iAt = (x) => n - 1 - this.offset - (pw - this.rightPad() - x) / bw;
-  const bodyHit = (box) => {
+  const bodyHit = (box, r) => {
+    const whole = !!(r && r.cat === "pattern");
     const i0 = Math.max(geo.first, Math.ceil(iAt(box.x - bwid / 2))), i1 = Math.min(geo.last, n - 1, Math.floor(iAt(box.x + box.w + bwid / 2)));
     for (let i = i0; i <= i1; i++) {
       const c = this.data[i];
       if (!c) continue;
-      const a = geo.y(Math.max(c.o, c.c)), b = geo.y(Math.min(c.o, c.c));
+      const a = geo.y(whole ? c.h : Math.max(c.o, c.c)), b = geo.y(whole ? c.l : Math.min(c.o, c.c));
       if (box.y < b + 1 && box.y + box.h > a - 1) return true;
     }
     return false;
@@ -4797,42 +4890,43 @@ else setMode("live");
 <script src="../../pro-math.js?v=faf8a017"></script>
 <script src="/trade/draw-core.js?v=06822735"></script>
 <script src="/trade/draw-i18n.js?v=daab9d7d"></script>
-<script src="/trade/chart-tools.js?v=049800f1"></script>
+<script src="/trade/chart-tools.js?v=7f45bd0b"></script>
 <script src="/trade/chart-mobile.js?v=720119d7"></script>
-<script src="/trade/sd-exercise.js?v=9e80934a"></script>
+<script src="/trade/sd-exercise.js?v=bbee759d"></script>
 <script src="/trade/sd-overlay.js?v=d6fc4941"></script>
 <script src="/trade/chart-read-i18n.js?v=d18297ea"></script>
 <script src="/trade/chart-read-ui.js?v=66c78559"></script>
 <script src="../../orderflow.js?v=a5c8ef81"></script>
-<script src="../../orderflow-feeds.js?v=10ead5c1"></script>
-<script src="/trade/orderflow-i18n.js?v=7a28dad3"></script>
-<script src="/trade/orderflow-ui.js?v=ae93933a"></script>
+<script src="../../orderflow-feeds.js?v=b6541180"></script>
+<script src="/trade/orderflow-i18n.js?v=040fa2fd"></script>
+<script src="/trade/orderflow-ui.js?v=364d1bbc"></script>
 <script src="../../candle-patterns.js?v=9536393a"></script>
 <script src="../../chart-patterns.js?v=086874ef"></script>
 <script src="../../daytrade.js?v=ca8d07fa"></script>
 <script src="../../candle-rules-i18n.js?v=e750daf0"></script>
 <script src="../../pattern-i18n.js?v=84715639"></script>
 <script src="/trade/patterns-i18n.js?v=03f1ea52"></script>
-<script src="/trade/patterns-ui.js?v=af35b776"></script>
-<script src="/trade/chart-clean-i18n.js?v=9d25c77c"></script>
-<script src="/trade/chart-clean-ui.js?v=bf717f29"></script>
+<script src="/trade/patterns-ui.js?v=28b5a7c5"></script>
+<script src="/trade/chart-clean-i18n.js?v=ae13895f"></script>
+<script src="/trade/chart-clean-ui.js?v=6a1c9593"></script>
+<script src="/trade/trade-phone.js?v=48deb533"></script>
 <script src="../../teacher-core.js?v=757d52ce"></script>
 <script src="/trade/task-mode.js?v=8c1d1d91"></script>
 
-<script src="../../lotwise-lang.js?v=d771051d"></script>
+<script src="../../lotwise-lang.js?v=4ec704c8"></script>
 <script src="../../lotwise-pwa.js?v=42f4bde6"></script>
 <script src="../../lotwise-native.js?v=08a0483f"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
-<script src="../../knowledge-terms.js?v=cab9f625"></script>
+<script src="../../knowledge-terms.js?v=f7d8abd3"></script>
 <script src="../../lotwise-terms.js?v=528a3fba"></script>
 <script src="../../help-data.js?v=60a59695"></script>
 <script src="../../lotwise-chat.js?v=84b84c43"></script>
 <script src="../../lotwise-help.js?v=8944c835"></script>
-<script src="/lotwise-guide-i18n.js?v=700a6853"></script>
+<script src="/lotwise-guide-i18n.js?v=ce6ea407"></script>
 <script src="/lotwise-guide-core.js?v=9de85344"></script>
 <script src="/search-data.js?v=e0109a02"></script>
-<script src="/lotwise-guide.js?v=99975bee"></script>
+<script src="/lotwise-guide.js?v=62765da8"></script>
 <script src="/lotwise-stats.js?v=179190e7" data-gc=""></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>

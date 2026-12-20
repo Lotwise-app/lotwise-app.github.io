@@ -1,3 +1,81 @@
+## v5.1.0 – Phone first + last chart polish
+
+No new features – layout, polish, small fixes. Learning aid, a model's reading – no signals.
+
+- **Phone /trade/ (≤ 600 px): the chart is visible right after loading.** Order: compact header (market ·
+  timeframe · all pairs in one row) → chart → order panel → the rest; intro text, "virtual money only" note and the
+  CoinGecko row move small below the chart. Chart height 62 % of the screen; the full-screen button stays visible.
+  Tested on iPhone SE, iPhone 15 and Pixel 7: candles visible without scrolling (`tests/browser_v510.py`).
+- **One "⚙ Display" button on phones** opens a bottom sheet with every chart switch (template, learning aid,
+  overlays, order flow, patterns, display, legend, tools); Esc / backdrop / "Done" close it, focus stays inside.
+  New visitors start with the template "Beginner" (saved choices are never touched).
+- **Volume profile on phones** at most 15 % of the chart width and off by default; the OHLC line sits in its own row
+  above the chart instead of over the candles.
+- **Liquidity labels merged:** equal / near highs and lows (within max(0.1 %, ATR/4)) become one label ("EQH ×3");
+  no label outside the chart.
+- **Pattern texts never over candles** (also wicks); on phones only the short form ("Double top?").
+- **Zones start at their origin candle**, not at the left edge. Zones whose origin is visible come first; a still
+  active zone near price whose origin is scrolled out may fill a free slot and is marked "◂" at the left edge
+  (origin further left).
+- Fix (found by the phone tests): the supply/demand exercise panel stays in the page flow on phones instead of inside
+  the closed "⚙ Display" sheet. New visitors only get the "Beginner" template when no chart setting at all is saved
+  (also order flow).
+- **Collision test extended:** pattern texts and liquidity labels included, plus "no label box covers a candle body".
+- **Order book / Delta:** a small "Collecting data (0:30)" line while the stream has no data instead of an error;
+  "not available" only after a minute without data (with a region hint when the exchange keeps closing). **OKX order
+  book:** when the WebSocket book stays silent, the public REST snapshot (`market/books`) fills it – source shown.
+- **Console on /trade/:** 0 errors and 0 warnings with every switch on (de/tr/ar × desktop/phone, new test).
+- **Home:** main line translated in every language ("Lernen. Üben. Besser werden."); English only as a small slogan.
+  The currency select in the header is never empty (ar shows "USDT" until a currency is chosen).
+- **Binance Perpetual / Bybit in the pair list:** the daily list job gets HTTP 451 / 403 – the exchanges block the
+  job's server region. The browser loads the list live; if that fails too, the list says "may not be available in
+  your region" (7 languages).
+- **Phone loading stays calm (Lighthouse):** the touch hint ("Pinch to zoom · …") is part of the page from the start
+  instead of being inserted later, the "start tour" offer sits in its place below the chart instead of a fixed bar,
+  and the first row (title + "⚙ Display") keeps its height when the button appears. Layout shift on /trade/ 0.009
+  (main: 0.004, limit 0.1); Lighthouse performance unchanged at 99–100.
+
+## v5.0.1 – Imprint: postal code
+
+- Operator address now includes the postal code 10100 (supplied by the operator), on the imprint and the privacy
+  page in all 7 languages. Version 5.0.1 so the service worker refreshes cached pages.
+
+## v5.0.0 – Launch version
+
+All 10 points of the launch check pass (`docs/LAUNCH_CHECK.md`). Feature freeze: no new features. Learning aid, a
+model's reading – no signals.
+
+- **Imprint complete:** operator address and e-mail from `config/operator.json` on `/legal/#operator` (7 languages).
+- **Privacy policy:** new section "Controller" (Art. 4(7) GDPR) with name, address, e-mail and a link to the
+  imprint, in all 7 languages (`scripts/chrome.mjs`, marker `<!--LW_CONTROLLER-->` in `src/datenschutz/`).
+- Version 5.0.0 in footers, service-worker cache (`lotwise-v5.0.0`), guide and knowledge file.
+- Test: `launch_test.mjs` checks address, e-mail and operator name on imprint and privacy pages in all 7 languages.
+
+## v4.3.1 – Launch check (feature freeze): phone, speed, texts, tests
+
+No new features – fixes, texts, speed, phone. Learning aid, a model's reading – no signals. The launch check
+(`docs/LAUNCH_CHECK.md`) is green except the imprint (operator address / e-mail missing), so the version is **not**
+5.0.0 yet.
+
+- **Phone: every control ≥ 44 × 44 px** on iPhone SE (375×667), iPhone 15 (393×852) and a small Android (360×640):
+  coarse-pointer rule in `lotwise-chrome.css` (buttons, selects, inputs, tabs, menu links), trust-page links,
+  journal filter chips, "To journal" button, currency switch on Markets. No horizontal overflow, no controls on top
+  of each other, one-finger pan + double tap on the chart (`tests/browser_launch.py`).
+- **No layout shift on first paint** (Lighthouse phone: Start 98, Trading 100, Learn 98, Calculator 100; a11y 100,
+  SEO 100, best practices 96 everywhere): the room for the floating help button is reserved in CSS (it was added
+  after load and re-wrapped the whole page), the tour bar has a reserved slot, the language / currency suggestion
+  and the tour offer are bottom sheets over the page, the trade bar has fixed two-column rows on phones and the
+  status line keeps its height, the course root keeps its height until rendered.
+- **First visit < 2 min**: home → "Jetzt kostenlos üben" → stop-loss → "Nach Risiko" → open → close → "Ins Journal" →
+  save = 7 steps (test in de + ar). The tour step "Order aufgeben" now names the real buttons in 3 numbered steps
+  (7 languages; it said "Größe", the button says "Nach Risiko").
+- **"Learning aid, not a signal"** line in every footer, 7 languages (`scripts/chrome.mjs`).
+- **Footers of the trust pages** (about / FAQ / your data / legal) showed v4.0.0 – the version now comes from the app.
+- **New tests**: `tests/launch_test.mjs` (dead internal links, footer version = sw cache = app version,
+  security.txt, Google file, no profit promises, tour names the real button, footer note per language) and
+  `tests/browser_launch.py` (3 phones, first visit, click every control on 16 pages de desktop + ar phone,
+  clean chart ETH / SOL live 5m with every switch on, export → delete → import of my data).
+
 ## v4.3.0 – Clean chart (also with every switch on) + fixes from the v4.2.0 review
 
 No new features – tidying and repairs. Learning aid, a model's reading – no signals.

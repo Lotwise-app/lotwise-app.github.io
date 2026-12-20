@@ -5,6 +5,7 @@ Imported by tests/browser_test.py (run_v300). Covers: every page × 7 languages 
 state, old calculator deep links, palette tokens, loading → error state with retry when APIs fail,
 and that v2.2.0 localStorage data (journal, practice, learn) survives the upgrade untouched.
 """
+from sheet_lib import wrap
 import json
 import time
 from pathlib import Path
@@ -38,7 +39,7 @@ def run_v300(pw, BASE, check, route_apis, route_pro, FAKE_WS, art_dir=None):
         ctx.add_init_script("try{localStorage.setItem('lw_tour_calc','no');}catch(e){}")
         if init:
             ctx.add_init_script(init)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: d.accept())
@@ -186,7 +187,8 @@ def run_v300(pw, BASE, check, route_apis, route_pro, FAKE_WS, art_dir=None):
     # —— homepage content ——
     ctx, pg, errs = new_page(1440)
     pg.goto(BASE + "/de/", wait_until="domcontentloaded")
-    check("LOTWISE" in pg.inner_text("#heroTitle") and "Learn. Practice. Improve." in pg.inner_text("#heroTitle"), "home de: brand line in English")
+    check("LOTWISE" in pg.inner_text("#heroTitle") and pg.inner_text("#heroTitle .tagline").strip() == "Lernen. Üben. Besser werden.", "home de: main line translated (v5.1)")
+    check(pg.is_visible(".hero .slogan") and pg.inner_text(".hero .slogan").strip().lower() == "learn. practice. improve." and pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.hero .slogan')).fontSize)") <= 14, "home de: English only as a small slogan")
     check(pg.inner_text(".hero .sub").strip() == "Trading lernen. Ohne echtes Geld zu riskieren.", "home de: hero sub-line")
     check(pg.get_attribute("#ctaPractice", "href").endswith("trade/") and pg.inner_text("#ctaPractice").strip() == "Jetzt kostenlos üben", "home de: CTA practice → /trade/")
     check(pg.get_attribute("#ctaLearn", "href").endswith("learn/") and pg.get_attribute("#ctaCalc", "href").endswith("calculator/"), "home de: CTAs learn + calculator")
@@ -200,9 +202,13 @@ def run_v300(pw, BASE, check, route_apis, route_pro, FAKE_WS, art_dir=None):
         pg.goto(BASE + "/" + lang, wait_until="domcontentloaded")
         sub = pg.inner_text(".hero .sub").strip()
         check(sub and "Trading lernen" not in sub and (lang or sub == "Learn trading. Without risking real money."), f"home {lang or 'en/'}: translated sub-line ({sub})")
+        tag = pg.inner_text("#heroTitle .tagline").strip()
+        check(bool(tag) and (tag == "Learn. Practice. Improve.") == (lang == ""), f"home {lang or 'en/'}: main line in the page language ({tag})")
+        check(pg.is_visible(".hero .slogan") == (lang != ""), f"home {lang or 'en/'}: small English slogan only outside en")
+        check(pg.evaluate("(() => { const s = document.querySelector('select.lw-cur-select'); return !!s && s.value !== '' && !!s.options[s.selectedIndex] && s.options[s.selectedIndex].textContent.trim() !== ''; })()"), f"home {lang or 'en/'}: currency select in the header not empty")
         if lang == "ar/":
             check(pg.evaluate("document.documentElement.dir") == "rtl", "home ar: RTL")
-            check(pg.evaluate("getComputedStyle(document.querySelector('#heroTitle .tagline')).direction") == "ltr", "home ar: English brand line kept left-to-right (no flipped full stop)")
+            check(pg.evaluate("getComputedStyle(document.querySelector('.hero .slogan')).direction") == "ltr", "home ar: English slogan kept left-to-right (no flipped full stop)")
             if art_dir:
                 shot(pg, "v300-home-ar-rtl-390")
         ctx.close()

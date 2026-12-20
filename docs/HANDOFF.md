@@ -77,7 +77,29 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 | C – Order Flow, Optionen, Makro, Quant | 3.9.0 | #39 (+ #40) | ✅ fertig, live gewesen |
 | D – Chart- & Kerzenmuster + Zusatz + Zusatz 2 (aktuelle Beispiele) | 4.0.0 | – | ✅ fertig, live gewesen |
 | E – alle handelbaren Coins + CoinGecko | 4.1.0 | #42 | ✅ fertig (PR #42) |
-| Prüfbericht v4.0.0 (Punkte 1–6: Chart lesen, Musterlinien, Volumen-Clip, Stufen 1→10, Muster der Woche, Stufe 9 + 10) | 4.2.0 | – | ✅ fertig auf Branch `claude/v4.2.0-fixes` |
+| Prüfbericht v4.0.0 (Punkte 1–6: Chart lesen, Musterlinien, Volumen-Clip, Stufen 1→10, Muster der Woche, Stufe 9 + 10) | 4.2.0 | – | ✅ fertig, live gewesen |
+| v4.3 Chart sauber (alle Schalter) + Fehler aus Prüfung v4.2.0 | 4.3.0 | #44 | ✅ fertig, live gewesen (merge `6df2c3d5`) |
+| Launch-Abnahme (Feature-Freeze) | 4.3.1 | #45 | ✅ 9/10 Punkte, live gewesen |
+| Launch-Version: Impressum/Datenschutz vollständig | 5.0.0 | siehe §6 | ✅ 10/10 Punkte, Bericht `docs/LAUNCH_CHECK.md` |
+
+### Launch-Abnahme (v5.0.0) – Stand
+- **Feature-Freeze gilt weiter:** nur Fehler, Texte, Tempo, Handy.
+- `docs/LAUNCH_CHECK.md`: ✅/❌ je Punkt; Screenshots in `docs/launch/`.
+  - Alle 10 Punkte ✅. Betreiberdaten in `config/operator.json`; `scripts/chrome.mjs` schreibt sie ins Impressum
+    und in den Abschnitt „Verantwortlicher“ der Datenschutzerklärung (Marker `<!--LW_CONTROLLER-->`).
+  - Version steht in: Footer `src/**/index.html`, `src/sw.js` CACHE, `src/lotwise-guide.js` VERSION,
+    `scripts/gen-knowledge.mjs` VERSION.
+- Neue Tests:
+  - `tests/launch_test.mjs`: tote Links, Versionen, security.txt, Google-Datei, Gewinnversprechen, Tour-Knopfname,
+    Fußzeilen-Hinweis;
+  - `tests/browser_launch.py` mit `run_launch` (3 Handys, Ein-Finger-Chart, Erstbesuch), `run_click_all`,
+    `run_clean_5m`, `run_user_data`. Abschnitte `v5.0.0 …` in `browser_test.py`.
+- Wichtige Änderungen:
+  - Platz für den „?“-Knopf in `lotwise-chrome.css` (vorher erst per JS → Layout-Sprung);
+  - leeres `#lwgTourBar` in 8 Seiten;
+  - Sprach-, Währungs- und Tour-Angebot als Leiste unten;
+  - 44-px-Regel für grobe Zeiger in `lotwise-chrome.css`;
+  - Fußzeilen-Hinweis „Lernhilfe, kein Signal“ über `scripts/chrome.mjs` (`footNote`, 7 Sprachen).
 
 ### C (v3.9.0) – erledigt
 - PR #40 (HANDOFF + Fix des wackeligen 3m-Tests) gemergt → main `977dd08b`; Pages-Deploy lief durch; v3.9.0 ist live; Live-Smoke (Startseite, Rechner, Üben, Lernen, Pro × de/tr/ar × Desktop/Handy) 30/30 OK.
@@ -145,13 +167,20 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 
 - **GitHub Pages „Deployment failed, try again later“** trat bei v3.9 auf (Lauf 49157509136). Beim nächsten Push lief der Deploy durch. Falls es wieder passiert: erneut auslösen oder auf den nächsten Push warten, erst danach Live-Smoke.
 - „v3.1.0 brokers“, icmarkets XAUUSD: unter Volllast gelegentlich ein Timeout; einzeln PASS.
-- `data/macro.json` ist noch leer (`generatedAt: null`): Der Makro-Job läuft erst täglich auf main (cron 06:17 UTC). Bis dahin zeigen Pro und News ehrlich „nicht verfügbar“.
+- Makro (`data/macro.json`):
+  - 9/9 Reihen kommen über FRED oder schlüssellose Alternativen (Treasury, NY Fed, Cboe, BLS API v1); seit v4.3.0.
+  - Der BLS-Termin-Kalender antwortet GitHub-Runnern mit HTTP 403. Deshalb ist der Schalter „News-Marken“ deaktiviert,
+    mit dem Hinweis „Makro-Daten gerade nicht verfügbar“.
+- Lighthouse „Best Practices“ ist lokal 96, weil die Sandbox die Börsen-Hosts sperrt (Konsolenfehler „Failed to load
+  resource“); live entfällt das.
 - Workflow „Deploy Pages“ (Actions-Deploy) ist vorbereitet, wird aber übersprungen, solange Pages noch „Deploy from branch“ nutzt.
 
 ---
 
 ## 5. Was der Auftraggeber selbst tun muss
 
+0. **Impressum:** Daten stehen in `config/operator.json`. Anschrift inkl. Postleitzahl 10100 (seit v5.0.1). Bei Änderungen
+   dort eintragen und `npm run build`. Telefon (`phone`) ist optional. Nie erfundene Daten eintragen.
 1. **CoinGecko (für Teil E):**
    - kostenlosen Demo-Key holen: https://www.coingecko.com/en/developers/dashboard (Konto anlegen → „Demo API“);
    - im Repo eintragen: Settings → Secrets and variables → Actions → New repository secret, Name **`COINGECKO_API_KEY`**;
@@ -168,3 +197,6 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 - Branch `claude/v4.2.0-fixes`: Prüfbericht-Fixes + Stufe 9 (12 Lektionen) + Stufe 10 (28 Lektionen), v4.2.0.
   Neue Kerndateien: `src/learn/pattern-lessons.js`, `scripts/learn-content/stage9-more.mjs`, `scripts/learn-content/stage10-patterns.mjs`, `tests/stage_count_test.mjs`.
 - main vor Teil E: `09ec33bc` (v4.0.0 live).
+- Branch `claude/v4.3.0-clean-chart`: v4.3.0, PR #44, gemergt (`6df2c3d5`).
+- Branch `claude/v5.0.0-launch`: Launch-Abnahme v4.3.1, PR #45, gemergt (`f84be7c8`).
+- Branch `claude/v5.0.0-release`: v5.0.0 (Impressum/Datenschutz vollständig).

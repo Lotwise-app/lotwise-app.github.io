@@ -116,6 +116,11 @@
   window.LotwiseCleanUI = { apply: apply, matching: matching, legendItems: extraItems, anyOther: anyOther, t: t };
   texts();
   document.addEventListener("lw:langchange", function () { texts(); if (window.LotwiseLegend) window.LotwiseLegend.render(); });
+  // v5.1.0: a new visitor (no saved template, overlay or display choice; not opened from a lesson / task link) starts
+  // with the template "Beginner"; every saved choice is kept as it is
+  var fresh = false;
+  try { fresh = localStorage.getItem("lw_tpl") === null && localStorage.getItem("lw_learn_overlay") === null && localStorage.getItem("lw_chart_read") === null && localStorage.getItem("lw_of") === null; } catch (e) {}
+  if (fresh && !/[?&](from|learn|task|ov)=/.test(location.search || "")) apply("beginner");
   // first visit with a stored template: the switches already restored themselves – only show which template that is
   sel.value = matching() || "";
   if (window.LotwiseLegend) window.LotwiseLegend.render();

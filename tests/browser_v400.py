@@ -5,6 +5,7 @@ patterns as the Node tests. Default off, at most 2 chart patterns, "Why?" card w
 "Plan in the calculator" fills entry / stop / target / side, candle symbols with filter, day lines, sessions, ORB note,
 liquidity window, honest news note, 7 languages, Arabic RTL, no signal words, no page errors.
 """
+from sheet_lib import wrap
 import datetime
 import json
 import pathlib
@@ -25,7 +26,7 @@ def run_v400(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
                             has_touch=touch, is_mobile=touch, device_scale_factor=2 if art_dir else 1)
         route_apis(ctx)
         ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: d.accept())
@@ -284,7 +285,7 @@ def run_examples(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
         route_apis(ctx)
         ctx.route("**/data/examples/**", serve)
         ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         return ctx, pg, errs

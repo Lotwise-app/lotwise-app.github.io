@@ -50,6 +50,9 @@ body{margin:0;font:16px/1.6 var(--lw-font);overflow-x:clip}
 .hero .brandline{display:block;color:var(--lw-green);font:800 clamp(15px,1.6vw,18px)/1.2 var(--lw-font);letter-spacing:.24em;margin-bottom:var(--lw-space-4)}
 .hero .tagline{display:block;color:var(--lw-white);font-size:var(--lw-fs-3xl);font-weight:800}
 [dir=rtl] .hero .brandline,[dir=rtl] .hero .tagline{text-align:right}
+.hero .slogan{margin:var(--lw-space-2) 0 0;color:var(--lw-grey);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+html[lang=en] .hero .slogan{display:none}
+[dir=rtl] .hero .slogan{text-align:right}
 .hero .sub{margin:var(--lw-space-4) 0 0;color:var(--lw-white);font-size:clamp(19px,2.2vw,24px);font-weight:600;line-height:1.35}
 .hero .lead{margin:var(--lw-space-4) 0 0;color:var(--lw-grey);font-size:17px;max-width:600px}
 .ctas{display:flex;flex-wrap:wrap;gap:var(--lw-space-3);margin-top:var(--lw-space-6)}
@@ -128,7 +131,8 @@ html[dir="rtl"] .hero,html[dir="rtl"] .feature,html[dir="rtl"] .section-head{tex
 <main class="wrap" id="main">
   <section class="hero" aria-labelledby="heroTitle">
     <div>
-      <h1 id="heroTitle"><span class="brandline" dir="ltr">LOTWISE</span><span class="tagline" dir="ltr" lang="en">Learn. Practice. Improve.</span></h1>
+      <h1 id="heroTitle"><span class="brandline" dir="ltr">LOTWISE</span><span class="tagline" data-i18n="heroTag">Learn. Practice. Improve.</span></h1>
+      <p class="slogan" dir="ltr" lang="en">Learn. Practice. Improve.</p>
       <p class="sub" data-i18n="heroSub">Learn trading. Without risking real money.</p>
       <p class="lead" data-i18n="heroLead">Calculate your position size, practise with virtual money on live and historical charts, and review your trades in a journal. Everything runs in your browser.</p>
       <div class="ctas">
@@ -251,13 +255,14 @@ html[dir="rtl"] .hero,html[dir="rtl"] .feature,html[dir="rtl"] .section-head{tex
 <footer>
   <div class="wrap">
     <div data-i18n="homeDisclaimer">Learning and practice tool only. No signals, no auto-trading, no investment advice. Results with virtual money are no indication of results with real money.</div>
-    <div>Lotwise v4.3.0 · <a href="calculator/" data-i18n="navCalc">Calculator</a> · <a href="trade/" data-i18n="navTrade">Practice</a> · <a href="journal/" data-i18n="navJournal">Journal</a> · <a href="learn/" data-i18n="navLearn">Learn</a> · <a href="markets/" data-i18n="navMarkets">Markets today</a> · <a href="news/" data-i18n="navNews">News</a> · <a href="pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="teacher/" data-i18n="navTeacher">For teachers</a> · <a href="kontakt/" data-i18n="navContact">Contact</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
+    <div>Lotwise v5.1.0 · <a href="calculator/" data-i18n="navCalc">Calculator</a> · <a href="trade/" data-i18n="navTrade">Practice</a> · <a href="journal/" data-i18n="navJournal">Journal</a> · <a href="learn/" data-i18n="navLearn">Learn</a> · <a href="markets/" data-i18n="navMarkets">Markets today</a> · <a href="news/" data-i18n="navNews">News</a> · <a href="pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="teacher/" data-i18n="navTeacher">For teachers</a> · <a href="kontakt/" data-i18n="navContact">Contact</a> · <a href="datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></div>
   </div>
 </footer>
 <script>
 {
 const T = {
   en: {
+    heroTag: "Learn. Practice. Improve.",
     heroSub: "Learn trading. Without risking real money.",
     heroLead: "Calculate your position size, practise with virtual money on live and historical charts, and review your trades in a journal. Everything runs in your browser.",
     ctaPractice: "Practice for free now",
@@ -311,6 +316,7 @@ const T = {
     learnCourseCard: "Learn trading – beginner course →"
   },
   de: {
+    heroTag: "Lernen. Üben. Besser werden.",
     heroSub: "Trading lernen. Ohne echtes Geld zu riskieren.",
     heroLead: "Positionsgröße berechnen, mit virtuellem Geld auf Live- und historischen Charts üben und Trades im Journal auswerten. Alles läuft in deinem Browser.",
     ctaPractice: "Jetzt kostenlos üben",
@@ -364,6 +370,7 @@ const T = {
     learnCourseCard: "Trading lernen – Kurs für Anfänger →"
   },
   tr: {
+    heroTag: "Öğren. Pratik yap. Geliş.",
     heroSub: "Trading öğrenin. Gerçek parayı riske atmadan.",
     heroLead: "Pozisyon büyüklüğünü hesaplayın, canlı ve geçmiş grafiklerde sanal parayla pratik yapın ve işlemlerinizi günlükte değerlendirin. Her şey tarayıcınızda çalışır.",
     ctaPractice: "Şimdi ücretsiz pratik yap",
@@ -417,6 +424,7 @@ const T = {
     learnCourseCard: "Trading öğren – başlangıç kursu →"
   },
   ar: {
+    heroTag: "تعلّم. تدرّب. تطوّر.",
     heroSub: "تعلّم التداول. دون المخاطرة بأموال حقيقية.",
     heroLead: "احسب حجم مركزك، وتدرّب بأموال افتراضية على رسوم بيانية مباشرة وتاريخية، وراجع صفقاتك في اليومية. كل شيء يعمل في متصفحك.",
     ctaPractice: "تدرّب الآن مجانًا",
@@ -470,6 +478,7 @@ const T = {
     learnCourseCard: "تعلّم التداول – دورة للمبتدئين ←"
   },
   es: {
+    heroTag: "Aprende. Practica. Mejora.",
     heroSub: "Aprende trading. Sin arriesgar dinero real.",
     heroLead: "Calcula el tamaño de tu posición, practica con dinero virtual en gráficos en vivo e históricos y revisa tus operaciones en un diario. Todo funciona en tu navegador.",
     ctaPractice: "Practica gratis ahora",
@@ -523,6 +532,7 @@ const T = {
     learnCourseCard: "Aprende trading – curso para principiantes →"
   },
   ru: {
+    heroTag: "Учись. Практикуйся. Расти.",
     heroSub: "Учитесь трейдингу. Без риска для реальных денег.",
     heroLead: "Рассчитайте размер позиции, практикуйтесь на виртуальные деньги на живых и исторических графиках и разбирайте сделки в журнале. Всё работает в вашем браузере.",
     ctaPractice: "Практиковаться бесплатно",
@@ -576,6 +586,7 @@ const T = {
     learnCourseCard: "Изучай трейдинг – курс для начинающих →"
   },
   pt: {
+    heroTag: "Aprenda. Pratique. Evolua.",
     heroSub: "Aprenda trading. Sem arriscar dinheiro real.",
     heroLead: "Calcule o tamanho da posição, pratique com dinheiro virtual em gráficos ao vivo e históricos e analise seus trades em um diário. Tudo roda no seu navegador.",
     ctaPractice: "Praticar grátis agora",

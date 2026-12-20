@@ -11,7 +11,7 @@ var LotwiseSymbolsUI = (function () {
       none: "No pair found. Lower the minimum volume or change the filter.", noneFav: "No favourites yet – tap ☆ next to a pair.", noneRecent: "No pair used yet.",
       more: "Showing the {n} most traded results – type more to narrow down.", vol: "24h vol.", star: "Favourite", pick: "Choose",
       wHigh: "High risk:", volBad: "volume implausible (hidden)", lowVol: "low liquidity", noVol: "volume unknown", spread: "large spread", new: "newly listed", stale: "data not current",
-      status: "Pairs: {n} · as of {t} · source: public exchange lists", unavailable: "Data currently unavailable", exDown: "{ex}: currently unavailable (last list {t})", exNever: "{ex}: currently unavailable",
+      status: "Pairs: {n} · as of {t} · source: public exchange lists", unavailable: "Data currently unavailable", exDown: "{ex}: currently unavailable (last list {t})", exRegion: "{ex}: may not be available in your region – the exchange blocks access from some regions (last list {t})", exRegionNever: "{ex}: may not be available in your region – the exchange blocks access from some regions", exNever: "{ex}: currently unavailable",
       live: "{ex}: updated in your browser", defNote: "Default: only pairs with at least 1 million USD 24h volume, so beginners do not end up in illiquid coins.",
       rules: "Pair rules", tick: "Price step (tick)", step: "Size step", minQty: "Minimum size", contract: "Contract size", maxLev: "Max. leverage", listed: "Listed", exVol: "24h volume (exchange)", spreadL: "Spread",
       notPublic: "not published", coin: "Coin info", rank: "Rank", mcap: "Market cap", cgVol: "24h volume (all markets)", athDist: "Distance to all-time high", circ: "Circulating supply",
@@ -23,7 +23,7 @@ var LotwiseSymbolsUI = (function () {
       none: "Kein Paar gefunden. Senke das Mindestvolumen oder ändere den Filter.", noneFav: "Noch keine Favoriten – tippe auf ☆ neben einem Paar.", noneRecent: "Noch kein Paar genutzt.",
       more: "Die {n} meistgehandelten Treffer – tippe weiter, um einzugrenzen.", vol: "24h-Vol.", star: "Favorit", pick: "Wählen",
       wHigh: "Hohes Risiko:", volBad: "Volumen unplausibel (ausgeblendet)", lowVol: "geringe Liquidität", noVol: "Volumen unbekannt", spread: "großer Spread", new: "neu gelistet", stale: "Daten nicht aktuell",
-      status: "Paare: {n} · Stand {t} · Quelle: öffentliche Börsenlisten", unavailable: "Daten gerade nicht verfügbar", exDown: "{ex}: gerade nicht verfügbar (letzte Liste {t})", exNever: "{ex}: gerade nicht verfügbar",
+      status: "Paare: {n} · Stand {t} · Quelle: öffentliche Börsenlisten", unavailable: "Daten gerade nicht verfügbar", exDown: "{ex}: gerade nicht verfügbar (letzte Liste {t})", exRegion: "{ex}: in deiner Region evtl. nicht verfügbar – die Börse sperrt den Abruf aus manchen Regionen (letzte Liste {t})", exRegionNever: "{ex}: in deiner Region evtl. nicht verfügbar – die Börse sperrt den Abruf aus manchen Regionen", exNever: "{ex}: gerade nicht verfügbar",
       live: "{ex}: in deinem Browser aktualisiert", defNote: "Standard: nur Paare mit mindestens 1 Mio. USD 24h-Volumen, damit Anfänger nicht in illiquide Coins geraten.",
       rules: "Regeln des Paares", tick: "Preisschritt (Tick)", step: "Mengenschritt", minQty: "Mindestmenge", contract: "Kontraktgröße", maxLev: "Max. Hebel", listed: "Gelistet", exVol: "24h-Volumen (Börse)", spreadL: "Spread",
       notPublic: "nicht veröffentlicht", coin: "Coin-Infos", rank: "Rang", mcap: "Marktkap.", cgVol: "24h-Volumen (alle Märkte)", athDist: "Abstand zum Allzeithoch", circ: "Umlaufmenge",
@@ -35,7 +35,7 @@ var LotwiseSymbolsUI = (function () {
       none: "Parite bulunamadı. Minimum hacmi düşür veya filtreyi değiştir.", noneFav: "Henüz favori yok – bir paritenin yanındaki ☆ işaretine dokun.", noneRecent: "Henüz parite kullanılmadı.",
       more: "En çok işlem gören {n} sonuç – daraltmak için yazmaya devam et.", vol: "24s hacim", star: "Favori", pick: "Seç",
       wHigh: "Yüksek risk:", volBad: "hacim makul değil (gizlendi)", lowVol: "düşük likidite", noVol: "hacim bilinmiyor", spread: "geniş spread", new: "yeni listelendi", stale: "veri güncel değil",
-      status: "Parite: {n} · {t} itibarıyla · kaynak: borsaların açık listeleri", unavailable: "Veriler şu anda kullanılamıyor", exDown: "{ex}: şu anda kullanılamıyor (son liste {t})", exNever: "{ex}: şu anda kullanılamıyor",
+      status: "Parite: {n} · {t} itibarıyla · kaynak: borsaların açık listeleri", unavailable: "Veriler şu anda kullanılamıyor", exDown: "{ex}: şu anda kullanılamıyor (son liste {t})", exRegion: "{ex}: bölgende kullanılamıyor olabilir – borsa bazı bölgelerden erişimi engelliyor (son liste {t})", exRegionNever: "{ex}: bölgende kullanılamıyor olabilir – borsa bazı bölgelerden erişimi engelliyor", exNever: "{ex}: şu anda kullanılamıyor",
       live: "{ex}: tarayıcında güncellendi", defNote: "Varsayılan: yeni başlayanlar likit olmayan coinlere girmesin diye yalnızca 24s hacmi en az 1 milyon USD olan pariteler.",
       rules: "Parite kuralları", tick: "Fiyat adımı (tick)", step: "Miktar adımı", minQty: "Minimum miktar", contract: "Kontrat büyüklüğü", maxLev: "Maks. kaldıraç", listed: "Listelenme", exVol: "24s hacim (borsa)", spreadL: "Spread",
       notPublic: "yayımlanmıyor", coin: "Coin bilgisi", rank: "Sıra", mcap: "Piyasa değeri", cgVol: "24s hacim (tüm piyasalar)", athDist: "Tüm zamanların zirvesine uzaklık", circ: "Dolaşımdaki arz",
@@ -47,7 +47,7 @@ var LotwiseSymbolsUI = (function () {
       none: "لم يُعثر على زوج. خفّض الحد الأدنى للحجم أو غيّر الفلتر.", noneFav: "لا توجد مفضلة بعد – اضغط ☆ بجانب الزوج.", noneRecent: "لم تستخدم أي زوج بعد.",
       more: "أكثر {n} نتيجة تداولًا – اكتب أكثر لتضييق البحث.", vol: "حجم 24س", star: "مفضلة", pick: "اختيار",
       wHigh: "مخاطرة عالية:", volBad: "الحجم غير منطقي (مخفي)", lowVol: "سيولة منخفضة", noVol: "الحجم غير معروف", spread: "فارق سعري كبير", new: "مدرج حديثًا", stale: "البيانات ليست حديثة",
-      status: "الأزواج: {n} · حتى {t} · المصدر: قوائم المنصات العامة", unavailable: "البيانات غير متاحة حاليًا", exDown: "{ex}: غير متاحة حاليًا (آخر قائمة {t})", exNever: "{ex}: غير متاحة حاليًا",
+      status: "الأزواج: {n} · حتى {t} · المصدر: قوائم المنصات العامة", unavailable: "البيانات غير متاحة حاليًا", exDown: "{ex}: غير متاحة حاليًا (آخر قائمة {t})", exRegion: "{ex}: قد لا تكون متاحة في منطقتك – المنصة تحجب الوصول من بعض المناطق (آخر قائمة {t})", exRegionNever: "{ex}: قد لا تكون متاحة في منطقتك – المنصة تحجب الوصول من بعض المناطق", exNever: "{ex}: غير متاحة حاليًا",
       live: "{ex}: تم التحديث في متصفحك", defNote: "الافتراضي: فقط الأزواج التي يبلغ حجمها 24 ساعة مليون دولار على الأقل، حتى لا يقع المبتدئ في عملات ضعيفة السيولة.",
       rules: "قواعد الزوج", tick: "خطوة السعر (tick)", step: "خطوة الكمية", minQty: "أدنى كمية", contract: "حجم العقد", maxLev: "أقصى رافعة", listed: "تاريخ الإدراج", exVol: "حجم 24 ساعة (المنصة)", spreadL: "الفارق السعري",
       notPublic: "غير منشور", coin: "معلومات العملة", rank: "الترتيب", mcap: "القيمة السوقية", cgVol: "حجم 24 ساعة (كل الأسواق)", athDist: "المسافة إلى أعلى سعر تاريخي", circ: "المعروض المتداول",
@@ -59,7 +59,7 @@ var LotwiseSymbolsUI = (function () {
       none: "No se encontró ningún par. Baja el volumen mínimo o cambia el filtro.", noneFav: "Aún no hay favoritos – toca ☆ junto a un par.", noneRecent: "Aún no has usado ningún par.",
       more: "Los {n} resultados más negociados – escribe más para acotar.", vol: "Vol. 24 h", star: "Favorito", pick: "Elegir",
       wHigh: "Riesgo alto:", volBad: "volumen no plausible (oculto)", lowVol: "poca liquidez", noVol: "volumen desconocido", spread: "spread amplio", new: "recién listado", stale: "datos no actuales",
-      status: "Pares: {n} · a {t} · fuente: listas públicas de los exchanges", unavailable: "Datos no disponibles en este momento", exDown: "{ex}: no disponible ahora (última lista {t})", exNever: "{ex}: no disponible ahora",
+      status: "Pares: {n} · a {t} · fuente: listas públicas de los exchanges", unavailable: "Datos no disponibles en este momento", exDown: "{ex}: no disponible ahora (última lista {t})", exRegion: "{ex}: puede que no esté disponible en tu región – el exchange bloquea el acceso desde algunas regiones (última lista {t})", exRegionNever: "{ex}: puede que no esté disponible en tu región – el exchange bloquea el acceso desde algunas regiones", exNever: "{ex}: no disponible ahora",
       live: "{ex}: actualizado en tu navegador", defNote: "Por defecto: solo pares con al menos 1 millón de USD de volumen en 24 h, para que los principiantes no acaben en monedas ilíquidas.",
       rules: "Reglas del par", tick: "Paso de precio (tick)", step: "Paso de cantidad", minQty: "Cantidad mínima", contract: "Tamaño del contrato", maxLev: "Apalancamiento máx.", listed: "Listado", exVol: "Volumen 24 h (exchange)", spreadL: "Spread",
       notPublic: "no publicado", coin: "Información de la moneda", rank: "Puesto", mcap: "Capitalización", cgVol: "Volumen 24 h (todos los mercados)", athDist: "Distancia al máximo histórico", circ: "Suministro circulante",
@@ -71,7 +71,7 @@ var LotwiseSymbolsUI = (function () {
       none: "Пара не найдена. Снизьте минимальный объём или измените фильтр.", noneFav: "Избранного пока нет – нажмите ☆ рядом с парой.", noneRecent: "Пары ещё не использовались.",
       more: "{n} самых торгуемых результатов – уточните запрос.", vol: "Объём 24 ч", star: "Избранное", pick: "Выбрать",
       wHigh: "Высокий риск:", volBad: "объём неправдоподобен (скрыт)", lowVol: "низкая ликвидность", noVol: "объём неизвестен", spread: "большой спред", new: "недавно в листинге", stale: "данные устарели",
-      status: "Пар: {n} · на {t} · источник: открытые списки бирж", unavailable: "Данные сейчас недоступны", exDown: "{ex}: сейчас недоступна (последний список {t})", exNever: "{ex}: сейчас недоступна",
+      status: "Пар: {n} · на {t} · источник: открытые списки бирж", unavailable: "Данные сейчас недоступны", exDown: "{ex}: сейчас недоступна (последний список {t})", exRegion: "{ex}: возможно, недоступна в вашем регионе – биржа блокирует доступ из некоторых регионов (последний список {t})", exRegionNever: "{ex}: возможно, недоступна в вашем регионе – биржа блокирует доступ из некоторых регионов", exNever: "{ex}: сейчас недоступна",
       live: "{ex}: обновлено в вашем браузере", defNote: "По умолчанию: только пары с объёмом за 24 ч не менее 1 млн USD, чтобы новички не попадали в неликвидные монеты.",
       rules: "Правила пары", tick: "Шаг цены (тик)", step: "Шаг количества", minQty: "Минимальное количество", contract: "Размер контракта", maxLev: "Макс. плечо", listed: "В листинге с", exVol: "Объём 24 ч (биржа)", spreadL: "Спред",
       notPublic: "не публикуется", coin: "Информация о монете", rank: "Ранг", mcap: "Капитализация", cgVol: "Объём 24 ч (все рынки)", athDist: "Расстояние до исторического максимума", circ: "В обращении",
@@ -83,7 +83,7 @@ var LotwiseSymbolsUI = (function () {
       none: "Nenhum par encontrado. Reduza o volume mínimo ou mude o filtro.", noneFav: "Ainda sem favoritos – toque em ☆ ao lado de um par.", noneRecent: "Nenhum par usado ainda.",
       more: "Os {n} resultados mais negociados – digite mais para refinar.", vol: "Vol. 24 h", star: "Favorito", pick: "Escolher",
       wHigh: "Risco alto:", volBad: "volume implausível (oculto)", lowVol: "baixa liquidez", noVol: "volume desconhecido", spread: "spread alto", new: "listado recentemente", stale: "dados desatualizados",
-      status: "Pares: {n} · em {t} · fonte: listas públicas das corretoras", unavailable: "Dados indisponíveis no momento", exDown: "{ex}: indisponível agora (última lista {t})", exNever: "{ex}: indisponível agora",
+      status: "Pares: {n} · em {t} · fonte: listas públicas das corretoras", unavailable: "Dados indisponíveis no momento", exDown: "{ex}: indisponível agora (última lista {t})", exRegion: "{ex}: talvez indisponível na sua região – a corretora bloqueia o acesso de algumas regiões (última lista {t})", exRegionNever: "{ex}: talvez indisponível na sua região – a corretora bloqueia o acesso de algumas regiões", exNever: "{ex}: indisponível agora",
       live: "{ex}: atualizado no seu navegador", defNote: "Padrão: só pares com pelo menos 1 milhão de USD de volume em 24 h, para que iniciantes não caiam em moedas sem liquidez.",
       rules: "Regras do par", tick: "Passo de preço (tick)", step: "Passo de quantidade", minQty: "Quantidade mínima", contract: "Tamanho do contrato", maxLev: "Alavancagem máx.", listed: "Listado", exVol: "Volume 24 h (corretora)", spreadL: "Spread",
       notPublic: "não publicado", coin: "Informações da moeda", rank: "Posição", mcap: "Capitalização", cgVol: "Volume 24 h (todos os mercados)", athDist: "Distância da máxima histórica", circ: "Oferta circulante",
@@ -185,7 +185,9 @@ var LotwiseSymbolsUI = (function () {
           if (s["live" + type]) lines.push(fill(t.live, { ex: name }));
           else if (S.partStale(store.status, ex, type)) {
             var n = counts[ex][type ? "perp" : "spot"];
-            lines.push(n ? fill(t.exDown, { ex: name, t: dateTime(s[type ? "at_perp" : "at_spot"] || s.at, lang) }) : fill(t.exNever, { ex: name }));
+            // v5.1: HTTP 451/403 = the exchange blocks the region of the list job (and the live refresh failed too)
+            var region = (s.errors || []).some(function (e) { return String(e).indexOf(type ? "perp" : "spot") === 0 && /HTTP (451|403)/.test(e); });
+            lines.push(n ? fill(t[region ? "exRegion" : "exDown"], { ex: name, t: dateTime(s[type ? "at_perp" : "at_spot"] || s.at, lang) }) : fill(t[region ? "exRegionNever" : "exNever"], { ex: name }));
           }
         });
       });

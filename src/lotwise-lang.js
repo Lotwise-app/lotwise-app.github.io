@@ -165,19 +165,21 @@
     bar.className = "lw-lang-suggest";
     bar.id = "lwLangBanner";
     bar.setAttribute("role", "status");
-    bar.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;" +
-      "background:#1B2420;border-bottom:1px solid #2A3630;color:#E4E8E5;font:14px/1.4 Inter,system-ui,sans-serif";
+    // v5.0.0: a bottom sheet over the page instead of a bar above it – appearing after load it must not push the page down (CLS)
+    bar.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:1000;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;" +
+      "padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));padding-inline-end:70px;box-shadow:0 -8px 24px rgba(0,0,0,.35);" +
+      "background:#1B2420;border-top:1px solid #2A3630;color:#E4E8E5;font:14px/1.4 Inter,system-ui,sans-serif";
     var msg = document.createElement("span");
     msg.style.flex = "1";
     msg.textContent = copy.suggest.replace("%s", meta.native);
     var keep = document.createElement("button");
     keep.type = "button";
     keep.textContent = copy.keep;
-    keep.style.cssText = "min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid #2A3630;background:#101412;color:#E4E8E5;cursor:pointer;font:600 13px Inter,system-ui,sans-serif";
+    keep.style.cssText = "min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid #2A3630;background:#101412;color:#E4E8E5;cursor:pointer;font:600 13px Inter,system-ui,sans-serif";
     var go = document.createElement("button");
     go.type = "button";
     go.textContent = copy.switch + " · " + meta.native;
-    go.style.cssText = "min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid #35C982;background:#35C982;color:#101412;cursor:pointer;font:600 13px Inter,system-ui,sans-serif";
+    go.style.cssText = "min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid #35C982;background:#35C982;color:#101412;cursor:pointer;font:600 13px Inter,system-ui,sans-serif";
     function finish() {
       if (bar.parentNode) bar.remove();
       done();

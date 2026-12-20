@@ -406,7 +406,7 @@
       return;
     }
     box.hidden = false;
-    box.innerHTML = "<label><input type=\"checkbox\" id=\"fxMarketsToggle\"" + (fxMarketsOn() ? " checked" : "") + "> <span>" +
+    box.innerHTML = "<label class=\"lw-check\"><input type=\"checkbox\" id=\"fxMarketsToggle\"" + (fxMarketsOn() ? " checked" : "") + "> <span>" +
       FX.esc(FX.t("showMarkets").replace("{cur}", a.code)) + "</span></label>" + FX.rateHtml();
     var cb = document.getElementById("fxMarketsToggle");
     cb.addEventListener("change", function () {

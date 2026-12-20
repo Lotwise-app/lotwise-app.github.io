@@ -351,5 +351,25 @@ for (const side of ["long", "short"]) {
   ok(/LotwiseChartRead\.lastSwings\(an\)/.test(trade), "chart labels use the same lastSwings() as the list");
 }
 
+/* v5.1.0: equal levels share one label ("EQH ×3"), different kinds / far levels stay apart */
+{
+  const L = [
+    { sub: "EQH", level: 100.00, end: 10, active: true }, { sub: "EQH", level: 100.05, end: 14, active: true },
+    { sub: "EQH", level: 100.09, end: 12, active: true }, { sub: "EQH", level: 101.0, end: 20, active: true },
+    { sub: "EQL", level: 100.02, end: 30, active: true }, { sub: "SWP", level: 99.0, end: 5, active: true }, { sub: "SWP", level: 99.04, end: 8, active: true }
+  ];
+  CR.mergeLiquidity(L, 0.1);
+  const lab = L.filter((z) => z.labelHere);
+  ok(lab.length === 4, "mergeLiquidity: 7 marks → 4 labels (" + lab.length + ")");
+  ok(L[1].labelHere && L[1].labelN === 3 && !L[0].labelHere && !L[2].labelHere, "mergeLiquidity: 3 EQH within 0.1 → one label 'EQH ×3' on the newest");
+  ok(L[3].labelHere && L[3].labelN === 1, "mergeLiquidity: far EQH keeps its own label");
+  ok(L[4].labelHere && L[4].labelN === 1, "mergeLiquidity: EQL never merged with EQH");
+  ok(L[6].labelHere && L[6].labelN === 2 && !L[5].labelHere, "mergeLiquidity: sweeps at the same price → 'SWP ×2'");
+  const cs = Array.from({ length: 30 }, (_, i) => ({ o: 100, h: 101, l: 99, c: 100 }));
+  const tol = CR.liqTolerance(cs, 29);
+  ok(Math.abs(tol - 0.5) < 1e-9, "liqTolerance: max(0.1 % of price, ATR/4) = 0.5 for ATR 2 (" + tol + ")");
+  ok(Math.abs(CR.liqTolerance(cs.map((c) => ({ o: 100, h: 100.01, l: 99.99, c: 100 })), 29) - 0.1) < 1e-9, "liqTolerance: at least 0.1 % of the price");
+}
+
 console.log(`chart_read_test: ${pass} passed, ${failN} failed`);
 if (failN) process.exit(1);

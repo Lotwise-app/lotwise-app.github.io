@@ -75,7 +75,7 @@
           if (obs.some(function(o) {
             return overlap(box, o, 1);
           })) continue;
-          if (blocked && blocked(box)) continue;
+          if (blocked && blocked(box, r)) continue;
           ok = box;
         }
       }
@@ -94,7 +94,7 @@
             if (obs.some(function(o) {
               return overlap(bx2, o, 1);
             })) continue;
-            if (blocked && blocked(bx2)) continue;
+            if (blocked && blocked(bx2, r)) continue;
             best = bx2;
             bestD = dd;
           }
