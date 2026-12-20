@@ -1,3 +1,28 @@
+## v4.3.1 – Launch check (feature freeze): phone, speed, texts, tests
+
+No new features – fixes, texts, speed, phone. Learning aid, a model's reading – no signals. The launch check
+(`docs/LAUNCH_CHECK.md`) is green except the imprint (operator address / e-mail missing), so the version is **not**
+5.0.0 yet.
+
+- **Phone: every control ≥ 44 × 44 px** on iPhone SE (375×667), iPhone 15 (393×852) and a small Android (360×640):
+  coarse-pointer rule in `lotwise-chrome.css` (buttons, selects, inputs, tabs, menu links), trust-page links,
+  journal filter chips, "To journal" button, currency switch on Markets. No horizontal overflow, no controls on top
+  of each other, one-finger pan + double tap on the chart (`tests/browser_launch.py`).
+- **No layout shift on first paint** (Lighthouse phone: Start 98, Trading 100, Learn 98, Calculator 100; a11y 100,
+  SEO 100, best practices 96 everywhere): the room for the floating help button is reserved in CSS (it was added
+  after load and re-wrapped the whole page), the tour bar has a reserved slot, the language / currency suggestion
+  and the tour offer are bottom sheets over the page, the trade bar has fixed two-column rows on phones and the
+  status line keeps its height, the course root keeps its height until rendered.
+- **First visit < 2 min**: home → "Jetzt kostenlos üben" → stop-loss → "Nach Risiko" → open → close → "Ins Journal" →
+  save = 7 steps (test in de + ar). The tour step "Order aufgeben" now names the real buttons in 3 numbered steps
+  (7 languages; it said "Größe", the button says "Nach Risiko").
+- **"Learning aid, not a signal"** line in every footer, 7 languages (`scripts/chrome.mjs`).
+- **Footers of the trust pages** (about / FAQ / your data / legal) showed v4.0.0 – the version now comes from the app.
+- **New tests**: `tests/launch_test.mjs` (dead internal links, footer version = sw cache = app version,
+  security.txt, Google file, no profit promises, tour names the real button, footer note per language) and
+  `tests/browser_launch.py` (3 phones, first visit, click every control on 16 pages de desktop + ar phone,
+  clean chart ETH / SOL live 5m with every switch on, export → delete → import of my data).
+
 ## v4.3.0 – Clean chart (also with every switch on) + fixes from the v4.2.0 review
 
 No new features – tidying and repairs. Learning aid, a model's reading – no signals.

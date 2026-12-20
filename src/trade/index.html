@@ -51,7 +51,10 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .btn{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;min-height:40px;color:var(--ink)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#101412}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.status{font-size:13px;color:var(--muted);margin-left:auto;align-self:center}
+.status{font-size:13px;color:var(--muted);margin-left:auto;align-self:center;min-height:20px}
+@media (max-width:700px){.status{flex:1 1 100%;margin-left:0;min-height:39px;display:flex;align-items:center}}
+/* v5.0.0: fixed two-column rows on phones – the menus fill after load and must not re-wrap the bar (layout shift) */
+@media (max-width:700px){.bar .sym-search{flex:1 1 100%;max-width:none}.bar>label,.bar>#allPairsBtn,.bar>#rload{flex:1 1 calc(50% - 4px);min-width:0}.bar>label>select,.bar>label>input{width:100%;min-width:0;box-sizing:border-box}}
 .sym-search{position:relative;flex:1 1 200px;max-width:280px}
 .sym-search label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
 .sym-search input{width:100%}.sym-results{position:absolute;z-index:30;top:100%;left:0;right:0;min-width:240px;margin-top:4px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;max-height:320px;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.4)}
@@ -216,6 +219,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 
 <main class="wrap">
   <h1 data-i18n="title">Practice trading with virtual money</h1>
+  <div class="lwg-tourbar" id="lwgTourBar"></div>
   <p class="lead" data-i18n="lead">Live charts from Binance, OKX, Bybit and others, paper trading with fees, slippage and funding, and replay of past markets – without risking real money.</p>
   <div class="notice" data-i18n="notice">Virtual money only. This page cannot place real orders: it has no access to any exchange account and needs no API key.</div>
 
@@ -351,7 +355,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Public market data from Binance, OKX, Bybit and other exchanges.</p>
-    <p>Lotwise v4.3.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
+    <p>Lotwise v4.3.1 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
   </div>
 </footer>
 
