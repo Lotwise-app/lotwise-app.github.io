@@ -5,6 +5,7 @@ tap on every type opens "Why?" with "confirmed at candle" and numbers equal to t
 Live = Replay (the replay chart shows exactly what a fresh engine fed up to that candle shows), performance.
 Market data: the seeded BTC-like series of browser_v370.py (the sandbox has no exchange access).
 """
+from sheet_lib import wrap
 from browser_v370 import QUIET, TFMS, btc_route
 from clean_lib import isolate, restore
 
@@ -25,7 +26,7 @@ def run_v370_smc(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
         btc_route(ctx, now)
         ctx.add_init_script(FAKE_WS)
         ctx.add_init_script(QUIET + init)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: d.accept())

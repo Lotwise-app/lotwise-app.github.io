@@ -38,6 +38,8 @@ var LotwiseSymbolsUI = (function() {
       status: "Pairs: {n} · as of {t} · source: public exchange lists",
       unavailable: "Data currently unavailable",
       exDown: "{ex}: currently unavailable (last list {t})",
+      exRegion: "{ex}: may not be available in your region – the exchange blocks access from some regions (last list {t})",
+      exRegionNever: "{ex}: may not be available in your region – the exchange blocks access from some regions",
       exNever: "{ex}: currently unavailable",
       live: "{ex}: updated in your browser",
       defNote: "Default: only pairs with at least 1 million USD 24h volume, so beginners do not end up in illiquid coins.",
@@ -105,6 +107,8 @@ var LotwiseSymbolsUI = (function() {
       status: "Paare: {n} · Stand {t} · Quelle: öffentliche Börsenlisten",
       unavailable: "Daten gerade nicht verfügbar",
       exDown: "{ex}: gerade nicht verfügbar (letzte Liste {t})",
+      exRegion: "{ex}: in deiner Region evtl. nicht verfügbar – die Börse sperrt den Abruf aus manchen Regionen (letzte Liste {t})",
+      exRegionNever: "{ex}: in deiner Region evtl. nicht verfügbar – die Börse sperrt den Abruf aus manchen Regionen",
       exNever: "{ex}: gerade nicht verfügbar",
       live: "{ex}: in deinem Browser aktualisiert",
       defNote: "Standard: nur Paare mit mindestens 1 Mio. USD 24h-Volumen, damit Anfänger nicht in illiquide Coins geraten.",
@@ -172,6 +176,8 @@ var LotwiseSymbolsUI = (function() {
       status: "Parite: {n} · {t} itibarıyla · kaynak: borsaların açık listeleri",
       unavailable: "Veriler şu anda kullanılamıyor",
       exDown: "{ex}: şu anda kullanılamıyor (son liste {t})",
+      exRegion: "{ex}: bölgende kullanılamıyor olabilir – borsa bazı bölgelerden erişimi engelliyor (son liste {t})",
+      exRegionNever: "{ex}: bölgende kullanılamıyor olabilir – borsa bazı bölgelerden erişimi engelliyor",
       exNever: "{ex}: şu anda kullanılamıyor",
       live: "{ex}: tarayıcında güncellendi",
       defNote: "Varsayılan: yeni başlayanlar likit olmayan coinlere girmesin diye yalnızca 24s hacmi en az 1 milyon USD olan pariteler.",
@@ -239,6 +245,8 @@ var LotwiseSymbolsUI = (function() {
       status: "الأزواج: {n} · حتى {t} · المصدر: قوائم المنصات العامة",
       unavailable: "البيانات غير متاحة حاليًا",
       exDown: "{ex}: غير متاحة حاليًا (آخر قائمة {t})",
+      exRegion: "{ex}: قد لا تكون متاحة في منطقتك – المنصة تحجب الوصول من بعض المناطق (آخر قائمة {t})",
+      exRegionNever: "{ex}: قد لا تكون متاحة في منطقتك – المنصة تحجب الوصول من بعض المناطق",
       exNever: "{ex}: غير متاحة حاليًا",
       live: "{ex}: تم التحديث في متصفحك",
       defNote: "الافتراضي: فقط الأزواج التي يبلغ حجمها 24 ساعة مليون دولار على الأقل، حتى لا يقع المبتدئ في عملات ضعيفة السيولة.",
@@ -306,6 +314,8 @@ var LotwiseSymbolsUI = (function() {
       status: "Pares: {n} · a {t} · fuente: listas públicas de los exchanges",
       unavailable: "Datos no disponibles en este momento",
       exDown: "{ex}: no disponible ahora (última lista {t})",
+      exRegion: "{ex}: puede que no esté disponible en tu región – el exchange bloquea el acceso desde algunas regiones (última lista {t})",
+      exRegionNever: "{ex}: puede que no esté disponible en tu región – el exchange bloquea el acceso desde algunas regiones",
       exNever: "{ex}: no disponible ahora",
       live: "{ex}: actualizado en tu navegador",
       defNote: "Por defecto: solo pares con al menos 1 millón de USD de volumen en 24 h, para que los principiantes no acaben en monedas ilíquidas.",
@@ -373,6 +383,8 @@ var LotwiseSymbolsUI = (function() {
       status: "Пар: {n} · на {t} · источник: открытые списки бирж",
       unavailable: "Данные сейчас недоступны",
       exDown: "{ex}: сейчас недоступна (последний список {t})",
+      exRegion: "{ex}: возможно, недоступна в вашем регионе – биржа блокирует доступ из некоторых регионов (последний список {t})",
+      exRegionNever: "{ex}: возможно, недоступна в вашем регионе – биржа блокирует доступ из некоторых регионов",
       exNever: "{ex}: сейчас недоступна",
       live: "{ex}: обновлено в вашем браузере",
       defNote: "По умолчанию: только пары с объёмом за 24 ч не менее 1 млн USD, чтобы новички не попадали в неликвидные монеты.",
@@ -440,6 +452,8 @@ var LotwiseSymbolsUI = (function() {
       status: "Pares: {n} · em {t} · fonte: listas públicas das corretoras",
       unavailable: "Dados indisponíveis no momento",
       exDown: "{ex}: indisponível agora (última lista {t})",
+      exRegion: "{ex}: talvez indisponível na sua região – a corretora bloqueia o acesso de algumas regiões (última lista {t})",
+      exRegionNever: "{ex}: talvez indisponível na sua região – a corretora bloqueia o acesso de algumas regiões",
       exNever: "{ex}: indisponível agora",
       live: "{ex}: atualizado no seu navegador",
       defNote: "Padrão: só pares com pelo menos 1 milhão de USD de volume em 24 h, para que iniciantes não caiam em moedas sem liquidez.",
@@ -598,7 +612,10 @@ var LotwiseSymbolsUI = (function() {
           if (s["live" + type]) lines.push(fill(t.live, { ex: name }));
           else if (S.partStale(store.status, ex, type)) {
             var n = counts[ex][type ? "perp" : "spot"];
-            lines.push(n ? fill(t.exDown, { ex: name, t: dateTime(s[type ? "at_perp" : "at_spot"] || s.at, lang) }) : fill(t.exNever, { ex: name }));
+            var region = (s.errors || []).some(function(e) {
+              return String(e).indexOf(type ? "perp" : "spot") === 0 && /HTTP (451|403)/.test(e);
+            });
+            lines.push(n ? fill(t[region ? "exRegion" : "exDown"], { ex: name, t: dateTime(s[type ? "at_perp" : "at_spot"] || s.at, lang) }) : fill(t[region ? "exRegionNever" : "exNever"], { ex: name }));
           }
         });
       });

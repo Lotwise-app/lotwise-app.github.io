@@ -152,6 +152,17 @@
     msg.hidden = !s;
   }
   var streams = { trade: null, depth: null }, pings = { trade: 0, depth: 0 }, fp = null, fpKey = "", fpSince = 0, book = null, bookAt = 0, tradeAt = 0;
+  var depthSince = 0, fails = { trade: 0, depth: 0 }, bookVia = "", restAt = 0, restBusy = false;
+  var WAIT_MS = 6e4, REST_AFTER = 8e3, REST_EVERY = 5e3;
+  function mmss(ms) {
+    var x = Math.max(0, Math.floor(ms / 1e3));
+    return Math.floor(x / 60) + ":" + (x % 60 < 10 ? "0" : "") + x % 60;
+  }
+  function waitMsg(k, since) {
+    var el = Date.now() - (since || Date.now());
+    if (el < WAIT_MS) return t("gathering", { s: mmss(el) });
+    return fails[k] >= 2 ? t("regionHint", { ex: exName() }) : t("unavailable");
+  }
   function contract() {
     var f = feed();
     if (!f || !f.needsContract) return 1;
@@ -228,6 +239,7 @@
     };
     s.onclose = function() {
       if (streams[k] === s) {
+        if (k === "depth" ? !book : !fp) fails[k]++;
         close(k);
         setTimeout(sync, 3e3);
       }
@@ -239,7 +251,7 @@
   }
   var lastKey = "";
   function sideCol() {
-    var w = cfg.vp ? isPhone() ? 44 : 72 : 0;
+    var w = cfg.vp ? isPhone() ? Math.min(44, Math.floor((chart.cv.clientWidth || 400) * 0.15)) : 72 : 0;
     if ((chart.sideCol || 0) !== w) {
       chart.sideCol = w;
       chart.draw();
@@ -255,11 +267,22 @@
       close("depth");
       fp = null;
       book = null;
+      fpSince = 0;
+      depthSince = 0;
+      fails.trade = 0;
+      fails.depth = 0;
+      bookVia = "";
+      restAt = 0;
     }
     if (!wantT && fp) fp = null;
     if (!wantD && book) book = null;
+    if (!wantT) fpSince = 0;
+    if (!wantD) {
+      depthSince = 0;
+      bookVia = "";
+    }
     if (wantT && !streams.trade) {
-      fpSince = Date.now();
+      if (!fpSince) fpSince = Date.now();
       tradeAt = 0;
       open("trade", "trade", function(f, raw2, ctx) {
         var list = (f.trades(raw2, ctx) || []).filter(FEEDS.valid);
@@ -279,15 +302,19 @@
     }
     if (!wantT) close("trade");
     if (wantD && !streams.depth) {
+      if (!depthSince) depthSince = Date.now();
       open("depth", "book", function(f, raw2, ctx, state) {
         var r = f.book(raw2, ctx, state);
         if (!r || !r.b.length || !r.a.length) return;
         book = OF.bookStats(r.b, r.a, 1);
         bookAt = Date.now();
+        bookVia = "ws";
+        fails.depth = 0;
         drawPanes();
         schedule();
       });
     }
+    if (wantD) restBook(key);
     if (!wantD) close("depth");
     var phoneShown = 0;
     PANES.forEach(function(k) {
@@ -298,6 +325,31 @@
     if ((cfg.fp || cfg.cvd || cfg.book) && !liveMode()) note = t("liveOnly");
     else if ((cfg.fp || cfg.cvd || cfg.book) && !feedOk()) note = t(feed() ? "contractUnknown" : "feedNone", { ex: exName() });
     say(note);
+  }
+  function restBook(key) {
+    var f = feed(), now = Date.now();
+    if (!f || !f.rest || !f.rest.book || restBusy || typeof fetch !== "function") return;
+    if (now - (book && bookVia === "ws" ? bookAt : depthSince) < REST_AFTER || now - restAt < REST_EVERY) return;
+    var ctx = { contract: contract() };
+    if (ctx.contract == null) return;
+    restBusy = true;
+    restAt = now;
+    fetch(f.rest.book(sym()), { cache: "no-store" }).then(function(r) {
+      return r.ok ? r.json() : null;
+    }).then(function(j) {
+      restBusy = false;
+      if (key !== lastKey || !needDepth()) return;
+      if (book && bookVia === "ws" && Date.now() - bookAt < REST_AFTER) return;
+      var r = j && f.rest.parse(j, ctx);
+      if (!r || !r.b.length || !r.a.length) return;
+      book = OF.bookStats(r.b, r.a, 1);
+      bookAt = Date.now();
+      bookVia = "rest";
+      drawPanes();
+      schedule();
+    }, function() {
+      restBusy = false;
+    });
   }
   var pending = false;
   function schedule() {
@@ -459,7 +511,7 @@
         paneMsg("cvd", liveMode() ? t(feed() ? "contractUnknown" : "feedNone", { ex: exName() }) : t("liveOnly"));
         src.textContent = "";
       } else if (!fp || !geo) {
-        paneMsg("cvd", t("collecting", { time: clock(fpSince || Date.now()) }));
+        paneMsg("cvd", waitMsg("trade", fpSince));
         src.textContent = "";
       } else {
         paneMsg("cvd", "");
@@ -515,11 +567,11 @@
         paneMsg("book", liveMode() ? t(feed() ? "contractUnknown" : "feedNone", { ex: exName() }) : t("liveOnly"));
         src2.textContent = "";
       } else if (!book) {
-        paneMsg("book", streams.depth ? t("collecting", { time: clock(Date.now()) }) : t("unavailable"));
+        paneMsg("book", waitMsg("depth", depthSince));
         src2.textContent = "";
       } else {
         paneMsg("book", "");
-        src2.textContent = t("source", { src: srcName() + " " + feed().label.book, time: clock(bookAt) });
+        src2.textContent = t("source", { src: srcName() + " " + (bookVia === "rest" && feed().rest ? feed().rest.label : feed().label.book), time: clock(bookAt) });
         var lo = book.mid * 0.99, hi = book.mid * 1.01, Wp = Math.min(B.W, geo ? geo.pw : B.W) - 4;
         var X = function(p) {
           return 2 + Wp * (p - lo) / (hi - lo);

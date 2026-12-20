@@ -6,6 +6,7 @@ two controls on top of each other; the practice chart pans with one finger and z
 Point 6 (first visit): a new visitor goes home → Practice → order with stop-loss → close → journal; every step is a
 normal tap, the whole path stays far below two minutes and the trade is in the journal at the end.
 """
+from sheet_lib import wrap
 import os
 import time
 
@@ -63,7 +64,7 @@ def run_launch(pw, BASE, check, route_apis, FAKE_WS):
     # ——————————————————— point 4: three phones, every main page ———————————————————
     for dev, w, h in DEVICES:
         ctx = ctx_for(w, h)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)[:120]))
         over, small, lap = [], [], []
@@ -110,7 +111,7 @@ def run_launch(pw, BASE, check, route_apis, FAKE_WS):
         ctx = b.new_context(viewport={"width": 1366, "height": 860}, service_workers="block", locale="de-DE")
         route_apis(ctx)
         ctx.add_init_script(FAKE_WS + ";localStorage.setItem('lw_tour_practice','no');localStorage.setItem('lw_tour_calc','no');localStorage.setItem('lw_tour_learn','no');")
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         for p, name in SHOT_PAGES.items():
             pg.goto(f"{BASE}/de/{p}", wait_until="load")
             pg.wait_for_timeout(1200 if p == "trade/" else 400)
@@ -120,7 +121,7 @@ def run_launch(pw, BASE, check, route_apis, FAKE_WS):
     # ——————————————————— point 6: first visit, phone (iPhone SE) ———————————————————
     for lang, loc in (("de", "de-DE"), ("ar", "ar")):
         ctx = ctx_for(375, 667, loc)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)[:120]))
         pg.on("dialog", lambda d: d.accept())
@@ -188,7 +189,7 @@ def run_click_all(pw, BASE, check, route_apis, FAKE_WS):
             ctx.route(lambda u: urlparse(u).netloc not in ("", host), lambda r: r.abort())
             route_apis(ctx)
             ctx.add_init_script(FAKE_WS + ";window.print = function () {};")
-            pg = ctx.new_page()
+            pg = wrap(ctx.new_page())
             pg.set_default_timeout(1500)
             pg.on("pageerror", lambda e, p=p: errs.append(f"{p}: {str(e)[:140]}"))
             pg.on("dialog", lambda d: d.dismiss())   # "really delete?" → no; prompts get no input
@@ -255,7 +256,7 @@ def run_clean_5m(pw, BASE, check, route_apis, FAKE_WS):
                             has_touch=touch, is_mobile=touch, device_scale_factor=2 if art else 1)
         route_apis(ctx)
         ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)[:140]))
         for sym in ("ETH", "SOL"):
@@ -292,7 +293,7 @@ def run_user_data(pw, BASE, check, route_apis, FAKE_WS):
     ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, service_workers="block", accept_downloads=True)
     route_apis(ctx)
     ctx.add_init_script(FAKE_WS)
-    pg = ctx.new_page()
+    pg = wrap(ctx.new_page())
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)[:140]))
     pg.on("dialog", lambda d: d.accept())

@@ -129,7 +129,10 @@
   box.innerHTML = '<h2 id="sdxTitle"></h2><p class="sdx-intro"></p><div class="sdx-actions"><button type="button" class="btn primary" id="sdxCheck"></button>' +
     '<button type="button" class="btn" id="sdxShow" hidden></button><a class="btn" id="sdxBack" href="../knowledge/supply-demand-zones/#practice"></a></div>' +
     '<p class="sdx-out" id="sdxOut" role="status" aria-live="polite"></p><p class="sdx-note"></p>';
-  host.parentNode.insertBefore(box, host.nextSibling);
+  // v5.1: the switches sit in #chartCtrls (on a phone a closed "⚙ Display" sheet) – the exercise stays in the page flow
+  var ctrls = document.getElementById("chartCtrls");
+  if (ctrls && ctrls.contains(host)) ctrls.parentNode.insertBefore(box, ctrls.nextSibling);
+  else host.parentNode.insertBefore(box, host.nextSibling);
   box.querySelector("#sdxTitle").textContent = T.title;
   box.querySelector(".sdx-intro").textContent = T.intro;
   box.querySelector(".sdx-note").textContent = T.note;

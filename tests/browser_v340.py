@@ -6,6 +6,7 @@ phone chart controls at 390 px with touch (portrait + landscape): pinch, swipe, 
 collapsible order bar, ≥ 44 px tap targets; the same controls on Markets today; XSS cases (task text, journal notes,
 news titles, symbol search) are shown as text only. CSP violations are collected by csp_harness for the whole suite.
 """
+from sheet_lib import wrap
 import json
 import time
 import urllib.parse as up
@@ -59,7 +60,7 @@ def run_v340(pw, BASE, check, route_apis, candle, NOW, FAKE_WS, art_dir=None, hy
         ctx.route("https://api.gateio.ws/**", gate_tf)
         ctx.add_init_script(FAKE_WS)
         ctx.add_init_script(QUIET + init)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: d.accept())
@@ -156,7 +157,7 @@ def run_v340(pw, BASE, check, route_apis, candle, NOW, FAKE_WS, art_dir=None, hy
         route_ref(ctx, route_apis, hyperliquid)
         ctx.add_init_script(FAKE_WS + FAKE_WS_REF)
         ctx.add_init_script(QUIET)
-        pg = ctx.new_page(); errs = []
+        pg = wrap(ctx.new_page()); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(f"{BASE}/{lang}trade/?ex=icmarkets&sym=EURUSD", wait_until="load")
         pg.wait_for_function("chart.data.length > 5 && chart.title", timeout=20000)

@@ -5,6 +5,7 @@ equity, profit factor, avg R, per-setup table, psychology tags) at 390 and 1440 
 and the Replay deep link; markets/news cards with fresh, stale and failing sources; the trust pages in 7
 languages; the help assistant in 7 languages; the migration banner logic; v3.1.0 data intact after the upgrade.
 """
+from sheet_lib import wrap
 import json
 import time
 from datetime import datetime, timezone
@@ -59,7 +60,7 @@ def run_v320(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
             route_ref(ctx, route_apis, hyperliquid)
         ctx.add_init_script(FAKE_WS + FAKE_WS_REF)
         ctx.add_init_script(quiet + init)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         if when is not None:
             pg.clock.install(time=when)
         errs = []

@@ -1,3 +1,36 @@
+## v5.1.0 – Phone first + last chart polish
+
+No new features – layout, polish, small fixes. Learning aid, a model's reading – no signals.
+
+- **Phone /trade/ (≤ 600 px): the chart is visible right after loading.** Order: compact header (market ·
+  timeframe · all pairs in one row) → chart → order panel → the rest; intro text, "virtual money only" note and the
+  CoinGecko row move small below the chart. Chart height 62 % of the screen; the full-screen button stays visible.
+  Tested on iPhone SE, iPhone 15 and Pixel 7: candles visible without scrolling (`tests/browser_v510.py`).
+- **One "⚙ Display" button on phones** opens a bottom sheet with every chart switch (template, learning aid,
+  overlays, order flow, patterns, display, legend, tools); Esc / backdrop / "Done" close it, focus stays inside.
+  New visitors start with the template "Beginner" (saved choices are never touched).
+- **Volume profile on phones** at most 15 % of the chart width and off by default; the OHLC line sits in its own row
+  above the chart instead of over the candles.
+- **Liquidity labels merged:** equal / near highs and lows (within max(0.1 %, ATR/4)) become one label ("EQH ×3");
+  no label outside the chart.
+- **Pattern texts never over candles** (also wicks); on phones only the short form ("Double top?").
+- **Zones start at their origin candle**, not at the left edge. Zones whose origin is visible come first; a still
+  active zone near price whose origin is scrolled out may fill a free slot and is marked "◂" at the left edge
+  (origin further left).
+- Fix (found by the phone tests): the supply/demand exercise panel stays in the page flow on phones instead of inside
+  the closed "⚙ Display" sheet. New visitors only get the "Beginner" template when no chart setting at all is saved
+  (also order flow).
+- **Collision test extended:** pattern texts and liquidity labels included, plus "no label box covers a candle body".
+- **Order book / Delta:** a small "Collecting data (0:30)" line while the stream has no data instead of an error;
+  "not available" only after a minute without data (with a region hint when the exchange keeps closing). **OKX order
+  book:** when the WebSocket book stays silent, the public REST snapshot (`market/books`) fills it – source shown.
+- **Console on /trade/:** 0 errors and 0 warnings with every switch on (de/tr/ar × desktop/phone, new test).
+- **Home:** main line translated in every language ("Lernen. Üben. Besser werden."); English only as a small slogan.
+  The currency select in the header is never empty (ar shows "USDT" until a currency is chosen).
+- **Binance Perpetual / Bybit in the pair list:** the daily list job gets HTTP 451 / 403 – the exchanges block the
+  job's server region. The browser loads the list live; if that fails too, the list says "may not be available in
+  your region" (7 languages).
+
 ## v5.0.1 – Imprint: postal code
 
 - Operator address now includes the postal code 10100 (supplied by the operator), on the imprint and the privacy

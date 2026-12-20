@@ -8,6 +8,7 @@ With EVERY overlay switch on (SMC, history, patterns & day trading, order flow) 
   - volume profile in its own column (never over candles), sessions as a band at the time axis;
   - hidden marks are reachable with hover / tap; templates set the switches and are stored locally; legend = active only.
 """
+from sheet_lib import wrap
 import json
 from clean_lib import ALL_ON_JS, fixture, inject
 
@@ -43,7 +44,7 @@ def run_v430(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
                             has_touch=touch, is_mobile=touch, device_scale_factor=2 if art_dir else 1)
         route_apis(ctx)
         ctx.add_init_script(FAKE_WS)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("console", lambda m: errs.append("console: " + m.text) if m.type == "error" else None)

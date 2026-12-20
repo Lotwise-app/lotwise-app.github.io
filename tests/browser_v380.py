@@ -10,6 +10,7 @@
 5. /staging/ test copy: noindex, test bar, paths stay inside /staging/, statistics off.
 Beacons are captured by a stub of navigator.sendBeacon – no request leaves the test browser.
 """
+from sheet_lib import wrap
 import json
 import os
 import re
@@ -41,7 +42,7 @@ def run_v380(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
         route_apis(ctx)
         ctx.add_init_script(FAKE_WS)
         ctx.add_init_script(QUIET + BEACON + init)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: d.accept())

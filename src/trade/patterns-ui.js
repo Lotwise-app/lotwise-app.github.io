@@ -349,8 +349,9 @@
       // label above the highest point of the pattern – through the shared label engine (no overlaps, leader line if moved)
       var top = Math.max.apply(null, p.points.map(function (q) { return q.p; })), ax = geo.xOf(p.points[0].i), ay = geo.y(top);
       var stTxt = p.status === "confirmed" && endI != null ? t("older", { n: OLD_BARS }) : t(p.reason === "fakeout" ? "fakeout" : p.status);
-      // on a phone without "· Why?" (tapping the label opens the card all the same) – the label must fit the narrow chart
-      var txt = N.chartName(p.id, L()) + " · " + stTxt + (small ? "" : " · " + t("why"));
+      // v5.1.0 phone: short form only ("Double top?" = candidate, ✓ confirmed, ✗ invalid / fakeout) – the card has the rest
+      var shortMark = p.status === "candidate" ? "?" : p.status === "confirmed" && endI == null ? " ✓" : (p.status === "invalid" || p.reason === "fakeout") ? " ✗" : "";
+      var txt = small ? N.chartName(p.id, L()) + shortMark : N.chartName(p.id, L()) + " · " + stTxt + " · " + t("why");
       var rec = chart._patDrawn[chart._patDrawn.length - 1];
       addLabel(geo, { text: txt, bx: Math.max(2, ax), by: ay - (geo.lh || 16) - 6, ax: ax, ay: ay, dir: -1, prio: done ? 5 : 1, order: p.last, col: col, cat: "pattern",
         onPlace: function (box) { hits.push({ kind: "chart", x: box.x, y: box.y + box.h, w: box.w, h: box.h, p: p }); rec.lab = box; } });

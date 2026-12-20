@@ -84,6 +84,16 @@ ok(F.get("mexc") === null && F.get("bingx") === null, "MEXC / BingX: no feed (ho
   ok(st && Math.abs(st.mid - 100) < 1e-9, "Gate book → bookStats mid 100");
   ok(!F.valid({ T: 1, p: 0, q: 1 }) && !F.valid({ T: 1, p: 1, q: NaN }) && F.valid({ T: 1, p: 1, q: 1 }), "invalid trades dropped");
 }
+/* v5.1: OKX REST book snapshot (fallback when the WebSocket book is silent) – contracts → coins, best first */
+{
+  const R = F.get("okx").rest;
+  ok(R && R.book("btc") === "https://www.okx.com/api/v5/market/books?instId=BTC-USDT-SWAP&sz=20", "OKX REST book URL (public, no key)");
+  const r = R.parse({ code: "0", data: [{ bids: [["99.8", "200", "0", "2"], ["99.9", "100", "0", "1"]], asks: [["100.2", "50", "0", "1"], ["100.1", "300", "0", "4"]] }] }, { contract: 0.01 });
+  eq([r.b[0], r.a[0]], [[99.9, 1], [100.1, 3]], "OKX REST book: best bid / ask first, sizes in coins");
+  ok(R.parse({ code: "51001", msg: "x", data: [] }, { contract: 0.01 }) === null && R.parse(null, { contract: 1 }) === null, "OKX REST error → null (honest 'collecting / not available')");
+  const csp = fs.readFileSync(path.join(ROOT, "scripts/csp.mjs"), "utf8");
+  ok(csp.includes("https://www.okx.com"), "CSP allows the OKX REST host");
+}
 /* security: no key, CSP allows every WebSocket host */
 {
   const src = fs.readFileSync(path.join(ROOT, "src/orderflow-feeds.js"), "utf8");

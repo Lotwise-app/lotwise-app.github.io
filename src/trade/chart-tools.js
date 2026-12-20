@@ -920,10 +920,9 @@
   var hint = document.createElement("div");
   hint.className = "ct-hint"; hint.id = "ctHint"; hint.hidden = true; hint.setAttribute("role", "status");
   wrap.appendChild(hint);
-  box.insertBefore(bar, wrap);
-  box.insertBefore(opts, wrap);
-  box.insertBefore(tip, wrap);
-  box.insertBefore(keys, wrap);
+  // v5.1: the tool rows belong to the chart controls (on phones: the "⚙ Display" sheet)
+  var ctrls = document.getElementById("chartCtrls");
+  [bar, opts, tip, keys].forEach(function (el) { if (ctrls && ctrls.parentNode === box) ctrls.appendChild(el); else box.insertBefore(el, wrap); });
   // below the chart, so the chart never jumps when a drawing is selected
   if (wrap.nextSibling) box.insertBefore(pending, wrap.nextSibling); else box.appendChild(pending);
   box.insertBefore(styleBox, pending);

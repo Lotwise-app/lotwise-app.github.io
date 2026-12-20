@@ -4,6 +4,7 @@ Default off (no extra stream opened), volume profile + VWAP from candles, footpr
 aggTrade stream, order book pane from a fake depth stream (source + time shown), Replay says honestly "live only",
 at most 2 sub-panes on a phone, strategy tester (Long and Short, costs, disclaimer, < 100 ms), 7 languages, no page errors.
 """
+from sheet_lib import wrap
 
 LANGS = ["de", "en", "tr", "ar", "es", "ru", "pt"]
 
@@ -16,7 +17,7 @@ def run_v390(pw, BASE, check, route_apis, FAKE_WS, art_dir=None):
                             has_touch=touch, is_mobile=touch, device_scale_factor=2 if art_dir else 1)
         route_apis(ctx)
         ctx.add_init_script(FAKE_WS + init)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: d.accept())
@@ -212,7 +213,7 @@ def run_v390_pro(pw, BASE, check, route_pro, art_dir=None):
         route_pro(ctx)
         ctx.route("https://www.deribit.com/**", deribit)
         ctx.route("**/data/macro.json", macro)
-        pg = ctx.new_page()
+        pg = wrap(ctx.new_page())
         errs, csp = [], []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("console", lambda m: csp.append(m.text) if "Content Security Policy" in m.text or "Refused to" in m.text else None)
@@ -297,7 +298,7 @@ def run_v390_pro(pw, BASE, check, route_pro, art_dir=None):
     for label, width, touch in [("desktop", 1366, False), ("phone", 390, True)]:
         ctx = b.new_context(viewport={"width": width, "height": 900 if width > 500 else 844}, service_workers="block",
                             has_touch=touch, is_mobile=touch, device_scale_factor=2 if art_dir else 1)
-        pg = ctx.new_page(); errs = []
+        pg = wrap(ctx.new_page()); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(f"{BASE}/de/learn/9/", wait_until="domcontentloaded")
         pg.wait_for_selector("#learnRoot article", timeout=20000)

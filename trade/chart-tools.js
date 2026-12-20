@@ -1415,10 +1415,11 @@
   hint.hidden = true;
   hint.setAttribute("role", "status");
   wrap.appendChild(hint);
-  box.insertBefore(bar, wrap);
-  box.insertBefore(opts, wrap);
-  box.insertBefore(tip, wrap);
-  box.insertBefore(keys, wrap);
+  var ctrls = document.getElementById("chartCtrls");
+  [bar, opts, tip, keys].forEach(function(el) {
+    if (ctrls && ctrls.parentNode === box) ctrls.appendChild(el);
+    else box.insertBefore(el, wrap);
+  });
   if (wrap.nextSibling) box.insertBefore(pending, wrap.nextSibling);
   else box.appendChild(pending);
   box.insertBefore(styleBox, pending);

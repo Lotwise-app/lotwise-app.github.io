@@ -5,6 +5,7 @@
 - Navigation: never two menu items marked as active at the same time – phone drawer (touch, the tapped item must not
   keep a hover look) and desktop (More menu open), every main page × 7 languages.
 """
+from sheet_lib import wrap
 
 LANGS = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
 PAGES = ["", "calculator/", "trade/", "journal/", "learn/", "learn/4/", "knowledge/", "markets/", "news/", "pro/", "brokers/",
@@ -47,7 +48,7 @@ def run_v342(pw, BASE, check, art_dir=None):
 
     # ——— lesson 4.5: own exercise, Replay ov=f (desktop + phone) ———
     for (w, h, touch, tag) in ((1440, 900, False, "desktop"), (390, 844, True, "phone")):
-        ctx = ctx_for(w, h, touch); pg = ctx.new_page()
+        ctx = ctx_for(w, h, touch); pg = wrap(ctx.new_page())
         for lang, want in (("", "Turn on the FVG overlay. Look for a strong move made of 1–3 large candles."),
                            ("de/", "Schalte das FVG-Overlay ein. Suche eine starke Bewegung aus 1–3 großen Kerzen.")):
             pg.goto(f"{BASE}/{lang}learn/4/", wait_until="load")
@@ -74,7 +75,7 @@ def run_v342(pw, BASE, check, art_dir=None):
         ctx.close()
 
     # all stage pages: no duplicate exercise texts, every language
-    ctx = ctx_for(1440, 900); pg = ctx.new_page()
+    ctx = ctx_for(1440, 900); pg = wrap(ctx.new_page())
     dup = []
     for lang in LANGS:
         seen = {}
@@ -93,7 +94,7 @@ def run_v342(pw, BASE, check, art_dir=None):
 
     # ——— navigation: exactly one item marked ———
     bad_phone, bad_desk = [], []
-    ctx = ctx_for(390, 844, touch=True); pg = ctx.new_page()
+    ctx = ctx_for(390, 844, touch=True); pg = wrap(ctx.new_page())
     for lang in LANGS:
         for path in PAGES:
             pg.goto(f"{BASE}/{lang}{path}", wait_until="load")
@@ -109,7 +110,7 @@ def run_v342(pw, BASE, check, art_dir=None):
     ctx.close()
     check(bad_phone == [], f"phone menu (390 px, touch): exactly one item marked as active on {len(LANGS) * len(PAGES)} pages ({bad_phone[:4]})")
 
-    ctx = ctx_for(1440, 900); pg = ctx.new_page()
+    ctx = ctx_for(1440, 900); pg = wrap(ctx.new_page())
     for lang in LANGS:
         for path in PAGES:
             pg.goto(f"{BASE}/{lang}{path}", wait_until="load")

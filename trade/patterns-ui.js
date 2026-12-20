@@ -596,7 +596,8 @@
         return q.p;
       })), ax = geo.xOf(p.points[0].i), ay = geo.y(top);
       var stTxt = p.status === "confirmed" && endI != null ? t("older", { n: OLD_BARS }) : t(p.reason === "fakeout" ? "fakeout" : p.status);
-      var txt = N.chartName(p.id, L()) + " · " + stTxt + (small ? "" : " · " + t("why"));
+      var shortMark = p.status === "candidate" ? "?" : p.status === "confirmed" && endI == null ? " ✓" : p.status === "invalid" || p.reason === "fakeout" ? " ✗" : "";
+      var txt = small ? N.chartName(p.id, L()) + shortMark : N.chartName(p.id, L()) + " · " + stTxt + " · " + t("why");
       var rec = chart._patDrawn[chart._patDrawn.length - 1];
       addLabel(geo, {
         text: txt,

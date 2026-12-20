@@ -130,7 +130,56 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 @media (pointer:coarse){.sd-tip .btn{min-height:44px}}
 .learn-note{color:var(--muted);flex:1 1 180px}
 .learn-link{color:#7FE0B0;font-weight:600;text-decoration:none;white-space:nowrap}
-@media(max-width:600px){#chart{height:52vh}}
+@media(max-width:600px){#chart{height:62vh;height:62svh}}
+/* v5.1.0 phone first (≤ 600 px): title + "⚙ Display" → market · timeframe · all pairs in one row → CHART → order panel → the rest.
+   The wrappers (.bar, .layout, .stack) dissolve into one grid; the order of the page source (and of screen readers) stays as it is. */
+.chart-ctrls{display:block}
+.cc-open,.cc-back{display:none}
+.cc-head[hidden]{display:none}
+@media (max-width:600px){
+  main.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:6px;row-gap:8px;align-items:center}
+  main.wrap>*,main.wrap .bar>*,main.wrap .layout>*,main.wrap .stack>*{grid-column:1/-1;margin-top:0;margin-bottom:0}
+  main.wrap .bar,main.wrap .layout,main.wrap .stack{display:contents}
+  main.wrap>h1{order:1;grid-row:1;grid-column:1/3;font-size:15px;line-height:1.25;margin:10px 0 0;align-self:center}
+  #ccOpen{order:1;grid-row:1;grid-column:3;display:inline-flex;align-items:center;justify-content:center;gap:2px;min-height:44px;padding:6px 10px;font-size:13px;white-space:nowrap;margin-top:10px}
+  main.wrap .bar>.b-sym{order:2;grid-row:2;grid-column:1;min-width:0}
+  main.wrap .bar>.b-tf{order:2;grid-row:2;grid-column:2}
+  main.wrap .bar>#allPairsBtn{order:2;grid-row:2;grid-column:3;min-height:44px;padding:6px 10px;font-size:13px;white-space:nowrap}
+  main.wrap .bar>.b-sym>span,main.wrap .bar>.b-tf>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  main.wrap .bar>.b-sym>select,main.wrap .bar>.b-tf>select{width:100%;min-width:0;min-height:44px}
+  main.wrap .bar>.b-tf>select{width:auto;min-width:68px}
+  #allPairsPop,main.wrap .bar>.ronly{order:3}
+  main.wrap .layout>.chartbox{order:4;margin-inline-end:-48px}
+  main.wrap .bar>.status,#cfdBar{order:5}
+  main.wrap .stack>#orderCard,main.wrap .stack>#posCard{order:6}
+  .modes,#replayNote{order:10}
+  main.wrap .bar>.b-ex,main.wrap .bar>.sym-search{order:11}
+  main.wrap .bar>.b-ex>select{width:100%}
+  #coinHead{order:12}
+  #lwgTourBar{order:13}
+  main.wrap>.lead{order:14;font-size:13px;line-height:1.45}
+  main.wrap>.notice{order:15;font-size:12px;padding:6px 10px}
+  main.wrap .stack>#accCard{order:20}
+  main.wrap>.journal{order:21}
+  /* every chart switch: bottom sheet behind "⚙ Display" */
+  .chart-ctrls{display:none}
+  .chart-ctrls.cc-open{display:block;position:fixed;left:0;right:0;bottom:0;z-index:10001;max-height:80vh;max-height:80dvh;overflow:auto;overscroll-behavior:contain;
+    background:var(--panel);border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.55);padding:0 12px 18px}
+  .cc-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;margin-bottom:6px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .cc-head b{font-size:15px}
+  .cc-head .btn{min-height:44px;min-width:88px}
+  .chart-ctrls.cc-open .learn-bar{border:1px solid var(--line);border-radius:10px}
+  .chart-ctrls.cc-open details>summary{list-style:none;gap:6px}
+  .chart-ctrls.cc-open details>summary::-webkit-details-marker{display:none}
+  .chart-ctrls.cc-open details>summary::before{content:"▸";display:inline-block;width:1em;color:var(--muted)}
+  .chart-ctrls.cc-open details[open]>summary::before{content:"▾"}
+  .cc-back:not([hidden]){display:block;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.5)}
+  html.cc-lock,html.cc-lock body{overflow:hidden}
+  /* OHLC line: its own row above the chart, never over the candles */
+  .chartwrap{display:flex;flex-direction:column}
+  .chartwrap>.lw-fs-corner{top:37px}
+  .chartwrap>.legend{order:-1;position:static;max-width:none;padding:2px 2px 4px;font-size:11px;line-height:1.35;height:31px;white-space:nowrap;overflow:hidden}
+}
 .chartwrap{position:relative}
 .legend{position:absolute;left:10px;top:8px;max-width:calc(100% - 70px);font-size:12px;color:var(--muted);pointer-events:none;line-height:1.4}
 .legend b{color:var(--ink)}
@@ -232,10 +281,10 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
   <div class="bar">
     <div class="sym-search"><label><span id="symSearchLabel">Symbol search</span><input id="symSearch" type="search" autocomplete="off" spellcheck="false" aria-controls="symResults" aria-autocomplete="list"></label>
       <div class="sym-results" id="symResults" role="listbox" hidden></div></div>
-    <label><span data-i18n="exchange">Exchange</span><select id="ex"></select></label>
-    <label><span data-i18n="symbol">Market</span><select id="sym"></select></label>
+    <label class="b-ex"><span data-i18n="exchange">Exchange</span><select id="ex"></select></label>
+    <label class="b-sym"><span data-i18n="symbol">Market</span><select id="sym"></select></label>
     <button type="button" class="btn lwsym-btn" id="allPairsBtn" aria-expanded="false" aria-controls="allPairsPop">All pairs</button>
-    <label><span data-i18n="tf">Timeframe</span><select id="tf"><option>1m</option><option>3m</option><option selected>5m</option><option>15m</option><option>30m</option><option>1h</option><option>2h</option><option>4h</option><option>1d</option><option>1w</option></select></label>
+    <label class="b-tf"><span data-i18n="tf">Timeframe</span><select id="tf"><option>1m</option><option>3m</option><option selected>5m</option><option>15m</option><option>30m</option><option>1h</option><option>2h</option><option>4h</option><option>1d</option><option>1w</option></select></label>
     <label class="ronly" hidden><span data-i18n="start">Start time</span><input id="rstart" type="datetime-local"></label>
     <button class="btn primary ronly" id="rload" hidden data-i18n="load">Load</button>
     <span class="status" id="status" aria-live="polite"></span>
@@ -254,6 +303,8 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 
   <div class="layout">
     <section class="card chartbox">
+      <div class="chart-ctrls" id="chartCtrls">
+      <div class="cc-head" id="ccHead" hidden><b id="ccTitle">Display</b><button type="button" class="btn" id="ccClose">Done</button></div>
       <div class="learn-bar">
         <span class="learn-toggles" role="group" aria-label="Learning aid" data-i18n-aria="learnAidGroup">
           <label class="learn-toggle"><input type="checkbox" id="learnStruct"> <span data-i18n="learnAidStruct">Structure</span></label>
@@ -269,6 +320,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
         </span>
         <span class="learn-note" data-i18n="learnAidNote">Detected automatically – learning aid, not a signal.</span>
         <a class="learn-link" href="../learn/" data-i18n="learnMore">Learn →</a>
+      </div>
       </div>
       <div class="chartwrap">
         <canvas id="chart" aria-label="Price chart"></canvas>
@@ -355,7 +407,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Public market data from Binance, OKX, Bybit and other exchanges.</p>
-    <p>Lotwise v5.0.1 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
+    <p>Lotwise v5.1.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
   </div>
 </footer>
 
@@ -1976,10 +2028,19 @@ Chart.prototype.draw = function () {
         if (this._lrKey !== zk) {
           // all candidate zones → merge overlapping ones (also of different types) → nearest above / below within the budget
           const raw = CR.zones(this.data, asOf, { fvg: on.fvg, ob: on.ob, brk: on.brk, sd: on.sd, density: "all", history: !!this.lrHistory });
-          const merged = CL ? CL.mergeZones(raw) : raw.map(z => Object.assign({ members: [z], label: CR.shortLabel(z), lead: z }, z));
-          this._lrZones = CL ? CL.pickZones(merged, this.data[asOf].c, BUD.zones) : merged;
+          this._lrMerged = CL ? CL.mergeZones(raw) : raw.map(z => Object.assign({ members: [z], label: CR.shortLabel(z), lead: z }, z));
           this._lrKey = zk;
         }
+        // v5.1.0: a zone starts at the candle it was formed on. Zones whose origin is visible come first; only a still
+        // active zone near price whose origin is scrolled out to the left may fill a free slot – it is marked "◂" at the
+        // left edge (origin further left), so no zone looks as if it began at the edge. Scrolling back shows the origin.
+        const firstVis = Math.max(0, Math.ceil(n - 1 - this.offset - (pw - this.rightPad()) / this.bw));
+        const allZ = this._lrMerged || [];
+        allZ.forEach(z => { z.off = z.start < firstVis; });
+        const seen = allZ.filter(z => !z.off), px = this.data[asOf].c;
+        let pick = CL ? CL.pickZones(seen, px, BUD.zones) : seen;
+        if (CL && pick.length < BUD.zones) pick = pick.concat(CL.pickZones(allZ.filter(z => z.off && z.active), px, BUD.zones - pick.length));
+        this._lrZones = pick;
         (this._lrZones || []).forEach((z, k) => {
           const x0 = xOf(z.start) - bwid / 2;
           const x1 = (z.end >= asOf ? xOf(lastI) : xOf(z.end)) + bwid / 2;
@@ -2001,11 +2062,17 @@ Chart.prototype.draw = function () {
           if (!z.active) g.setLineDash([3, 3]);
           g.strokeRect(Math.round(x0) + .5, Math.round(yy0) + .5, Math.round(w), Math.round(hh));
           g.setLineDash([]); g.lineWidth = 1;
+          if (z.off) {
+            // origin left of the view: small arrow on the left edge instead of a zone that seems to start there
+            g.fillStyle = "rgba(" + rgb + ",.85)";
+            const my = yy0 + hh / 2;
+            g.beginPath(); g.moveTo(1, my); g.lineTo(7, my - 4); g.lineTo(7, my + 4); g.closePath(); g.fill();
+          }
           frame.zoneBoxes.push(clipBox({ x: x0, y: yy0, w: w, h: hh, label: z.label }));
           const hit = { kind: lead.type, id: lead.id, z: lead, x: x0, y: yy0, w: w, h: hh };
           hits.push(hit);
           (z.members || [lead]).forEach(m => { if (m.type === "sd") this._sdRects.push({ z: m.src, x: x0, y: yy0, w: w, h: hh }); });
-          const txt = z.label || CR.shortLabel(lead);
+          const txt = (z.off ? "◂ " : "") + (z.label || CR.shortLabel(lead));
           const prio = !z.active ? 5 : k < 2 ? 1 : 2;
           const up = lead.dir === "up";
           addLabel({ text: txt, bx: Math.max(4, x0 + 2), by: up ? Math.max(topY, botY) + 2 : yy0 - lh - 2, ax: Math.max(2, x0 + 4), ay: up ? Math.max(topY, botY) : yy0,
@@ -2014,7 +2081,11 @@ Chart.prototype.draw = function () {
       }
       if (CR && on.liq && CR.liquidity) {
         // equal highs / lows (dotted line from the first swing to now or to the sweep) and sweeps (× at the wick)
-        CR.liquidity(this.data, asOf, { density: dens, history: !!this.lrHistory }).forEach(z => {
+        // v5.1.0: equal levels within 0.1 % (≥ ATR / 4) share ONE label ("EQH ×3")
+        const liqs = CR.liquidity(this.data, asOf, { density: dens, history: !!this.lrHistory });
+        if (CR.mergeLiquidity) CR.mergeLiquidity(liqs, CR.liqTolerance(this.data, asOf));
+        const liqText = z => z.sub + (z.labelN > 1 ? " ×" + z.labelN : "");
+        liqs.forEach(z => {
           const col = COL.liq, yy = Math.round(y(z.level)) + .5;
           if (z.sub === "SWP") {
             const xx = xOf(z.end), wy = y(z.src.wick);
@@ -2025,7 +2096,8 @@ Chart.prototype.draw = function () {
             g.beginPath(); g.moveTo(xOf(z.start), yy); g.lineTo(xx, yy); g.stroke(); g.setLineDash([]);
             const hit = { kind: "liq", id: z.id, z: z, x: xx - 8, y: Math.min(wy, yy) - 8, w: 16, h: Math.abs(wy - yy) + 16 };
             hits.push(hit);
-            addLabel({ text: "SWP", ax: xx, ay: wy, dir: z.dir === "down" ? -1 : 1, by: z.dir === "down" ? wy - lh - 6 : wy + 6, prio: 2, order: z.end, col: col, cat: "liq", onPlace: hitLabel(hit) });
+            if (z.labelHere === false) return;
+            addLabel({ text: liqText(z), ax: xx, ay: wy, dir: z.dir === "down" ? -1 : 1, by: z.dir === "down" ? wy - lh - 6 : wy + 6, prio: 2, order: z.end, col: col, cat: "liq", onPlace: hitLabel(hit) });
             return;
           }
           const x0 = xOf(z.start), x1 = z.end >= asOf ? xOf(lastI) + bwid / 2 : xOf(z.end);
@@ -2035,7 +2107,8 @@ Chart.prototype.draw = function () {
           const hit = { kind: "liq", id: z.id, z: z, x: Math.min(x0, x1), y: yy - 7, w: Math.abs(x1 - x0) + 4, h: 14 };
           hits.push(hit);
           const eqh = z.sub === "EQH";
-          addLabel({ text: z.sub, bx: Math.min(pw - 40, Math.max(4, x1 - 40)), by: eqh ? yy - lh - 2 : yy + 2, ax: x1, ay: yy, dir: eqh ? -1 : 1,
+          if (z.labelHere === false) return;
+          addLabel({ text: liqText(z), bx: Math.min(pw - 56, Math.max(4, x1 - 56)), by: eqh ? yy - lh - 2 : yy + 2, ax: x1, ay: yy, dir: eqh ? -1 : 1,
             prio: z.active ? 2 : 5, order: z.end, col: col, cat: "liq", onPlace: hitLabel(hit) });
         });
       }
@@ -2152,11 +2225,13 @@ Chart.prototype._layoutLabels = function (g, geo) {
   this._lrAvoid = avoid;
   // candle bodies of the visible candles (looked up by x, so the test stays cheap)
   const iAt = x => n - 1 - this.offset - (pw - this.rightPad() - x) / bw;
-  const bodyHit = box => {
+  // v5.1.0: a chart-pattern text never covers a candle at all (body or wick); every other label never covers a body
+  const bodyHit = (box, r) => {
+    const whole = !!(r && r.cat === "pattern");
     const i0 = Math.max(geo.first, Math.ceil(iAt(box.x - bwid / 2))), i1 = Math.min(geo.last, n - 1, Math.floor(iAt(box.x + box.w + bwid / 2)));
     for (let i = i0; i <= i1; i++) {
       const c = this.data[i]; if (!c) continue;
-      const a = geo.y(Math.max(c.o, c.c)), b = geo.y(Math.min(c.o, c.c));
+      const a = geo.y(whole ? c.h : Math.max(c.o, c.c)), b = geo.y(whole ? c.l : Math.min(c.o, c.c));
       if (box.y < b + 1 && box.y + box.h > a - 1) return true;
     }
     return false;
@@ -3899,6 +3974,7 @@ else if (location.hash === "#replay") setMode("replay"); else setMode("live");
 <script src="/trade/patterns-ui.js"></script>
 <script src="/trade/chart-clean-i18n.js"></script>
 <script src="/trade/chart-clean-ui.js"></script>
+<script src="/trade/trade-phone.js"></script>
 <script src="../teacher-core.js"></script>
 <script src="/trade/task-mode.js"></script>
 

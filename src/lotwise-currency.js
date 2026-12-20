@@ -562,8 +562,9 @@
   function optionsHtml(short) {
     var cur = selected();
     var html = "";
-    if (!cur) html += "<option value=\"\" disabled selected>— " + esc(L.pick) + "</option>";
-    html += "<option value=\"USDT\"" + (cur === "USDT" ? " selected" : "") + (short ? " title=\"" + esc(L.usdtOnly) + "\" aria-label=\"" + esc(L.usdtOnly) + "\">USDT" : ">" + esc(L.usdtOnly)) + "</option>";
+    // v5.1: the short header select is never empty – without a choice (ar) it shows what is in use: USDT only
+    if (!cur && !short) html += "<option value=\"\" disabled selected>— " + esc(L.pick) + "</option>";
+    html += "<option value=\"USDT\"" + (cur === "USDT" || (!cur && short) ? " selected" : "") + (short ? " title=\"" + esc(L.usdtOnly) + "\" aria-label=\"" + esc(L.usdtOnly) + "\">USDT" : ">" + esc(L.usdtOnly)) + "</option>";
     CURRENCIES.forEach(function (code) {
       var off = !hasAnySource(code) || (state.loaded && !available(code));
       var full = code + (off ? " – " + L.unavailable : "");
