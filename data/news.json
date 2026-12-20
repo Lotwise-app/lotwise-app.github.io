@@ -1,7 +1,51 @@
 {
-  "fetchedAt": "2026-12-20T18:42:41.116Z",
+  "fetchedAt": "2026-12-20T22:08:02.506Z",
   "count": 100,
   "items": [
+    {
+      "title": "Dogecoin Köprüsüne 4,9 Milyon Dolarlık Saldırı: 40 Milyon DOGE Köprüden Çıktı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/dogecoin-koprusune-49-milyon-dolarlik-saldiri-40-milyon-doge-kopruden-cikti-295602.html",
+      "publishedAt": "2026-12-20T21:21:21.000Z",
+      "lang": "tr",
+      "topics": [
+        "memecoins"
+      ]
+    },
+    {
+      "title": "Attacker mints two septillion fake DOGE on doge.gay bridge, walks off with $5 million",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/defi/2026-12-20-attacker-mints-two-septillion-fake-doge-on-doge-gay-bridge-walks-off-with-5-million-456245",
+      "publishedAt": "2026-12-20T21:13:10.000Z",
+      "lang": "en",
+      "topics": [
+        "memecoins"
+      ]
+    },
+    {
+      "title": "Dubai’s New Stablecoin Rules Could Give RLUSD an Edge Over USDT. What Does It Mean for XRP?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/investing/cryptocurrency/2026/12/20/dubais-new-stablecoin-rules-could-give-rlusd-an-edge-over-usdt-what-does-it-mean-for-xrp/?.tsrc=rss",
+      "publishedAt": "2026-12-20T21:05:10.000Z",
+      "lang": "en",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Hodler’s Digest 2026: AI apocalypse, Bitcoin cycle vindicated, Trump trumps everything",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/magazine/hodlers-digest-2026-ai-apocalypse-bitcoin-cycle-vindicated-trump-trumps-everything?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-20T19:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Bitcoin’de Kuantum Koruması İçin İki Öneri: Hashstone ve Waystone Nerede Ayrışıyor?",
       "source": "Koin Bülteni",
@@ -1065,50 +1109,6 @@
       "lang": "tr",
       "topics": [
         "eth"
-      ]
-    },
-    {
-      "title": "Ethereum developers dump 20 Hegota proposals to prioritize post-quantum security",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/ecosystems/2026-12-18-ethereum-developers-dump-20-hegota-proposals-prioritize-post-quantum-security-456159",
-      "publishedAt": "2026-12-18T16:53:55.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Binance 16 Kuruluşla İşlemleri Kısıtlıyor: KuCoin Global Listede, İstisna İçin Son Tarih 7 Ocak",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/binance-16-kurulusla-islemleri-kisitliyor-kucoin-global-listede-istisna-icin-son-tarih-7-ocak-295496.html",
-      "publishedAt": "2026-12-18T16:46:20.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "¿Qué diría el padre del anarcocapitalismo sobre Bitcoin?",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/opinion/que-diria-padre-anarcocapitalismo-bitcoin",
-      "publishedAt": "2026-12-18T16:40:09.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Jewellery to ingots: Italy's gold changes destination",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/jewellery-ingots-italys-gold-changes-163116986.html?.tsrc=rss",
-      "publishedAt": "2026-12-18T16:31:16.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
       ]
     },
     {
