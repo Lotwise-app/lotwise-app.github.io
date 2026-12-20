@@ -1,3 +1,8 @@
+## v5.0.1 – Imprint: postal code
+
+- Operator address now includes the postal code 10100 (supplied by the operator), on the imprint and the privacy
+  page in all 7 languages. Version 5.0.1 so the service worker refreshes cached pages.
+
 ## v5.0.0 – Launch version
 
 All 10 points of the launch check pass (`docs/LAUNCH_CHECK.md`). Feature freeze: no new features. Learning aid, a

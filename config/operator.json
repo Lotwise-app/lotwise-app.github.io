@@ -1,6 +1,6 @@
 {
   "_note": "Optional operator details for the legal page (/legal/#operator). Fill a field only with real data supplied by the operator; empty fields are not shown. The name (Deniz Yaman) is already on the legal page. Run npm run build after a change.",
-  "address": "DINÇILER MAH. AYDINLIK SK AYDINLIK APT NO: 9 IÇ KAPI NO: 12, ALTIEYLÜL / BALIKESİR, Türkiye",
+  "address": "DINÇILER MAH. AYDINLIK SK AYDINLIK APT NO: 9 IÇ KAPI NO: 12, 10100 ALTIEYLÜL / BALIKESİR, Türkiye",
   "email": "Yaman7590@gmail.com",
   "phone": ""
 }
