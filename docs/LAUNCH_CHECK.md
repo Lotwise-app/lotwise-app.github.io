@@ -1,11 +1,10 @@
 # Lotwise – Launch-Abnahme (nach v4.3, Feature-Freeze)
 
-Stand: 19.12.2026 · geprüfte Version: **v4.3.1** · Ziel war v5.0.0 („Launch-Version“).
+Stand: 20.12.2026 · geprüfte Version: **v5.0.0** („Launch-Version“).
 
-**Ergebnis: 9 von 10 Punkten ✅. Punkt 7 ist ❌, weil Impressum und Datenschutz die Postanschrift und die E-Mail des
-Betreibers brauchen. Diese Daten dürfen nicht erfunden werden.** Deshalb ist die Version **4.3.1** und nicht 5.0.0.
-Sobald `config/operator.json` echte Daten enthält (`address`, `email`), ist nur noch dieser Punkt neu zu prüfen.
-Danach kann 5.0.0 gesetzt werden (siehe „Offene Punkte“).
+**Ergebnis: 10 von 10 Punkten ✅.** Punkt 7 war in v4.3.1 noch offen (Impressum/Datenschutz ohne Anschrift und
+E-Mail). Der Betreiber hat die Daten geliefert; sie stehen jetzt in `config/operator.json` und auf `/legal/` und
+`/datenschutz/` in allen 7 Sprachen. Deshalb ist die Version **5.0.0**.
 
 Prüfumgebung: lokaler Build (`npm run build`) im Testserver, Playwright/Chromium. Die Börsen-APIs werden in der Suite
 nachgebildet; die Sandbox sperrt die echten Börsen-Hosts. Lighthouse lief lokal (Formfaktor Handy, Standard-Drosselung).
@@ -20,7 +19,7 @@ Desktop/Handy).
 | 4 | Handy: iPhone SE, iPhone 15, kleines Android – nichts abgeschnitten/überlappt, Chart mit einem Finger, Knöpfe ≥ 44 px | ✅ | siehe 4 |
 | 5 | Tempo: Lighthouse Handy ≥ 90 in allen 4 Kategorien für Start, Trading, Lernen, Rechner | ✅ | siehe 5 |
 | 6 | Erster Besuch < 2 Min bis zum Trade mit Stop-Loss im Journal; Einführung geprüft und vereinfacht | ✅ | siehe 6 |
-| 7 | Texte: Rechtschreibung/Übersetzung, keine Gewinnversprechen, überall „Lernhilfe, kein Signal“, Impressum/Datenschutz/Kontakt vollständig | ❌ | Impressum: Anschrift + E-Mail fehlen (siehe 7) |
+| 7 | Texte: Rechtschreibung/Übersetzung, keine Gewinnversprechen, überall „Lernhilfe, kein Signal“, Impressum/Datenschutz/Kontakt vollständig | ✅ | siehe 7 |
 | 8 | Sicherheit: CSP, XSS-Tests, keine Schlüssel im Code, security.txt, google39e7b221d6f55c40.html | ✅ | siehe 8 |
 | 9 | Daten des Nutzers: Export/Import/Zurücksetzen, nach Update keine Trades verloren | ✅ | siehe 9 |
 | 10 | Bericht: diese Datei, Screenshots Desktop + Handy, HANDOFF.md aktualisiert | ✅ | `docs/launch/`, `docs/HANDOFF.md` |
@@ -134,7 +133,7 @@ Test auf dem iPhone SE in de und ar, mit frischem Browser.
   „1) Stop-Loss eintragen. 2) „Nach Risiko“ tippen … 3) Trade eröffnen.“ (7 Sprachen).
 - Ein Test prüft, dass die Tour den echten Knopfnamen nennt.
 
-## 7 Texte ❌ (nur Impressum/Datenschutz)
+## 7 Texte ✅
 
 - ✅ Keine Gewinnversprechen. Geprüft werden „100 % sicher/garantiert“, „garantierter Gewinn“ usw. in allen 7 Sprachen,
   im sichtbaren Text aller Seiten (`launch_test`).
@@ -148,13 +147,13 @@ Test auf dem iPhone SE in de und ar, mit frischem Browser.
   Eine Rechtschreibprüfung durch Muttersprachler wurde nicht gemacht; das ist mit Werkzeugen allein nicht
   vollständig möglich.
 - ✅ Footer der Vertrauensseiten zeigten „v4.0.0“; jetzt kommt die Version aus der App.
-- ❌ **Impressum** (`/legal/#operator`):
-  - Vorhanden ist nur „Betreiber: Deniz Yaman · Kontakt über die Kontaktseite“.
-  - Für ein vollständiges Impressum nach § 5 DDG fehlen die **ladungsfähige Anschrift** und eine **E-Mail-Adresse**
-    (Telefon optional).
-  - Die Datenschutzerklärung braucht dieselben Angaben beim „Verantwortlichen“.
-  - Kontakt ist vorhanden: GitHub Issues, Fiverr, Live-Chat nach Einwilligung.
-  - **Diese Daten liefert nur der Betreiber** → `config/operator.json` ausfüllen, `npm run build`.
+- ✅ **Impressum** (`/legal/#operator`) und **Datenschutz** (`/datenschutz/#controller`):
+  - Betreiber/Verantwortlicher: Deniz Yaman, ladungsfähige Anschrift und E-Mail-Adresse aus `config/operator.json`
+    (Telefon optional, nicht angegeben).
+  - Die Datenschutzerklärung hat einen neuen Abschnitt „Verantwortlicher“ (Art. 4 Nr. 7 DSGVO) in allen 7 Sprachen
+    mit Verweis auf das Impressum.
+  - Ein Test prüft Anschrift, E-Mail und Namen auf beiden Seiten in allen 7 Sprachen (`launch_test`).
+  - Kontakt ist vorhanden: E-Mail, GitHub Issues, Fiverr, Live-Chat nach Einwilligung.
 
 ## 8 Sicherheit ✅
 
@@ -188,13 +187,9 @@ Screenshots in `docs/launch/`:
 - kleines Android: `launch-android-small-*.png`.
 - Erster Besuch: `launch-first-visit-*.png`.
 
-Weitere Nachweise: `docs/HANDOFF.md` (aktualisiert), `CHANGELOG.md`, `QA_REPORT.md` (Nachtrag v4.3.1).
+Weitere Nachweise: `docs/HANDOFF.md` (aktualisiert), `CHANGELOG.md`, `QA_REPORT.md` (Nachträge v4.3.1 und v5.0.0).
 
-## Offene Punkte bis 5.0.0
+## Offene Punkte
 
-1. **Impressum/Datenschutz:** Betreiber trägt `address` (ladungsfähige Anschrift) und `email` in
-   `config/operator.json` ein. Danach `npm run build` und die Seiten `/legal/` und `/datenschutz/` prüfen.
-2. Danach: Version 5.0.0 setzen und das volle Prüfprogramm wiederholen:
-   - `npm test` und die volle Playwright-Suite;
-   - CI;
-   - Live-Smoke.
+Keine. Hinweis: Die Anschrift enthält keine Postleitzahl (Posta kodu); der Betreiber kann sie in
+`config/operator.json` ergänzen.

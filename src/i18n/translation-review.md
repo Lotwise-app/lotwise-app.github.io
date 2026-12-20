@@ -2,6 +2,12 @@
 
 Honest flags for human review before shipping ar / es / ru / pt locales.
 
+## v5.0.0 Launch version (texts only)
+
+| Language | Key / place | Note |
+|---|---|---|
+| all | `scripts/chrome.mjs` `CTRL_I18N` | New privacy-policy section "Controller" (Art. 4(7) GDPR): heading, one intro sentence, labels Name / Address / E-mail, link to the imprint. Legal terms follow the official GDPR wording of each language (tr KVKK term "veri sorumlusu", ar "المسؤول عن البيانات"; pt "Controlador" follows pt-BR (LGPD)). Not legally reviewed. |
+
 ## v4.3.1 Launch check (texts only)
 
 | Language | Key / place | Note |

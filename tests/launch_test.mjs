@@ -88,5 +88,16 @@ for (const f of pages) {
 }
 ok(noNote.length === 0, "every footer says 'learning aid, not a signal' in the page language (" + noNote.length + ": " + noNote.slice(0, 4).join(", ") + ")");
 
+/* 8 — imprint + privacy: operator address and e-mail from config/operator.json on /legal/ and /datenschutz/, all 7 languages */
+const op = JSON.parse(fs.readFileSync(path.join(ROOT, "config/operator.json"), "utf8"));
+ok(!!(op.address && op.address.trim()) && /@/.test(op.email || ""), "config/operator.json has address and e-mail (supplied by the operator)");
+const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const legalMiss = [];
+for (const l of ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]) for (const pg of ["legal/", "datenschutz/"]) {
+  const h = fs.readFileSync(path.join(ROOT, l + pg + "index.html"), "utf8");
+  if (!h.includes(esc(op.address.trim())) || !h.includes(esc(op.email.trim())) || !h.includes("Deniz Yaman")) legalMiss.push(l + pg);
+}
+ok(legalMiss.length === 0, "imprint and privacy page show name, address and e-mail in 7 languages (" + legalMiss.join(", ") + ")");
+
 console.log(`launch_test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

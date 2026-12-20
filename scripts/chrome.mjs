@@ -2,6 +2,7 @@
  * Shared page chrome (v3.0.0): one header + main navigation for every page and locale.
  * Source pages contain <!--LW_HEADER--> inside <header>; the build expands it.
  */
+import fs from "node:fs";
 import path from "node:path";
 
 export const NAV_I18N = {
@@ -111,6 +112,31 @@ export function trustNavHtml(srcRel, lang, key) {
     TRUST.map(([id, rel]) => `<a href="${p}${rel}" data-trust-link="${id}"${id === cur ? ' aria-current="page"' : ""}>${esc(L[id])}</a>`).join("") + "</div></nav>";
 }
 
+/** v5.0.0: the controller (privacy page) – name + the operator details of config/operator.json, same source as the imprint. */
+export const CONTROLLER_MARK = "<!--LW_CONTROLLER-->";
+const CTRL_I18N = {
+  en: ["Controller", "Responsible for this website under data protection law (Art. 4(7) GDPR):", "Name", "Address", "Email", "Imprint"],
+  de: ["Verantwortlicher", "Verantwortlich für diese Website im Sinne des Datenschutzrechts (Art. 4 Nr. 7 DSGVO):", "Name", "Anschrift", "E-Mail", "Impressum"],
+  tr: ["Veri sorumlusu", "Veri koruma mevzuatı açısından bu web sitesinden sorumlu kişi (GDPR md. 4/7):", "Ad", "Adres", "E-posta", "Künye"],
+  ar: ["المسؤول عن البيانات", "المسؤول عن هذا الموقع وفق قانون حماية البيانات (المادة 4 فقرة 7 من اللائحة العامة لحماية البيانات):", "الاسم", "العنوان", "البريد الإلكتروني", "بيانات الناشر"],
+  es: ["Responsable del tratamiento", "Responsable de este sitio web según la normativa de protección de datos (art. 4.7 RGPD):", "Nombre", "Dirección", "Correo", "Aviso legal"],
+  ru: ["Ответственное лицо", "Ответственный за этот сайт по законодательству о защите данных (ст. 4(7) GDPR):", "Имя", "Адрес", "Эл. почта", "Выходные данные"],
+  pt: ["Controlador", "Responsável por este site segundo a legislação de proteção de dados (art. 4.º, 7, RGPD):", "Nome", "Endereço", "E-mail", "Aviso legal"],
+};
+function operatorJson() {
+  try { return JSON.parse(fs.readFileSync(new URL("../config/operator.json", import.meta.url), "utf8")); } catch (e) { return {}; }
+}
+export function controllerHtml(srcRel, lang) {
+  const C = CTRL_I18N[lang] || CTRL_I18N.en;
+  const op = operatorJson();
+  const pre = prefixFor(srcRel);
+  const p = pre === "./" ? "" : pre;
+  const row = (label, val) => (typeof val === "string" && val.trim()) ? `<p><span>${esc(label)}</span>: <span dir="auto">${esc(val.trim())}</span></p>` : "";
+  return `<section class="card" id="controller" aria-labelledby="controllerH"><h2 id="controllerH">${esc(C[0])}</h2><p>${esc(C[1])}</p>` +
+    row(C[2], "Deniz Yaman") + row(C[3], op.address) + row(C[4], op.email) +
+    `<p><a href="${p}legal/#operator">${esc(C[5])}</a></p></section>`;
+}
+
 /** v5.0.0: one line in every footer, all 7 languages – "learning aid, not a signal". */
 export function footNoteHtml(lang) {
   const L = NAV_I18N[lang] || NAV_I18N.en;
@@ -126,6 +152,7 @@ export function applyChrome(html, { key, srcRel, enPath, lang }) {
     const at = w > html.lastIndexOf("<footer", i) ? w : i;
     html = html.slice(0, at) + footNoteHtml(lang) + html.slice(at);
   }
+  if (html.includes(CONTROLLER_MARK)) html = html.split(CONTROLLER_MARK).join(controllerHtml(rel, lang));
   if (html.includes(BROKERS_MARK)) html = html.split(BROKERS_MARK).join(brokersLinkHtml(rel, lang));
   if (html.includes(TRUSTNAV_MARK)) html = html.split(TRUSTNAV_MARK).join(trustNavHtml(rel, lang, key));
   if (!html.includes(HEADER_MARK)) return html;
