@@ -521,7 +521,7 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
         if has:
             pg.select_option("#i_exchange", ex)
             try:   # wait for the preset instead of a fixed 150 ms (CI runners are slower) – the check below is unchanged
-                pg.wait_for_function("document.getElementById('i_feeIn').value !== '' && !!document.querySelector('#out .big')", timeout=5000)
+                pg.wait_for_function("document.getElementById('i_feeIn').value !== '' && !!document.querySelector('#out .big')", timeout=15000)   # WS ticker (Hyperliquid) may take up to 8 s
             except Exception:
                 pass
         pc(ex, "calc", has and pg.input_value("#i_feeIn") != "" and pg.query_selector("#out .big") is not None, f"v310 crypto {ex}: futures calculator preset")

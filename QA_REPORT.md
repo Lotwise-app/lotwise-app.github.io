@@ -605,4 +605,4 @@ The operator supplied address and e-mail; row 215 of the v4.3.1 addendum is now 
 | 215 | Imprint complete (address + e-mail of the operator) | – | missing | PASS – `/legal/#operator`, 7 languages | `launch_test.mjs` |
 | 217 | Privacy policy names the controller (name, address, e-mail, link to imprint) | – | missing | PASS – `/datenschutz/#controller`, 7 languages | `launch_test.mjs` |
 | 218 | Version 5.0.0 in footers, service worker, guide, knowledge file | – | 4.3.1 | PASS | `launch_test.mjs` |
-| 219 | `npm test`, full Playwright suite, CI | D P | – | see PR | `npm test`, `browser_test.py`, CI |
+| 219 | `npm test`, full Playwright suite, CI | D P | – | PASS | local: 3,798 OK, 1 failure – old check "no operator details while operator.json is empty" now checks the details equal `config/operator.json`; CI run 1 also: `v310 crypto hyperliquid: futures calculator preset` (preset waits for the WS ticker, up to 8 s – wait 5 s → 15 s, check unchanged); both sections re-run green |
