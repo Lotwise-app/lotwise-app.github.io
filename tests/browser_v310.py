@@ -524,7 +524,9 @@ def run_v310(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
                 pg.wait_for_function("document.getElementById('i_feeIn').value !== '' && !!document.querySelector('#out .big')", timeout=15000)   # WS ticker (Hyperliquid) may take up to 8 s
             except Exception:
                 pass
-        pc(ex, "calc", has and pg.input_value("#i_feeIn") != "" and pg.query_selector("#out .big") is not None, f"v310 crypto {ex}: futures calculator preset")
+        _ok = has and pg.input_value("#i_feeIn") != "" and pg.query_selector("#out .big") is not None
+        _why = "" if _ok else " " + str(pg.evaluate("() => { const g = (s) => { const e = document.querySelector(s); return e ? (e.value !== undefined && e.tagName !== 'DIV' ? e.value : e.textContent.trim().slice(0, 90)) : null; }; return { fee: g('#i_feeIn'), entry: g('#i_entry'), stop: g('#i_stop'), out: g('#out'), note: [g('#net_pair'), g('#net_entry'), g('#net_stop')].filter(Boolean).join(' | ') }; }"))
+        pc(ex, "calc", _ok, f"v310 crypto {ex}: futures calculator preset{_why}")
     ctx.close()
 
     # —— results for the /brokers/ compatibility table (scripts/provider-status.mjs) ——
