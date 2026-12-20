@@ -191,5 +191,4 @@ Weitere Nachweise: `docs/HANDOFF.md` (aktualisiert), `CHANGELOG.md`, `QA_REPORT.
 
 ## Offene Punkte
 
-Keine. Hinweis: Die Anschrift enthält keine Postleitzahl (Posta kodu); der Betreiber kann sie in
-`config/operator.json` ergänzen.
+Keine. Die Postleitzahl (10100) ist seit v5.0.1 in der Anschrift.

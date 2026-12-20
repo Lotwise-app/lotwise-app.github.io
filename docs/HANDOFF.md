@@ -179,7 +179,7 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 
 ## 5. Was der Auftraggeber selbst tun muss
 
-0. **Impressum:** Daten stehen in `config/operator.json`. Die Anschrift hat noch keine Postleitzahl; bei Änderungen
+0. **Impressum:** Daten stehen in `config/operator.json`. Anschrift inkl. Postleitzahl 10100 (seit v5.0.1). Bei Änderungen
    dort eintragen und `npm run build`. Telefon (`phone`) ist optional. Nie erfundene Daten eintragen.
 1. **CoinGecko (für Teil E):**
    - kostenlosen Demo-Key holen: https://www.coingecko.com/en/developers/dashboard (Konto anlegen → „Demo API“);
