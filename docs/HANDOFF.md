@@ -79,14 +79,16 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 | E – alle handelbaren Coins + CoinGecko | 4.1.0 | #42 | ✅ fertig (PR #42) |
 | Prüfbericht v4.0.0 (Punkte 1–6: Chart lesen, Musterlinien, Volumen-Clip, Stufen 1→10, Muster der Woche, Stufe 9 + 10) | 4.2.0 | – | ✅ fertig, live gewesen |
 | v4.3 Chart sauber (alle Schalter) + Fehler aus Prüfung v4.2.0 | 4.3.0 | #44 | ✅ fertig, live gewesen (merge `6df2c3d5`) |
-| Launch-Abnahme (Feature-Freeze) | 4.3.1 | siehe §6 | ✅ 9/10 Punkte, Bericht `docs/LAUNCH_CHECK.md`; **5.0.0 erst, wenn Impressum-Daten da sind** |
+| Launch-Abnahme (Feature-Freeze) | 4.3.1 | #45 | ✅ 9/10 Punkte, live gewesen |
+| Launch-Version: Impressum/Datenschutz vollständig | 5.0.0 | siehe §6 | ✅ 10/10 Punkte, Bericht `docs/LAUNCH_CHECK.md` |
 
-### Launch-Abnahme (v4.3.1) – Stand
+### Launch-Abnahme (v5.0.0) – Stand
 - **Feature-Freeze gilt weiter:** nur Fehler, Texte, Tempo, Handy.
 - `docs/LAUNCH_CHECK.md`: ✅/❌ je Punkt; Screenshots in `docs/launch/`.
-  - Einziger offener Punkt: Impressum und Datenschutz brauchen Anschrift + E-Mail des Betreibers (`config/operator.json`).
-  - Danach: Version 5.0.0 setzen (Footer in `src/**/index.html`, `src/sw.js` CACHE, `src/lotwise-guide.js` VERSION,
-    `scripts/gen-knowledge.mjs` VERSION), alle Prüfungen wiederholen.
+  - Alle 10 Punkte ✅. Betreiberdaten in `config/operator.json`; `scripts/chrome.mjs` schreibt sie ins Impressum
+    und in den Abschnitt „Verantwortlicher“ der Datenschutzerklärung (Marker `<!--LW_CONTROLLER-->`).
+  - Version steht in: Footer `src/**/index.html`, `src/sw.js` CACHE, `src/lotwise-guide.js` VERSION,
+    `scripts/gen-knowledge.mjs` VERSION.
 - Neue Tests:
   - `tests/launch_test.mjs`: tote Links, Versionen, security.txt, Google-Datei, Gewinnversprechen, Tour-Knopfname,
     Fußzeilen-Hinweis;
@@ -177,11 +179,8 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 
 ## 5. Was der Auftraggeber selbst tun muss
 
-0. **Impressum (nötig für 5.0.0):**
-   - In `config/operator.json` die echte ladungsfähige Anschrift (`address`) und eine E-Mail (`email`) eintragen;
-     Telefon (`phone`) ist optional.
-   - Danach `npm run build`.
-   - Nie erfundene Daten eintragen.
+0. **Impressum:** Daten stehen in `config/operator.json`. Die Anschrift hat noch keine Postleitzahl; bei Änderungen
+   dort eintragen und `npm run build`. Telefon (`phone`) ist optional. Nie erfundene Daten eintragen.
 1. **CoinGecko (für Teil E):**
    - kostenlosen Demo-Key holen: https://www.coingecko.com/en/developers/dashboard (Konto anlegen → „Demo API“);
    - im Repo eintragen: Settings → Secrets and variables → Actions → New repository secret, Name **`COINGECKO_API_KEY`**;
@@ -199,4 +198,5 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
   Neue Kerndateien: `src/learn/pattern-lessons.js`, `scripts/learn-content/stage9-more.mjs`, `scripts/learn-content/stage10-patterns.mjs`, `tests/stage_count_test.mjs`.
 - main vor Teil E: `09ec33bc` (v4.0.0 live).
 - Branch `claude/v4.3.0-clean-chart`: v4.3.0, PR #44, gemergt (`6df2c3d5`).
-- Branch `claude/v5.0.0-launch`: Launch-Abnahme v4.3.1. Nach dem Merge ist für 5.0.0 nur noch das Impressum offen.
+- Branch `claude/v5.0.0-launch`: Launch-Abnahme v4.3.1, PR #45, gemergt (`f84be7c8`).
+- Branch `claude/v5.0.0-release`: v5.0.0 (Impressum/Datenschutz vollständig).

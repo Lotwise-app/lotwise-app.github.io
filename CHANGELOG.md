@@ -1,3 +1,14 @@
+## v5.0.0 – Launch version
+
+All 10 points of the launch check pass (`docs/LAUNCH_CHECK.md`). Feature freeze: no new features. Learning aid, a
+model's reading – no signals.
+
+- **Imprint complete:** operator address and e-mail from `config/operator.json` on `/legal/#operator` (7 languages).
+- **Privacy policy:** new section "Controller" (Art. 4(7) GDPR) with name, address, e-mail and a link to the
+  imprint, in all 7 languages (`scripts/chrome.mjs`, marker `<!--LW_CONTROLLER-->` in `src/datenschutz/`).
+- Version 5.0.0 in footers, service-worker cache (`lotwise-v5.0.0`), guide and knowledge file.
+- Test: `launch_test.mjs` checks address, e-mail and operator name on imprint and privacy pages in all 7 languages.
+
 ## v4.3.1 – Launch check (feature freeze): phone, speed, texts, tests
 
 No new features – fixes, texts, speed, phone. Learning aid, a model's reading – no signals. The launch check
