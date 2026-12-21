@@ -1,7 +1,633 @@
 {
-  "fetchedAt": "2026-12-21T07:43:38.669Z",
+  "fetchedAt": "2026-12-21T17:33:57.611Z",
   "count": 100,
   "items": [
+    {
+      "title": "Own B2Gold? Its Gold Lever Cuts Both Ways",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.trefis.com/stock/btg/articles/637111/own-b2gold-expect-twice-gold-s-move-either-way/2026-12-21?.tsrc=rss",
+      "publishedAt": "2026-12-21T17:15:40.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Strategy recauda USD 629 millones, pero solo destina el 10,8% a comprar bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/finanzas/strategy-recauda-usd-629-millones-bitcoin-comprar",
+      "publishedAt": "2026-12-21T17:15:28.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "TAC bridge suffers 3rd security breach of 2026 as token plunges 88%",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/tac-bridge-suffers-3rd-security-breach-2026-token-plunges?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-21T16:48:15.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Tom Lee says Bitmine is done buying ether after amassing 5% of its supply",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/business/2026/12/21/bitmine-s-eth-buying-spree-is-done-tom-lee-says-leaving-firm-with-usd11-billion-in-paper-loss",
+      "publishedAt": "2026-12-21T16:45:59.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Binance Dondurulan Fonları Geri Aldı, ancak Değerleri 9,74 Milyon Dolar Azaldı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/binance-dondurulan-fonlari-geri-aldi-ancak-degerleri-974-milyon-dolar-azaldi-295666.html",
+      "publishedAt": "2026-12-21T16:18:44.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Tras los ataques a pools de Bitcoin, ¿qué cubre Stratum V2 y qué riesgos deja abiertos?",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mineria/ataques-pools-mineria-bitcoin-stratumv2",
+      "publishedAt": "2026-12-21T16:12:25.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Krypto-Milliardär Arthur Hayes warnt: Bitcoin droht ein letzter Abverkauf",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/krypto-milliardaer-warnt-bitcoin-droht-ein-letzter-abverkauf-242838",
+      "publishedAt": "2026-12-21T16:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Strategy buys 1,500 BTC, lifting bitcoin treasury holdings to 855,000 as Strive adds 40 more",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-21-strategy-buys-1500-bitcoin-855000-btc-strive-bitmine-456324",
+      "publishedAt": "2026-12-21T15:57:35.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "El capital salió de los ETF de bitcoin mientras que Ethereum recuperó terreno",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/capital-salio-etf-bitcoin-mientras-ethereum-recupero-terreno",
+      "publishedAt": "2026-12-21T15:37:23.000Z",
+      "lang": "es",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "Gold’s Apparent Strength May Conceal Selling Pressure Ahead of Inflation Data",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/golds-apparent-strength-may-conceal-selling-pressure-ahead-of-inflation-data-200694007",
+      "publishedAt": "2026-12-21T15:21:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Why Galiano Gold (TSX:GAU) Bears Were Right Before The Drop",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/why-galiano-gold-tsx-gau-150846209.html?.tsrc=rss",
+      "publishedAt": "2026-12-21T15:08:46.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "He Moved Half His IRA Into Gold at 66. The Allocation, Not the Gold Price, Was the Mistake.",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/21/he-moved-half-his-ira-into-gold-at-66-the-allocation-not-the-gold-price-was-the-mistake/?.tsrc=rss",
+      "publishedAt": "2026-12-21T15:00:51.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "BC-Gold Futures",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-futures-150024156.html?.tsrc=rss",
+      "publishedAt": "2026-12-21T15:00:24.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "BitMine накопила 5% предложения Ethereum",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/bitmine-nakopila-5-predlozheniya-ethereum",
+      "publishedAt": "2026-12-21T15:00:00.000Z",
+      "lang": "ru",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Tom Lee’s Bitmine reaches 5% of Ethereum supply goal after 17 months of relentless buying",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-21-tom-lees-bitmine-reaches-5-of-ethereum-supply-goal-after-17-months-of-relentless-buying-456310",
+      "publishedAt": "2026-12-21T14:40:32.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "TSX slips amid gold slump as investors await U.S. inflation data",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/tsx-futures-advance-amid-metals-143610435.html?.tsrc=rss",
+      "publishedAt": "2026-12-21T14:36:10.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Tom Lee's Bitmine Hits 5% of Ethereum Supply With Latest ETH Purchase",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/385574/tom-lees-bitmine-hits-5-of-ethereum-supply-with-latest-eth-purchase",
+      "publishedAt": "2026-12-21T14:28:41.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "1911 Gold raises C$16 million to advance True North project",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103907/1911-gold-raises-c-16-million-to-advance-true-north-project-1103907.html?.tsrc=rss",
+      "publishedAt": "2026-12-21T14:28:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Strategy kauft Bitcoin für 68 Millionen Dollar: Warum Michael Saylor trotzdem bremst",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/strategy-kauft-bitcoin-warum-michael-saylor-jetzt-bremst-242853",
+      "publishedAt": "2026-12-21T14:15:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Tajiri's 3D IP Survey Generates Three High-Priority Gold Drill Targets at Yono Project, Guyana",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/tajiris-3d-ip-survey-generates-140000097.html?.tsrc=rss",
+      "publishedAt": "2026-12-21T14:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin developers propose new ways to protect BTC without retiring existing security",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tech/2026/12/21/bitcoin-developers-propose-new-ways-to-protect-btc-without-retiring-existing-security",
+      "publishedAt": "2026-12-21T13:59:30.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Cerro de Pasco Resources Reports First Results From Copper-Silver-Gold Zone at Quiulacocha, Intersecting 10.5 m at 0.65% Cu, 150 g/t Ag, 0.74 g/t Au and 142 g/t Ga",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/cerro-pasco-resources-reports-first-135700376.html?.tsrc=rss",
+      "publishedAt": "2026-12-21T13:57:00.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "BitMine 76 Hafta Aralıksız Alımla Ethereum Arzının Yaklaşık Yüzde 5’ine Ulaştı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitmine-76-hafta-araliksiz-alimla-ethereum-arzinin-yaklasik-yuzde-5ine-ulasti-295652.html",
+      "publishedAt": "2026-12-21T13:53:30.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Bitcoin se juega su rumbo en Navidad: tres eventos en EE. UU. pondrán a prueba al mercado",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bitcoin-umbo-navidad-tres-eventos-eeuu-mercado",
+      "publishedAt": "2026-12-21T13:48:35.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Strategy Bitcoin Alımını Üç Katına Çıkardı: Rezervi Maliyetinin Yaklaşık 26 Milyar Dolar Altında",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/strategy-bitcoin-alimini-uc-katina-cikardi-rezervi-maliyetinin-yaklasik-26-milyar-dolar-altinda-295648.html",
+      "publishedAt": "2026-12-21T13:38:30.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Morning Minute: Are Satoshi’s Bitcoin Preparing to Move?",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/385562/morning-minute-are-satoshis-bitcoin-preparing-to-move",
+      "publishedAt": "2026-12-21T13:35:36.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Strategy triples Bitcoin buying to 1,500 BTC as stock sales raise $630M",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/strategy-500-btc-buy-stock-sales-raise-630-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-21T13:28:07.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "'An Orange Dot for Christmas': Strategy Triples Weekly Bitcoin Buy With $68.3M Purchase",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/385569/an-orange-dot-for-christmas-strategy-triples-weekly-bitcoin-buy-with-68-3m-purchase",
+      "publishedAt": "2026-12-21T13:27:48.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Ethereum’da Çelişkili Oy Cezası Askıya Alınabilir: Hangi Yaptırım Kalacak?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/ethereumda-celiskili-oy-cezasi-askiya-alinabilir-hangi-yaptirim-kalacak-295643.html",
+      "publishedAt": "2026-12-21T13:17:44.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Why Do Those Who Sell US Dollars to the World Buy Gold?",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/why-do-those-who-sell-us-dollars-to-the-world-buy-gold-200694000",
+      "publishedAt": "2026-12-21T13:09:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Saylor says cracking Bitcoin keys takes 4 quadrillion years, opposes mandatory post-quantum upgrades",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-21-michael-saylor-cracking-bitcoin-keys-takes-4-quadrillion-years-opposes-mandatory-post-quantum-upgrades-456273",
+      "publishedAt": "2026-12-21T13:01:10.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Rio2 Achieves Commercial Production at Fenix Gold Mine and Provides Operational Update",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/rio2-achieves-commercial-production-fenix-130000225.html?.tsrc=rss",
+      "publishedAt": "2026-12-21T13:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Coinbase CEO’su Spekülatif Token Döneminin Bittiğini Savundu: Kriptoda Hangi Alanlar Büyüyor?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/coinbase-ceosu-spekulatif-token-doneminin-bittigini-savundu-kriptoda-hangi-alanlar-buyuyor-295639.html",
+      "publishedAt": "2026-12-21T12:56:42.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Ethereum plans to suspend security penalty over quantum attack concerns",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tech/2026/12/21/ethereum-plans-to-suspend-security-penalty-over-quantum-attack-concerns",
+      "publishedAt": "2026-12-21T12:49:28.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Senate Confirms Bipartisan SEC and CFTC Commissioners in Overnight Vote",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/385559/senate-confirms-bipartisan-sec-and-cftc-commissioners-in-overnight-vote",
+      "publishedAt": "2026-12-21T12:48:18.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Gold Options: What 1 Standard Deviation Costs per Contract Next to Margin",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-options-what-1-standard-deviation-costs-per-contract-next-to-margin-200693998",
+      "publishedAt": "2026-12-21T12:25:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Coinbase, Kakao Pay partner on Korean won stablecoin business",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/coinbase-kakao-pay-korean-won-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-21T12:14:52.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Coinbase CEO says crypto’s speculative token era is over. Industry leaders largely agree.",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/21/coinbase-ceo-says-crypto-s-speculative-token-era-is-over-industry-leaders-largely-agree",
+      "publishedAt": "2026-12-21T12:02:08.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Отток ETH из Tornado Cash ускорился после предупреждения Джастина Дрейка",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/news/ottok-eth-iz-tornado-cash-uskorilsya-posle-preduprezhdeniya-dzhastina-drejka",
+      "publishedAt": "2026-12-21T11:59:35.000Z",
+      "lang": "ru",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Участник ICO Ethereum перевел $152 млн в ETH после шести лет бездействия",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/uchastnik-ico-ethereum-perevel-152-mln-v-eth-posle-shesti-let-bezdejstviya",
+      "publishedAt": "2026-12-21T11:00:00.000Z",
+      "lang": "ru",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Coinbase CEO Brian Armstrong Says Most Crypto Tokens Were 'Noise and Speculation'",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/385557/coinbase-ceo-brian-armstrong-says-most-crypto-tokens-were-noise-and-speculation",
+      "publishedAt": "2026-12-21T10:37:09.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "US Senate confirms four new SEC, CFTC commissioners",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/us-senate-confirms-sec-cftc-commissioners-crypto-regulations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-21T10:32:11.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Gold’s Downtrend Deepens, but 2027 Could Bring a Turnaround",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/golds-downtrend-deepens-but-2027-could-bring-a-turnaround-200693991",
+      "publishedAt": "2026-12-21T10:28:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Wall Street Toparlanırken Bitcoin Geriledi: Nasdaq’la Ayrışmanın Arkasında Ne Var?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/wall-street-toparlanirken-bitcoin-geriledi-nasdaqla-ayrismanin-arkasinda-ne-var-295635.html",
+      "publishedAt": "2026-12-21T10:16:11.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin slips below $46k after $900M in weekly ETF outflows",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-21T10:08:20.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Live updates: Bitcoin is heading for its first-ever back-to-back annual loss",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-heading-for-its-first-ever-back-to-back-annual-loss",
+      "publishedAt": "2026-12-21T10:02:30.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Ethereum-Prognose 2027: Wann kehrt ETH zu alter Stärke zurück?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/ethereum-bis-2027-wann-kommt-die-staerke-zurueck-242772",
+      "publishedAt": "2026-12-21T10:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Größter Gold-ETF: Weitere 600 Millionen Dollar fließen zu",
+      "source": "Goldreporter",
+      "sourceId": "goldreporter",
+      "link": "https://www.goldreporter.de/gold-etf-gld-weitere-zufluesse-goldpreis-erholung/etf/264016",
+      "publishedAt": "2026-12-21T09:53:42.000Z",
+      "lang": "de",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Binance Vadeli İşlemlerde 6 Yeni Listeleme Yapıyor: İşlemler 23 Aralık’ta Başlıyor",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/binance-vadeli-islemlerde-6-yeni-listeleme-yapiyor-islemler-23-aralikta-basliyor-295630.html",
+      "publishedAt": "2026-12-21T09:49:38.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Kakao Pay договорилась с Coinbase о сотрудничестве по стейблкоину с привязкой к воне",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/kakao-pay-dogovorilas-s-coinbase-o-sotrudnichestve-po-stejblkoinu-s-privyazkoj-k-vone",
+      "publishedAt": "2026-12-21T09:41:23.000Z",
+      "lang": "ru",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitcoin is again struggling to join the Wall Street recovery. Here's why",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/21/bitcoin-is-again-struggling-to-join-the-wall-street-recovery-here-s-why",
+      "publishedAt": "2026-12-21T09:18:10.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitget secures MiCA license in Austria, eyes European expansion",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/bitget-mica-austria-european-expansion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-21T09:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Gold auf Schlingerkurs – „Smart Money“ hält sich bedeckt",
+      "source": "Goldreporter",
+      "sourceId": "goldreporter",
+      "link": "https://www.goldreporter.de/goldpreis-schlingerkurs-smart-money-cot-daten/news/263980",
+      "publishedAt": "2026-12-21T08:30:54.000Z",
+      "lang": "de",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Ethereum OG moves $152 million in ETH after six years of dormancy",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-21-ethereum-og-moves-152-million-worth-eth-456264",
+      "publishedAt": "2026-12-21T08:26:17.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Bitcoin gerilerken Ethereum borsa yatırım fonlarına giriş başladı",
+      "source": "BTC Haber",
+      "sourceId": "btchaber",
+      "link": "https://www.btchaber.com/bitcoin-gerilerken-ethereum-borsa-yatirim-fonlarina-giris-basladi",
+      "publishedAt": "2026-12-21T08:17:16.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "Hacker zaubert zwei Quadrillionen Dogecoin aus dem Nichts",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/hacker-zaubert-zwei-quadrillionen-dogecoin-aus-dem-nichts-242829",
+      "publishedAt": "2026-12-21T08:03:37.000Z",
+      "lang": "de",
+      "topics": [
+        "memecoins"
+      ]
+    },
     {
       "title": "Goldpreis heute bei 3.649 USD – endet die Achterbahnfahrt?",
       "source": "Goldreporter",
@@ -78,6 +704,17 @@
       "lang": "ru",
       "topics": [
         "memecoins"
+      ]
+    },
+    {
+      "title": "Gold Outlook: Why the Hormuz Crisis Could Change Bullion’s Downtrend",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/2-gold-outlook-why-the-hormuz-crisis-could-change-bullions-downtrend-200693964",
+      "publishedAt": "2026-12-21T06:19:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
       ]
     },
     {
@@ -466,643 +1103,6 @@
       "lang": "de",
       "topics": [
         "altcoins"
-      ]
-    },
-    {
-      "title": "Anza запустила публичный тест постквантовых транзакций в Solana",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/anza-zapustila-publichnyj-test-postkvantovyh-tranzaktsij-v-solana",
-      "publishedAt": "2026-12-20T11:44:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Bitcoin Gerilerken ICNT Yüzde 67 Yükseldi: Haftanın Öne Çıkan 8 Altcoini",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-gerilerken-icnt-yuzde-67-yukseldi-haftanin-one-cikan-8-altcoini-295581.html",
-      "publishedAt": "2026-12-20T10:53:52.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin 2027: Dieses Szenario könnte den Krypto-Winter beenden",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-2027-das-ist-die-prognose-von-chatgpt-242751",
-      "publishedAt": "2026-12-20T10:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Billionaires and Long-Time Bitcoin Investors Are Selling. Should You?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.fool.com/investing/2026/12/20/billionaires-and-long-time-bitcoin-investors-are-selling-should-you/?.tsrc=rss",
-      "publishedAt": "2026-12-20T09:50:01.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Ethereum wallets should be quantum-safe without moving funds in 2027",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-20T09:05:00.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Gold kaufen: EU-Behörde nimmt Goldbarren ins Visier",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/gold-kaufen-goldbarren-geldwaesche-eu-amla/handel/263989",
-      "publishedAt": "2026-12-20T08:10:59.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Türkiye’nin Geçtiğimiz Hafta En Çok Aradığı 9 Altcoin ve Bitcoin (12 – 18 Aralık)",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/turkiyenin-gectigimiz-hafta-en-cok-aradigi-9-altcoin-ve-bitcoin-12-18-aralik-295577.html",
-      "publishedAt": "2026-12-20T07:30:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Si todos dejamos nuestros bitcoin en exchanges y terceros, ¿qué perdemos?",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/editorial/autocustodia-bitcoin-custodios-que-perdemos",
-      "publishedAt": "2026-12-20T07:00:00.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (20 Aralık 2026)",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-20-aralik-2026-295573.html",
-      "publishedAt": "2026-12-20T06:15:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold And Stocks Steal Bitcoin’s Thunder In A Five-Year Performance Showdown: BTC Back Where It Started",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/gold-and-stocks-steal-bitcoin-s-thunder-in-a-five-year-performance-showdown-btc-back-where-it-started/cNdBpjoRad9?.tsrc=rss",
-      "publishedAt": "2026-12-20T05:22:18.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "gold"
-      ]
-    },
-    {
-      "title": "Her Late Husband Paid $23,305 for Five Gold Bars in 2005. The 74-Year-Old Widow Found Them in His Safe Deposit Box Worth $184,527, and the Gain From His Lifetime Will Never Be Taxed",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/19/her-late-husband-paid-23305-for-five-gold-bars-in-2005-the-74-year-old-widow-found-them-in-his-safe-deposit-box-worth-184527-and-the-gain-from-his-lifetime-will-never-be-taxed/?.tsrc=rss",
-      "publishedAt": "2026-12-20T04:23:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Strategy’den 5–6 Milyar Dolarlık STRC İhracına Öz Eleştiri: Bitcoin Alımları İçin Neyi Farklı Yapabilirdi?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/strategyden-5-6-milyar-dolarlik-strc-ihracina-oz-elestiri-bitcoin-alimlari-icin-neyi-farkli-yapabilirdi-295569.html",
-      "publishedAt": "2026-12-20T04:08:52.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Diese 16 Plattformen sind für Binance-Anleger jetzt tabu",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/diese-16-plattformen-sind-fuer-binance-anleger-jetzt-tabu-242792",
-      "publishedAt": "2026-12-20T03:30:00.000Z",
-      "lang": "de",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Gold More Than Tripled Since January 2016. $10,000 in Franco-Nevada, a Gold Company That Never Digs a Mine, Grew to About $60,000",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/19/gold-more-than-tripled-since-january-2016-10000-in-franco-nevada-a-gold-company-that-never-digs-a-mine-grew-to-about-60000/?.tsrc=rss",
-      "publishedAt": "2026-12-20T00:13:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gala Games hacker nets $4.5 million in exploit that researcher links to recent Fusionist attack",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/defi/2026-12-19-gala-games-hacker-nets-4-5-million-in-exploit-that-researcher-links-to-recent-fusionist-attack-456215",
-      "publishedAt": "2026-12-19T18:32:21.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Thomas Mayer: Warum die Inflation gekommen ist, um zu bleiben",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/inflation-2027-thomas-mayer-warnt-vor-abwaertsspirale-242621",
-      "publishedAt": "2026-12-19T18:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Conta cripto invadida: quem protege o dinheiro do investidor? CEO da OKX explica programa de reembolso de até US$ 500 mil",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/conta-cripto-invadida-quem-protege-o-dinheiro-do-investidor-ceo-da-okx-explica-programa-de-reembolso-de-ate-us-500-mil",
-      "publishedAt": "2026-12-19T17:05:43.000Z",
-      "lang": "pt",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Luxor despliega Stratum V2 para frenar el secuestro de hashrate de Bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/luxor-despliega-stratum-v2-frenar-secuestro-hashrate-bitcoin",
-      "publishedAt": "2026-12-19T16:39:30.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Great Plains Metals eyes deeper copper-gold potential after drilling success – ICYMI",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103854/great-plains-metals-eyes-deeper-copper-gold-potential-after-drilling-success-icymi-1103854.html?.tsrc=rss",
-      "publishedAt": "2026-12-19T16:07:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "La Ventana: Carta de Bitcoin al Espíritu de la Navidad",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/opinion/carta-bitcoin-espiritu-navidad",
-      "publishedAt": "2026-12-19T15:30:00.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Silver Is Gold’s Wilder Sibling. What That Means for a Retiree Holding Both",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/19/silver-is-golds-wilder-sibling-what-that-means-for-a-retiree-holding-both/?.tsrc=rss",
-      "publishedAt": "2026-12-19T15:00:55.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "EtherSnake convierte contratos inteligentes de Ethereum en herramienta de ciberataques",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/seguridad-bitcoin/ethersnake-convierte-contratos-inteligentes-ethereum-herramienta-ciberataques",
-      "publishedAt": "2026-12-19T14:50:57.000Z",
-      "lang": "es",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "SDE ep. 60: ¿Pueden robar tu bitcoin con la cuántica?",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/podcasts/sde-ep-60-pueden-robar-tu-bitcoin-cuantica",
-      "publishedAt": "2026-12-19T14:40:19.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin ve Altın Düşerken USDT Rezervleri Gündemde: Tether’dan 20 Milyar Dolarlık Portföy Açıklaması",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-ve-altin-duserken-usdt-rezervleri-gundemde-tetherdan-20-milyar-dolarlik-portfoy-aciklamasi-295544.html",
-      "publishedAt": "2026-12-19T13:29:38.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "gold"
-      ]
-    },
-    {
-      "title": "Ether ETF’lerinde 11 Haftalık Çıkış Serisi Bitti: Son İki Seansta 92,2 Milyon Dolar Girdi",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/ether-etflerinde-11-haftalik-cikis-serisi-bitti-son-iki-seansta-922-milyon-dolar-girdi-295540.html",
-      "publishedAt": "2026-12-19T13:14:38.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Tether says it can put more money behind USDT after risky bitcoin, gold bets revive scrutiny",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/business/2026/12/19/tether-says-it-can-put-more-money-behind-usdt-after-risky-bitcoin-gold-bets-revive-scrutiny",
-      "publishedAt": "2026-12-19T13:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "gold"
-      ]
-    },
-    {
-      "title": "Former SEC branch chief: Who regulates the government when it buys stocks?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/economy/policy/articles/former-sec-branch-chief-regulates-130000461.html?.tsrc=rss",
-      "publishedAt": "2026-12-19T13:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Bitcoin tops $47,000 after 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/19/bitcoin-tops-usd47-000-in-6-jump-as-crypto-rally-wipes-out-usd313m-in-btc-eth-shorts",
-      "publishedAt": "2026-12-19T12:39:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "eth"
-      ]
-    },
-    {
-      "title": "400.000 US-Dollar mit Krypto-Wette auf Polymarket: US-Soldat wegen Betrugs verurteilt",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/400-000-us-dollar-mit-krypto-wette-auf-polymarket-us-soldat-wegen-betrugs-verurteilt-242801",
-      "publishedAt": "2026-12-19T12:30:00.000Z",
-      "lang": "de",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin-Boden bei 40.000 US-Dollar? CryptoQuant-CEO hält auch 30.000 für möglich",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-boden-bei-40-000-us-dollar-cryptoquant-ceo-haelt-auch-30-000-fuer-moeglich-242793",
-      "publishedAt": "2026-12-19T11:30:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Goldpreis vor neuer Rally? US-Banker sieht aufgestauten Kaufbedarf",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/goldpreis-2027-aufgestauter-kaufbedarf/banken/263984",
-      "publishedAt": "2026-12-19T11:16:17.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "هيئة SEC تسمح بتحويل الأسهم الأمريكية إلى رموز رقمية (توكنات) على البلوكشين دون تسجيل جديد",
-      "source": "Arab BTC",
-      "sourceId": "arab-btc",
-      "link": "https://arab-btc.net/sec-no-action-equiniti-bullish-tokenized-shares",
-      "publishedAt": "2026-12-19T11:16:01.000Z",
-      "lang": "ar",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Gold ETFs pulled in $50 billion from U.S. investors in 2025, while bar and coin demand fell 25%",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-etfs-pulled-50-billion-105000133.html?.tsrc=rss",
-      "publishedAt": "2026-12-19T10:50:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin verschenken: Warum BTC dieses Jahr ein besonders günstiges Weihnachtsgeschenk ist",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/so-verschenkst-du-bitcoin-an-weihnachten-242781",
-      "publishedAt": "2026-12-19T10:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Ethereum recebe nota 1 da S&P Global e supera Solana, Arbitrum e Base em teste de risco",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/ethereum-recebe-nota-1-da-sp-global-e-supera-solana-arbitrum-e-base-em-teste-de-risco",
-      "publishedAt": "2026-12-19T09:21:06.000Z",
-      "lang": "pt",
-      "topics": [
-        "eth",
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Bitcoin-Entwickler streichen umstrittene Tripwire-Regel aus Quanten-Upgrade",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-entwickler-streichen-umstrittene-tripwire-regel-aus-quanten-upgrade-242796",
-      "publishedAt": "2026-12-19T09:19:27.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Binance’te En Çok Kazanan Trader’lar Bu Hafta Hangi Altcoinlerde Pozisyon Taşıyor?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/binancete-en-cok-kazanan-traderlar-bu-hafta-hangi-altcoinlerde-pozisyon-tasiyor-295536.html",
-      "publishedAt": "2026-12-19T09:00:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin steigt auf 47.000 US-Dollar, Ethereum springt um 10 Prozent: Das steckt dahinter",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-steigt-auf-47-100-us-dollar-das-steckt-dahinter-242794",
-      "publishedAt": "2026-12-19T08:14:29.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "eth",
-        "macro"
-      ]
-    },
-    {
-      "title": "Binance Vadelilerinde INIT’in Açık Pozisyon Değeri Yüzde 82 Arttı: Hesaplar Hangi Yönde?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/binance-vadelilerinde-initin-acik-pozisyon-degeri-yuzde-82-artti-hesaplar-hangi-yonde-295532.html",
-      "publishedAt": "2026-12-19T08:00:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Coinbase отказалась от услуг Au10tix после утечки данных клиентов",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/coinbase-otkazalas-ot-uslug-au10tix-posle-utechki-dannyh-klientov",
-      "publishedAt": "2026-12-19T07:40:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (19 Aralık 2026)",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-19-aralik-2026-295528.html",
-      "publishedAt": "2026-12-19T06:15:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin’s ‘Waystone’ quantum plan drops Tripwire, old BTC wallets move $92 million, and more",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/newsletters/the-daily/2026-12-19-bitcoin-waystone-quantum-plan-drops-tripwireold-btc-wallets-move-92-million-more-crypto-news-456197",
-      "publishedAt": "2026-12-19T05:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Tras hallazgos de IA, Bitcoin deja en segundo plano la protección postcuántica",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/ia-matematica-criptografia-bitcoin-computacion-cuantica",
-      "publishedAt": "2026-12-19T04:56:31.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "A 63-Year-Old Retiree Put $90,000 Into Newmont, Agnico Eagle and Royal Gold for Income. Three Years Later Her Gold Stocks Pay $2,259 a Year and Have More Than Doubled",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/18/a-63-year-old-retiree-put-90000-into-newmont-agnico-eagle-and-royal-gold-for-income-three-years-later-her-gold-stocks-pay-2259-a-year-and-have-more-than-doubled/?.tsrc=rss",
-      "publishedAt": "2026-12-19T04:21:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "AguilaTrades’in Bitcoin Pozisyonları 24 Saatte 8 Kez Tasfiye Oldu: Hesapta 21 Bin Dolar Kaldı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/aguilatradesin-bitcoin-pozisyonlari-24-saatte-8-kez-tasfiye-oldu-hesapta-21-bin-dolar-kaldi-295524.html",
-      "publishedAt": "2026-12-19T03:56:16.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Binance nennt Termine bis März: Post-Quanten-Sicherheit im Fokus",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/binance-nennt-termine-bis-maerz-post-quanten-sicherheit-im-fokus-242782",
-      "publishedAt": "2026-12-19T03:30:00.000Z",
-      "lang": "de",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Peter Schiff kritisiert Bitcoin: Was macht Michael Saylor, wenn BTC auf 10.000 USD fällt?",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/peter-schiff-kritisiert-bitcoin-auf-10-000-usd-242744",
-      "publishedAt": "2026-12-19T03:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Lookonchain: Gala Games Köprüsündeki Saldırı Sonrası Tornado Cash’e 2.975 ETH Aktarıldı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/lookonchain-gala-games-koprusundeki-saldiri-sonrasi-tornado-cashe-2-975-eth-aktarildi-295520.html",
-      "publishedAt": "2026-12-19T02:37:31.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Hackean a proveedor de KYC de Coinbase y otros exchanges de criptomonedas",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/seguridad-bitcoin/hackean-proveedor-kyc-coinbase-okx-otros-exchanges",
-      "publishedAt": "2026-12-19T00:22:22.000Z",
-      "lang": "es",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Los exchanges quieren que comprar acciones sea tan fácil como comprar bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/exchanges-quieren-comprar-acciones-bitcoin",
-      "publishedAt": "2026-12-18T23:52:37.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "A 45-Year-Old Had $50,000 and Three Ways to Own Gold in May 2006. Now 65, the Gold Fund Is Worth About $259,700 and Newmont Stock About $149,700",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/18/a-45-year-old-had-50000-and-three-ways-to-own-gold-in-may-2006-now-65-the-gold-fund-is-worth-about-259700-and-newmont-stock-about-149700/?.tsrc=rss",
-      "publishedAt": "2026-12-18T23:47:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Paraguay se acerca a su límite energético mientras crecen la minería de bitcoin y la IA",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mineria/paraguay-se-acerca-a-su-limite-energetico-mineria-bitcoin",
-      "publishedAt": "2026-12-18T23:21:24.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Enviar y recibir bitcoin con más privacidad ya es posible en varias wallets",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/enviar-recibir-bitcoin-privacidad-ya-es-posible",
-      "publishedAt": "2026-12-18T22:56:36.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Trailbreaker Announces Amendment To Asset Purchase Agreement With Snowline Gold Corp.",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/trailbreaker-announces-amendment-asset-purchase-223000678.html?.tsrc=rss",
-      "publishedAt": "2026-12-18T22:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "SEC staff issues no-action letter letting Equiniti, Bullish convert shares to tokens",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/regulation/2026-12-18-sec-staff-issues-no-action-letter-letting-equiniti-bullish-convert-shares-tokens-456203",
-      "publishedAt": "2026-12-18T22:09:09.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Binance restringe operaciones con KuCoin: ¿cómo afecta a sus usuarios?",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/regulacion/binance-restringe-operaciones-kucoin-como-afecta-a-sus",
-      "publishedAt": "2026-12-18T22:08:52.000Z",
-      "lang": "es",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Binance restricts KuCoin transactions following EU sanctions",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-18T22:05:48.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
       ]
     },
     {
