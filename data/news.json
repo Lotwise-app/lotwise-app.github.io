@@ -1,7 +1,62 @@
 {
-  "fetchedAt": "2026-12-20T22:08:02.506Z",
+  "fetchedAt": "2026-12-21T01:27:47.945Z",
   "count": 100,
   "items": [
+    {
+      "title": "Horizon Gold targets Q2 investment decision at Gum Creek - ICYMI",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103868/horizon-gold-targets-q2-investment-decision-at-gum-creek-icymi-1103868.html?.tsrc=rss",
+      "publishedAt": "2026-12-21T00:40:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Year in review: Lightning Minerals targets maiden gold resource in 2027",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/video/review-lightning-minerals-targets-maiden-002527068.html?.tsrc=rss",
+      "publishedAt": "2026-12-21T00:25:27.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Adam Back sparks speculation with comment about Satoshi moving bitcoin",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/20/adam-back-tweet-about-satoshi-moving-his-bitcoin-sparks-sunday-speculations",
+      "publishedAt": "2026-12-21T00:22:02.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Billionaire Ray Dalio Called Gold ‘Risk-Reducing and Return-Enhancing’ in 2019. $100,000 in Gold Then Is Now About $252,000, and It Barely Slipped in the 2020 Crash",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/20/billionaire-ray-dalio-called-gold-risk-reducing-and-return-enhancing-in-2019-100000-in-gold-then-is-now-about-252000-and-it-barely-slipped-in-the-2020-crash/?.tsrc=rss",
+      "publishedAt": "2026-12-20T23:44:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "U.S. Senate confirms SEC, CFTC nominees who will have say over crypto rules",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules",
+      "publishedAt": "2026-12-20T22:21:27.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
     {
       "title": "Dogecoin Köprüsüne 4,9 Milyon Dolarlık Saldırı: 40 Milyon DOGE Köprüden Çıktı",
       "source": "Koin Bülteni",
@@ -1054,61 +1109,6 @@
       "lang": "de",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Coinbase Drops Identity Verification Provider After Customer Data Breach",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach",
-      "publishedAt": "2026-12-18T17:52:03.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Gold Extends Weekly Losses as Rate Hike Fears Put $3,618 in Focus",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-extends-weekly-losses-as-rate-hike-fears-put-3618-in-focus-200693887",
-      "publishedAt": "2026-12-18T17:46:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-18T17:40:44.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin Whale Moves $23 Million in BTC After 15 Years of Dormancy",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/385375/bitcoin-whale-moves-23-million-btc-15-years-dormancy",
-      "publishedAt": "2026-12-18T17:08:44.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Ethereum Hegotá’dan 20 Teklifi Çıkardı: Kuantuma Dayanıklı Hesaplar Nasıl Çalışacak?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/ethereum-hegotadan-20-teklifi-cikardi-kuantuma-dayanikli-hesaplar-nasil-calisacak-295500.html",
-      "publishedAt": "2026-12-18T17:01:20.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
       ]
     },
     {
