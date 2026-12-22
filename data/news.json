@@ -1,7 +1,219 @@
 {
-  "fetchedAt": "2026-12-22T00:02:03.131Z",
+  "fetchedAt": "2026-12-22T06:55:49.643Z",
   "count": 100,
   "items": [
+    {
+      "title": "Speculation is part of markets and is maturing, not dying, crypto execs tell Coinbase's Brian Armstrong",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/22/speculation-is-part-of-markets-and-is-maturing-not-dying-crypto-execs-tell-coinbase-s-brian-armstrong",
+      "publishedAt": "2026-12-22T06:27:57.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "A sub-$800M silver developer sitting on $3.3B in project value",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/sub-800m-silver-developer-sitting-062348783.html?.tsrc=rss",
+      "publishedAt": "2026-12-22T06:23:48.000Z",
+      "lang": "en",
+      "topics": [
+        "silver"
+      ]
+    },
+    {
+      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (22 Aralık 2026)",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-22-aralik-2026-295721.html",
+      "publishedAt": "2026-12-22T06:15:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin’de 9,9 Milyar Dolarlık Opsiyon Vadesi: 40 Bin Dolar Neden İzleniyor?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-99-milyar-dolarlik-opsiyon-vadesi-40-bin-dolar-neden-izleniyor-295717.html",
+      "publishedAt": "2026-12-22T05:37:55.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Early Ethereum buyer turns $31,600 into $155 million, moves ETH after six years",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/22/early-ethereum-buyer-turns-usd31-600-into-usd155-million-moves-eth-after-six-years",
+      "publishedAt": "2026-12-22T05:28:05.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Bitcoin stalls near $45,500 as Asian chip stocks slide on new China curbs",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/22/bitcoin-stalls-near-usd45-500-as-asian-chip-stocks-slide-on-new-china-curbs",
+      "publishedAt": "2026-12-22T05:21:53.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Will the precious metals bull market return as gold looks to regain its shine?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.euronews.com/2026/12/22/will-the-precious-metals-bull-market-return-as-gold-looks-to-regain-its-shine?.tsrc=rss",
+      "publishedAt": "2026-12-22T05:19:21.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Strategy’s Saylor warns against rushing Bitcoin’s quantum upgrade, Ethereum OG moves $152 million, and more",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/newsletters/the-daily/2026-12-21-strategys-saylor-bitcoin-quantum-upgrade-ethereum-og-moves-152-million-more-crypto-news-456446",
+      "publishedAt": "2026-12-22T04:45:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "Every Christmas Since 2015, a Grandmother Gave Each of Her 3 Grandchildren a 1-Ounce Gold Coin. Now 76, the 33 Coins She Paid About $61,800 For Are Worth About $121,800",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/21/every-christmas-since-2015-a-grandmother-gave-each-of-her-3-grandchildren-a-1-ounce-gold-coin-now-76-the-33-coins-she-paid-about-61800-for-are-worth-about-121800/?.tsrc=rss",
+      "publishedAt": "2026-12-22T04:24:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Güney Koreli Bitmax’tan Tüm Bitcoin Rezervini Satma Planı: Hisseleri Tavan Yaptı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/guney-koreli-bitmaxtan-tum-bitcoin-rezervini-satma-plani-hisseleri-tavan-yapti-295696.html",
+      "publishedAt": "2026-12-22T03:00:32.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Altcoin-Season 2027: Kommt nach dem Crash endlich die Wende?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/altcoin-season-2027-kommt-nach-dem-crash-endlich-die-wende-242857",
+      "publishedAt": "2026-12-22T03:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Kripto Yatırımcısı Üst Üste 5 İşlem Kazandı: Panelde 23,92 Milyon Dolarlık ETH Eksisi Var",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/kripto-yatirimcisi-ust-uste-5-islem-kazandi-panelde-2392-milyon-dolarlik-eth-eksisi-var-295692.html",
+      "publishedAt": "2026-12-22T02:04:27.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Alkane Resources targets next phase of gold growth after transformational year - ICYMI",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103940/alkane-resources-targets-next-phase-of-gold-growth-after-transformational-year-icymi-1103940.html?.tsrc=rss",
+      "publishedAt": "2026-12-22T01:37:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Gold prices fall as dollar firms, Fed rate hike concerns weigh on bullion",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-prices-hold-losses-rising-013158506.html?.tsrc=rss",
+      "publishedAt": "2026-12-22T01:31:58.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "AB’nin Yeni Kuralları Binance’in 3 Milyar Dolarlık Kârını Ortaya Çıkardı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/abnin-yeni-kurallari-binancein-3-milyar-dolarlik-karini-ortaya-cikardi-295687.html",
+      "publishedAt": "2026-12-22T01:31:30.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Pantoro Gold accelerates high-grade growth strategy as Racetrack emerges as key 2027 catalyst - ICYMI",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103939/pantoro-gold-accelerates-high-grade-growth-strategy-as-racetrack-emerges-as-key-2027-catalyst-icymi-1103939.html?.tsrc=rss",
+      "publishedAt": "2026-12-22T01:31:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Novo Resources targets next Hemi-style gold discovery in 2027 - ICYMI",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103938/novo-resources-targets-next-hemi-style-gold-discovery-in-2027-icymi-1103938.html?.tsrc=rss",
+      "publishedAt": "2026-12-22T01:19:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-22T00:25:54.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Kinross Gold (TSX:K) Rebounds In A Tough Stretch, Is It Still 46% Undervalued?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/kinross-gold-tsx-k-rebounds-001334416.html?.tsrc=rss",
+      "publishedAt": "2026-12-22T00:13:34.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "A 44-Year-Old Bought $10,000 of Gold the Day It Became as Easy to Buy as a Stock in 2004. Now 66, She Has About $76,400 and Saw It Rise in 2008 as Stocks Sank",
       "source": "Yahoo Finance GC=F",
@@ -157,7 +369,7 @@
       ]
     },
     {
-      "title": "Tres propuestas buscan preparar las wallets de Bitcoin para la era postcuántica",
+      "title": "Tres propuestas buscan preparar a las wallets de Bitcoin para la era postcuántica",
       "source": "CriptoNoticias",
       "sourceId": "criptonoticias",
       "link": "https://www.criptonoticias.com/tecnologia/tres-propuestas-buscan-preparar-wallets-bitcoin-era-postcuantica",
@@ -891,217 +1103,6 @@
       "lang": "de",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "Ethereum OG moves $152 million in ETH after six years of dormancy",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/markets/2026-12-21-ethereum-og-moves-152-million-worth-eth-456264",
-      "publishedAt": "2026-12-21T08:26:17.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Bitcoin gerilerken Ethereum borsa yatırım fonlarına giriş başladı",
-      "source": "BTC Haber",
-      "sourceId": "btchaber",
-      "link": "https://www.btchaber.com/bitcoin-gerilerken-ethereum-borsa-yatirim-fonlarina-giris-basladi",
-      "publishedAt": "2026-12-21T08:17:16.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "eth"
-      ]
-    },
-    {
-      "title": "Hacker zaubert zwei Quadrillionen Dogecoin aus dem Nichts",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/hacker-zaubert-zwei-quadrillionen-dogecoin-aus-dem-nichts-242829",
-      "publishedAt": "2026-12-21T08:03:37.000Z",
-      "lang": "de",
-      "topics": [
-        "memecoins"
-      ]
-    },
-    {
-      "title": "Goldpreis heute bei 3.649 USD – endet die Achterbahnfahrt?",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/goldpreis-heute-achterbahnfahrt-weihnachtswoche/marktbericht-gold/263997",
-      "publishedAt": "2026-12-21T07:30:49.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin schwächelt – Gewinnmitnahmen erreichen Jahreshoch",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-schwaechelt-gewinnmitnahmen-erreichen-jahreshoch-242827",
-      "publishedAt": "2026-12-21T07:15:20.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Silver Approaches Critical 90-Day Cycle as VC PMI Signals Potential Recovery",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/silver-approaches-critical-90day-cycle-as-vc-pmi-signals-potential-recovery-200693953",
-      "publishedAt": "2026-12-21T07:06:00.000Z",
-      "lang": "en",
-      "topics": [
-        "silver"
-      ]
-    },
-    {
-      "title": "South Korea’s Kakao Pay partners with Coinbase on won stablecoin push",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/business/2026-12-21-kakao-pay-coinbase-won-stablecoin-456255",
-      "publishedAt": "2026-12-21T06:59:40.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Paul Isaac Warns Of AI Valuation Excesses, Flags Nvidia Risks While Eyeing Opportunities In Amazon, Alphabet, Energy And Gold Stocks",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://stocktwits.com/news-articles/markets/equity/paul-isaac-warns-of-ai-valuation-excesses-flags-nvidia-risks-while-eyeing-opportunities-in-amazon-alphabet-energy-and-gold-stocks/cNdfzUtRa3I?.tsrc=rss",
-      "publishedAt": "2026-12-21T06:47:47.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Ethereum Could Keep Beating Bitcoin, Says Van De Poppe — UNI Is His ‘Straightforward’ Trade",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://stocktwits.com/news-articles/markets/cryptocurrency/altcoin-outlook-ethereum-outperforming-bitcoin-uni-straightforward-trade/cNdfzmcRa34?.tsrc=rss",
-      "publishedAt": "2026-12-21T06:33:38.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "eth"
-      ]
-    },
-    {
-      "title": "Хакер выпустил 2 септиллиона поддельных DOGE и похитил $5 млн",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/haker-vypustil-2-septilliona-poddelnyh-doge-i-pohitil-5-mln",
-      "publishedAt": "2026-12-21T06:21:12.000Z",
-      "lang": "ru",
-      "topics": [
-        "memecoins"
-      ]
-    },
-    {
-      "title": "Gold Outlook: Why the Hormuz Crisis Could Change Bullion’s Downtrend",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/2-gold-outlook-why-the-hormuz-crisis-could-change-bullions-downtrend-200693964",
-      "publishedAt": "2026-12-21T06:19:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (21 Aralık 2026)",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-21-aralik-2026-295624.html",
-      "publishedAt": "2026-12-21T06:15:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Binance says Ukraine is a key market while hedging on 2027 local exchange plans",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/21/binance-says-ukraine-is-a-key-market-while-hedging-on-2027-local-exchange-plans",
-      "publishedAt": "2026-12-21T05:56:45.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin’de Açık Anahtarı Görünen Bakiye Bir Ayda 1,56 Milyon BTC Azaldı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoinde-acik-anahtari-gorunen-bakiye-bir-ayda-156-milyon-btc-azaldi-295618.html",
-      "publishedAt": "2026-12-21T05:45:34.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Dogecoin bridge loses $5 million after attacker mints 2 septillion fake DOGE",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/21/dogecoin-bridge-loses-usd5-million-after-attacker-mints-2-septillion-fake-doge",
-      "publishedAt": "2026-12-21T05:34:26.000Z",
-      "lang": "en",
-      "topics": [
-        "memecoins"
-      ]
-    },
-    {
-      "title": "Bitcoin's exposure to future quantum attacks falls by 1.56 million BTC in a month",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/21/bitcoin-s-quantum-exposed-supply-falls-by-1-56-million-btc-in-a-month",
-      "publishedAt": "2026-12-21T05:16:41.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "A 69-Year-Old Retiree Bought 93 Gold Coins in Her IRA for About $100,000 in 2016. They’re Now Worth About $343,000, and Her Required Withdrawals Can Come Out in Coins",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/20/a-69-year-old-retiree-bought-93-gold-coins-in-her-ira-for-about-100000-in-2016-theyre-now-worth-about-343000-and-her-required-withdrawals-can-come-out-in-coins/?.tsrc=rss",
-      "publishedAt": "2026-12-21T04:17:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Justin Sun Arkadaşlarına Yaklaşık 5 Bin Bitcoin Verdiğini Söyledi: Yıllar Sonra Ne Oldu?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/justin-sun-arkadaslarina-yaklasik-5-bin-bitcoin-verdigini-soyledi-yillar-sonra-ne-oldu-295614.html",
-      "publishedAt": "2026-12-21T04:09:26.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Michael Saylor sees ‘no case’ for forcing Bitcoin holders to migrate",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/michael-saylor-sees-no-case-for-forcing-bitcoin-holders-to-migrate?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-21T03:52:03.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
       ]
     },
     {
