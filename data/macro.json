@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T14:16:12.250Z",
+  "generatedAt": "2026-12-23T13:58:33.837Z",
   "series": [
     {
       "id": "fedfunds",
@@ -9,11 +9,11 @@
       "source": "FRED (St. Louis Fed)",
       "sourceUrl": "https://fred.stlouisfed.org/series/DFF",
       "yoy": false,
-      "date": "2026-12-18",
+      "date": "2026-12-21",
       "value": 4.14,
-      "prevDate": "2026-12-17",
+      "prevDate": "2026-12-20",
       "prev": 4.14,
-      "fetchedAt": "2026-12-22T14:16:12.250Z"
+      "fetchedAt": "2026-12-23T13:58:33.837Z"
     },
     {
       "id": "us2y",
@@ -22,11 +22,11 @@
       "source": "FRED (St. Louis Fed)",
       "sourceUrl": "https://fred.stlouisfed.org/series/DGS2",
       "yoy": false,
-      "date": "2026-12-18",
-      "value": 4.81,
-      "prevDate": "2026-12-17",
+      "date": "2026-12-21",
+      "value": 4.86,
+      "prevDate": "2026-12-18",
       "prev": 4.81,
-      "fetchedAt": "2026-12-22T14:16:12.250Z"
+      "fetchedAt": "2026-12-23T13:58:33.837Z"
     },
     {
       "id": "us10y",
@@ -35,11 +35,11 @@
       "source": "FRED (St. Louis Fed)",
       "sourceUrl": "https://fred.stlouisfed.org/series/DGS10",
       "yoy": false,
-      "date": "2026-12-18",
-      "value": 4.98,
-      "prevDate": "2026-12-17",
-      "prev": 4.99,
-      "fetchedAt": "2026-12-22T14:16:12.250Z"
+      "date": "2026-12-21",
+      "value": 5.02,
+      "prevDate": "2026-12-18",
+      "prev": 4.98,
+      "fetchedAt": "2026-12-23T13:58:33.837Z"
     },
     {
       "id": "spread10y2y",
@@ -48,11 +48,11 @@
       "source": "FRED (St. Louis Fed)",
       "sourceUrl": "https://fred.stlouisfed.org/series/T10Y2Y",
       "yoy": false,
-      "date": "2026-12-21",
-      "value": 0.16,
-      "prevDate": "2026-12-18",
-      "prev": 0.17,
-      "fetchedAt": "2026-12-22T14:16:12.250Z"
+      "date": "2026-12-22",
+      "value": 0.17,
+      "prevDate": "2026-12-21",
+      "prev": 0.16,
+      "fetchedAt": "2026-12-23T13:58:33.837Z"
     },
     {
       "id": "uscpi",
@@ -65,7 +65,7 @@
       "value": 3.73,
       "prevDate": "2026-09-01",
       "prev": 3.72,
-      "fetchedAt": "2026-12-22T14:16:12.250Z"
+      "fetchedAt": "2026-12-23T13:58:33.837Z"
     },
     {
       "id": "usunemp",
@@ -78,7 +78,7 @@
       "value": 4,
       "prevDate": "2026-10-01",
       "prev": 4.1,
-      "fetchedAt": "2026-12-22T14:16:12.250Z"
+      "fetchedAt": "2026-12-23T13:58:33.837Z"
     },
     {
       "id": "usdindex",
@@ -91,7 +91,7 @@
       "value": 125.8799,
       "prevDate": "2026-12-17",
       "prev": 125.7824,
-      "fetchedAt": "2026-12-22T14:16:12.250Z"
+      "fetchedAt": "2026-12-23T13:58:33.837Z"
     },
     {
       "id": "vix",
@@ -100,11 +100,11 @@
       "source": "FRED (St. Louis Fed)",
       "sourceUrl": "https://fred.stlouisfed.org/series/VIXCLS",
       "yoy": false,
-      "date": "2026-12-18",
-      "value": 17.39,
-      "prevDate": "2026-12-17",
-      "prev": 20.38,
-      "fetchedAt": "2026-12-22T14:16:12.250Z"
+      "date": "2026-12-21",
+      "value": 17,
+      "prevDate": "2026-12-18",
+      "prev": 17.39,
+      "fetchedAt": "2026-12-23T13:58:33.837Z"
     },
     {
       "id": "ecbdfr",
@@ -117,7 +117,7 @@
       "value": 2.75,
       "prevDate": "2026-09-16",
       "prev": 2.5,
-      "fetchedAt": "2026-12-22T14:16:12.250Z"
+      "fetchedAt": "2026-12-23T13:58:33.837Z"
     }
   ]
 }
