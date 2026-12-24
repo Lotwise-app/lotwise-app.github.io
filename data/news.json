@@ -1,7 +1,383 @@
 {
-  "fetchedAt": "2026-12-24T07:41:34.217Z",
+  "fetchedAt": "2026-12-24T15:24:56.383Z",
   "count": 100,
   "items": [
+    {
+      "title": "Can a Gold Mining Stock Pay a Retiree’s Bills?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/24/can-a-gold-mining-stock-pay-a-retirees-bills/?.tsrc=rss",
+      "publishedAt": "2026-12-24T15:00:52.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "BC-Gold Futures",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-futures-150021027.html?.tsrc=rss",
+      "publishedAt": "2026-12-24T15:00:21.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin acumula 41 días de miedo extremo y 2026 deja un récord histórico de pesimismo",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bitcoin-acumula-41-dias-miedo-extremo-2026-record",
+      "publishedAt": "2026-12-24T14:40:07.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold price today Dec. 24, 2026: Live spot rate and historical chart",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://nypost.com/business/gold-price-today-dec-24-2026-live-spot-rate-and-historical-chart/?.tsrc=rss",
+      "publishedAt": "2026-12-24T14:31:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Können KI-Agenten Ethereum programmieren? Experten starten den großen Härtetest",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/koennen-ki-agenten-ethereum-programmieren-experten-starten-den-grossen-haertetest-243028",
+      "publishedAt": "2026-12-24T14:30:00.000Z",
+      "lang": "de",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Upbit’ten Bu Altcoin İçin Kritik Uyarı: Fiyat Oynaklığı Artabilir!",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/upbitten-bu-altcoin-icin-kritik-uyari-fiyat-oynakligi-artabilir-295962.html",
+      "publishedAt": "2026-12-24T14:08:34.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "The Year in Solana 2026: Faster Than Ever, Despite a Brutal Market",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/385516/year-in-solana-2026-faster-than-ever-brutal-market",
+      "publishedAt": "2026-12-24T14:01:03.000Z",
+      "lang": "en",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Wall Street Analysts Think Gold.com (GOLD) Is a Good Investment: Is It?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-think-gold-133004749.html?.tsrc=rss",
+      "publishedAt": "2026-12-24T13:30:04.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Live updates: Bitcoin makes Christmas push for $50,000",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tech/2026/12/24/live-updates-bitcoin-makes-christmas-push-for-usd50-000",
+      "publishedAt": "2026-12-24T13:17:43.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Why Is IAMGOLD (TSX:IMG) Backing Gold Exploration Through 2027?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/why-iamgold-tsx-img-backing-130731729.html?.tsrc=rss",
+      "publishedAt": "2026-12-24T13:07:31.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Last-Minute-Geschenk zu Weihnachten: Lohnt sich jetzt ein Bitcoin-Sparplan?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-sparplan-zu-weihnachten-lohnt-sich-das-243038",
+      "publishedAt": "2026-12-24T13:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Doce pasos de seguridad para proteger tu bitcoin y auditar en 2027",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/doce-pasos-seguridad-proteger-tu-bitcoin-auditar-2027",
+      "publishedAt": "2026-12-24T13:00:00.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "SOL Strategies продала 35% запасов Solana",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/sol-strategies-prodala-35-zapasov-solana",
+      "publishedAt": "2026-12-24T12:41:00.000Z",
+      "lang": "ru",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Gold Outlook: Can Bullion Hold $3,620 Amid Rising Geopolitical Uncertainty?",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/3-gold-outlook-can-bullion-hold-3620-amid-rising-geopolitical-uncertainty-200694215",
+      "publishedAt": "2026-12-24T12:40:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin unter Zinsdruck: Fed-Entscheid im Januar und Handelsfrieden",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-unter-zinsdruck-fed-entscheid-im-januar-und-handelsfrieden-243031",
+      "publishedAt": "2026-12-24T12:12:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "China will auch die Herstellung von Bitcoin-Mining-Geräten verbieten",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/china-will-auch-die-herstellung-von-bitcoin-mining-geraeten-verbieten-243037",
+      "publishedAt": "2026-12-24T11:22:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "What happened to the gold price in 2026?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://moneyweek.com/investments/commodities/gold/gold-price?.tsrc=rss",
+      "publishedAt": "2026-12-24T11:21:41.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Gold Price Today on December 24, 2026",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.usatoday.com/story/money/investing/2026/12/24/gold-price-on-december-24-2026/93370194007/?.tsrc=rss",
+      "publishedAt": "2026-12-24T11:09:15.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Kripto piyasasında 2026 tablosu: Bitcoin’de sert düşüşler ve hacim kaymaları",
+      "source": "BTC Haber",
+      "sourceId": "btchaber",
+      "link": "https://www.btchaber.com/kripto-piyasasinda-2026-tablosu-bitcoinde-sert-dususler-ve-hacim-kaymalari",
+      "publishedAt": "2026-12-24T10:59:14.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "US Treasury finalizes rules for state oversight of stablecoins",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-24T10:56:22.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Gold’s Festive Surge: A Glimmer of Recovery in a Fragile Market",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/golds-festive-surge-a-glimmer-of-recovery-in-a-fragile-market-200694209",
+      "publishedAt": "2026-12-24T10:45:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Quantenschutz für Bitcoin: Kleine Zahlungen könnten 7 Prozent Gebühren kosten",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/quantenschutz-fuer-bitcoin-zahlungen-mit-hohen-gebuehren-243026",
+      "publishedAt": "2026-12-24T10:24:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Banks predict jump in gold price as government deficits rise",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://uk.finance.yahoo.com/news/banks-predict-jump-gold-price-100000669.html?.tsrc=rss",
+      "publishedAt": "2026-12-24T10:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bis zu fünf Jahre Haft: Kreml geht hart gegen illegales Bitcoin Mining vor",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bis-zu-fuenf-jahre-haft-russland-geht-hart-gegen-illegales-bitcoin-mining-vor-242993",
+      "publishedAt": "2026-12-24T10:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Narrativas que dominarán 2027 (y las que morirán) en el mercado de Bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/opinion/narrativas-dominaran-2027-moriran-mercado-bitcoin",
+      "publishedAt": "2026-12-24T10:00:00.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin, Asian stocks find Christmas cheer in US-China trade truce",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-24T09:08:08.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Sberbank Bitcoin ve Ethereum İşlemlerini Tüm Müşterilerine Açtı: 40 Bini Aşkın Cüzdan Başvurusu",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/sberbank-bitcoin-ve-ethereum-islemlerini-tum-musterilerine-acti-40-bini-askin-cuzdan-basvurusu-295941.html",
+      "publishedAt": "2026-12-24T09:03:59.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "Bitcoin’de Fiyat Aralığı Daralıyor: 49 Bin Doların Üstünde ve 44.500 Doların Altında Ne Olabilir?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-fiyat-araligi-daraliyor-49-bin-dolarin-ustunde-ve-44-500-dolarin-altinda-ne-olabilir-295937.html",
+      "publishedAt": "2026-12-24T08:48:59.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "USA und China verlängern Handelsfrieden: Weihnachtsgeschenk für Bitcoin-Anleger?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/usa-und-china-verlaengern-handelsfrieden-weihnachtsgeschenk-fuer-bitcoin-anleger-243014",
+      "publishedAt": "2026-12-24T08:40:23.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Goldpreis zwischen Weihnachten und Silvester – eine erstaunliche Statistik",
+      "source": "Goldreporter",
+      "sourceId": "goldreporter",
+      "link": "https://www.goldreporter.de/goldpreis-weihnachten-silvester-statistik/analyse/264092",
+      "publishedAt": "2026-12-24T08:00:25.000Z",
+      "lang": "de",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin Son Çeyrekte 9 Yılın 5’inde Yükseldi: 2026’da Düşüş Yüzde 44",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-son-ceyrekte-9-yilin-5inde-yukseldi-2026da-dusus-yuzde-44-295924.html",
+      "publishedAt": "2026-12-24T08:00:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Navidad con bitcoin: mercados y donaciones que reúnen a comunidades",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/comunidad/adopcion/navidad-bitcoin-mercados-cenas-donaciones-reunen-comunidades",
+      "publishedAt": "2026-12-24T08:00:00.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/24/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-usd60-000-here-s-what-happens-next",
+      "publishedAt": "2026-12-24T07:41:12.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold Finds Its Footing: Can the Bounce Last?",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-finds-its-footing-can-the-bounce-last-200694197",
+      "publishedAt": "2026-12-24T07:37:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Upbit Bu Altcoin’in İşlem Desteğini Sonlandırıyor: Tarih Açıklandı!",
       "source": "Koin Bülteni",
@@ -34,6 +410,17 @@
       "lang": "tr",
       "topics": [
         "altcoins"
+      ]
+    },
+    {
+      "title": "US Dollar Price Forecast: DXY Holds Under 106.66, EUR/USD Guards 1.0656, GBP/USD Stalls",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-065102839.html?.tsrc=rss",
+      "publishedAt": "2026-12-24T06:51:02.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
       ]
     },
     {
@@ -93,6 +480,17 @@
       ]
     },
     {
+      "title": "Gold Reflects Evolving War Dynamics Amid Prolonged Selling",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-reflects-evolving-war-dynamics-amid-prolonged-selling-200694192",
+      "publishedAt": "2026-12-24T06:04:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
       "title": "A proposed bitcoin quantum fix could take more than 1% of small balances in fees",
       "source": "CoinDesk",
       "sourceId": "coindesk",
@@ -101,6 +499,17 @@
       "lang": "en",
       "topics": [
         "btc"
+      ]
+    },
+    {
+      "title": "Is America Buying Time at Gold’s Expense?",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/is-america-buying-time-at-golds-expense-200694188",
+      "publishedAt": "2026-12-24T05:38:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
       ]
     },
     {
@@ -148,7 +557,7 @@
       ]
     },
     {
-      "title": "Gold prices mixed as U.S. spending data, Fed rate outlook keep investors cautious",
+      "title": "Gold prices rise as dollar retreats, investors assess U.S. inflation outlook",
       "source": "Yahoo Finance GC=F",
       "sourceId": "yahoo-gcf",
       "link": "https://finance.yahoo.com/markets/commodities/articles/gold-prices-mixed-u-spending-040802181.html?.tsrc=rss",
@@ -703,422 +1112,6 @@
       "lang": "en",
       "topics": [
         "silver"
-      ]
-    },
-    {
-      "title": "BC-Gold Futures",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-futures-150023111.html?.tsrc=rss",
-      "publishedAt": "2026-12-23T15:00:23.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "CFTC подала в суд на Калифорнию из-за Kalshi",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/cftc-podala-v-sud-na-kaliforniyu-iz-za-kalshi",
-      "publishedAt": "2026-12-23T15:00:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Ethereum Foundation tests whether AI can handle the network’s future upgrades",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/ecosystems/2026-12-23-ethereum-foundation-tests-whether-ai-can-handle-networks-future-upgrades-456647",
-      "publishedAt": "2026-12-23T14:55:49.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Inflación de EE. UU. supera lo esperado y bitcoin cae antes de la reunión de la Fed",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/inflacion-ee-uu-supera-esperado-bitcoin-cae-fed",
-      "publishedAt": "2026-12-23T14:52:51.000Z",
-      "lang": "es",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "3 Things to Know About Vista Gold's Artemis Deal",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/23/vista-gold-3-key-takeaways-for-long-term-investors/?.tsrc=rss",
-      "publishedAt": "2026-12-23T14:31:50.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold Investors Face an Unexpected Inflation Twist",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-investors-face-unexpected-inflation-142134600.html?.tsrc=rss",
-      "publishedAt": "2026-12-23T14:21:34.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "ABD’de Çekirdek Enflasyon 3 Yılın Zirvesinde: Kasım Verisi Beklentiyi Aştı mı?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/abdde-cekirdek-enflasyon-3-yilin-zirvesinde-kasim-verisi-beklentiyi-asti-mi-295862.html",
-      "publishedAt": "2026-12-23T14:02:35.000Z",
-      "lang": "tr",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Gold Faces Pressure as Inflation Persists",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-faces-pressure-as-inflation-persists-200694166",
-      "publishedAt": "2026-12-23T13:58:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "American Eagle Gold Corp. (TSXV: AE) Reflects on Successful 2026, Expands Drill Program, and Invites Investors to Ore Day Vancouver",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://canadianmarkets.news/american-eagle-gold-corp-tsxv-ae-reflects-on-successful-2026-expands-drill-program-and-invites-investors-to-ore-day-vancouver/?.tsrc=rss",
-      "publishedAt": "2026-12-23T13:51:20.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin ETF’lerinden 7 Günde 634 Milyon Dolar Çıktı: Ethereum Fonları Artıda Kaldı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-etflerinden-7-gunde-634-milyon-dolar-cikti-ethereum-fonlari-artida-kaldi-295857.html",
-      "publishedAt": "2026-12-23T13:46:01.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "eth"
-      ]
-    },
-    {
-      "title": "Park Edge Advisors to Launch the Park Edge Adaptive Risk™ ETF, Closes Section 351 Exchange Window for Eligible Investors on January 6th, 2027",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/options/articles/park-edge-advisors-launch-park-133900377.html?.tsrc=rss",
-      "publishedAt": "2026-12-23T13:39:00.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "TSX futures edge higher ahead of key U.S. inflation data",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/economy/policy/articles/tsx-futures-edge-higher-ahead-131212851.html?.tsrc=rss",
-      "publishedAt": "2026-12-23T13:12:12.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Live updates: Bitcoin slips back to $47,000 as inflation data points to more rate hikes",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data",
-      "publishedAt": "2026-12-23T12:56:21.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Welcome to The Trenches: Decrypt and Phantom's New Meme Coin Situation Room",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/385612/welcome-to-the-trenches-decrypt-and-phantoms-new-meme-coin-situation-room",
-      "publishedAt": "2026-12-23T12:40:51.000Z",
-      "lang": "en",
-      "topics": [
-        "memecoins"
-      ]
-    },
-    {
-      "title": "Silver price today, Wednesday, December 23, 2026: Silver slides 39.5% since last year",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/personal-finance/investing/article/silver-price-today-wednesday-december-23-2026-silver-slides-395-since-last-year-123717042.html?.tsrc=rss",
-      "publishedAt": "2026-12-23T12:37:17.000Z",
-      "lang": "en",
-      "topics": [
-        "silver"
-      ]
-    },
-    {
-      "title": "Ethereum devs back PQ Orbit for post-quantum consensus upgrade",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/ethereum-devs-pq-orbit-post-quantum-consensus-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-23T12:30:44.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Gold price today, Wednesday, December 23, 2026: Gold experts weigh in on next year after a disappointing 2026",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-price-today-wednesday-december-23-2026-gold-experts-weigh-in-on-next-year-after-a-disappointing-2026-122519705.html?.tsrc=rss",
-      "publishedAt": "2026-12-23T12:25:19.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "XRP falls 19% in a month as sellers keep the upper hand on Binance",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/23/xrp-falls-19-in-a-month-as-sellers-keep-the-upper-hand-on-binance",
-      "publishedAt": "2026-12-23T12:09:01.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "IAMGOLD Corporation (TSX: IMG) Files Technical Report for Côté Gold Project, Highlighting Significant Reserve Increase and Extended Mine Life",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://canadianmarkets.news/iamgold-corporation-tsx-img-files-technical-report-for-cote-gold-project-highlighting-significant-reserve-increase-and-extended-mine-life/?.tsrc=rss",
-      "publishedAt": "2026-12-23T12:02:14.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Harfang Exploration Inc. (TSXV:HAR) Announces Completion of 2026 Surface Exploration at Egan Gold Project",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://canadianmarkets.news/harfang-exploration-inc-tsxvhar-announces-completion-of-2026-surface-exploration-at-egan-gold-project/?.tsrc=rss",
-      "publishedAt": "2026-12-23T12:02:13.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Adyton Resources Corporation (TSXV: ADY) Reports Transformational Year with Progress Across Key Gold and Copper Projects",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://canadianmarkets.news/adyton-resources-corporation-tsxv-ady-reports-transformational-year-with-progress-across-key-gold-and-copper-projects/?.tsrc=rss",
-      "publishedAt": "2026-12-23T12:02:13.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold Risks a 5% Correction Amid Uncertainty Over a Hormuz Agreement",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-risks-a-5-correction-amid-uncertainty-over-a-hormuz-agreement-200694159",
-      "publishedAt": "2026-12-23T12:02:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Harfang Exploration Inc. (TSXV:HAR) Completes 2026 Surface Exploration on Egan Gold Project, Identifies New Gold Anomalies",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://canadianmarkets.news/harfang-exploration-inc-tsxvhar-completes-2026-surface-exploration-on-egan-gold-project-identifies-new-gold-anomalies/?.tsrc=rss",
-      "publishedAt": "2026-12-23T12:01:20.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Sürekli Vadeli İşlemlerde Geleneksel Varlıklar Ether’i Geçti: Bitcoin’in Payı da Arttı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/surekli-vadeli-islemlerde-geleneksel-varliklar-etheri-gecti-bitcoinin-payi-da-artti-295852.html",
-      "publishedAt": "2026-12-23T11:59:45.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "eth"
-      ]
-    },
-    {
-      "title": "Lookonchain’den Paribu İçin 13,58 Milyon Dolarlık Saldırı Bildirimi: Fonların Çoğu ETH’ye Çevrildi",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/lookonchainden-paribu-icin-1358-milyon-dolarlik-saldiri-bildirimi-fonlarin-cogu-ethye-cevrildi-295847.html",
-      "publishedAt": "2026-12-23T11:44:45.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Una investigación de Anthropic revela el costo de blindar Bitcoin contra la cuántica",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/seguridad-bitcoin/investigacion-anthropic-revela-costo-blindar-bitcoin-contra-cuantica",
-      "publishedAt": "2026-12-23T11:17:50.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin gegen Quantencomputer: Diese vier Schritte schlägt Grayscale vor",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-quantensicher-machen-diese-vier-schritte-schlaegt-grayscale-vor-242946",
-      "publishedAt": "2026-12-23T11:10:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin traders cling to hedges down to $35,000 as $10.6 billion expiry nears",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/23/bitcoin-traders-cling-to-hedges-down-to-usd35-000-as-usd10-6-billion-expiry-nears",
-      "publishedAt": "2026-12-23T11:05:30.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin frente al día Q: la migración debe empezar ya en la red principal",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/bitcoin-frente-dia-q-migracion-debe-empezar-ya",
-      "publishedAt": "2026-12-23T11:00:00.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Türkei verdreifacht Goldimporte – Silber bleibt auf der Strecke",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/tuerkei-goldimporte-silberimporte-november-2026/marktdaten/264085",
-      "publishedAt": "2026-12-23T10:53:23.000Z",
-      "lang": "de",
-      "topics": [
-        "silver"
-      ]
-    },
-    {
-      "title": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts",
-      "publishedAt": "2026-12-23T10:43:50.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin-Zweifel in Südkorea: Diese drei Gründe nennt Bitmax für den Verkauf",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-zweifel-in-suedkorea-diese-drei-gruende-nennt-bitmax-fuer-den-verkauf-242968",
-      "publishedAt": "2026-12-23T10:30:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Goldpreis rutscht weiter ab – Jahrestief in Reichweite",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/goldpreis-jahrestief-in-reichweite-charttechnik/charttechnik/264079",
-      "publishedAt": "2026-12-23T10:24:08.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold at a Critical Turning Point: PCE Inflation Data Set to Move Markets",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-at-a-critical-turning-point-pce-inflation-data-set-to-move-markets-200694154",
-      "publishedAt": "2026-12-23T10:17:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Gold Faces a Critical Inflation Test as Fed Rate Expectations Drive Its Next Move",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-faces-a-critical-inflation-test-as-fed-rate-expectations-drive-its-next-move-200694153",
-      "publishedAt": "2026-12-23T10:12:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Upbit Bu Altcoin İçin İşlem Uyarısı Süresini Uzattı: Sonraki Karar Ocak’ta",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/upbit-bu-altcoin-icin-islem-uyarisi-suresini-uzatti-sonraki-karar-ocakta-295842.html",
-      "publishedAt": "2026-12-23T09:55:33.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Bitcoin pares gains after rallying to $49K on Anthropic quantum review",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-pares-rallying-49k-anthropic-quantum-review?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-23T09:38:14.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
       ]
     }
   ]
