@@ -1,7 +1,29 @@
 {
-  "fetchedAt": "2026-12-24T20:46:45.151Z",
+  "fetchedAt": "2026-12-25T01:03:51.286Z",
   "count": 100,
   "items": [
+    {
+      "title": "A 62-Year-Old Retiree Lost $80,565 on $500,000 in Stocks and Bonds in 2022. The Same Retiree With 10% in Gold Lost $7,670 Less, and His Gold Has Nearly Doubled Since",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/24/a-62-year-old-retiree-lost-80565-on-500000-in-stocks-and-bonds-in-2022-the-same-retiree-with-10-in-gold-lost-7670-less-and-his-gold-has-nearly-doubled-since/?.tsrc=rss",
+      "publishedAt": "2026-12-24T23:53:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "1911 Gold Enters Into US$10 Million Gold Stream With Auramet, Including a Buyback Option",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/news/1911-gold-enters-us-10-223900564.html?.tsrc=rss",
+      "publishedAt": "2026-12-24T22:39:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Bitcoin ETF’lerinden Kasımda 6 Milyar Doları Aşan Çıkış: Kriptoda Hangi Piyasalar Büyüdü?",
       "source": "Koin Bülteni",
@@ -1088,28 +1110,6 @@
       "link": "https://koinbulteni.com/bitcoinin-spot-hacimdeki-payi-yuzde-75e-yaklasti-bu-bir-dip-sinyali-mi-295866.html",
       "publishedAt": "2026-12-23T17:34:18.000Z",
       "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Kraken startet xPOs: EU und USA bleiben ausgeschlossen",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/kraken-startet-xpos-eu-und-usa-bleiben-ausgeschlossen-243001",
-      "publishedAt": "2026-12-23T17:31:52.000Z",
-      "lang": "de",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin’s Attention Vacuum",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/newsletters/data-and-insights/2026-12-23-data-insights-predicting-2026-bitcoins-attention-vacuum-456563",
-      "publishedAt": "2026-12-23T17:27:00.000Z",
-      "lang": "en",
       "topics": [
         "btc"
       ]
