@@ -1,7 +1,120 @@
 {
-  "fetchedAt": "2026-12-25T15:27:43.693Z",
+  "fetchedAt": "2026-12-25T20:46:56.875Z",
   "count": 100,
   "items": [
+    {
+      "title": "Coinbase sufre un robo de más de USD 80 millones por un error en su plataforma",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/coinbase-sufre-robo-mas-usd-80-millones-error-plataforma",
+      "publishedAt": "2026-12-25T20:03:30.000Z",
+      "lang": "es",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "2026’da Kriptoya Damga Vuran 12 Olay: Bitcoin’de Ayı Piyasası, Binance’te Rekor Hırsızlık",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/2026da-kriptoya-damga-vuran-12-olay-bitcoinde-ayi-piyasasi-binancete-rekor-hirsizlik-296324.html",
+      "publishedAt": "2026-12-25T19:10:34.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Crypto’s 12 biggest stories of 2026: From bitcoin’s bear market to Strategy’s BTC sales, tokenized stocks and the $6.3 billion Binance hack",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-25-cryptos-12-biggest-stories-of-2026-from-bitcoins-bear-market-to-strategys-btc-sales-tokenized-stocks-and-the-6-3-billion-binance-hack-447061",
+      "publishedAt": "2026-12-25T19:01:02.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitcoin went mainstream, but can it stay revolutionary?",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-25T18:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Inside Venice, bitcoin pioneer Erik Voorhees’ $1 billion private AI company",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/business/2026/12/25/inside-venice-bitcoin-pioneer-erik-voorhees-usd1-billion-private-ai-company",
+      "publishedAt": "2026-12-25T17:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "2026: el año de la brecha en la autocustodia de Bitcoin",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/opinion/2026-ano-brecha-autocustodia-bitcoin",
+      "publishedAt": "2026-12-25T17:00:00.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold Faces a Challenging Start to 2027 as Inflation and Rate Risks Build",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/gold-price-forecast-could-uschina-trade-tensions-deepen-bullions-downtrend-200694260",
+      "publishedAt": "2026-12-25T16:13:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin taps $50K, but Glassnode warns the market bottom may not be in",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-25T16:04:58.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Frauen und Bitcoin: “Es ist völlig legitim, nicht in Krypto zu investieren”",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/frauen-und-bitcoin-voellig-legitim-nicht-in-krypto-zu-investieren-242919",
+      "publishedAt": "2026-12-25T16:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold Is Heading for Its Worst Year Since 2013—2 Ways to Play It in 2027",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.marketbeat.com/articles/gold-is-heading-for-its-worst-year-since-2013-2-ways-to-play-it-in-2027/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+      "publishedAt": "2026-12-25T15:20:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Kripto Hazinesi Şirketleri Rezervlerinin Altında Fiyatlandı: Kimi Bitcoin Sattı, Kimi Staking’e Yöneldi",
       "source": "Koin Bülteni",
@@ -260,7 +373,7 @@
       ]
     },
     {
-      "title": "1. Gold Price Forecast: Could Bearish Doji Signal a Gap-Down Opening?",
+      "title": "Gold Price Forecast: Could Bearish Doji Signal a Gap-Down Opening?",
       "source": "Investing.com Commodities",
       "sourceId": "investing-commodities",
       "link": "https://www.investing.com/analysis/1-gold-price-forecast-could-bearish-doji-signal-a-gapdown-opening-200694252",
@@ -1001,118 +1114,6 @@
       "lang": "en",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Gold Finds Its Footing: Can the Bounce Last?",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-finds-its-footing-can-the-bounce-last-200694197",
-      "publishedAt": "2026-12-24T07:37:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Upbit Bu Altcoin’in İşlem Desteğini Sonlandırıyor: Tarih Açıklandı!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/upbit-bu-altcoinin-islem-destegini-sonlandiriyor-tarih-aciklandi-13-295930.html",
-      "publishedAt": "2026-12-24T07:24:34.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "TD Cowen Sees 2 More Fed Hikes on the Road to $5,000 Gold",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/td-cowen-sees-2-more-fed-hikes-on-the-road-to-5000-gold-200694194",
-      "publishedAt": "2026-12-24T07:06:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bithumb’dan Bir Altcoin İçin Kritik Karar: İşlemler Sona Eriyor!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bithumbdan-bir-altcoin-icin-kritik-karar-islemler-sona-eriyor-6-295926.html",
-      "publishedAt": "2026-12-24T07:03:40.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "US Dollar Price Forecast: DXY Holds Under 106.66, EUR/USD Guards 1.0656, GBP/USD Stalls",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-065102839.html?.tsrc=rss",
-      "publishedAt": "2026-12-24T06:51:02.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Houdini принес SOL Strategies около 82% квартальной выручки",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/houdini-prines-sol-strategies-82-kvartalnoj-vyruchki",
-      "publishedAt": "2026-12-24T06:50:43.000Z",
-      "lang": "ru",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Bitcoin İçin Kuantum Koruması Küçük Bakiyeleri Etkileyebilir: 20 Dolara 1,40 Dolar Ücret",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-icin-kuantum-korumasi-kucuk-bakiyeleri-etkileyebilir-20-dolara-140-dolar-ucret-295916.html",
-      "publishedAt": "2026-12-24T06:35:49.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Solana Biriktiren Şirket Borç İçin SOL’larının Yüzde 35’ini Sattı: Teminatta 44 Dolar Riski",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/solana-biriktiren-sirket-borc-icin-sollarinin-yuzde-35ini-satti-teminatta-44-dolar-riski-295910.html",
-      "publishedAt": "2026-12-24T06:20:49.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (24 Aralık 2026)",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-24-aralik-2026-295912.html",
-      "publishedAt": "2026-12-24T06:19:44.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Binance Bu 8 Altcoin’i Delist Edebilir: İzleme Etiketi Eklenecek, Bir Altcoin Yüzde 19 Düştü",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/binance-bu-8-altcoini-delist-edebilir-izleme-etiketi-eklenecek-bir-altcoin-yuzde-19-dustu-295906.html",
-      "publishedAt": "2026-12-24T06:05:49.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins",
-        "exchanges"
       ]
     }
   ]
