@@ -1,7 +1,85 @@
 {
-  "fetchedAt": "2026-12-25T01:03:51.286Z",
+  "fetchedAt": "2026-12-25T07:54:06.878Z",
   "count": 100,
   "items": [
+    {
+      "title": "Newmont (NEM) Could Be 63% Overvalued On Gold Price Rebound And Margin Debate",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/newmont-nem-could-63-overvalued-070908295.html?.tsrc=rss",
+      "publishedAt": "2026-12-25T07:09:08.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "China moves to ban building, selling and even storing bitcoin mining machines",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tech/2026/12/25/china-moves-to-ban-building-selling-and-even-storing-bitcoin-mining-machines",
+      "publishedAt": "2026-12-25T06:45:19.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "regulation"
+      ]
+    },
+    {
+      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (25 Aralık 2026)",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-25-aralik-2026-296282.html",
+      "publishedAt": "2026-12-25T06:19:40.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin climbs toward $50,000 as oil slides and tech stocks bounce",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/25/bitcoin-climbs-toward-usd50-000-as-oil-slides-and-tech-stocks-bounce",
+      "publishedAt": "2026-12-25T06:12:21.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold Price Rebound Could Be A Game Changer For Newmont (NEM)",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-price-rebound-could-game-051140571.html?.tsrc=rss",
+      "publishedAt": "2026-12-25T05:11:40.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "12 Kurumun Kripto Tahminleri İncelendi: Bitcoin’de Zirve Beklentisi Tutmadı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/12-kurumun-kripto-tahminleri-incelendi-bitcoinde-zirve-beklentisi-tutmadi-296278.html",
+      "publishedAt": "2026-12-25T03:37:14.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "XRP-Prognose 2027: Gelingt der Kryptowährung nach dem Absturz ein Comeback?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/xrp-prognose-2027-gelingt-der-kryptowaehrung-das-comeback-243015",
+      "publishedAt": "2026-12-25T03:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "altcoins"
+      ]
+    },
     {
       "title": "A 62-Year-Old Retiree Lost $80,565 on $500,000 in Stocks and Bonds in 2022. The Same Retiree With 10% in Gold Lost $7,670 Less, and His Gold Has Nearly Doubled Since",
       "source": "Yahoo Finance GC=F",
@@ -1033,85 +1111,6 @@
       "lang": "en",
       "topics": [
         "regulation"
-      ]
-    },
-    {
-      "title": "Coinbase 5 Altcoini Delist Edecek, Biri Yüzde 17 Yükseldi!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/coinbase-5-altcoini-delist-edecek-biri-yuzde-17-yukseldi-295876.html",
-      "publishedAt": "2026-12-23T19:09:23.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "AHMAD FX Announces Its Gold-Market Analysis",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/ahmad-fx-announces-gold-market-185300646.html?.tsrc=rss",
-      "publishedAt": "2026-12-23T18:53:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Anthropic muestra un riesgo del plan postcuántico de Bitcoin, pese al alza del mercado",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/anthropic-riesgo-postcuantico-bitcoin-alza-precio",
-      "publishedAt": "2026-12-23T18:22:00.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "La ofensiva de China contra Bitcoin ahora apunta a los fabricantes de equipos",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/regulacion/ofensiva-china-contra-bitcoin-ahora-apunta-a-fabricantes",
-      "publishedAt": "2026-12-23T18:18:55.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin-Kursanalyse: Verhindert der US-Dollar die Kursumkehr?",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-kursanalyse-verhindert-der-us-dollar-die-kursumkehr-242987",
-      "publishedAt": "2026-12-23T18:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-23T17:40:18.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin’in Spot Hacimdeki Payı Yüzde 75’e Yaklaştı: Bu Bir Dip Sinyali mi?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoinin-spot-hacimdeki-payi-yuzde-75e-yaklasti-bu-bir-dip-sinyali-mi-295866.html",
-      "publishedAt": "2026-12-23T17:34:18.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
       ]
     }
   ]
