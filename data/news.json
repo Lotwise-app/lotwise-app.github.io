@@ -1,7 +1,18 @@
 {
-  "fetchedAt": "2026-12-26T19:00:08.160Z",
+  "fetchedAt": "2026-12-26T22:41:59.668Z",
   "count": 100,
   "items": [
+    {
+      "title": "North Korean hackers breached two Binance executives’ computers before separate group stole $6.3 billion: WSJ",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/regulation/2026-12-26-north-korean-hackers-breached-two-binance-executives-computers-before-separate-group-stole-6-3-billion-wsj-457856",
+      "publishedAt": "2026-12-26T19:09:56.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
     {
       "title": "Bitcoin’de Noel Rallisi Gerçek mi? 11 Yıllık Ortalamayı İki Yükseliş Değiştirdi",
       "source": "Koin Bülteni",
@@ -1107,17 +1118,6 @@
       "lang": "en",
       "topics": [
         "exchanges"
-      ]
-    },
-    {
-      "title": "Billionaire John Paulson Had $1.14 Billion Riding on Just 3 Gold Stocks, and Their Value Climbed $99 Million Without Buying Another Share",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/investing/2026/12/24/billionaire-john-paulson-had-1-14-billion-riding-on-just-3-gold-stocks-and-their-value-climbed-99-million-without-buying-another-share/?.tsrc=rss",
-      "publishedAt": "2026-12-24T17:26:34.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
       ]
     }
   ]
