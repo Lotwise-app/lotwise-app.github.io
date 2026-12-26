@@ -149,6 +149,7 @@
     });
   }
   function show(z, p) {
+    if (drawing()) return;
     shown = z;
     var dem = z.kind === "demand";
     var when = z.t != null && typeof fmtTime === "function" ? fmtTime(Number(z.t), true) : "—";
@@ -172,6 +173,15 @@
     shown = null;
     pinned = false;
   }
+  document.addEventListener("click", function(e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-tool]") : null;
+    if (b && b.getAttribute("data-tool") !== "move" && !tip.hidden) hide();
+  }, true);
+  document.addEventListener("keydown", function() {
+    setTimeout(function() {
+      if (!tip.hidden && drawing()) hide();
+    }, 0);
+  });
   function plan(z) {
     var o = LearnMath.sdPlanOrder(z, decs(), 0.1);
     if (!o) return;

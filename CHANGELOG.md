@@ -1,7 +1,9 @@
 ## v5.1.2 – TikTok sign-in page in English + German
 
 - `/tiktok-callback/` is bilingual: English first ("TikTok sign-in: code received", "Paste this code in the terminal at
-  bot.tiktok_auth exchange", "Copy"), German smaller below; the same for every error message. Nothing else changed.
+  bot.tiktok_auth exchange", "Copy"), German smaller below; the same for every error message.
+- Fix (found by the drawing-tools test): picking a drawing tool also closes a supply / demand zone card that was already
+  open (pinned) – it could sit over the chart and catch the clicks.
 
 ## v5.1.1 – TikTok sign-in page + "◂" zones only at "All"
 

@@ -645,3 +645,4 @@ The operator supplied address and e-mail; row 215 of the v4.3.1 addendum is now 
 | # | Check | View | Before | After | Evidence |
 |---|---|---|---|---|---|
 | 238 | `/tiktok-callback/`: English first, German smaller below (title, hint, button, errors, privacy note) | D P | German only | PASS | `browser_v511.py` |
+| 239 | Picking a drawing tool closes an already open (pinned) S&D zone card | D | card stayed over the chart | PASS | `browser_v360.py` |
