@@ -1,7 +1,41 @@
 {
-  "fetchedAt": "2026-12-25T20:46:56.875Z",
+  "fetchedAt": "2026-12-26T00:53:30.880Z",
   "count": 100,
   "items": [
+    {
+      "title": "A 30-Year-Old Put $10,000 Into the New American Gold Eagle Coins in October 1986, When Gold Was $425 an Ounce. Now 70, That Gold Is Worth About $86,000",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/25/a-30-year-old-put-10000-into-the-new-american-gold-eagle-coins-in-october-1986-when-gold-was-425-an-ounce-now-70-that-gold-is-worth-about-86000/?.tsrc=rss",
+      "publishedAt": "2026-12-25T23:38:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-25T21:50:46.000Z",
+      "lang": "en",
+      "topics": [
+        "eth",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "El hashrate de Bitcoin resistió un año de crisis, pero 2027 será la prueba más dura",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mineria/hashrate-bitcoin-2026-crisis-prueba-2027",
+      "publishedAt": "2026-12-25T21:00:00.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Coinbase sufre un robo de más de USD 80 millones por un error en su plataforma",
       "source": "CriptoNoticias",
@@ -1081,39 +1115,6 @@
       "lang": "de",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin Son Çeyrekte 9 Yılın 5’inde Yükseldi: 2026’da Düşüş Yüzde 44",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-son-ceyrekte-9-yilin-5inde-yukseldi-2026da-dusus-yuzde-44-295924.html",
-      "publishedAt": "2026-12-24T08:00:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Navidad con bitcoin: mercados y donaciones que reúnen a comunidades",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/comunidad/adopcion/navidad-bitcoin-mercados-cenas-donaciones-reunen-comunidades",
-      "publishedAt": "2026-12-24T08:00:00.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin coils in a 'tight triangle' after its plunge from $60,000. Here's what happens next",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/24/bitcoin-coils-in-a-tight-triangle-after-its-plunge-from-usd60-000-here-s-what-happens-next",
-      "publishedAt": "2026-12-24T07:41:12.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
       ]
     }
   ]
