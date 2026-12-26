@@ -59,6 +59,37 @@ ok(/^Canonical:\s*https:\/\/lotwise-app\.github\.io\/\.well-known\/security\.txt
 /* 4 — Google verification file */
 ok(fs.existsSync(path.join(ROOT, "google39e7b221d6f55c40.html")) && fs.existsSync(path.join(ROOT, "src", "google39e7b221d6f55c40.html")) || fs.existsSync(path.join(ROOT, "google39e7b221d6f55c40.html")), "google39e7b221d6f55c40.html present");
 
+/* 4b — protected verification files: NEVER delete or move (Google Search Console, TikTok developer site check).
+   Each must stay in the repo root, unchanged, and be published by the Pages deploy (assemble-site allowlist + check-site). */
+const PROTECTED = [
+  ["google39e7b221d6f55c40.html", /google-site-verification:\s*google39e7b221d6f55c40\.html/],
+  ["tiktokdnAssxr9xSpWBuvABTFap1mxGAnRfgej.txt", /^tiktok-developers-site-verification=dnAssxr9xSpWBuvABTFap1mxGAnRfgej\s*$/],
+];
+const assemble = fs.readFileSync(path.join(ROOT, "scripts", "assemble-site.mjs"), "utf8");
+const rootRe = new RegExp(/const ROOT_FILE = \/(.*)\/i;/.exec(assemble)[1], "i");
+const checkSite = fs.readFileSync(path.join(ROOT, "scripts", "check-site.mjs"), "utf8");
+for (const [name, body] of PROTECTED) {
+  const f = path.join(ROOT, name);
+  ok(fs.existsSync(f), `protected file ${name} present in the repo root (never delete or move)`);
+  ok(fs.existsSync(f) && body.test(fs.readFileSync(f, "utf8")), `protected file ${name} content unchanged`);
+  ok(rootRe.test(name), `protected file ${name} is published by the Pages deploy (assemble-site ROOT_FILE)`);
+  ok(checkSite.includes(`"${name}"`), `protected file ${name} is required by check-site.mjs`);
+}
+
+/* 4c — /tiktok-callback/: one private page, no translations, no statistics, not indexed, not in the sitemap */
+{
+  const cb = fs.readFileSync(path.join(ROOT, "tiktok-callback", "index.html"), "utf8");
+  ok(/<meta name="robots" content="noindex/.test(cb), "tiktok-callback: noindex");
+  ok(/<meta name="lw-private" content="1">/.test(cb) && /content="default-src 'none'[^"]*connect-src 'none'/.test(cb), "tiktok-callback: strict CSP (nothing loads, nothing connects)");
+  ok(/<meta name="referrer" content="no-referrer">/.test(cb), "tiktok-callback: no referrer");
+  ok(!/lotwise-stats|goatcounter|<script src=|localStorage|sessionStorage|indexedDB|document\.cookie|fetch\(|sendBeacon|XMLHttpRequest|console\./i.test(cb), "tiktok-callback: no statistics, no storage, no sending, no logging");
+  ok(/history\.replaceState/.test(cb), "tiktok-callback: code removed from the address bar / history entry");
+  const locales = ["de", "tr", "ar", "es", "ru", "pt"].filter((l) => fs.existsSync(path.join(ROOT, l, "tiktok-callback")));
+  ok(locales.length === 0, "tiktok-callback: no locale copies (" + locales.join(",") + ")");
+  ok(!/tiktok-callback/.test(fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8")), "tiktok-callback: not in the sitemap");
+  ok(/\/tiktok-callback"\) === 0\) return;/.test(fs.readFileSync(path.join(ROOT, "sw.js"), "utf8")), "tiktok-callback: service worker never caches it");
+}
+
 /* 5 — no profit promises in visible texts (all 7 languages) */
 const PROMISE = /\b100\s?%\s?(sicher|garantiert|gewinn|profit|safe|guaranteed|win)|garantierte?n? gewinn|guaranteed (profit|return|win)|risikofrei(e[rn]?)? gewinn|risk[- ]free profit|sichere[rn]? gewinn|kesin kazanç|garantili kazanç|ربح مضمون|ganancia garantizada|гарантированн\S* прибыл|lucro garantido/i;
 const hits = [];

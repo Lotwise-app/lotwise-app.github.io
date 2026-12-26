@@ -209,13 +209,18 @@
     var r = cv.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
+  function drawing() {
+    var T = window.LotwiseChartTools, st = T && T.state;
+    return !!(st && st.tool && st.tool !== "move");
+  }
   var down = null;
   cv.addEventListener("pointerdown", function(e) {
     down = { x: e.clientX, y: e.clientY, at: Date.now() };
   });
   cv.addEventListener("pointerup", function(e) {
-    if (!down || !chart.learnSd) {
+    if (!down || !chart.learnSd || drawing()) {
       down = null;
+      if (drawing() && !tip.hidden) hide();
       return;
     }
     var moved = Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y), quick = Date.now() - down.at < 600;
@@ -228,6 +233,10 @@
     } else if (pinned) hide();
   });
   cv.addEventListener("pointermove", function(e) {
+    if (drawing()) {
+      if (!tip.hidden) hide();
+      return;
+    }
     if (e.pointerType !== "mouse" || pinned || !chart.learnSd || e.buttons) return;
     var p = pt(e), z = hit(p);
     if (z) {

@@ -627,3 +627,15 @@ The operator supplied address and e-mail; row 215 of the v4.3.1 addendum is now 
 | 228 | Home main line translated; header currency never empty; Binance Perp / Bybit region hint | D P | English line; empty select | PASS | `browser_v510.py`, i18n test |
 | 229 | Lighthouse phone not worse than v5.0.1 (trade, home, learn, calculator) | P | 99–100 / CLS 0.004 | PASS – 99–100 / CLS 0.009 | `docs/LAUNCH_CHECK.md` |
 | 230 | `npm test`, Playwright (affected sections + full suite in CI) | D P | – | PASS | local 475 OK / 0 FAIL (affected sections), earlier full run fixed; CI on PR |
+
+## Addendum v5.1.1 – TikTok sign-in page
+
+| # | Check | View | Before | After | Evidence |
+|---|---|---|---|---|---|
+| 231 | `/tiktok-callback/?code=…&state=…` shows the code large, "Kopieren" copies it, terminal hint shown | D P | – | PASS | `browser_v511.py` |
+| 232 | `?error=…` shows a clear message (known codes explained, unknown → general text + raw code as text) | D P | – | PASS | `browser_v511.py` |
+| 233 | Nothing stored / sent / logged: no request besides the page, no storage, no console output, no statistics, strict CSP, no referrer, SW never caches it | D P | – | PASS | `browser_v511.py`, `csp_test.mjs`, `launch_test.mjs` |
+| 234 | `noindex`, not in the sitemap, no locale copies | – | – | PASS | `launch_test.mjs` |
+| 235 | Verification files `google39e7b221d6f55c40.html` + `tiktokdnAssxr9xSpWBuvABTFap1mxGAnRfgej.txt` present, unchanged, published | – | TikTok file not in the deploy allowlist | PASS | `launch_test.mjs`, `check-site.mjs` |
+| 236 | "◂" zones only at display level "All" (none at "Few" / "Normal"); at "All" no label on a candle body, no overlap | D P | shown at every level | PASS | `browser_v510.py` |
+| 237 | Drawing tools work over a supply / demand zone (zone card stays closed while a tool is active) | D | card caught the clicks | PASS | `browser_v360.py` |

@@ -1,5 +1,5 @@
 /* Generated from src/ – do not edit, run npm run build */
-var CACHE = "lotwise-v5.1.0";
+var CACHE = "lotwise-v5.1.1";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -80,7 +80,7 @@ var PRECACHE = [
   "/trade/chart-read-ui.js",
   "/lotwise-guide-i18n.js?v=ce6ea407",
   "/lotwise-guide-core.js?v=9de85344",
-  "/lotwise-guide.js?v=62765da8",
+  "/lotwise-guide.js?v=e6d4d680",
   "/search-data.js?v=e0109a02",
   "/datenschutz/",
   "/datenschutz/index.html",
@@ -150,7 +150,7 @@ var PRECACHE = [
   "/lotwise-nav.js?v=36efdbb6",
   "/lotwise-state.js?v=6b73d495",
   "/lotwise-terms.js?v=528a3fba",
-  "/knowledge-terms.js?v=f7d8abd3",
+  "/knowledge-terms.js?v=cd800c23",
   "/knowledge-calc.js?v=18ad2026",
   "/knowledge-app.js?v=dee49ed4",
   "/knowledge/",
@@ -246,6 +246,7 @@ self.addEventListener("fetch", function(event) {
   }
   if (origin !== self.location.origin) return;
   if (new URL(req.url).pathname.indexOf("/data/") === 0) return;
+  if (new URL(req.url).pathname.indexOf("/tiktok-callback") === 0) return;
   event.respondWith(
     caches.match(req).then(function(cached) {
       function network() {

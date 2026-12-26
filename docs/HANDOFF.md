@@ -16,7 +16,12 @@ Merge ohne Rückfrage **nur**, wenn ALLES erfüllt ist:
 5. Keine CSP- oder Konsolenfehler.
 6. Lighthouse nicht schlechter als die Vorversion (/, de/trade, de/journal, de/learn).
 7. Regressionstests grün.
-8. `google39e7b221d6f55c40.html` vorhanden – **NIEMALS löschen**.
+8. Verifizierungsdateien im Root vorhanden – **NIEMALS löschen oder verschieben**:
+   - `google39e7b221d6f55c40.html` (Google Search Console)
+   - `tiktokdnAssxr9xSpWBuvABTFap1mxGAnRfgej.txt` (TikTok Developer, Inhalt `tiktok-developers-site-verification=…`)
+
+   Beide stehen in der Schutzliste von `tests/launch_test.mjs` (vorhanden, Inhalt unverändert, vom Deploy veröffentlicht)
+   und in `scripts/check-site.mjs` (Pflichtdateien des Pages-Artefakts); der Build weigert sich, sie zu überschreiben.
 
 Nach dem Live-Gang: Live-Smoke-Test (Start/Rechner/Üben/Lernen/Pro × de/tr/ar × Desktop/Handy).
 **Wenn etwas kaputt ist: sofort revert, dann fixen.**
@@ -200,3 +205,12 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 - Branch `claude/v4.3.0-clean-chart`: v4.3.0, PR #44, gemergt (`6df2c3d5`).
 - Branch `claude/v5.0.0-launch`: Launch-Abnahme v4.3.1, PR #45, gemergt (`f84be7c8`).
 - Branch `claude/v5.0.0-release`: v5.0.0 (Impressum/Datenschutz vollständig).
+
+### /tiktok-callback/ (seit v5.1.1)
+Weiterleitungsziel der TikTok-Anmeldung (OAuth). Liest `code`, `state`, `error` (+ `error_description`) aus der Adresse,
+zeigt den Code groß mit „Kopieren“ und den Hinweis „Diesen Code im Terminal bei bot.tiktok_auth tausch einfügen.“;
+bei `error` eine verständliche Fehlermeldung. Nur Deutsch (keine Übersetzungen, keine Sprachkopien), `noindex`, nicht in
+der Sitemap. Datenschutz: der Code wird nicht gespeichert, nicht gesendet, nicht geloggt; keine Statistik
+(`<meta name="lw-private">` → Build fügt kein `lotwise-stats.js` ein), strenge CSP (`default-src 'none'`,
+`connect-src 'none'`), `no-referrer`, der Service Worker cacht die Seite nie, `history.replaceState` entfernt den Code
+aus der Adresszeile. Tests: `tests/browser_v511.py`, `tests/launch_test.mjs`, `tests/csp_test.mjs`.

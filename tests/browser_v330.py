@@ -318,6 +318,10 @@ def run_v330(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
 
     # practice links open Replay with the preset market (US500 on IC Markets for the index exercise)
     ctx, pg, errs = new_page(1440)
+    # the broker mock market ends at REF_NOW (fixed test data, browser_v310): the page clock must match, or the replay
+    # range (start = a week before "now") holds no candles once the real date has moved on
+    from browser_v310 import REF_NOW
+    pg.clock.install(time=REF_NOW)
     pg.goto(BASE + "/knowledge/supply-demand-zones/", wait_until="load")
     href = pg.evaluate("[...document.querySelectorAll('[data-practice]')][1].href")
     pg.goto(href, wait_until="load")

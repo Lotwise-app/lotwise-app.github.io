@@ -187,6 +187,20 @@ def run_chart(pw, BASE, check, route_apis, FAKE_WS):
             check(m["zoneLeft"] == 0, f"{tag}: {m['zones']} zones, each starts at its origin candle or is an active zone marked '◂' (origin further left) ({m['zoneLeft']} unmarked at the left edge)")
             if dev == "phone":
                 check(all("·" not in p for p in m["pat"]), f"{tag}: phone shows the short pattern form ({m['pat']})")
+            # v5.1.1: "◂" zones (origin scrolled out to the left) only at display level "All"; hidden at "Few" / "Normal"
+            lv = pg.evaluate("""() => { const r = {}, keep = chart.lrDensity, off = chart.offset;
+              chart.offset = Math.max(chart.offset, 60);
+              for (const l of ['few', 'normal', 'all']) { chart.lrDensity = l; chart._lrKey = null; chart.draw();
+                const Z = chart._lrZones || [], L = (chart._clean && chart._clean.labels) || [];
+                r[l] = { off: Z.filter(z => z.off).length, txt: L.filter(x => /^◂/.test(x.text || '')).length }; }
+              chart.lrDensity = keep; chart.offset = off; chart._lrKey = null; chart.draw(); return r; }""")
+            check(lv["few"]["off"] == 0 and lv["normal"]["off"] == 0 and lv["few"]["txt"] == 0 and lv["normal"]["txt"] == 0,
+                  f"{tag}: no '◂' zones at 'Few' / 'Normal' ({lv})")
+            if lv["all"]["off"]:
+                ma = pg.evaluate("""() => { const keep = chart.lrDensity, off = chart.offset; chart.offset = Math.max(chart.offset, 60);
+                  chart.lrDensity = 'all'; chart._lrKey = null; const r = (""" + CHART_JS + """)();
+                  chart.lrDensity = keep; chart.offset = off; chart._lrKey = null; chart.draw(); return r; }""")
+                check(ma["onBody"] == 0 and ma["overlap"] == 0 and ma["outside"] == 0, f"{tag}: 'All' with '◂' zones – no label on a candle body / overlap / outside ({ma['onBody']}, {ma['overlap']}, {ma['outside']})")
             if art and sym == "BTC" and tf == "1h":
                 pg.locator(".chartbox .chartwrap").first.screenshot(path=f"{art}/v510-chart-{dev}-btc-1h.png")
         check(seen["pattern"] > 0 and seen["liq"] > 0, f"v510 chart {dev}: pattern texts and liquidity labels were part of the test ({seen})")
