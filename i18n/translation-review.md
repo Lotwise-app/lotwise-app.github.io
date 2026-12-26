@@ -268,3 +268,9 @@ Honest flags for human review before shipping ar / es / ru / pt locales.
 | all | `gathering` | "Collecting data ({s})" | de Daten werden gesammelt · tr Veriler toplanıyor · ar جارٍ جمع البيانات · es Recopilando datos · ru Собираем данные · pt Coletando dados | {s} is a m:ss counter, Latin digits in every language. |
 | all | `regionHint` / `exRegion` | "may not be available in your region" | de „in deiner Region evtl. nicht verfügbar“ (wording given by the operator) | Honest: we only know the exchange refused, not why for this user. |
 | all | `heroTag` | "Learn. Practice. Improve." | de Lernen. Üben. Besser werden. · tr Öğren. Pratik yap. Geliş. · ar تعلّم. تدرّب. تطوّر. · es Aprende. Practica. Mejora. · ru Учись. Практикуйся. Расти. · pt Aprenda. Pratique. Evolua. | English kept as a small slogan below; tr/ru shortened for one line on phones. |
+
+### v5.1.1
+
+| Text | Sprachen | Hinweis |
+|---|---|---|
+| `/tiktok-callback/` (Code-Anzeige, Fehlermeldungen) | nur de | Werkzeugseite für die eigene TikTok-Anmeldung; laut Auftrag keine Übersetzungen nötig |

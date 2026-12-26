@@ -16,4 +16,4 @@ npm test               # Build + Paper-Engine-Tests + Syntax-/Determinismus-Chec
 npm run test:browser   # optional: Playwright mit simulierten Börsendaten
 ```
 
-Der Build wandelt modernes JavaScript (`??`, `?.`, …) mit esbuild um, damit die Seite auf alten iPhones (iOS 11+) läuft. `google39e7b221d6f55c40.html` wird vom Build nicht angefasst.
+Der Build wandelt modernes JavaScript (`??`, `?.`, …) mit esbuild um, damit die Seite auf alten iPhones (iOS 11+) läuft. `google39e7b221d6f55c40.html` und `tiktokdnAssxr9xSpWBuvABTFap1mxGAnRfgej.txt` (Verifizierungsdateien) werden vom Build nicht angefasst – niemals löschen oder verschieben.

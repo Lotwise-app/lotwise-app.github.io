@@ -413,7 +413,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Public market data from Binance, OKX, Bybit and other exchanges.</p>
-    <p>Lotwise v5.1.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
+    <p>Lotwise v5.1.1 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
   </div>
 </footer>
 
@@ -2047,12 +2047,13 @@ Chart.prototype.draw = function () {
         // v5.1.0: a zone starts at the candle it was formed on. Zones whose origin is visible come first; only a still
         // active zone near price whose origin is scrolled out to the left may fill a free slot – it is marked "◂" at the
         // left edge (origin further left), so no zone looks as if it began at the edge. Scrolling back shows the origin.
+        // v5.1.1: such "◂" zones only at display level "All" – hidden at "Few" and "Normal"; small, subtle, never over a candle.
         const firstVis = Math.max(0, Math.ceil(n - 1 - this.offset - (pw - this.rightPad()) / this.bw));
         const allZ = this._lrMerged || [];
         allZ.forEach(z => { z.off = z.start < firstVis; });
         const seen = allZ.filter(z => !z.off), px = this.data[asOf].c;
         let pick = CL ? CL.pickZones(seen, px, BUD.zones) : seen;
-        if (CL && pick.length < BUD.zones) pick = pick.concat(CL.pickZones(allZ.filter(z => z.off && z.active), px, BUD.zones - pick.length));
+        if (CL && level === "all" && pick.length < BUD.zones) pick = pick.concat(CL.pickZones(allZ.filter(z => z.off && z.active), px, BUD.zones - pick.length));
         this._lrZones = pick;
         (this._lrZones || []).forEach((z, k) => {
           const x0 = xOf(z.start) - bwid / 2;
@@ -2077,16 +2078,21 @@ Chart.prototype.draw = function () {
           g.setLineDash([]); g.lineWidth = 1;
           if (z.off) {
             // origin left of the view: small arrow on the left edge instead of a zone that seems to start there
-            g.fillStyle = "rgba(" + rgb + ",.85)";
-            const my = yy0 + hh / 2;
-            g.beginPath(); g.moveTo(1, my); g.lineTo(7, my - 4); g.lineTo(7, my + 4); g.closePath(); g.fill();
+            // (subtle: small and pale; skipped where the first visible candle's body / wick covers that spot)
+            const my = yy0 + hh / 2, c0 = this.data[firstVis];
+            const cx0 = c0 ? xOf(firstVis) - bwid / 2 - 1 : 99, cx1 = c0 ? xOf(firstVis) + bwid / 2 + 1 : 99;
+            const onCandle = c0 && cx0 < 7 && cx1 > 1 && my >= y(c0.h) - 3 && my <= y(c0.l) + 3;
+            if (!onCandle) {
+              g.fillStyle = "rgba(" + rgb + ",.5)";
+              g.beginPath(); g.moveTo(1, my); g.lineTo(6, my - 3); g.lineTo(6, my + 3); g.closePath(); g.fill();
+            }
           }
           frame.zoneBoxes.push(clipBox({ x: x0, y: yy0, w: w, h: hh, label: z.label }));
           const hit = { kind: lead.type, id: lead.id, z: lead, x: x0, y: yy0, w: w, h: hh };
           hits.push(hit);
           (z.members || [lead]).forEach(m => { if (m.type === "sd") this._sdRects.push({ z: m.src, x: x0, y: yy0, w: w, h: hh }); });
           const txt = (z.off ? "◂ " : "") + (z.label || CR.shortLabel(lead));
-          const prio = !z.active ? 5 : k < 2 ? 1 : 2;
+          const prio = !z.active || z.off ? 5 : k < 2 ? 1 : 2;
           const up = lead.dir === "up";
           addLabel({ text: txt, bx: Math.max(4, x0 + 2), by: up ? Math.max(topY, botY) + 2 : yy0 - lh - 2, ax: Math.max(2, x0 + 4), ay: up ? Math.max(topY, botY) : yy0,
             dir: up ? 1 : -1, prio: prio, order: z.end, col: col, cat: "zone", onPlace: hitLabel(hit) });

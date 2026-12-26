@@ -1,3 +1,21 @@
+## v5.1.1 – TikTok sign-in page + "◂" zones only at "All"
+
+- **"◂" zones** (still active zone whose origin candle is scrolled out to the left) only at display level "All";
+  hidden at "Few" and "Normal". Small and subtle (pale arrow, lowest label priority – dropped first when space is
+  short), never over a candle (the arrow is skipped where the first visible candle sits, labels keep the
+  candle-body check). Test: `browser_v510.py` (6 real candle sets × desktop / phone).
+
+- **New page `/tiktok-callback/`** (German only, no translations): target of the TikTok sign-in. It reads `code`,
+  `state` and `error` from the address, shows the code large with a "Kopieren" button and the hint "Diesen Code im
+  Terminal bei bot.tiktok_auth tausch einfügen."; with `error` a clear message (e.g. sign-in cancelled).
+- **Private by design:** the code is not stored, not sent, not logged; no statistics, strict CSP (nothing loads,
+  nothing connects), no referrer, `noindex`, not in the sitemap, never cached by the service worker; the code is removed
+  from the address bar right after loading.
+- **Verification files protected:** `tiktokdnAssxr9xSpWBuvABTFap1mxGAnRfgej.txt` joins `google39e7b221d6f55c40.html`
+  – never delete or move. The Pages deploy now publishes it explicitly (it only copied `.html`/`.js`/… and
+  `robots.txt` from the root before), `check-site.mjs` requires both files, `launch_test.mjs` checks presence, content
+  and publishing.
+
 ## v5.1.0 – Phone first + last chart polish
 
 No new features – layout, polish, small fixes. Learning aid, a model's reading – no signals.

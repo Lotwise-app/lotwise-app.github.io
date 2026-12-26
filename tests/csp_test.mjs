@@ -32,9 +32,14 @@ for (const f of site) {
   if (!m) continue;
   const csp = m[1];
   check(html.indexOf(m[0]) < html.search(/<script\b/i), `${rel}: CSP before the first script`);
-  check(/<meta name="referrer" content="strict-origin-when-cross-origin">/.test(html), `${rel}: referrer meta`);
+  const priv = /<meta\s+name="lw-private"/.test(html);
+  check(new RegExp(`<meta name="referrer" content="${priv ? "no-referrer" : "strict-origin-when-cross-origin"}">`).test(html), `${rel}: referrer meta`);
   check(!/unsafe-eval/.test(csp) && !/script-src[^;]*unsafe-inline/.test(csp), `${rel}: no unsafe-eval / script unsafe-inline`);
-  for (const d of ["object-src 'none'", "base-uri 'self'", "form-action 'self'", "default-src 'self'"]) check(csp.includes(d), `${rel}: ${d}`);
+  const need = priv ? ["default-src 'none'", "connect-src 'none'", "img-src 'none'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"]
+    : ["object-src 'none'", "base-uri 'self'", "form-action 'self'", "default-src 'self'"];
+  for (const d of need) check(csp.includes(d), `${rel}: ${d}`);
+  if (priv) check(!/<script\s+src=/i.test(html) && !/<link\b[^>]*rel="stylesheet"/i.test(html) && !/https?:\/\//.test(html.replace(/<meta[^>]*>/g, "")),
+    `${rel}: private page loads nothing (no script src, no stylesheet, no external URL)`);
   check(csp === cspFor(html.replace(m[0] + "\n", "")), `${rel}: CSP matches current inline scripts`);
   html.replace(/<script>([\s\S]*?)<\/script>/g, (_x, code) => {
     const h = "'sha256-" + crypto.createHash("sha256").update(code, "utf8").digest("base64") + "'";

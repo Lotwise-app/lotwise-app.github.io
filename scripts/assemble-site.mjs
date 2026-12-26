@@ -16,11 +16,11 @@ const OUT = path.resolve(process.argv[2] || path.join(ROOT, "_site"));
 
 export const SITE_DIRS = [
   "about", "brokers", "calculator", "datenschutz", "faq", "journal", "knowledge", "kontakt", "learn", "legal",
-  "markets", "news", "pro", "storage", "teacher", "tools", "trade",
+  "markets", "news", "pro", "storage", "teacher", "tools", "trade", "tiktok-callback",
   "data", "fonts", "img", "vendor", ".well-known",
   ...LOCALES,
 ];
-const ROOT_FILE = /\.(html|js|css|ico|webmanifest)$|^robots\.txt$|^sitemap\.xml$|^\.nojekyll$/i;
+const ROOT_FILE = /\.(html|js|css|ico|webmanifest)$|^robots\.txt$|^tiktok[A-Za-z0-9]+\.txt$|^sitemap\.xml$|^\.nojekyll$/i;
 const SKIP_FILE = /\.md$|^news-sources\.json$/i;
 
 function copyDir(from, to) {

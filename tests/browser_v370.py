@@ -158,9 +158,12 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
 
     def pan_to(pg, kind):
         """v5.1: zones start at their origin candle – scroll back like a user until the newest one of this kind is in view."""
+        # v5.1.1: zones whose origin is off screen are hidden at "Normal" – try the origins from newest to oldest
         pg.evaluate("""(k) => { const M = (chart._lrMerged || []).filter(z => (z.members || [z]).some(m => m.type === k));
-          if (!M.length) return; const s = Math.max(...M.map(z => z.start)); const g = chart.geo;
-          if (s >= g.first) return; chart.offset = Math.max(0, chart.offset + (g.first - s) + 5); chart.draw(); }""", kind)
+          const has = () => LotwiseChartReadUI.hits().some(h => h.kind === k);
+          const S = [...new Set(M.map(z => z.start))].sort((a, b) => b - a);
+          for (const s of S) { if (has()) return; const g = chart.geo; if (s >= g.first) continue;
+            chart.offset = Math.max(0, chart.offset + (g.first - s) + 5); chart._lrKey = null; chart.draw(); } }""", kind)
         pg.wait_for_timeout(200)
 
     def ensure_kinds(pg):
@@ -192,6 +195,7 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
     shot(pg, "v370_desktop_btc_1h", ".chartbox")
     kinds = ensure_kinds(pg)
     for kind in ["fvg", "ob", "sd", "bos", "choch"]:
+        pg.evaluate("chart.offset = 0; chart._lrKey = null; chart.draw()")  # each kind starts from the newest candles
         if kind == "choch" and kind not in kinds:
             # the newest 4 breaks here are all BOS – use another timeframe where a CHoCH is among them
             for tf in ["15m", "4h"]:
@@ -367,6 +371,7 @@ def run_v370(pw, BASE, check, route_apis, FAKE_WS, art_dir=None, now=None):
         for kind in ["fvg", "ob", "sd", "bos", "choch"]:
             if kind in done:
                 continue
+            pg.evaluate("chart.offset = 0; chart._lrKey = null; chart.draw()")
             prev = None
             if kind not in set(pg.evaluate("LotwiseChartReadUI.hits().filter(h => h.label).map(h => h.kind)")):
                 if pg.is_visible("#lrWhy"):

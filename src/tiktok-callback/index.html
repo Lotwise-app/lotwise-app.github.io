@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="lw-private" content="1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Lotwise – TikTok-Anmeldung</title>
+<style>
+:root{--bg:#101412;--panel:#151B18;--ink:#E4E8E5;--muted:#A1AAA3;--line:#2A3630;--accent:#35C982;--bad:#F0726B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+.brand{font-weight:800;font-size:24px;margin:0 0 20px}
+h1{font-size:22px;margin:0 0 12px}
+p{color:var(--muted);margin:0 0 16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+.code{display:block;font:600 22px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);word-break:break-all;
+  background:#0B0F0D;border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 14px;user-select:all;-webkit-user-select:all}
+button{font:600 16px/1 inherit;font-family:inherit;color:#0B0F0D;background:var(--accent);border:0;border-radius:10px;min-height:44px;padding:12px 20px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ok{color:var(--accent);margin:10px 0 0;min-height:1.5em}
+.err{border-color:var(--bad)}
+.err h1{color:var(--bad)}
+.small{font-size:14px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="brand">Lotwise</p>
+
+  <section class="box" id="okBox" hidden>
+    <h1>TikTok-Anmeldung: Code erhalten</h1>
+    <p>Diesen Code im Terminal bei <code>bot.tiktok_auth tausch</code> einfügen.</p>
+    <output class="code" id="code" aria-label="Code"></output>
+    <button type="button" id="copy">Kopieren</button>
+    <p class="ok" id="copied" role="status" aria-live="polite"></p>
+    <p class="small" id="stateRow" hidden>state: <code id="state"></code></p>
+  </section>
+
+  <section class="box err" id="errBox" hidden>
+    <h1>Anmeldung nicht abgeschlossen</h1>
+    <p id="errText"></p>
+    <p class="small" id="errDetail" hidden>Meldung von TikTok: <code id="errRaw"></code></p>
+    <p>Starte die Anmeldung im Terminal einfach noch einmal.</p>
+  </section>
+
+  <section class="box" id="emptyBox" hidden>
+    <h1>Kein Code in der Adresse</h1>
+    <p>Diese Seite wird nach der TikTok-Anmeldung automatisch geöffnet und zeigt dann den Code. Starte die Anmeldung im Terminal.</p>
+  </section>
+
+  <p class="small">Der Code bleibt nur in diesem Browserfenster: Er wird nicht gespeichert, nicht gesendet und nicht protokolliert. Diese Seite lädt nichts nach und zählt keine Besuche.</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var code = q.get("code") || "", state = q.get("state") || "", error = q.get("error") || "";
+  var desc = q.get("error_description") || "";
+  // remove the code from the address bar and the browser history entry (it stays only in this page's memory)
+  try { if (location.search) history.replaceState(null, "", location.pathname); } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+  var MSG = {
+    access_denied: "Du hast die Anmeldung bei TikTok abgebrochen oder den Zugriff nicht erlaubt.",
+    invalid_request: "Die Anfrage an TikTok war unvollständig oder fehlerhaft (zum Beispiel falsche Weiterleitungsadresse).",
+    invalid_scope: "Die angefragten Berechtigungen (Scopes) sind für diese App nicht freigeschaltet.",
+    unauthorized_client: "Diese App darf die Anmeldung so nicht nutzen (Client-Key oder App-Einstellungen prüfen).",
+    unsupported_response_type: "TikTok unterstützt diese Art der Anmeldung nicht.",
+    server_error: "Bei TikTok ist ein Fehler aufgetreten. Bitte später noch einmal versuchen.",
+    temporarily_unavailable: "TikTok ist gerade nicht erreichbar. Bitte später noch einmal versuchen."
+  };
+  if (error) {
+    $("errText").textContent = MSG[error] || "TikTok hat die Anmeldung mit einem Fehler beendet.";
+    $("errRaw").textContent = error + (desc ? " – " + desc : "");
+    $("errDetail").hidden = false;
+    $("errBox").hidden = false;
+    return;
+  }
+  if (!code) { $("emptyBox").hidden = false; return; }
+  $("code").textContent = code;
+  if (state) { $("state").textContent = state; $("stateRow").hidden = false; }
+  $("okBox").hidden = false;
+  $("copy").addEventListener("click", function () {
+    var done = function () { $("copied").textContent = "Kopiert ✓"; };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents($("code"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { if (document.execCommand("copy")) { done(); return; } } catch (e) {}
+      $("copied").textContent = "Code ist markiert – mit Strg+C / ⌘+C kopieren.";
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, fallback);
+    else fallback();
+  });
+})();
+</script>
+</body>
+</html>

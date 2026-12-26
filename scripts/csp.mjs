@@ -55,7 +55,16 @@ export function inlineScriptHashes(html) {
   return [...new Set(out)];
 }
 
+/** Private pages (<meta name="lw-private">, e.g. /tiktok-callback/): nothing loads, nothing connects, no referrer. */
+export function isPrivatePage(html) {
+  return /<meta\s+name=["']lw-private["']/i.test(html);
+}
+
 export function cspFor(html, opts = {}) {
+  if (isPrivatePage(html)) {
+    return ["default-src 'none'", "script-src " + inlineScriptHashes(html).join(" "), "style-src 'unsafe-inline'", "img-src 'none'",
+      "connect-src 'none'", "frame-src 'none'", "worker-src 'none'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"].join("; ");
+  }
   const chat = opts.chat != null ? opts.chat : chatEnabled();
   const t = chat ? TAWK : { script: [], other: [], ws: [] };
   const dir = (name, ...vals) => [name, ...vals].join(" ");
@@ -105,7 +114,7 @@ export function applyCsp(html) {
   html = hardenLinks(html);
   if (/http-equiv=["']Content-Security-Policy["']/i.test(html)) return html;
   const tags = `<meta http-equiv="Content-Security-Policy" content="${cspFor(html)}">\n` +
-    `<meta name="referrer" content="strict-origin-when-cross-origin">\n`;
+    `<meta name="referrer" content="${isPrivatePage(html) ? "no-referrer" : "strict-origin-when-cross-origin"}">\n`;
   const m = /<meta\s+charset=["']?[\w-]+["']?\s*\/?>\s*/i.exec(html);
   if (m) return html.slice(0, m.index + m[0].length) + tags + html.slice(m.index + m[0].length);
   return html.replace(/<head([^>]*)>/i, (h) => h + "\n" + tags);

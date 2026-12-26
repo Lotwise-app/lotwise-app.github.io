@@ -2,7 +2,7 @@
 /**
  * Build Lotwise for GitHub Pages / old Safari (iOS 11+).
  * Transforms modern JS (??, ?., …) with esbuild; copies static assets as-is.
- * Never touches google*.html verification files in the repo root.
+ * Never touches the verification files in the repo root (google*.html, tiktok*.txt) – never delete or move them.
  * Adds ?v=<content-hash> to local <script src="…engine.js|paper.js"> so browsers
  * fetch the new file after every content change.
  */
@@ -66,6 +66,7 @@ function ensureDir(file) {
 /** v3.8.0: anonymous statistics on every page (next to lotwise-nav.js), configured origin. */
 function finishHtml(html) {
   html = withOrigin(html);
+  if (/<meta\s+name=["']lw-private["']/i.test(html)) return html; // private page (/tiktok-callback/): no statistics, nothing added
   if (!/lotwise-stats\.js/.test(html)) {
     const tag = `<script src="/lotwise-stats.js" data-gc="${GOATCOUNTER}"></script>`;
     if (/<script src="[^"]*lotwise-nav\.js[^"]*"><\/script>/.test(html)) html = html.replace(/(<script src="[^"]*lotwise-nav\.js[^"]*"><\/script>)/, tag + "\n$1");
@@ -164,7 +165,7 @@ function buildHtml(srcFile) {
 function buildCopy(srcFile) {
   const rel = path.relative(SRC, srcFile);
   const outFile = path.join(ROOT, rel);
-  if (/^google[0-9a-f]+\.html$/i.test(path.basename(outFile))) {
+  if (/^(google[0-9a-f]+\.html|tiktok[A-Za-z0-9]+\.txt)$/i.test(path.basename(outFile))) {
     throw new Error(`Refusing to overwrite verification file: ${rel}`);
   }
   ensureDir(outFile);
