@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="lw-private" content="1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Lotwise – TikTok-Anmeldung</title>
+<title>Lotwise – TikTok sign-in</title>
 <style>
 :root{--bg:#101412;--panel:#151B18;--ink:#E4E8E5;--muted:#A1AAA3;--line:#2A3630;--accent:#35C982;--bad:#F0726B}
 *{box-sizing:border-box}
@@ -24,6 +24,9 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .err h1{color:var(--bad)}
 .small{font-size:14px}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.de{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+h1 .de{font-size:14px;font-weight:600}
+button .de{display:block;font-size:11px;font-weight:500;color:#0B0F0D;opacity:.75;margin-top:3px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -32,27 +35,27 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(
   <p class="brand">Lotwise</p>
 
   <section class="box" id="okBox" hidden>
-    <h1>TikTok-Anmeldung: Code erhalten</h1>
-    <p>Diesen Code im Terminal bei <code>bot.tiktok_auth tausch</code> einfügen.</p>
+    <h1>TikTok sign-in: code received<span class="de" lang="de">TikTok-Anmeldung: Code erhalten</span></h1>
+    <p>Paste this code in the terminal at <code>bot.tiktok_auth exchange</code>.<span class="de" lang="de">Diesen Code im Terminal bei <code>bot.tiktok_auth tausch</code> einfügen.</span></p>
     <output class="code" id="code" aria-label="Code"></output>
-    <button type="button" id="copy">Kopieren</button>
+    <button type="button" id="copy">Copy<span class="de" lang="de">Kopieren</span></button>
     <p class="ok" id="copied" role="status" aria-live="polite"></p>
     <p class="small" id="stateRow" hidden>state: <code id="state"></code></p>
   </section>
 
   <section class="box err" id="errBox" hidden>
-    <h1>Anmeldung nicht abgeschlossen</h1>
-    <p id="errText"></p>
-    <p class="small" id="errDetail" hidden>Meldung von TikTok: <code id="errRaw"></code></p>
-    <p>Starte die Anmeldung im Terminal einfach noch einmal.</p>
+    <h1>Sign-in not completed<span class="de" lang="de">Anmeldung nicht abgeschlossen</span></h1>
+    <p><span id="errText"></span><span class="de" lang="de" id="errTextDe"></span></p>
+    <p class="small" id="errDetail" hidden>Message from TikTok / Meldung von TikTok: <code id="errRaw"></code></p>
+    <p>Just start the sign-in in the terminal again.<span class="de" lang="de">Starte die Anmeldung im Terminal einfach noch einmal.</span></p>
   </section>
 
   <section class="box" id="emptyBox" hidden>
-    <h1>Kein Code in der Adresse</h1>
-    <p>Diese Seite wird nach der TikTok-Anmeldung automatisch geöffnet und zeigt dann den Code. Starte die Anmeldung im Terminal.</p>
+    <h1>No code in the address<span class="de" lang="de">Kein Code in der Adresse</span></h1>
+    <p>This page opens automatically after the TikTok sign-in and then shows the code. Start the sign-in in the terminal.<span class="de" lang="de">Diese Seite wird nach der TikTok-Anmeldung automatisch geöffnet und zeigt dann den Code. Starte die Anmeldung im Terminal.</span></p>
   </section>
 
-  <p class="small">Der Code bleibt nur in diesem Browserfenster: Er wird nicht gespeichert, nicht gesendet und nicht protokolliert. Diese Seite lädt nichts nach und zählt keine Besuche.</p>
+  <p class="small">The code stays in this browser window only: it is not stored, not sent and not logged. This page loads nothing else and counts no visits.<span class="de" lang="de">Der Code bleibt nur in diesem Browserfenster: Er wird nicht gespeichert, nicht gesendet und nicht protokolliert. Diese Seite lädt nichts nach und zählt keine Besuche.</span></p>
 </main>
 <script>
 (function () {
@@ -62,17 +65,21 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(
   // remove the code from the address bar and the browser history entry (it stays only in this page's memory)
   try { if (location.search) history.replaceState(null, "", location.pathname); } catch (e) {}
   var $ = function (id) { return document.getElementById(id); };
+  // [English, German]
   var MSG = {
-    access_denied: "Du hast die Anmeldung bei TikTok abgebrochen oder den Zugriff nicht erlaubt.",
-    invalid_request: "Die Anfrage an TikTok war unvollständig oder fehlerhaft (zum Beispiel falsche Weiterleitungsadresse).",
-    invalid_scope: "Die angefragten Berechtigungen (Scopes) sind für diese App nicht freigeschaltet.",
-    unauthorized_client: "Diese App darf die Anmeldung so nicht nutzen (Client-Key oder App-Einstellungen prüfen).",
-    unsupported_response_type: "TikTok unterstützt diese Art der Anmeldung nicht.",
-    server_error: "Bei TikTok ist ein Fehler aufgetreten. Bitte später noch einmal versuchen.",
-    temporarily_unavailable: "TikTok ist gerade nicht erreichbar. Bitte später noch einmal versuchen."
+    access_denied: ["You cancelled the TikTok sign-in or did not allow access.", "Du hast die Anmeldung bei TikTok abgebrochen oder den Zugriff nicht erlaubt."],
+    invalid_request: ["The request to TikTok was incomplete or invalid (for example a wrong redirect address).", "Die Anfrage an TikTok war unvollständig oder fehlerhaft (zum Beispiel falsche Weiterleitungsadresse)."],
+    invalid_scope: ["The requested permissions (scopes) are not enabled for this app.", "Die angefragten Berechtigungen (Scopes) sind für diese App nicht freigeschaltet."],
+    unauthorized_client: ["This app may not use the sign-in this way (check the client key or the app settings).", "Diese App darf die Anmeldung so nicht nutzen (Client-Key oder App-Einstellungen prüfen)."],
+    unsupported_response_type: ["TikTok does not support this kind of sign-in.", "TikTok unterstützt diese Art der Anmeldung nicht."],
+    server_error: ["An error occurred at TikTok. Please try again later.", "Bei TikTok ist ein Fehler aufgetreten. Bitte später noch einmal versuchen."],
+    temporarily_unavailable: ["TikTok cannot be reached right now. Please try again later.", "TikTok ist gerade nicht erreichbar. Bitte später noch einmal versuchen."]
   };
+  var GENERAL = ["TikTok ended the sign-in with an error.", "TikTok hat die Anmeldung mit einem Fehler beendet."];
   if (error) {
-    $("errText").textContent = MSG[error] || "TikTok hat die Anmeldung mit einem Fehler beendet.";
+    var m = MSG[error] || GENERAL;
+    $("errText").textContent = m[0];
+    $("errTextDe").textContent = m[1];
     $("errRaw").textContent = error + (desc ? " – " + desc : "");
     $("errDetail").hidden = false;
     $("errBox").hidden = false;
@@ -83,12 +90,12 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(
   if (state) { $("state").textContent = state; $("stateRow").hidden = false; }
   $("okBox").hidden = false;
   $("copy").addEventListener("click", function () {
-    var done = function () { $("copied").textContent = "Kopiert ✓"; };
+    var done = function () { $("copied").textContent = "Copied ✓ · Kopiert"; };
     var fallback = function () {
       var r = document.createRange(); r.selectNodeContents($("code"));
       var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
       try { if (document.execCommand("copy")) { done(); return; } } catch (e) {}
-      $("copied").textContent = "Code ist markiert – mit Strg+C / ⌘+C kopieren.";
+      $("copied").textContent = "Code is selected – copy it with Ctrl+C / ⌘+C. · Code ist markiert – mit Strg+C / ⌘+C kopieren.";
     };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, fallback);
     else fallback();

@@ -1,3 +1,8 @@
+## v5.1.2 – TikTok sign-in page in English + German
+
+- `/tiktok-callback/` is bilingual: English first ("TikTok sign-in: code received", "Paste this code in the terminal at
+  bot.tiktok_auth exchange", "Copy"), German smaller below; the same for every error message. Nothing else changed.
+
 ## v5.1.1 – TikTok sign-in page + "◂" zones only at "All"
 
 - **"◂" zones** (still active zone whose origin candle is scrolled out to the left) only at display level "All";
