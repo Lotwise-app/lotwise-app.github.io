@@ -123,10 +123,15 @@
   }
 
   function pt(e) { var r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  /** v5.1.1: while a drawing tool is active the zone card stays closed – it would sit over the chart and catch the drawing clicks. */
+  function drawing() {
+    var T = window.LotwiseChartTools, st = T && T.state;
+    return !!(st && st.tool && st.tool !== "move");
+  }
   var down = null;
   cv.addEventListener("pointerdown", function (e) { down = { x: e.clientX, y: e.clientY, at: Date.now() }; });
   cv.addEventListener("pointerup", function (e) {
-    if (!down || !chart.learnSd) { down = null; return; }
+    if (!down || !chart.learnSd || drawing()) { down = null; if (drawing() && !tip.hidden) hide(); return; }
     var moved = Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y), quick = Date.now() - down.at < 600;
     down = null;
     if (moved > 8 || !quick) return;
@@ -134,6 +139,7 @@
     if (z) { pinned = true; show(z, p); } else if (pinned) hide();
   });
   cv.addEventListener("pointermove", function (e) {
+    if (drawing()) { if (!tip.hidden) hide(); return; }
     if (e.pointerType !== "mouse" || pinned || !chart.learnSd || e.buttons) return;
     var p = pt(e), z = hit(p);
     if (z) { clearTimeout(hideT); hideT = 0; if (!same(z, shown)) show(z, p); }

@@ -4,6 +4,9 @@
   hidden at "Few" and "Normal". Small and subtle (pale arrow, lowest label priority – dropped first when space is
   short), never over a candle (the arrow is skipped where the first visible candle sits, labels keep the
   candle-body check). Test: `browser_v510.py` (6 real candle sets × desktop / phone).
+- **Fix: drawing over a supply / demand zone.** With a drawing tool active, the zone card (hover / click) stays closed –
+  it used to open over the chart and catch the drawing clicks (long / short position, text, note). Found by the
+  drawing-tools test (`browser_v360.py`) with today's candles.
 
 - **New page `/tiktok-callback/`** (German only, no translations): target of the TikTok sign-in. It reads `code`,
   `state` and `error` from the address, shows the code large with a "Kopieren" button and the hint "Diesen Code im
