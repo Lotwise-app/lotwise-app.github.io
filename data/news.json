@@ -1,7 +1,188 @@
 {
-  "fetchedAt": "2026-12-26T06:58:05.874Z",
+  "fetchedAt": "2026-12-26T14:00:47.648Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin’de Suçla Bağlantılı Adresleri Tespit Eden Yapay Zekâ Neden Daha Başarılı Göründü?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-sucla-baglantili-adresleri-tespit-eden-yapay-zeka-neden-daha-basarili-gorundu-296352.html",
+      "publishedAt": "2026-12-26T13:44:06.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Ирландия привлекла представителей Ripple, BlackRock и Kraken к разработке политики в сфере цифровых активов",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/irlandiya-privlekla-predstavitelej-ripple-blackrock-i-kraken-k-razrabotke-politiki-v-sfere-tsifrovyh-aktivov",
+      "publishedAt": "2026-12-26T13:15:00.000Z",
+      "lang": "ru",
+      "topics": [
+        "altcoins",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Coinbase sofre ataque hacker no dia de Natal e perde mais de US$ 85 milhões",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/coinbase-sofre-ataque-hacker-no-dia-de-natal-e-perde-mais-de-us-85-milhoes",
+      "publishedAt": "2026-12-26T13:13:21.000Z",
+      "lang": "pt",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Ripple-Partner nutzt lieber Ethereum: Was heißt das für den XRP-Kurs?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/xrp-prognose-ripple-partner-nutzt-ethereum-drohen-kursverluste-243082",
+      "publishedAt": "2026-12-26T13:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "eth",
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Hackeo navideño a Coinbase: Bybit habría congelado menos del 1% de lo robado",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/robo-navideno-coinbase-bybit-habria-congelado-fondos",
+      "publishedAt": "2026-12-26T12:51:04.000Z",
+      "lang": "es",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "AI models built to catch bitcoin criminals look far better on paper than they are",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tech/2026/12/23/ai-models-built-to-catch-bitcoin-criminals-look-far-better-on-paper-than-they-are",
+      "publishedAt": "2026-12-26T12:30:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Krypto-Reichtum: Binance-Gründer CZ überholt Bitcoin-Erfinder Satoshi",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/krypto-reichtum-binance-grunder-cz-uberholt-bitcoin-erfinder-243080",
+      "publishedAt": "2026-12-26T12:15:51.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Оператор Lido отключил 1164 валидатора Ethereum после взлома инфраструктуры",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/news/operator-lido-otklyuchil-1164-validatora-ethereum-posle-vzloma-infrastruktury",
+      "publishedAt": "2026-12-26T12:04:23.000Z",
+      "lang": "ru",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "EU’s MiCA crypto register shows cracks 2 years after rollout",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-26T12:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Inflation 2027: Werden drei Prozent zur neuen Normalität? Dr. Thomas Mayer warnt",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/inflation-2027-drei-prozent-als-normalitaet-thomas-mayer-243054",
+      "publishedAt": "2026-12-26T10:30:00.000Z",
+      "lang": "de",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Peter Schiff Nearly Nailed Bitcoin’s 2026 Crash — Who Else Saw It Coming?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.ccn.com/news/crypto/bitcoins-crash-peter-schiff-within-december-low/?.tsrc=rss",
+      "publishedAt": "2026-12-26T10:12:56.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Arthur Hayes: Bitcoin steigt auf 90.000 Dollar – dann folgt der nächste Krypto-Crash",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/arthur-hayes-bitcoin-steigt-auf-90-000-dollar-dann-der-crash-243077",
+      "publishedAt": "2026-12-26T09:49:37.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Bu Hafta Binance’te En Çok Kazanan Trader 633 Bin Dolar Kâr Elde Etti",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bu-hafta-binancete-en-cok-kazanan-trader-633-bin-dolar-kar-elde-etti-296348.html",
+      "publishedAt": "2026-12-26T09:00:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Krypto-Diebstahl an Weihnachten: Coinbase verliert 85 Millionen Dollar",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/krypto-diebstahl-an-weihnachten-coinbase-verliert-85-millionen-243075",
+      "publishedAt": "2026-12-26T08:43:27.000Z",
+      "lang": "de",
+      "topics": [
+        "macro",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Büyük Traderlar Bu Altcoinde Long, Hesapların Çoğu Short: Binance Vadeli Verisi",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/buyuk-traderlar-bu-altcoinde-long-hesaplarin-cogu-short-binance-vadeli-verisi-296344.html",
+      "publishedAt": "2026-12-26T08:00:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Adam Back verrät: “Ich kaufe Bitcoin bei diesem Kurs so schnell ich kann”",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/ich-kaufe-bitcoin-bei-diesem-kurs-so-schnell-ich-kann-243074",
+      "publishedAt": "2026-12-26T07:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "Coinbase Saldırganıyla Bağlantılı 604 Bin USDC Bybit’e Gitti: Fonları Dondurmak İçin İş Birliği",
       "source": "Koin Bülteni",
@@ -938,183 +1119,6 @@
       "lang": "en",
       "topics": [
         "gold"
-      ]
-    },
-    {
-      "title": "Können KI-Agenten Ethereum programmieren? Experten starten den großen Härtetest",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/koennen-ki-agenten-ethereum-programmieren-experten-starten-den-grossen-haertetest-243028",
-      "publishedAt": "2026-12-24T14:30:00.000Z",
-      "lang": "de",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Upbit’ten Bu Altcoin İçin Kritik Uyarı: Fiyat Oynaklığı Artabilir!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/upbitten-bu-altcoin-icin-kritik-uyari-fiyat-oynakligi-artabilir-295962.html",
-      "publishedAt": "2026-12-24T14:08:34.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "The Year in Solana 2026: Faster Than Ever, Despite a Brutal Market",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/385516/year-in-solana-2026-faster-than-ever-brutal-market",
-      "publishedAt": "2026-12-24T14:01:03.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Wall Street Analysts Think Gold.com (GOLD) Is a Good Investment: Is It?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-think-gold-133004749.html?.tsrc=rss",
-      "publishedAt": "2026-12-24T13:30:04.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Live updates: Bitcoin fails to reach $50,000 after earlier push",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/24/live-updates-bitcoin-makes-christmas-push-for-usd50-000",
-      "publishedAt": "2026-12-24T13:17:43.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Why Is IAMGOLD (TSX:IMG) Backing Gold Exploration Through 2027?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/why-iamgold-tsx-img-backing-130731729.html?.tsrc=rss",
-      "publishedAt": "2026-12-24T13:07:31.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Last-Minute-Geschenk zu Weihnachten: Lohnt sich jetzt ein Bitcoin-Sparplan?",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-sparplan-zu-weihnachten-lohnt-sich-das-243038",
-      "publishedAt": "2026-12-24T13:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Doce pasos de seguridad para proteger tu bitcoin y auditar en 2027",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/seguridad-bitcoin/doce-pasos-seguridad-proteger-tu-bitcoin-auditar-2027",
-      "publishedAt": "2026-12-24T13:00:00.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "SOL Strategies продала 35% запасов Solana",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/sol-strategies-prodala-35-zapasov-solana",
-      "publishedAt": "2026-12-24T12:41:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Gold Outlook: Can Bullion Hold $3,620 Amid Rising Geopolitical Uncertainty?",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/3-gold-outlook-can-bullion-hold-3620-amid-rising-geopolitical-uncertainty-200694215",
-      "publishedAt": "2026-12-24T12:40:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin unter Zinsdruck: Fed-Entscheid im Januar und Handelsfrieden",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-unter-zinsdruck-fed-entscheid-im-januar-und-handelsfrieden-243031",
-      "publishedAt": "2026-12-24T12:12:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "China will auch die Herstellung von Bitcoin-Mining-Geräten verbieten",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/china-will-auch-die-herstellung-von-bitcoin-mining-geraeten-verbieten-243037",
-      "publishedAt": "2026-12-24T11:22:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "What happened to the gold price in 2026?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://moneyweek.com/investments/commodities/gold/gold-price?.tsrc=rss",
-      "publishedAt": "2026-12-24T11:21:41.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold Price Today on December 24, 2026",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.usatoday.com/story/money/investing/2026/12/24/gold-price-on-december-24-2026/93370194007/?.tsrc=rss",
-      "publishedAt": "2026-12-24T11:09:15.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Kripto piyasasında 2026 tablosu: Bitcoin’de sert düşüşler ve hacim kaymaları",
-      "source": "BTC Haber",
-      "sourceId": "btchaber",
-      "link": "https://www.btchaber.com/kripto-piyasasinda-2026-tablosu-bitcoinde-sert-dususler-ve-hacim-kaymalari",
-      "publishedAt": "2026-12-24T10:59:14.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "US Treasury finalizes rules for state oversight of stablecoins",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-24T10:56:22.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
       ]
     }
   ]
