@@ -1,7 +1,129 @@
 {
-  "fetchedAt": "2026-12-26T14:00:47.648Z",
+  "fetchedAt": "2026-12-26T19:00:08.160Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin’de Noel Rallisi Gerçek mi? 11 Yıllık Ortalamayı İki Yükseliş Değiştirdi",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-noel-rallisi-gercek-mi-11-yillik-ortalamayi-iki-yukselis-degistirdi-296365.html",
+      "publishedAt": "2026-12-26T18:43:32.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Coinbase Saldırısında 86 Milyon Dolarlık Kayıp Tahmini: Son Çeyreğin Faaliyet Kârını Aştı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/coinbase-saldirisinda-86-milyon-dolarlik-kayip-tahmini-son-ceyregin-faaliyet-karini-asti-296361.html",
+      "publishedAt": "2026-12-26T18:19:12.000Z",
+      "lang": "tr",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Coinbase loses $86 million, more than last quarter’s operating income, to Christmas Day hack: onchain data",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/business/2026-12-26-coinbase-loses-86-million-more-than-last-quarters-operating-income-to-christmas-day-hack-onchain-data-457852",
+      "publishedAt": "2026-12-26T18:12:39.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Solana-Prognose 2027: Wie hoch kann der SOL-Kurs steigen?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/solana-prognose-2027-wie-hoch-kann-der-sol-kurs-steigen-242757",
+      "publishedAt": "2026-12-26T18:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/26/bitcoin-s-santa-rally-reputation-is-mostly-a-myth-an-11-year-review-finds",
+      "publishedAt": "2026-12-26T17:30:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "The Year in XRP 2026: Ripple Becomes a Bank as XRP Breaks Below $1",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/385553/year-xrp-2026-ripple-becomes-bank-xrp-breaks-below",
+      "publishedAt": "2026-12-26T17:01:03.000Z",
+      "lang": "en",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Krypto-Start in Russland: Sberbank beginnt den Handel mit Bitcoin und Ethereum",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/krypto-in-russland-sberbank-startet-bitcoin-handel-243085",
+      "publishedAt": "2026-12-26T16:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "Tether lleva USDT a la red principal de Bitcoin con un nuevo protocolo",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/tether-lleva-usdt-red-principal-bitcoin-nuevo-protocolo",
+      "publishedAt": "2026-12-26T15:56:50.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "The Safe Deposit Box, the Home Safe or the Depository: Where Retirees Keep Gold and What Each Risks",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/26/the-safe-deposit-box-the-home-safe-or-the-depository-where-retirees-keep-gold-and-what-each-risks/?.tsrc=rss",
+      "publishedAt": "2026-12-26T15:00:54.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin Noel’deki Yükselişini Korudu: Glassnode’a Göre Boğalar İçin Kritik Seviye 51 Bin Dolar",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-noeldeki-yukselisini-korudu-glassnodea-gore-bogalar-icin-kritik-seviye-51-bin-dolar-296357.html",
+      "publishedAt": "2026-12-26T14:14:40.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Hackers espiaron a empleados de Binance meses antes del robo millonario",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/revelan-hackers-espiaron-cinco-empleados-binance-robo",
+      "publishedAt": "2026-12-26T14:00:38.000Z",
+      "lang": "es",
+      "topics": [
+        "exchanges"
+      ]
+    },
     {
       "title": "Bitcoin’de Suçla Bağlantılı Adresleri Tespit Eden Yapay Zekâ Neden Daha Başarılı Göründü?",
       "source": "Koin Bülteni",
@@ -993,129 +1115,6 @@
       "sourceId": "yahoo-gcf",
       "link": "https://247wallst.com/investing/2026/12/24/billionaire-john-paulson-had-1-14-billion-riding-on-just-3-gold-stocks-and-their-value-climbed-99-million-without-buying-another-share/?.tsrc=rss",
       "publishedAt": "2026-12-24T17:26:34.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Zcash ETF’si Aylık Giriş Hızında XRP ve Solana Fonlarını Geride Bıraktı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/zcash-etfsi-aylik-giris-hizinda-xrp-ve-solana-fonlarini-geride-birakti-295980.html",
-      "publishedAt": "2026-12-24T17:23:06.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "XRP and SOL dominate altcoin ETF flows in 2026 as ZEC, HYPE emerge as new contenders",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/markets/2026-12-24-xrp-sol-dominate-altcoin-etf-flows-2026-zec-hype-emerge-new-contenders-448117",
-      "publishedAt": "2026-12-24T17:01:02.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Gold’s Christmas Eve Breakdown Puts the Downside Risk in Focus",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/golds-christmas-eve-breakdown-puts-the-downside-risk-in-focus-200694226",
-      "publishedAt": "2026-12-24T16:54:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin nears $50K as global tensions ease, but Christmas rally faces risks",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-24T16:26:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Ist der XRP Ledger jünger als gedacht? Validator untersucht die Netzwerkgeschichte",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/ist-der-xrp-ledger-juenger-als-gedacht-validator-untersucht-die-netzwerkgeschichte-243040",
-      "publishedAt": "2026-12-24T16:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Gold's 35% Slide and Bitcoin's Brutal Drawdown: The Myth of the Perfect Hedge",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.fool.com/investing/2026/12/24/gold-s-35-slide-and-bitcoin-s-brutal-drawdown-the-myth-of-the-perfect-hedge/?.tsrc=rss",
-      "publishedAt": "2026-12-24T15:52:02.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "gold"
-      ]
-    },
-    {
-      "title": "Beyond Fed Rate Hikes: Why Gold ETFs Are Still Worth Buying",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/beyond-fed-rate-hikes-why-151000460.html?.tsrc=rss",
-      "publishedAt": "2026-12-24T15:10:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Can a Gold Mining Stock Pay a Retiree’s Bills?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/24/can-a-gold-mining-stock-pay-a-retirees-bills/?.tsrc=rss",
-      "publishedAt": "2026-12-24T15:00:52.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "BC-Gold Futures",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-futures-150021027.html?.tsrc=rss",
-      "publishedAt": "2026-12-24T15:00:21.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin acumula 41 días de miedo extremo y 2026 deja un récord histórico de pesimismo",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/bitcoin-acumula-41-dias-miedo-extremo-2026-record",
-      "publishedAt": "2026-12-24T14:40:07.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold price today Dec. 24, 2026: Live spot rate and historical chart",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://nypost.com/business/gold-price-today-dec-24-2026-live-spot-rate-and-historical-chart/?.tsrc=rss",
-      "publishedAt": "2026-12-24T14:31:00.000Z",
       "lang": "en",
       "topics": [
         "gold"
