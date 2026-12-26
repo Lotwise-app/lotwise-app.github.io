@@ -21,7 +21,17 @@ def run(pw, BASE, check, ART_DIR=None):
         check(pg.inner_text("#code") == code, f"tiktok-callback {dev}: code shown exactly ({pg.inner_text('#code')!r})")
         fs = pg.evaluate("parseFloat(getComputedStyle(document.getElementById('code')).fontSize)")
         check(fs >= 20, f"tiktok-callback {dev}: code is large ({fs}px)")
-        check("bot.tiktok_auth tausch" in pg.inner_text("#okBox"), f"tiktok-callback {dev}: terminal hint")
+        ok_t = pg.inner_text("#okBox")
+        check("TikTok sign-in: code received" in ok_t and "Paste this code in the terminal at bot.tiktok_auth exchange" in ok_t, f"tiktok-callback {dev}: English title + terminal hint")
+        check("TikTok-Anmeldung: Code erhalten" in ok_t and "bot.tiktok_auth tausch" in ok_t, f"tiktok-callback {dev}: German below")
+        lay = pg.evaluate("""() => { const h = document.querySelector('#okBox h1'), de = h.querySelector('.de'), p = document.querySelector('#okBox p .de');
+          const fs = e => parseFloat(getComputedStyle(e).fontSize), r = e => e.getBoundingClientRect();
+          const en = document.createRange(); en.selectNodeContents(h.firstChild);
+          return { enFirst: en.getBoundingClientRect().bottom <= r(de).top + 1, small: fs(de) < fs(h) && fs(p) < fs(p.parentElement),
+                   btn: document.getElementById('copy').innerText.split('\\n').map(x => x.trim()).filter(Boolean), lang: document.documentElement.lang,
+                   deLang: [...document.querySelectorAll('.de')].every(e => e.lang === 'de') }; }""")
+        check(lay["enFirst"] and lay["small"] and lay["lang"] == "en" and lay["deLang"], f"tiktok-callback {dev}: English first, German smaller below ({lay})")
+        check(lay["btn"] == ["Copy", "Kopieren"], f"tiktok-callback {dev}: button 'Copy' with small 'Kopieren' ({lay['btn']})")
         check("state: s42" in pg.inner_text("#okBox"), f"tiktok-callback {dev}: state shown")
         check(pg.evaluate("location.search") == "", f"tiktok-callback {dev}: code removed from the address bar")
         box = pg.locator("#copy").bounding_box()
@@ -29,7 +39,7 @@ def run(pw, BASE, check, ART_DIR=None):
         if touch: pg.tap("#copy")
         else: pg.click("#copy")
         pg.wait_for_timeout(200)
-        check("Kopiert" in pg.inner_text("#copied"), f"tiktok-callback {dev}: copy confirmed ({pg.inner_text('#copied')!r})")
+        check("Copied" in pg.inner_text("#copied") and "Kopiert" in pg.inner_text("#copied"), f"tiktok-callback {dev}: copy confirmed ({pg.inner_text('#copied')!r})")
         check(pg.evaluate("navigator.clipboard.readText()") == code, f"tiktok-callback {dev}: clipboard holds the code")
         st = pg.evaluate("({ls: localStorage.length, ss: sessionStorage.length, ck: document.cookie})")
         check(st == {"ls": 0, "ss": 0, "ck": ""}, f"tiktok-callback {dev}: nothing stored ({st})")
@@ -48,10 +58,11 @@ def run(pw, BASE, check, ART_DIR=None):
         pg.goto(f"{BASE}/tiktok-callback/?error=access_denied&error_description=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E", wait_until="load")
         pg.wait_for_timeout(200)
         check(pg.is_visible("#errBox") and not pg.is_visible("#okBox"), f"tiktok-callback {dev}: error box shown")
-        check("abgebrochen" in pg.inner_text("#errText"), f"tiktok-callback {dev}: access_denied explained ({pg.inner_text('#errText')!r})")
+        check("cancelled" in pg.inner_text("#errText") and "abgebrochen" in pg.inner_text("#errTextDe"), f"tiktok-callback {dev}: access_denied explained, English + German ({pg.inner_text('#errText')!r})")
+        check("Sign-in not completed" in pg.inner_text("#errBox h1") and "Anmeldung nicht abgeschlossen" in pg.inner_text("#errBox h1 .de"), f"tiktok-callback {dev}: error title English, German below")
         check(pg.locator("#errBox img").count() == 0 and "<img" in pg.inner_text("#errRaw"), f"tiktok-callback {dev}: error text shown as text, not HTML")
         pg.goto(f"{BASE}/tiktok-callback/?error=something_new", wait_until="load")
-        check("Fehler" in pg.inner_text("#errText") and "something_new" in pg.inner_text("#errRaw"), f"tiktok-callback {dev}: unknown error → general message + raw code")
+        check("error" in pg.inner_text("#errText") and "Fehler" in pg.inner_text("#errTextDe") and "something_new" in pg.inner_text("#errRaw"), f"tiktok-callback {dev}: unknown error → general message + raw code")
         if ART_DIR: pg.screenshot(path=f"{ART_DIR}/tiktok-callback-{dev}-error.png")
         pg.goto(f"{BASE}/tiktok-callback/", wait_until="load")
         check(pg.is_visible("#emptyBox"), f"tiktok-callback {dev}: no parameters → short explanation")

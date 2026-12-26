@@ -79,6 +79,7 @@
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
   }
   function show(z, p) {
+    if (drawing()) return;
     shown = z;
     var dem = z.kind === "demand";
     var when = z.t != null && typeof fmtTime === "function" ? fmtTime(Number(z.t), true) : "—";
@@ -99,6 +100,12 @@
   }
   function same(a, b) { return !!(a && b && a.kind === b.kind && a.baseStart === b.baseStart && a.top === b.top); }
   function hide() { tip.hidden = true; shown = null; pinned = false; }
+  // v5.1.2: picking a drawing tool closes an open (also pinned) zone card – it would sit over the chart and catch the clicks
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-tool]") : null;
+    if (b && b.getAttribute("data-tool") !== "move" && !tip.hidden) hide();
+  }, true);
+  document.addEventListener("keydown", function () { setTimeout(function () { if (!tip.hidden && drawing()) hide(); }, 0); });
 
   /** Fill the order form – nothing is placed. */
   function plan(z) {

@@ -209,7 +209,7 @@ Jeder Teil: eigener Branch + eigener PR, Selbst-Merge nach obiger Regel, kurzer 
 ### /tiktok-callback/ (seit v5.1.1)
 Weiterleitungsziel der TikTok-Anmeldung (OAuth). Liest `code`, `state`, `error` (+ `error_description`) aus der Adresse,
 zeigt den Code groß mit „Kopieren“ und den Hinweis „Diesen Code im Terminal bei bot.tiktok_auth tausch einfügen.“;
-bei `error` eine verständliche Fehlermeldung. Nur Deutsch (keine Übersetzungen, keine Sprachkopien), `noindex`, nicht in
+bei `error` eine verständliche Fehlermeldung. Zweisprachig auf einer Seite: Englisch zuerst, Deutsch klein darunter (seit v5.1.2; keine Sprachkopien), `noindex`, nicht in
 der Sitemap. Datenschutz: der Code wird nicht gespeichert, nicht gesendet, nicht geloggt; keine Statistik
 (`<meta name="lw-private">` → Build fügt kein `lotwise-stats.js` ein), strenge CSP (`default-src 'none'`,
 `connect-src 'none'`), `no-referrer`, der Service Worker cacht die Seite nie, `history.replaceState` entfernt den Code

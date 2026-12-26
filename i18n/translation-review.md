@@ -273,4 +273,4 @@ Honest flags for human review before shipping ar / es / ru / pt locales.
 
 | Text | Sprachen | Hinweis |
 |---|---|---|
-| `/tiktok-callback/` (Code-Anzeige, Fehlermeldungen) | nur de | Werkzeugseite für die eigene TikTok-Anmeldung; laut Auftrag keine Übersetzungen nötig |
+| `/tiktok-callback/` (Code-Anzeige, Fehlermeldungen) | en + de (ab v5.1.2: Englisch zuerst, Deutsch klein darunter) | Werkzeugseite für die eigene TikTok-Anmeldung; keine weiteren Sprachen nötig |
