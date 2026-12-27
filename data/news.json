@@ -1,7 +1,108 @@
 {
-  "fetchedAt": "2026-12-27T02:14:39.342Z",
+  "fetchedAt": "2026-12-27T09:12:01.756Z",
   "count": 100,
   "items": [
+    {
+      "title": "30,8 Milliarden XRP im Visier: Sollte der Ripple-Escrow verbrannt werden?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/308-milliarden-xrp-im-visier-ripple-escrow-verbrennen-243093",
+      "publishedAt": "2026-12-27T09:00:14.000Z",
+      "lang": "de",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "USDC потерял почти 40% капитализации в сети Solana с начала года",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/usdc-poteryal-pochti-40-kapitalizatsii-v-seti-solana-s-nachala-goda",
+      "publishedAt": "2026-12-27T08:30:00.000Z",
+      "lang": "ru",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Bitcoin Yükselirken Bu Altcoin Bir Haftada Yüzde 77 Düştü: Haftanın Kazananları ve Kaybedenleri",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-yukselirken-bu-altcoin-bir-haftada-yuzde-77-dustu-haftanin-kazananlari-ve-kaybedenleri-296381.html",
+      "publishedAt": "2026-12-27T08:00:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "altcoins"
+      ]
+    },
+    {
+      "title": "“Das ist die wohl größte Bitcoin-Kaufchance überhaupt”",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/die-groesste-bitcoin-kaufchance-aller-zeiten-243090",
+      "publishedAt": "2026-12-27T07:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (27 Aralık 2026)",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-27-aralik-2026-296373.html",
+      "publishedAt": "2026-12-27T06:15:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "His Late Wife Bought Two Kilo Gold Bars With Her Inheritance in 2009 for $56,392. The 71-Year-Old Widower Found Them in Her Safe Deposit Box Worth $235,194, and the Gain From Her Lifetime Will Never Be Taxed",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/26/his-late-wife-bought-two-kilo-gold-bars-with-her-inheritance-in-2009-for-56392-the-71-year-old-widower-found-them-in-her-safe-deposit-box-worth-235194-and-the-gain-from-her-lifetime-will-never-b/?.tsrc=rss",
+      "publishedAt": "2026-12-27T04:24:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Krypto-News: Bitcoin-Weihnachtsrallye, Haltefrist-Rettung und Coinbase-Drama",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/krypto-news-bitcoin-rallye-haltefrist-rettung-und-coinbase-hack-243087",
+      "publishedAt": "2026-12-27T03:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Solana’da USDC’nin Payı Yüzde 50’nin Altına Düştü: Hangi İki Stablecoin Öne Çıktı?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/solanada-usdcnin-payi-yuzde-50nin-altina-dustu-hangi-iki-stablecoin-one-cikti-296369.html",
+      "publishedAt": "2026-12-27T02:46:42.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Royal Gold (RGLD) Stock May Be Reasonably Priced As Royalty Deal Expands Exposure",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/royal-gold-rgld-stock-may-020651145.html?.tsrc=rss",
+      "publishedAt": "2026-12-27T02:06:51.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "What Investors Got Wrong About Gold Royalty (GROY) Before The Drop",
       "source": "Yahoo Finance GC=F",
@@ -1016,106 +1117,6 @@
       "link": "https://koinbulteni.com/12-kurumun-kripto-tahminleri-incelendi-bitcoinde-zirve-beklentisi-tutmadi-296278.html",
       "publishedAt": "2026-12-25T03:37:14.000Z",
       "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "XRP-Prognose 2027: Gelingt der Kryptowährung nach dem Absturz ein Comeback?",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/xrp-prognose-2027-gelingt-der-kryptowaehrung-das-comeback-243015",
-      "publishedAt": "2026-12-25T03:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "A 62-Year-Old Retiree Lost $80,565 on $500,000 in Stocks and Bonds in 2022. The Same Retiree With 10% in Gold Lost $7,670 Less, and His Gold Has Nearly Doubled Since",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/24/a-62-year-old-retiree-lost-80565-on-500000-in-stocks-and-bonds-in-2022-the-same-retiree-with-10-in-gold-lost-7670-less-and-his-gold-has-nearly-doubled-since/?.tsrc=rss",
-      "publishedAt": "2026-12-24T23:53:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "1911 Gold Enters Into US$10 Million Gold Stream With Auramet, Including a Buyback Option",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/news/1911-gold-enters-us-10-223900564.html?.tsrc=rss",
-      "publishedAt": "2026-12-24T22:39:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin ETF’lerinden Kasımda 6 Milyar Doları Aşan Çıkış: Kriptoda Hangi Piyasalar Büyüdü?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-etflerinden-kasimda-6-milyar-dolari-asan-cikis-kriptoda-hangi-piyasalar-buyudu-295984.html",
-      "publishedAt": "2026-12-24T20:09:24.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "BC-Gold-Silver",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200013324.html?.tsrc=rss",
-      "publishedAt": "2026-12-24T20:00:13.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold Price Forecast: ETF Inflows and Chinese Demand Support Recovery",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-price-forecast-etf-inflows-and-chinese-demand-support-recovery-200694236",
-      "publishedAt": "2026-12-24T19:45:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold Stocks Investors Are Screening As Newmont And Barrick Track Bullion Demand",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-stocks-investors-screening-newmont-191320039.html?.tsrc=rss",
-      "publishedAt": "2026-12-24T19:13:20.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "BTC-ECHO wünscht: Frohe Weihnachten und einen guten Rutsch ins neue Krypto-Jahr!",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/frohe-weihnachten-und-guten-rutsch-ins-neue-krypto-jahr-242988",
-      "publishedAt": "2026-12-24T18:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "“Bitcoin ficou barato e a vontade sumiu”, diz Raul Sena ao alertar para queda até US$ 20 mil",
-      "source": "Livecoins",
-      "sourceId": "livecoins",
-      "link": "https://livecoins.com.br/bitcoin-ficou-barato-e-a-vontade-sumiu-diz-raul-sena-ao-alertar-para-queda-ate-us-20-mil",
-      "publishedAt": "2026-12-24T17:50:34.000Z",
-      "lang": "pt",
       "topics": [
         "btc"
       ]
