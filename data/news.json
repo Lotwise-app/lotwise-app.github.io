@@ -1,7 +1,18 @@
 {
-  "fetchedAt": "2026-12-26T22:41:59.668Z",
+  "fetchedAt": "2026-12-27T02:14:39.342Z",
   "count": 100,
   "items": [
+    {
+      "title": "What Investors Got Wrong About Gold Royalty (GROY) Before The Drop",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/investors-got-wrong-gold-royalty-230741758.html?.tsrc=rss",
+      "publishedAt": "2026-12-26T23:07:41.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "North Korean hackers breached two Binance executives’ computers before separate group stole $6.3 billion: WSJ",
       "source": "The Block",
@@ -1107,17 +1118,6 @@
       "lang": "pt",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Butter Network urges users to revoke token approvals as exploit losses top $3 million",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/butter-network-urges-users-to-revoke-token-approvals-as-exploit-losses-top-3-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-24T17:31:54.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
       ]
     }
   ]
