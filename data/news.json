@@ -1,7 +1,51 @@
 {
-  "fetchedAt": "2026-12-27T16:28:08.361Z",
+  "fetchedAt": "2026-12-27T20:54:52.142Z",
   "count": 100,
   "items": [
+    {
+      "title": "Proponen en Ethereum que agentes de IA debatan sobre el desarrollo",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/ethereum-agentes-ia-debates-desarrollo",
+      "publishedAt": "2026-12-27T19:13:56.000Z",
+      "lang": "es",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "ABD’de Bitcoin ETF’leri İlk Kez Yıllık Net Çıkışa Doğru: Dört İşlem Günü Kaldı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/abdde-bitcoin-etfleri-ilk-kez-yillik-net-cikisa-dogru-dort-islem-gunu-kaldi-296389.html",
+      "publishedAt": "2026-12-27T19:10:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash’s fund takes the crown",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-27-bitcoin-etfs-see-282-million-christmas-eve-rebound-while-zcashs-fund-takes-the-crown-457874",
+      "publishedAt": "2026-12-27T18:59:19.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Una vieja pista sobre el creador de Bitcoin choca con su cautela",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/vieja-pista-sobre-creador-bitcoin-satoshi-nakamoto",
+      "publishedAt": "2026-12-27T18:20:58.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "¿Y si nadie capturó a Bitcoin?",
       "source": "CriptoNoticias",
@@ -1072,51 +1116,6 @@
       "link": "https://www.coindesk.com/tech/2026/12/24/ripple-brings-forward-xrp-s-quantum-security-upgrade-with-march-2027-vote-target",
       "publishedAt": "2026-12-25T11:30:00.000Z",
       "lang": "en",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "$10,000 In A Savings Account Earned Just $37 In 2026. It Still Beat Bitcoin, Gold And Several Big Tech Stocks.",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.ibtimes.com/savings-account-outperformed-bitcoin-gold-nvidia-2026-3811217?.tsrc=rss",
-      "publishedAt": "2026-12-25T11:11:01.000Z",
-      "lang": "en",
-      "topics": [
-        "btc",
-        "gold"
-      ]
-    },
-    {
-      "title": "Carta abierta a quienes entraron en el último ciclo de bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/opinion/carta-abierta-quienes-entraron-ultimo-ciclo-bitcoin",
-      "publishedAt": "2026-12-25T11:00:00.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold Price Forecast: Could Bearish Doji Signal a Gap-Down Opening?",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/1-gold-price-forecast-could-bearish-doji-signal-a-gapdown-opening-200694252",
-      "publishedAt": "2026-12-25T10:17:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "В Cardano вынесли на голосование поправки к конституции перед хардфорком Dijkstra",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/v-cardano-vynesli-na-golosovanie-popravki-k-konstitutsii-pered-hardforkom-dijkstra",
-      "publishedAt": "2026-12-25T10:08:49.000Z",
-      "lang": "ru",
       "topics": [
         "altcoins"
       ]
