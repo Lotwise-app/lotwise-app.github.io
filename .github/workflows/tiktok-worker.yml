@@ -35,7 +35,7 @@ jobs:
             exit 1
           fi
       - name: Unit tests of the helper
-        run: node tests/tiktok_worker_test.mjs
+        run: node tests/tiktok_worker_test.mjs && node tests/tiktok_deploy_test.mjs
       - name: Deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
