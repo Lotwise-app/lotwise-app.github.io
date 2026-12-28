@@ -91,7 +91,7 @@ for (const [name, body] of PROTECTED) {
   const vids = JSON.parse(fs.readFileSync(path.join(ROOT, "media", "tiktok", "videos.json"), "utf8")).videos;
   ok(vids.length >= 1 && vids.every((v) => /^[a-z0-9-]+\.mp4$/.test(v.file) && fs.existsSync(path.join(ROOT, "media", "tiktok", v.file)) && v.duration >= 3 && v.title_en && v.title_de), "tiktok: every listed video exists (mp4, ≥ 3 s, EN + DE title)");
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "tiktok", "worker.json"), "utf8"));
-  ok(cfg.url === "" || /^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(cfg.url), "tiktok: worker.json holds only the helper address (or nothing yet)");
+  ok(cfg.url === "https://lotwise-tiktok.denizyaman752.workers.dev" && Object.keys(cfg).length === 1, "tiktok: worker.json holds only the helper address (live helper)");
   const ds = fs.readFileSync(path.join(ROOT, "datenschutz", "index.html"), "utf8");
   ok(/id="tiktok"/.test(ds) && /lw_tiktok_session/.test(ds) && /7 days/.test(ds) && /Disconnect/.test(ds), "privacy page: TikTok poster section (token, name, avatar, 7 days, Disconnect)");
   ok(/id="tiktok"/.test(fs.readFileSync(path.join(ROOT, "legal", "index.html"), "utf8")) && /Nutzungsbedingungen: Lotwise Poster/.test(fs.readFileSync(path.join(ROOT, "de", "legal", "index.html"), "utf8")), "legal page: terms of use for the TikTok poster (also German)");
