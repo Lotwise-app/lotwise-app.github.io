@@ -38,6 +38,8 @@ function fakeCf(state) {
 }
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lwdeploy-"));
+// deploy.sh checks for Node >= 22.19 (wrangler needs it); the CI runs this test on Node 20, so the version is set per case
+const fakeNode = (v) => { const f = path.join(dir, `node-${v}.cjs`); fs.writeFileSync(f, `Object.defineProperty(process, "versions", { value: { ...process.versions, node: "${v}" } });`); return "--require " + f; };
 const wr = path.join(dir, "wrangler.sh");
 fs.writeFileSync(wr, `#!/usr/bin/env bash
 cfg="$3"; grep -q '^id = "[0-9a-f]\\{32\\}"' "$cfg" || { echo "KV id missing"; exit 1; }
@@ -55,7 +57,7 @@ async function run(name, state, env, args = ["--ci"]) {
     // async spawn so the fake API keeps answering
     import("node:child_process").then(({ spawn }) => {
       const p = spawn("bash", ["worker/deploy.sh", ...args], {
-        env: { PATH: process.env.PATH, HOME: dir, CF_API: `http://127.0.0.1:${srv.address().port}`, WRANGLER: wr, GITHUB_STEP_SUMMARY: summary,
+        env: { PATH: process.env.PATH, HOME: dir, CF_API: `http://127.0.0.1:${srv.address().port}`, WRANGLER: wr, GITHUB_STEP_SUMMARY: summary, NODE_OPTIONS: fakeNode("22.19.0"),
           CLOUDFLARE_API_TOKEN: TOKEN + "\n", CLOUDFLARE_ACCOUNT_ID: " " + ACC + "\r\n", TIKTOK_CLIENT_KEY: "sbawtestkey\n", TIKTOK_CLIENT_SECRET: "  secretvalue42 \n", ...env },
       });
       let o = ""; p.stdout.on("data", (d) => (o += d)); p.stderr.on("data", (d) => (o += d));
@@ -99,7 +101,13 @@ await errCase("empty tiktok key", {}, { TIKTOK_CLIENT_KEY: " " }, "1/7", /Sandbo
 await errCase("all subdomains taken", { taken: ["*"], sub: "" }, {}, "4/7", /Subdomain/);
 await errCase("kv forbidden", { sub: "x", kvForbidden: true }, {}, "5/7", /Workers KV/);
 await errCase("wrangler fails", { sub: "x" }, { FAKE_WRANGLER_FAIL: "1" }, "6/7", /Token mit der Vorlage/);
+await errCase("node too old for wrangler", {}, { NODE_OPTIONS: fakeNode("20.20.2") }, "1/7", /mindestens Node\.js 22\.19/);
+await errCase("node 22.18 still too old", {}, { NODE_OPTIONS: fakeNode("22.18.0") }, "1/7", /Node\.js 22\.18\.0 ist zu alt/);
 await errCase("api unreachable", {}, { CF_API: "http://127.0.0.1:9" }, "2/7", /nicht erreichbar/);
+
+const wf = fs.readFileSync(new URL("../.github/workflows/tiktok-worker.yml", import.meta.url), "utf8");
+const wv = Number((wf.match(/node-version:\s*"(\d+)"/) || [])[1]);
+check(wv >= 22, `deploy workflow uses Node.js ${wv} (wrangler needs >= 22.19)`);
 
 fs.rmSync(dir, { recursive: true, force: true });
 console.log(`\ntiktok deploy: ${ok} passed, ${fail} failed`);

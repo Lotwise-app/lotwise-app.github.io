@@ -52,6 +52,8 @@ cf_codes() { json "$TMP/r.json" '(d.errors||[]).map(e=>e.code).join(" ")'; }
 # ───────────────────────── 1. Eingaben prüfen und säubern
 step "1/7 Eingaben prüfen"
 command -v node >/dev/null || die "Node.js fehlt." "Node.js installieren (https://nodejs.org) und erneut starten."
+NODE_V="$(node -p 'process.versions.node')"
+node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>22||(a===22&&b>=19)?0:1)' || die "Node.js $NODE_V ist zu alt – wrangler (das Cloudflare-Werkzeug) braucht mindestens Node.js 22.19." "GitHub Actions: in .github/workflows/tiktok-worker.yml node-version auf \"22\" setzen (Claude macht das). Mac: Node.js LTS von https://nodejs.org neu installieren."
 command -v curl >/dev/null || die "curl fehlt." "curl installieren und erneut starten."
 CLOUDFLARE_API_TOKEN="$(trim "${CLOUDFLARE_API_TOKEN:-}")"
 CLOUDFLARE_ACCOUNT_ID="$(trim "${CLOUDFLARE_ACCOUNT_ID:-}")"
@@ -136,6 +138,7 @@ if [ "$RC" != 0 ]; then
     *"Authentication error"*|*"10000"*) HINT="Token mit der Vorlage „Edit Cloudflare Workers“ neu erstellen und das Secret CLOUDFLARE_API_TOKEN ersetzen.";;
     *"workers.dev subdomain"*|*"10063"*) HINT="Cloudflare → Workers & Pages → bei „Subdomain“ einen Namen festlegen, dann erneut „Run workflow“.";;
     *"verify your email"*|*"email"*"verif"*) HINT="Die Bestätigungs-E-Mail von Cloudflare öffnen und die Adresse bestätigen, dann erneut „Run workflow“.";;
+    *"requires at least Node.js"*) HINT="Node.js ist zu alt für wrangler – mindestens Node.js 22.19 verwenden.";;
     *"ENOTFOUND"*|*"ETIMEDOUT"*|*"fetch failed"*) HINT="Netzwerkproblem – in ein paar Minuten erneut „Run workflow“.";;
   esac
   die "wrangler deploy ist fehlgeschlagen (Exit-Code $RC, Details direkt darüber)." "$HINT"

@@ -99,7 +99,7 @@ Was der Knopf macht:
 
 **Alternative mit einem einzigen Terminal-Befehl** (nur nötig, wenn du GitHub Actions nicht nutzen willst):
 
-1. Node.js von https://nodejs.org installieren (LTS, Mac-Installer).
+1. Node.js von https://nodejs.org installieren (LTS, Mac-Installer; mindestens Version 22.19).
 2. Im Terminal, im Ordner des Repositorys, diesen Befehl ausführen:
 
 ```bash

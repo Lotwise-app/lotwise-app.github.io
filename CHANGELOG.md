@@ -3,6 +3,7 @@
 - `worker/deploy.sh` stopped without any output when Wrangler could not list the KV storage (its error was hidden, `set -e` ended the script). Rewritten in 7 checked steps (inputs → token → account → workers.dev subdomain → KV → upload → TikTok secrets); every failure prints a German message: which step, why, what to do – also as a GitHub error and in the job summary.
 - Secrets are trimmed (spaces, line breaks from copy & paste), masked in the log and never printed; TikTok keys go to Cloudflare via its API from a temporary file, not via the command line.
 - The workers.dev subdomain and the KV storage are checked and created automatically if missing; the helper address is printed at the end.
+- Deploy workflow runs on Node.js 22 (Wrangler 4.177 needs >= 22.19; on Node 20 it stopped in step 6/7); deploy.sh checks the Node version first with a German message.
 - New test `tests/tiktok_deploy_test.mjs` (fake Cloudflare API + fake Wrangler, 36 checks incl. 9 error cases).
 
 ## v5.2.0 – TikTok integration live on the website (Lotwise Poster)
