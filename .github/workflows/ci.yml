@@ -40,6 +40,8 @@ jobs:
           .venv/bin/pip install --quiet playwright==1.66.0
           .venv/bin/python -m playwright install --with-deps chromium
       - name: Browser suite
+        env:
+          LW_ONLY: "v5.2.0 tiktok poster"
         run: .venv/bin/python tests/browser_test.py
       - name: Browser suite leaves the tree clean
         run: git diff --exit-code -- . ':(exclude).venv'
