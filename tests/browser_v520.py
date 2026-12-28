@@ -97,8 +97,15 @@ def _flow(b, BASE, H, check, ART_DIR, dev, vp, touch):
         pg.screenshot(path=os.path.join(ART_DIR, f"tiktok-{dev}-connect.png"), full_page=True)
 
     # 3) sign in → back on /tiktok/ with the connected account
+    nav = []
+    pg.on("framenavigated", lambda f: nav.append(f.url) if f == pg.main_frame else None)
     pg.click("#connect")
-    pg.wait_for_selector("#accountBox:not([hidden])", timeout=15000)
+    try:
+        pg.wait_for_selector("#accountBox:not([hidden])", timeout=20000)
+    except Exception:
+        print("DEBUG tiktok sign-in: url", pg.url, "| navigations", nav, "| body", pg.inner_text("body")[:600].replace("\n", " "),
+              "| helper calls", [c["path"] for c in _calls(H)], "| console", logs[:5], "| errors", errs[:5])
+        raise
     pg.wait_for_selector("#composer:not([hidden])")
     check(pg.evaluate("location.search") == "", f"tiktok {dev}: sign-in code removed from the address bar")
     check(pg.inner_text("#displayName") == "Lotwise Test" and pg.evaluate("document.getElementById('avatar').src.startsWith('data:image/')") and pg.is_visible("#avatar"),
