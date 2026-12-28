@@ -99,7 +99,14 @@ await errCase("empty tiktok key", {}, { TIKTOK_CLIENT_KEY: " " }, "1/7", /Sandbo
 await errCase("all subdomains taken", { taken: ["*"], sub: "" }, {}, "4/7", /Subdomain/);
 await errCase("kv forbidden", { sub: "x", kvForbidden: true }, {}, "5/7", /Workers KV/);
 await errCase("wrangler fails", { sub: "x" }, { FAKE_WRANGLER_FAIL: "1" }, "6/7", /Token mit der Vorlage/);
+const fakeOld = path.join(dir, "old-node.cjs");
+fs.writeFileSync(fakeOld, 'Object.defineProperty(process, "versions", { value: { ...process.versions, node: "20.20.2" } });');
+await errCase("node too old for wrangler", {}, { NODE_OPTIONS: "--require " + fakeOld }, "1/7", /mindestens Node\.js 22\.19/);
 await errCase("api unreachable", {}, { CF_API: "http://127.0.0.1:9" }, "2/7", /nicht erreichbar/);
+
+const wf = fs.readFileSync(new URL("../.github/workflows/tiktok-worker.yml", import.meta.url), "utf8");
+const wv = Number((wf.match(/node-version:\s*"(\d+)"/) || [])[1]);
+check(wv >= 22, `deploy workflow uses Node.js ${wv} (wrangler needs >= 22.19)`);
 
 fs.rmSync(dir, { recursive: true, force: true });
 console.log(`\ntiktok deploy: ${ok} passed, ${fail} failed`);
