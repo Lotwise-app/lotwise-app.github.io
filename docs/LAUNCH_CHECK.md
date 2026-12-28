@@ -148,7 +148,7 @@ Test auf dem iPhone SE in de und ar, mit frischem Browser.
   vollständig möglich.
 - ✅ Footer der Vertrauensseiten zeigten „v4.0.0“; jetzt kommt die Version aus der App.
 - ✅ **Impressum** (`/legal/#operator`) und **Datenschutz** (`/datenschutz/#controller`):
-  - Betreiber/Verantwortlicher: Deniz Yaman, ladungsfähige Anschrift und E-Mail-Adresse aus `config/operator.json`
+  - Betreiber/Verantwortlicher: „Lotwise – privates, nicht-kommerzielles Lernprojekt“, Kontakt nur per TikTok-Direktnachricht (@lotwise_official); keine Anschrift, keine E-Mail (`config/operator.json` leer)
     (Telefon optional, nicht angegeben).
   - Die Datenschutzerklärung hat einen neuen Abschnitt „Verantwortlicher“ (Art. 4 Nr. 7 DSGVO) in allen 7 Sprachen
     mit Verweis auf das Impressum.

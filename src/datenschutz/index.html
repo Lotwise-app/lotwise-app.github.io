@@ -106,7 +106,7 @@ footer a{color:var(--ink)}
     <h2 id="tiktok" data-i18n="hTikTok">TikTok poster (/tiktok/, only for the operator's own TikTok account)</h2>
     <p data-i18n="pTikTok">The page /tiktok/ is used by the operator to post Lotwise's own learning videos to the Lotwise TikTok account. When you sign in with TikTok there, TikTok sends a one-time code, and the Lotwise helper (a small Cloudflare Worker run by the operator; Cloudflare processes the IP address of requests to deliver and protect it) exchanges it for access tokens. The helper stores these tokens encrypted in Cloudflare Workers KV for at most 7 days; your browser keeps only a random connection id (localStorage lw_tiktok_session) and, during sign-in, a one-time check value (sessionStorage). To show which account is connected, the helper reads the TikTok display name, user name and avatar (user.info.basic) and passes them to the page; they are not stored. When you press “Post now” or “Send as draft”, the chosen video address, caption and settings are sent to TikTok. “Disconnect” revokes the access at TikTok and deletes the stored sign-in at once; you can also remove the app in TikTok's settings for connected apps. No statistics and no tracking on this page.</p>
     <h2 data-i18n="h5">Contact</h2>
-    <p data-i18n="p5">Same channels as on the contact page: GitHub Issues, Fiverr and the optional chat. No phone number, no postal address.</p>
+    <p data-i18n="p5">Contact only by direct message on TikTok (@lotwise_official). No e-mail, no form, no phone number, no postal address.</p>
     <p><a class="ink-link" href="../kontakt/" data-i18n="toContact">Go to Contact →</a></p>
   </section>
   <!--LW_TRUSTNAV-->
@@ -154,7 +154,7 @@ const T = {
     toContact: "Go to Contact →",
     hChat: "Live chat",
     pChat: "Optional live chat is provided by tawk.to. Start it from the Help “?” dialog; the script loads only after you confirm. Your IP address and chat messages are then sent to tawk.to, which may set cookies.",
-    p5: "Same channels as on the contact page: GitHub Issues, Fiverr and the optional chat. No phone number, no postal address.",
+    p5: "Contact only by direct message on TikTok (@lotwise_official). No e-mail, no form, no phone number, no postal address.",
     hFx: "Exchange rates and price requests when a page opens",
     pFx: "Lotwise shows amounts in a local currency by default (for example USD, EUR, TRY or BRL, depending on the language). For this, every Lotwise page loads public exchange rates directly from your browser when it opens – even if you never open the currency menu: USDT spot prices from Binance (data-api.binance.vision) and OKX (www.okx.com), and ECB reference rates via Frankfurter (api.frankfurter.dev). Your IP address is sent to these services as part of the request; no API key, no account. Rates are kept for 10 minutes in sessionStorage, your choice in localStorage. If you choose “Show USDT only” under “My currency”, no rates are loaded any more. Conversions are approximate – all calculations stay in USDT.",
     bug: "Report a bug",
@@ -196,7 +196,7 @@ const T = {
     toContact: "Zum Kontakt →",
     hChat: "Live-Chat",
     pChat: "Optionaler Live-Chat wird von tawk.to bereitgestellt. Starte ihn über den Hilfe-Dialog „?“; das Script lädt erst nach deiner Bestätigung. Dabei werden deine IP-Adresse und Chat-Nachrichten an tawk.to übertragen; tawk.to kann dann Cookies setzen.",
-    p5: "Wie auf der Kontaktseite: GitHub Issues, Fiverr und der optionale Chat. Keine Telefonnummer, keine Postadresse.",
+    p5: "Kontakt nur per Direktnachricht auf TikTok (@lotwise_official). Keine E-Mail, kein Formular, keine Telefonnummer, keine Postadresse.",
     hFx: "Wechselkurse und Kursabrufe beim Öffnen einer Seite",
     pFx: "Lotwise zeigt Beträge standardmäßig in einer lokalen Währung (je nach Sprache z. B. USD, EUR, TRY oder BRL). Dafür lädt jede Lotwise-Seite beim Öffnen öffentliche Wechselkurse direkt aus deinem Browser – auch wenn du das Währungsmenü nie öffnest: USDT-Spotkurse von Binance (data-api.binance.vision) und OKX (www.okx.com) sowie EZB-Referenzkurse über Frankfurter (api.frankfurter.dev). Dabei wird deine IP-Adresse an diese Dienste übertragen; kein API-Schlüssel, kein Konto. Kurse bleiben 10 Minuten in sessionStorage, deine Auswahl in localStorage. Wählst du unter „Meine Währung“ die Option „Nur USDT anzeigen“, werden keine Kurse mehr geladen. Umrechnungen sind Näherungen – alle Berechnungen bleiben in USDT.",
     bug: "Fehler melden",
@@ -238,7 +238,7 @@ const T = {
     toContact: "İletişime git →",
     hChat: "Canlı sohbet",
     pChat: "İsteğe bağlı canlı sohbet tawk.to tarafından sağlanır. Yardım “?” penceresinden başlatın; betik yalnızca onayınızdan sonra yüklenir. IP adresiniz ve sohbet mesajlarınız tawk.to’ya iletilir; tawk.to çerez koyabilir.",
-    p5: "İletişim sayfasındaki kanallar: GitHub Issues, Fiverr ve isteğe bağlı sohbet. Telefon numarası ve posta adresi yoktur.",
+    p5: "İletişim yalnızca TikTok'ta doğrudan mesajla (@lotwise_official). E-posta, form, telefon numarası veya posta adresi yoktur.",
     hFx: "Sayfa açılınca döviz kurları ve fiyat istekleri",
     pFx: "Lotwise tutarları varsayılan olarak yerel bir para biriminde gösterir (dile göre örneğin USD, EUR, TRY veya BRL). Bunun için her Lotwise sayfası açıldığında herkese açık kurları doğrudan tarayıcınızdan yükler – para birimi menüsünü hiç açmasanız bile: Binance (data-api.binance.vision) ve OKX (www.okx.com) üzerinden USDT spot fiyatları ile Frankfurter (api.frankfurter.dev) üzerinden ECB referans kurları. Bu istekte IP adresiniz bu hizmetlere iletilir; API anahtarı ve hesap yoktur. Kurlar 10 dakika sessionStorage’da, seçiminiz localStorage’da tutulur. “Para birimim” altında “Yalnızca USDT göster” seçerseniz artık kur yüklenmez. Dönüşümler yaklaşıktır – tüm hesaplamalar USDT ile yapılır.",
     bug: "Hata bildir",
@@ -280,7 +280,7 @@ const T = {
     toContact: "اذهب إلى اتصل بنا →",
     hChat: "محادثة مباشرة",
     pChat: "محادثة اختيارية عبر tawk.to. يُحمَّل سكربت المحادثة فقط بعد النقر على Chat والموافقة. يُرسل عنوان IP ورسائل المحادثة إلى tawk.to، وقد تضع ملفات تعريف ارتباط.",
-    p5: "نفس القنوات في صفحة الاتصال: GitHub Issues وFiverr والمحادثة الاختيارية. لا هاتف ولا عنوان بريدي.",
+    p5: "التواصل فقط برسالة مباشرة على TikTok ‏(‎@lotwise_official‎). لا بريد إلكتروني ولا نموذج ولا رقم هاتف ولا عنوان بريدي.",
     hFx: "أسعار الصرف لـ «عملتي»",
     pFx: "إذا اخترت عملتك، يحمّل متصفحك أسعار صرف عامة مباشرة: أسعار USDT الفورية من Binance (data-api.binance.vision) وOKX (www.okx.com)، واحتياطيًا الأسعار المرجعية للبنك المركزي الأوروبي عبر Frankfurter (api.frankfurter.dev). يُرسل عنوان IP الخاص بك إلى هذه الخدمات ضمن الطلب؛ بلا مفتاح API وبلا حساب. تُحفظ الأسعار 10 دقائق في sessionStorage واختيارك في localStorage. مع «عرض USDT فقط» لا تُحمَّل أي أسعار. التحويلات تقريبية – كل الحسابات تبقى بـ USDT.",
     bug: "الإبلاغ عن خلل",
@@ -344,7 +344,7 @@ const T = {
     toContact: "Ir a Contacto →",
     hChat: "Chat en vivo",
     pChat: "Chat opcional con tawk.to. El script solo se carga después de pulsar Chat y confirmar. Tu IP y los mensajes se envían a tawk.to, que puede usar cookies.",
-    p5: "Mismos canales que en Contacto: GitHub Issues, Fiverr y el chat opcional. Sin teléfono ni dirección postal.",
+    p5: "Contacto solo por mensaje directo en TikTok (@lotwise_official). Sin correo, sin formulario, sin teléfono y sin dirección postal.",
     hFx: "Tipos de cambio para «Mi moneda»",
     pFx: "Si eliges tu propia moneda, tu navegador carga tipos de cambio públicos directamente: precios spot de USDT de Binance (data-api.binance.vision) y OKX (www.okx.com) y, como respaldo, tipos de referencia del BCE vía Frankfurter (api.frankfurter.dev). Tu dirección IP se envía a estos servicios como parte de la solicitud; sin clave API ni cuenta. Los tipos se guardan 10 minutos en sessionStorage y tu elección en localStorage. Con «Mostrar solo USDT» no se carga ningún tipo. Las conversiones son aproximadas: todos los cálculos siguen en USDT.",
     bug: "Reportar un error",
@@ -408,7 +408,7 @@ const T = {
     toContact: "Перейти в Контакты →",
     hChat: "Онлайн-чат",
     pChat: "Опциональный чат от tawk.to. Скрипт загружается только после нажатия «Чат» и подтверждения. IP и сообщения уходят в tawk.to; там могут ставиться cookies.",
-    p5: "Те же каналы, что на странице контактов: GitHub Issues, Fiverr и опциональный чат. Без телефона и почтового адреса.",
+    p5: "Связь только личным сообщением в TikTok (@lotwise_official). Без эл. почты, формы, телефона и почтового адреса.",
     hFx: "Курсы для «Моей валюты»",
     pFx: "Если вы выберете свою валюту, браузер напрямую загружает публичные курсы: спотовые цены USDT с Binance (data-api.binance.vision) и OKX (www.okx.com), а запасным вариантом — справочные курсы ЕЦБ через Frankfurter (api.frankfurter.dev). При запросе ваш IP-адрес передаётся этим сервисам; без API-ключа и аккаунта. Курсы хранятся 10 минут в sessionStorage, ваш выбор — в localStorage. При «Показывать только USDT» курсы не загружаются. Пересчёт приблизительный — все расчёты остаются в USDT.",
     bug: "Сообщить об ошибке",
@@ -472,7 +472,7 @@ const T = {
     toContact: "Ir para Contato →",
     hChat: "Chat ao vivo",
     pChat: "Chat opcional via tawk.to. O script só carrega depois de clicar em Chat e confirmar. Seu IP e as mensagens vão para o tawk.to, que pode definir cookies.",
-    p5: "Mesmos canais da página de contato: GitHub Issues, Fiverr e o chat opcional. Sem telefone nem endereço postal.",
+    p5: "Contato só por mensagem direta no TikTok (@lotwise_official). Sem e-mail, formulário, telefone ou endereço postal.",
     hFx: "Câmbio para “Minha moeda”",
     pFx: "Se você escolher sua própria moeda, o navegador carrega cotações públicas diretamente: preços spot de USDT da Binance (data-api.binance.vision) e da OKX (www.okx.com) e, como alternativa, taxas de referência do BCE via Frankfurter (api.frankfurter.dev). Seu endereço IP é enviado a esses serviços na solicitação; sem chave de API e sem conta. As cotações ficam 10 minutos no sessionStorage e sua escolha no localStorage. Com “Mostrar só USDT” nenhuma cotação é carregada. As conversões são aproximadas – todos os cálculos continuam em USDT.",
     bug: "Reportar um bug",

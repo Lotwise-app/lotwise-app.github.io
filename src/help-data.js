@@ -2759,13 +2759,13 @@ var LOTWISE_HELP_DATA = [
       "pt": "Como posso entrar em contato?"
     },
     "a": {
-      "en": "Use the Contact page (GitHub issues / Fiverr). This help box only answers from the built-in FAQ – it does not send messages.",
-      "de": "Über die Kontaktseite (GitHub Issues / Fiverr). Dieses Hilfefenster beantwortet nur die eingebaute FAQ – es sendet keine Nachrichten.",
-      "tr": "İletişim sayfasından (GitHub issues / Fiverr). Bu yardım kutusu yalnızca yerleşik SSS’den yanıtlar – mesaj göndermez.",
-      "ar": "استخدم صفحة اتصل بنا (GitHub issues / Fiverr). صندوق المساعدة يجيب من الأسئلة الشائعة المدمجة فقط — لا يرسل رسائل.",
-      "es": "Usa la página Contacto (GitHub issues / Fiverr). Esta ayuda solo responde desde la FAQ integrada; no envía mensajes.",
-      "ru": "Страница «Контакты» (GitHub issues / Fiverr). Это окно отвечает только из встроенного FAQ — сообщения не отправляет.",
-      "pt": "Use a página Contato (GitHub issues / Fiverr). Esta ajuda só responde da FAQ embutida — não envia mensagens."
+      "en": "By direct message on TikTok (@lotwise_official) – see the Contact page. This help box only answers from the built-in FAQ – it does not send messages.",
+      "de": "Per Direktnachricht auf TikTok (@lotwise_official) – siehe Kontaktseite. Dieses Hilfefenster beantwortet nur die eingebaute FAQ – es sendet keine Nachrichten.",
+      "tr": "TikTok'ta doğrudan mesajla (@lotwise_official) – İletişim sayfasına bakın. Bu yardım kutusu yalnızca yerleşik SSS’den yanıtlar – mesaj göndermez.",
+      "ar": "برسالة مباشرة على TikTok ‏(‎@lotwise_official‎) – انظر صفحة اتصل بنا. صندوق المساعدة يجيب من الأسئلة الشائعة المدمجة فقط — لا يرسل رسائل.",
+      "es": "Por mensaje directo en TikTok (@lotwise_official): ver la página Contacto. Esta ayuda solo responde desde la FAQ integrada; no envía mensajes.",
+      "ru": "Личным сообщением в TikTok (@lotwise_official) – см. страницу «Контакты». Это окно отвечает только из встроенного FAQ — сообщения не отправляет.",
+      "pt": "Por mensagem direta no TikTok (@lotwise_official) – veja a página Contato. Esta ajuda só responde da FAQ embutida — não envia mensagens."
     },
     "keywords": {
       "en": [

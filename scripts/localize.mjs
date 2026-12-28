@@ -423,31 +423,31 @@ export const PAGE_SPECS = [
     meta: {
       en: {
         title: "Lotwise – Contact",
-        description: "Contact Lotwise via GitHub Issues or Fiverr. No phone number, no postal address.",
+        description: "Contact Lotwise, a private non-commercial learning project: direct message on TikTok @lotwise_official. No e-mail, no form.",
       },
       de: {
         title: "Lotwise – Kontakt",
-        description: "Lotwise kontaktieren über GitHub Issues oder Fiverr. Keine Telefonnummer, keine Postadresse.",
+        description: "Lotwise kontaktieren, ein privates, nicht-kommerzielles Lernprojekt: Direktnachricht auf TikTok @lotwise_official. Keine E-Mail, kein Formular.",
       },
       tr: {
         title: "Lotwise – İletişim",
-        description: "Lotwise'a GitHub Issues veya Fiverr üzerinden ulaşın. Telefon yok, posta adresi yok.",
+        description: "Özel, ticari olmayan öğrenme projesi Lotwise'a ulaşın: TikTok'ta @lotwise_official'a doğrudan mesaj. E-posta yok, form yok.",
       },
       ar: {
         title: "Lotwise – اتصل بنا",
-        description: "تواصل مع Lotwise عبر GitHub Issues أو Fiverr. بلا رقم هاتف وبلا عنوان بريدي.",
+        description: "تواصل مع Lotwise، مشروع تعليمي خاص وغير تجاري: رسالة مباشرة على TikTok ‏@lotwise_official. لا بريد إلكتروني ولا نموذج.",
       },
       es: {
         title: "Lotwise – Contacto",
-        description: "Contacta con Lotwise vía GitHub Issues o Fiverr. Sin teléfono ni dirección postal.",
+        description: "Contacta con Lotwise, un proyecto de aprendizaje privado y sin fines comerciales: mensaje directo en TikTok @lotwise_official. Sin correo ni formulario.",
       },
       ru: {
         title: "Lotwise – Контакты",
-        description: "Свяжитесь с Lotwise через GitHub Issues или Fiverr. Без телефона и почтового адреса.",
+        description: "Связь с Lotwise, частным некоммерческим учебным проектом: личное сообщение в TikTok @lotwise_official. Без эл. почты и формы.",
       },
       pt: {
         title: "Lotwise – Contato",
-        description: "Fale com a Lotwise via GitHub Issues ou Fiverr. Sem telefone e sem endereço postal.",
+        description: "Fale com o Lotwise, um projeto de aprendizado privado e sem fins comerciais: mensagem direta no TikTok @lotwise_official. Sem e-mail nem formulário.",
       },
     },
   },

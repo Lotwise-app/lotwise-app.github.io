@@ -2,6 +2,7 @@
 // security.txt valid (RFC 9116), Google verification file present, no profit promises ("100 %", "garantiert", …)
 // in user-visible texts, no keys in the code. Browser parts live in tests/browser_launch.py.
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -140,16 +141,39 @@ for (const f of pages) {
 }
 ok(noNote.length === 0, "every footer says 'learning aid, not a signal' in the page language (" + noNote.length + ": " + noNote.slice(0, 4).join(", ") + ")");
 
-/* 8 — imprint + privacy: operator address and e-mail from config/operator.json on /legal/ and /datenschutz/, all 7 languages */
+/* 8 — operator privacy: no private name, address or e-mail anywhere on the site; contact only via TikTok @lotwise_official */
 const op = JSON.parse(fs.readFileSync(path.join(ROOT, "config/operator.json"), "utf8"));
-ok(!!(op.address && op.address.trim()) && /@/.test(op.email || ""), "config/operator.json has address and e-mail (supplied by the operator)");
-const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const legalMiss = [];
-for (const l of ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]) for (const pg of ["legal/", "datenschutz/"]) {
-  const h = fs.readFileSync(path.join(ROOT, l + pg + "index.html"), "utf8");
-  if (!h.includes(esc(op.address.trim())) || !h.includes(esc(op.email.trim())) || !h.includes("Deniz Yaman")) legalMiss.push(l + pg);
+ok(!op.address && !op.email && !op.phone, "config/operator.json publishes no address, e-mail or phone");
+// The private words are not stored in this file, only SHA-256 hashes of them (lower case).
+// Every word of every site and doc file is hashed and compared; any @gmail address fails too.
+const PRIV_SHA = new Set(["96483e3b0100ef6aadb80649f4b5029502ea1b8bfa3c7d1fcbb6c8405d33b55d", "58e7168eba6502e3998baec8b6e5d0adff73e8520051e6ab757b1e6223a9e22b", "39bcca97d3028e48beac03a9a3ccc4c32e9dad727aec538062ff4ade63bf9f3c", "21a769c8863c48abff1e8e0f0010bd85798dd91812dfde693fabe151881635a3", "cd81348c3a62fe7cee0ea1f9a6701ae16f746a9fe56288efc125d99317a577eb", "e34b65fb3d018cd5e4c7c02f32441899299db878c45e9bfad30bf4028da66c35", "ad79bf41a5c3312768954bae831f0ab0a1a159ee4373c410e7449bf3378b5bb4"]);
+const sha = (w) => crypto.createHash("sha256").update(w).digest("hex");
+const privHits = [];
+(function walk(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) { if (![".git", "node_modules", "tests", "apps", ".venv"].includes(e.name)) walk(f); continue; }
+    if (!/\.(html|js|mjs|json|xml|txt|md|webmanifest|css|svg|yml)$/i.test(e.name)) continue;
+    const words = new Set(fs.readFileSync(f, "utf8").toLowerCase().split(/[^\p{L}\p{N}@._-]+/u).flatMap((w) => [w, w.replace(/^[._-]+|[._-]+$/g, "")]));
+    let hit = /@gmail\./.test([...words].join(" "));
+    for (const w of words) if (w && PRIV_SHA.has(sha(w))) { hit = true; break; }
+    if (hit) privHits.push(path.relative(ROOT, f));
+  }
+})(ROOT);
+ok(privHits.length === 0, "no private name, address or e-mail in any site/doc file (" + privHits.slice(0, 6).join(", ") + ")");
+const TT = "https://www.tiktok.com/@lotwise_official";
+const ctrlMiss = [];
+for (const l of ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]) {
+  const lg = fs.readFileSync(path.join(ROOT, l + "legal/index.html"), "utf8");
+  const ds = fs.readFileSync(path.join(ROOT, l + "datenschutz/index.html"), "utf8");
+  const kt = fs.readFileSync(path.join(ROOT, l + "kontakt/index.html"), "utf8");
+  if (!lg.includes(TT) || !lg.includes("<!-- VOLLSTÄNDIGES IMPRESSUM VOR MONETARISIERUNG EINTRAGEN -->")) ctrlMiss.push(l + "legal");
+  if (!ds.includes(`href="${TT}"`) || !/data-controller="tiktok"/.test(ds)) ctrlMiss.push(l + "datenschutz");
+  if (!kt.includes(`href="${TT}"`) || /mailto:|<form/i.test(kt)) ctrlMiss.push(l + "kontakt");
 }
-ok(legalMiss.length === 0, "imprint and privacy page show name, address and e-mail in 7 languages (" + legalMiss.join(", ") + ")");
+ok(ctrlMiss.length === 0, "imprint, privacy and contact page: TikTok @lotwise_official as the only contact, imprint placeholder comment, 7 languages (" + ctrlMiss.join(", ") + ")");
+const deDs = fs.readFileSync(path.join(ROOT, "de/datenschutz/index.html"), "utf8");
+ok(deDs.includes("Lotwise – privates, nicht-kommerzielles Lernprojekt. Kontakt: per Direktnachricht auf TikTok"), "de privacy: controller text as specified");
 
 console.log(`launch_test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

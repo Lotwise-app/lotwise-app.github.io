@@ -307,7 +307,8 @@ def run_v320(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
     # v3.4.0: the placeholders are replaced by the operator's own statement; further details only from config/operator.json
     check(pg.evaluate("document.querySelectorAll('[data-placeholder]').length") == 0, "legal: no placeholder boxes left")
     op = pg.inner_text("#operator")
-    check("Operator: Deniz Yaman · Contact via the contact page." in op, f"legal: operator statement ({op[:80]})")
+    check("private, non-commercial project without income" in op and "@lotwise_official" in op and pg.locator('#operator a[href="https://www.tiktok.com/@lotwise_official"]').count() == 1, f"legal: operator statement = private, non-commercial, TikTok contact ({op[:80]})")
+    check("<!-- VOLLSTÄNDIGES IMPRESSUM VOR MONETARISIERUNG EINTRAGEN -->" in pg.content(), "legal: placeholder comment for a full imprint before monetisation")
     _opj = json.loads((Path(__file__).resolve().parent.parent / "config" / "operator.json").read_text(encoding="utf-8"))
     _opv = [str(_opj.get(k) or "").strip() for k in ("address", "email", "phone")]
     _opv = [v for v in _opv if v]
@@ -317,15 +318,15 @@ def run_v320(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
     else:
         check(_extra == "", "legal: no further operator details while config/operator.json is empty (nothing invented)")
     lic = pg.inner_text("#license")
-    check("MIT" in lic and "Copyright (c) 2026 Deniz Yaman" in lic, f"legal: MIT licence, Copyright (c) 2026 Deniz Yaman ({lic[:80]})")
+    check("MIT" in lic and "Copyright (c) 2026 Lotwise" in lic, f"legal: MIT licence, Copyright (c) 2026 Lotwise ({lic[:80]})")
     foot = pg.inner_text("footer")
-    check("© 2026 Deniz Yaman · MIT" in foot, "legal: footer says the same (© 2026 Deniz Yaman · MIT)")
-    for l, want in (("de/", "Betreiber: Deniz Yaman · Kontakt über die Kontaktseite."), ("ar/", "المشغّل: Deniz Yaman")):
+    check("© 2026 Lotwise · MIT" in foot, "legal: footer says the same (© 2026 Lotwise · MIT)")
+    for l, want in (("de/", "privates, nicht-kommerzielles Projekt ohne Einnahmen"), ("ar/", "مشروع خاص وغير تجاري")):
         pg.goto(BASE + "/" + l + "legal/", wait_until="load")
         check(want in pg.inner_text("#operator"), f"legal {l}: operator statement translated")
-        check("© 2026 Deniz Yaman · MIT" in pg.inner_text("footer"), f"legal {l}: same footer statement")
+        check("© 2026 Lotwise · MIT" in pg.inner_text("footer"), f"legal {l}: same footer statement")
     pg.goto(BASE + "/calculator/", wait_until="load")
-    check("© 2026 Deniz Yaman · MIT" in pg.inner_text("footer"), "footer: operator + licence on the calculator too")
+    check("© 2026 Lotwise · MIT" in pg.inner_text("footer"), "footer: operator + licence on the calculator too")
     pg.goto(BASE + "/legal/", wait_until="load")
     txt = pg.inner_text("main")
     check("not investment advice" in txt.lower() or "no investment advice" in txt.lower(), "legal: no-investment-advice statement")
@@ -343,10 +344,10 @@ def run_v320(pw, BASE, check, route_apis, hyperliquid, FAKE_WS, art_dir=None):
     pg.wait_for_selector("#lwHelpPanel:not([hidden])", timeout=5000)
     check(True, "faq: 'Ask the help assistant' opens the help panel")
     shot(pg, "v320-faq-ar-help-390")
-    for path, cur in (("de/kontakt/", "contact"), ("tr/datenschutz/", "privacy")):
+    for path, cur, cards in (("de/kontakt/", "contact", 1), ("tr/datenschutz/", "privacy", 2)):   # contact: only the TikTok card
         pg.goto(BASE + "/" + path, wait_until="load")
         r = pg.evaluate("[document.querySelectorAll('.lw-trustnav a').length, (document.querySelector('.lw-trustnav a[aria-current=page]') || {dataset: {}}).dataset.trustLink, document.querySelectorAll('main .card').length]")
-        check(r[0] == 6 and r[1] == cur and r[2] >= 2, f"{path}: card design + cross-links to the trust pages ({r})")
+        check(r[0] == 6 and r[1] == cur and r[2] >= cards, f"{path}: card design + cross-links to the trust pages ({r})")
     pg.goto(BASE + "/de/", wait_until="load")
     tr_links = pg.evaluate("[...document.querySelectorAll('ul.trust a')].map(a => a.pathname + a.hash)")
     check(tr_links == ["/de/about/", "/de/faq/#basics", "/de/storage/#keys", "/de/storage/", "/de/legal/#advice"], f"homepage trust row links to the trust pages ({tr_links})")

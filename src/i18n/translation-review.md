@@ -123,8 +123,8 @@ Honest flags for human review before shipping ar / es / ru / pt locales.
 | all | `chartSrc` (cfd-i18n) | de “Kurse: {src}, nicht von {broker} – können abweichen”. The wording says plainly that the prices are not the broker’s. |
 | all | `exGroupCfd` (cfd-i18n) | Menu group that names Kraken / Hyperliquid as the price source. |
 | all | `chart-touch.js` TXT | Full screen / exit full screen / gesture hint (“Pinch = zoom, swipe = move, double tap = reset”). |
-| all | Legal: operator, licence, `op_*` labels | de “Betreiber: Deniz Yaman · Kontakt über die Kontaktseite.” The name is not translated. “MIT” and “Copyright (c) 2026 Deniz Yaman” stay in English in every language, because that is the licence text. |
-| ar | all of the above | RTL. The timeframe codes and the footer line “© 2026 Deniz Yaman · MIT” are marked `dir="ltr"`. |
+| all | Legal: operator, licence, `op_*` labels | de “Lotwise ist ein privates, nicht-kommerzielles Projekt ohne Einnahmen … Kontakt: per Direktnachricht auf TikTok @lotwise_official”. “Lotwise” and “@lotwise_official” are not translated. “MIT” and “Copyright (c) 2026 Lotwise” stay in English in every language, because that is the licence text. |
+| ar | all of the above | RTL. The timeframe codes and the footer line “© 2026 Lotwise · MIT” are marked `dir="ltr"`. |
 
 ## v3.3.0 Knowledge centre, part 1
 

@@ -7,17 +7,10 @@
     "navContact": "اتصل بنا",
     "navPrivacy": "الخصوصية",
     "title": "اتصل بنا",
-    "lead": "تواصل مع Lotwise عبر GitHub أو Fiverr. لا رقم هاتف ولا عنوان بريدي.",
-    "ghTitle": "GitHub Issues",
-    "ghText": "أبلغ عن أخطاء أو اطرح أسئلة أو اقترح تحسينات في متتبع المشكلات العام.",
-    "ghBtn": "الإبلاغ عن خلل / فتح مشكلة",
-    "fvTitle": "Fiverr",
-    "fvText": "حاسبات مخصصة وتقارير Excel وأتمتة بيانات بـ Python.",
-    "fvBtn": "ملف Fiverr",
-    "chatTitle": "محادثة مباشرة",
-    "chatText": "ابدأ المحادثة المباشرة من مربع المساعدة «؟». الاتصال بـ tawk.to يبدأ فقط بعد موافقتك.",
+    "lead": "Lotwise مشروع تعليمي خاص وغير تجاري. يمكن التواصل معه فقط برسالة مباشرة على TikTok – لا بريد إلكتروني ولا نموذج ولا رقم هاتف ولا عنوان بريدي.",
     "langAria": "اللغة",
-    "leadNoChat": "تواصل مع Lotwise عبر GitHub أو Fiverr. لا رقم هاتف ولا عنوان بريدي."
+    "tkText": "أرسل رسالة مباشرة إلى ‎@lotwise_official‎ على TikTok.",
+    "tkBtn": "رسالة على TikTok"
   },
   "es": {
     "navCalc": "Calculadora",
@@ -27,17 +20,10 @@
     "navContact": "Contacto",
     "navPrivacy": "Privacidad",
     "title": "Contacto",
-    "lead": "Contacta a Lotwise por GitHub o Fiverr. No hay teléfono ni dirección postal.",
-    "ghTitle": "GitHub Issues",
-    "ghText": "Reporta errores, haz preguntas o sugiere mejoras en el rastreador público de issues.",
-    "ghBtn": "Reportar un error / abrir un issue",
-    "fvTitle": "Fiverr",
-    "fvText": "Calculadoras a medida, informes en Excel y automatización de datos con Python.",
-    "fvBtn": "Perfil en Fiverr",
-    "chatTitle": "Chat en vivo",
-    "chatText": "Inicia el chat en vivo desde el diálogo de Ayuda “?”. La conexión con tawk.to solo empieza después de que confirmes.",
+    "lead": "Lotwise es un proyecto de aprendizaje privado y sin fines comerciales. Solo se puede contactar por mensaje directo en TikTok: sin correo, sin formulario, sin teléfono y sin dirección postal.",
     "langAria": "Idioma",
-    "leadNoChat": "Contacta a Lotwise por GitHub o Fiverr. No hay teléfono ni dirección postal."
+    "tkText": "Envía un mensaje directo a @lotwise_official en TikTok.",
+    "tkBtn": "Mensaje en TikTok"
   },
   "ru": {
     "navCalc": "Калькулятор",
@@ -47,17 +33,10 @@
     "navContact": "Контакты",
     "navPrivacy": "Конфиденциальность",
     "title": "Контакты",
-    "lead": "Свяжитесь с Lotwise через GitHub или Fiverr. Телефона и почтового адреса нет.",
-    "ghTitle": "GitHub Issues",
-    "ghText": "Сообщайте об ошибках, задавайте вопросы или предлагайте улучшения в публичном трекере.",
-    "ghBtn": "Сообщить об ошибке / создать issue",
-    "fvTitle": "Fiverr",
-    "fvText": "Индивидуальные калькуляторы, отчёты Excel и автоматизация данных на Python.",
-    "fvBtn": "Профиль на Fiverr",
-    "chatTitle": "Онлайн-чат",
-    "chatText": "Запустите онлайн-чат из окна справки «?». Подключение к tawk.to только после вашего подтверждения.",
+    "lead": "Lotwise – частный некоммерческий учебный проект. Связаться можно только личным сообщением в TikTok – без эл. почты, формы, телефона и почтового адреса.",
     "langAria": "Язык",
-    "leadNoChat": "Свяжитесь с Lotwise через GitHub или Fiverr. Телефона и почтового адреса нет."
+    "tkText": "Напишите личное сообщение @lotwise_official в TikTok.",
+    "tkBtn": "Написать в TikTok"
   },
   "pt": {
     "navCalc": "Calculadora",
@@ -67,16 +46,9 @@
     "navContact": "Contato",
     "navPrivacy": "Privacidade",
     "title": "Contato",
-    "lead": "Fale com o Lotwise pelo GitHub ou Fiverr. Sem telefone nem endereço postal.",
-    "ghTitle": "GitHub Issues",
-    "ghText": "Reporte bugs, tire dúvidas ou sugira melhorias no rastreador público de issues.",
-    "ghBtn": "Reportar um bug / abrir issue",
-    "fvTitle": "Fiverr",
-    "fvText": "Calculadoras sob medida, relatórios Excel e automação de dados com Python.",
-    "fvBtn": "Perfil no Fiverr",
-    "chatTitle": "Chat ao vivo",
-    "chatText": "Inicie o chat ao vivo pelo diálogo de Ajuda “?”. A conexão com o tawk.to só começa depois da sua confirmação.",
+    "lead": "O Lotwise é um projeto de aprendizado privado e sem fins comerciais. O contato é só por mensagem direta no TikTok – sem e-mail, formulário, telefone ou endereço postal.",
     "langAria": "Idioma",
-    "leadNoChat": "Fale com o Lotwise pelo GitHub ou Fiverr. Sem telefone nem endereço postal."
+    "tkText": "Envie uma mensagem direta para @lotwise_official no TikTok.",
+    "tkBtn": "Mensagem no TikTok"
   }
 }

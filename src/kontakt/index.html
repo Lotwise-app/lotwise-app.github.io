@@ -5,7 +5,7 @@
 <script>if(location.pathname.indexOf("/src/")===0){try{window.stop()}catch(e){}location.replace("/")}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lotwise – Contact</title>
-<meta name="description" content="Contact Lotwise via GitHub Issues or Fiverr. No phone number, no postal address.">
+<meta name="description" content="Contact Lotwise, a private non-commercial learning project: direct message on TikTok @lotwise_official. No e-mail, no form.">
 <link rel="canonical" href="https://lotwise-app.github.io/kontakt/">
 <link rel="alternate" hreflang="en" href="https://lotwise-app.github.io/kontakt/">
 <link rel="alternate" hreflang="de" href="https://lotwise-app.github.io/de/kontakt/">
@@ -57,20 +57,11 @@ footer a{color:var(--ink)}
 </header>
 <main class="wrap">
   <h1 data-i18n="title">Contact</h1>
-  <p class="lead" id="leadText" data-i18n="lead">Reach Lotwise through GitHub or Fiverr. There is no phone number and no postal address.</p>
-  <div class="card">
-    <h2 data-i18n="ghTitle">GitHub Issues</h2>
-    <p data-i18n="ghText">Report bugs, ask questions or suggest improvements in the public issue tracker.</p>
-    <a class="btn" href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="ghBtn">Report a bug / open an issue</a>
-  </div>
-  <div class="card">
-    <h2 data-i18n="fvTitle">Fiverr</h2>
-    <p data-i18n="fvText">Custom calculators, Excel reports and Python data automation.</p>
-    <a class="btn" href="https://www.fiverr.com/deniz10yaman/automate-your-excel-reports-and-data-cleaning-with-python" target="_blank" rel="noopener noreferrer" data-i18n="fvBtn">Fiverr profile</a>
-  </div>
-  <div class="card" id="chatCard">
-    <h2 data-i18n="chatTitle">Live chat</h2>
-    <p data-i18n="chatText">Start live chat from the Help “?” dialog. The connection to tawk.to starts only after you confirm.</p>
+  <p class="lead" id="leadText" data-i18n="lead">Lotwise is a private, non-commercial learning project. You can reach it only by direct message on TikTok – no e-mail, no form, no phone number, no postal address.</p>
+  <div class="card" id="tiktokCard">
+    <h2 dir="ltr">TikTok @lotwise_official</h2>
+    <p data-i18n="tkText">Send a direct message to @lotwise_official on TikTok.</p>
+    <a class="btn" href="https://www.tiktok.com/@lotwise_official" target="_blank" rel="noopener noreferrer" data-i18n="tkBtn">Message on TikTok</a>
   </div>
   <!--LW_TRUSTNAV-->
 </main>
@@ -94,16 +85,9 @@ const T = {
     navTeacher: "For teachers",
     navPrivacy: "Privacy",
     title: "Contact",
-    lead: "Reach Lotwise through GitHub or Fiverr. There is no phone number and no postal address.",
-    leadNoChat: "Reach Lotwise through GitHub or Fiverr. There is no phone number and no postal address.",
-    ghTitle: "GitHub Issues",
-    ghText: "Report bugs, ask questions or suggest improvements in the public issue tracker.",
-    ghBtn: "Report a bug / open an issue",
-    fvTitle: "Fiverr",
-    fvText: "Custom calculators, Excel reports and Python data automation.",
-    fvBtn: "Fiverr profile",
-    chatTitle: "Live chat",
-    chatText: "Start live chat from the Help “?” dialog. The connection to tawk.to starts only after you confirm.",
+    tkText: "Send a direct message to @lotwise_official on TikTok.",
+    tkBtn: "Message on TikTok",
+    lead: "Lotwise is a private, non-commercial learning project. You can reach it only by direct message on TikTok – no e-mail, no form, no phone number, no postal address.",
     bug: "Report a bug",
     reportTranslation: "Report a translation issue"
   },
@@ -120,16 +104,9 @@ const T = {
     navTeacher: "Für Lehrer",
     navPrivacy: "Datenschutz",
     title: "Kontakt",
-    lead: "Lotwise erreichst du über GitHub oder Fiverr. Es gibt keine Telefonnummer und keine Postadresse.",
-    leadNoChat: "Lotwise erreichst du über GitHub oder Fiverr. Es gibt keine Telefonnummer und keine Postadresse.",
-    ghTitle: "GitHub Issues",
-    ghText: "Fehler melden, Fragen stellen oder Verbesserungen vorschlagen – im öffentlichen Issue-Tracker.",
-    ghBtn: "Fehler melden / Issue öffnen",
-    fvTitle: "Fiverr",
-    fvText: "Individuelle Rechner, Excel-Berichte und Datenautomatisierung mit Python.",
-    fvBtn: "Fiverr-Profil",
-    chatTitle: "Live-Chat",
-    chatText: "Starte den Live-Chat über den Hilfe-Dialog „?“. Die Verbindung zu tawk.to startet erst nach deiner Bestätigung.",
+    tkText: "Schreib eine Direktnachricht an @lotwise_official auf TikTok.",
+    tkBtn: "Nachricht auf TikTok",
+    lead: "Lotwise ist ein privates, nicht-kommerzielles Lernprojekt. Erreichbar nur per Direktnachricht auf TikTok – keine E-Mail, kein Formular, keine Telefonnummer, keine Postadresse.",
     bug: "Fehler melden",
     reportTranslation: "Übersetzungsfehler melden"
   },
@@ -146,16 +123,9 @@ const T = {
     navTeacher: "Eğitmenler için",
     navPrivacy: "Gizlilik",
     title: "İletişim",
-    lead: "Lotwise'a GitHub veya Fiverr üzerinden ulaşın. Telefon numarası ve posta adresi yoktur.",
-    leadNoChat: "Lotwise'a GitHub veya Fiverr üzerinden ulaşın. Telefon numarası ve posta adresi yoktur.",
-    ghTitle: "GitHub Issues",
-    ghText: "Hata bildirin, soru sorun veya iyileştirme önerin – genel issue takipçisinde.",
-    ghBtn: "Hata bildir / issue aç",
-    fvTitle: "Fiverr",
-    fvText: "Özel hesaplayıcılar, Excel raporları ve Python ile veri otomasyonu.",
-    fvBtn: "Fiverr profili",
-    chatTitle: "Canlı sohbet",
-    chatText: "Canlı sohbeti Yardım “?” penceresinden başlatın. tawk.to bağlantısı yalnızca onayınızdan sonra başlar.",
+    tkText: "TikTok'ta @lotwise_official hesabına doğrudan mesaj gönder.",
+    tkBtn: "TikTok'ta mesaj gönder",
+    lead: "Lotwise özel, ticari olmayan bir öğrenme projesidir. Yalnızca TikTok'ta doğrudan mesajla ulaşılabilir – e-posta, form, telefon numarası veya posta adresi yoktur.",
     bug: "Hata bildir",
     reportTranslation: "Çeviri hatası bildir"
   },
@@ -172,16 +142,9 @@ const T = {
     navTeacher: "للمعلّمين",
     navPrivacy: "الخصوصية",
     title: "اتصل بنا",
-    lead: "تواصل مع Lotwise عبر GitHub أو Fiverr. لا رقم هاتف ولا عنوان بريدي.",
-    leadNoChat: "تواصل مع Lotwise عبر GitHub أو Fiverr. لا رقم هاتف ولا عنوان بريدي.",
-    ghTitle: "GitHub Issues",
-    ghText: "أبلغ عن أخطاء أو اطرح أسئلة أو اقترح تحسينات في متتبع المشكلات العام.",
-    ghBtn: "الإبلاغ عن خلل / فتح مشكلة",
-    fvTitle: "Fiverr",
-    fvText: "حاسبات مخصصة وتقارير Excel وأتمتة بيانات بـ Python.",
-    fvBtn: "ملف Fiverr",
-    chatTitle: "محادثة مباشرة",
-    chatText: "ابدأ المحادثة المباشرة من مربع المساعدة «؟». الاتصال بـ tawk.to يبدأ فقط بعد موافقتك.",
+    tkText: "أرسل رسالة مباشرة إلى ‎@lotwise_official‎ على TikTok.",
+    tkBtn: "رسالة على TikTok",
+    lead: "Lotwise مشروع تعليمي خاص وغير تجاري. يمكن التواصل معه فقط برسالة مباشرة على TikTok – لا بريد إلكتروني ولا نموذج ولا رقم هاتف ولا عنوان بريدي.",
     bug: "الإبلاغ عن خلل",
     reportTranslation: "الإبلاغ عن مشكلة في الترجمة",
     free: "مجاني ومفتوح المصدر",
@@ -220,16 +183,9 @@ const T = {
     navTeacher: "Para profesores",
     navPrivacy: "Privacidad",
     title: "Contacto",
-    lead: "Contacta a Lotwise por GitHub o Fiverr. No hay teléfono ni dirección postal.",
-    leadNoChat: "Contacta a Lotwise por GitHub o Fiverr. No hay teléfono ni dirección postal.",
-    ghTitle: "GitHub Issues",
-    ghText: "Reporta errores, haz preguntas o sugiere mejoras en el rastreador público de issues.",
-    ghBtn: "Reportar un error / abrir un issue",
-    fvTitle: "Fiverr",
-    fvText: "Calculadoras a medida, informes en Excel y automatización de datos con Python.",
-    fvBtn: "Perfil en Fiverr",
-    chatTitle: "Chat en vivo",
-    chatText: "Inicia el chat en vivo desde el diálogo de Ayuda “?”. La conexión con tawk.to solo empieza después de que confirmes.",
+    tkText: "Envía un mensaje directo a @lotwise_official en TikTok.",
+    tkBtn: "Mensaje en TikTok",
+    lead: "Lotwise es un proyecto de aprendizaje privado y sin fines comerciales. Solo se puede contactar por mensaje directo en TikTok: sin correo, sin formulario, sin teléfono y sin dirección postal.",
     bug: "Reportar un error",
     reportTranslation: "Reportar un problema de traducción",
     free: "gratis y de código abierto",
@@ -268,16 +224,9 @@ const T = {
     navTeacher: "Для преподавателей",
     navPrivacy: "Конфиденциальность",
     title: "Контакты",
-    lead: "Свяжитесь с Lotwise через GitHub или Fiverr. Телефона и почтового адреса нет.",
-    leadNoChat: "Свяжитесь с Lotwise через GitHub или Fiverr. Телефона и почтового адреса нет.",
-    ghTitle: "GitHub Issues",
-    ghText: "Сообщайте об ошибках, задавайте вопросы или предлагайте улучшения в публичном трекере.",
-    ghBtn: "Сообщить об ошибке / создать issue",
-    fvTitle: "Fiverr",
-    fvText: "Индивидуальные калькуляторы, отчёты Excel и автоматизация данных на Python.",
-    fvBtn: "Профиль на Fiverr",
-    chatTitle: "Онлайн-чат",
-    chatText: "Запустите онлайн-чат из окна справки «?». Подключение к tawk.to только после вашего подтверждения.",
+    tkText: "Напишите личное сообщение @lotwise_official в TikTok.",
+    tkBtn: "Написать в TikTok",
+    lead: "Lotwise – частный некоммерческий учебный проект. Связаться можно только личным сообщением в TikTok – без эл. почты, формы, телефона и почтового адреса.",
     bug: "Сообщить об ошибке",
     reportTranslation: "Сообщить о проблеме с переводом",
     free: "бесплатно и с открытым исходным кодом",
@@ -316,16 +265,9 @@ const T = {
     navTeacher: "Para professores",
     navPrivacy: "Privacidade",
     title: "Contato",
-    lead: "Fale com o Lotwise pelo GitHub ou Fiverr. Sem telefone nem endereço postal.",
-    leadNoChat: "Fale com o Lotwise pelo GitHub ou Fiverr. Sem telefone nem endereço postal.",
-    ghTitle: "GitHub Issues",
-    ghText: "Reporte bugs, tire dúvidas ou sugira melhorias no rastreador público de issues.",
-    ghBtn: "Reportar um bug / abrir issue",
-    fvTitle: "Fiverr",
-    fvText: "Calculadoras sob medida, relatórios Excel e automação de dados com Python.",
-    fvBtn: "Perfil no Fiverr",
-    chatTitle: "Chat ao vivo",
-    chatText: "Inicie o chat ao vivo pelo diálogo de Ajuda “?”. A conexão com o tawk.to só começa depois da sua confirmação.",
+    tkText: "Envie uma mensagem direta para @lotwise_official no TikTok.",
+    tkBtn: "Mensagem no TikTok",
+    lead: "O Lotwise é um projeto de aprendizado privado e sem fins comerciais. O contato é só por mensagem direta no TikTok – sem e-mail, formulário, telefone ou endereço postal.",
     bug: "Reportar um bug",
     reportTranslation: "Reportar problema de tradução",
     free: "grátis e código aberto",
@@ -369,29 +311,6 @@ document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.d
 
 <script src="../lotwise-config.js"></script>
 
-<script>
-(function () {
-  function tawkConfigured() {
-    try {
-      if (typeof window.__LW_TAWK_ID === "string" && window.__LW_TAWK_ID.trim() && window.__LW_TAWK_ID.trim() !== "BITTE_EINTRAGEN") return true;
-    } catch (e) {}
-    var cfg = typeof LOTWISE_CONFIG !== "undefined" ? LOTWISE_CONFIG : null;
-    if (!cfg) return false;
-    var a = cfg.TAWK_PROPERTY_ID != null ? String(cfg.TAWK_PROPERTY_ID).trim() : "";
-    var b = cfg.TAWK_ID != null ? String(cfg.TAWK_ID).trim() : "";
-    var prop = a || b;
-    return !!(prop && prop !== "BITTE_EINTRAGEN");
-  }
-  if (!tawkConfigured()) {
-    var card = document.getElementById("chatCard");
-    if (card) card.hidden = true;
-    var lead = document.getElementById("leadText");
-    if (lead && typeof t === "function") {
-      try { lead.textContent = t("leadNoChat") || t("lead"); } catch (e) {}
-    }
-  }
-})();
-</script>
 <script src="../help-data.js"></script>
 <script src="../lotwise-chat.js"></script>
 <script src="../lotwise-help.js"></script>

@@ -14,7 +14,7 @@ body:
     id: page
     attributes:
       label: Page URL or path
-      placeholder: "/ar/markets/ or https://denizyaman752-commits.github.io/es/trade/"
+      placeholder: "/ar/markets/ or https://lotwise-app.github.io/es/trade/"
     validations:
       required: true
   - type: textarea

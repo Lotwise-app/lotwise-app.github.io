@@ -356,13 +356,13 @@
 
   function chatUnavailableCopy() {
     var map = {
-      en: "Live chat is not available right now. Write to us via GitHub or Fiverr.",
-      de: "Ein Live-Chat ist gerade nicht verfügbar. Schreib uns über GitHub oder Fiverr.",
-      tr: "Canlı sohbet şu anda kullanılamıyor. Bize GitHub veya Fiverr üzerinden yazın.",
-      ar: "المحادثة المباشرة غير متاحة حالياً. راسلنا عبر GitHub أو Fiverr.",
-      es: "El chat en vivo no está disponible ahora. Escríbenos por GitHub o Fiverr.",
-      ru: "Онлайн-чат сейчас недоступен. Напишите нам через GitHub или Fiverr.",
-      pt: "O chat ao vivo não está disponível agora. Escreva-nos via GitHub ou Fiverr."
+      en: "Live chat is not available right now. Send a direct message on TikTok (@lotwise_official).",
+      de: "Ein Live-Chat ist gerade nicht verfügbar. Schreib eine Direktnachricht auf TikTok (@lotwise_official).",
+      tr: "Canlı sohbet şu anda kullanılamıyor. TikTok'ta doğrudan mesaj gönderin (@lotwise_official).",
+      ar: "المحادثة المباشرة غير متاحة حالياً. أرسل رسالة مباشرة على TikTok ‏(‎@lotwise_official‎).",
+      es: "El chat en vivo no está disponible ahora. Envía un mensaje directo en TikTok (@lotwise_official).",
+      ru: "Онлайн-чат сейчас недоступен. Напишите личное сообщение в TikTok (@lotwise_official).",
+      pt: "O chat ao vivo não está disponível agora. Envie uma mensagem direta no TikTok (@lotwise_official)."
     };
     return map[lang] || map.en;
   }

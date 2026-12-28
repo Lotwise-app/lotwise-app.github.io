@@ -77,7 +77,8 @@ function renderPage(page, chrome) {
     body += `\n  <section class="card" id="${sec.id}" aria-labelledby="${sec.id}H">\n    <h2 id="${sec.id}H" data-i18n="${hk}">${esc(sec.h.en)}</h2>`;
     sec.blocks.forEach((b, bi) => {
       const base = `${sec.id}_${bi}`;
-      if (b.p) body += "\n    " + txt("p", base, b.p);
+      if (b.comment) body += `\n    <!-- ${String(b.comment).replace(/--/g, "")} -->`;
+      else if (b.p) body += "\n    " + txt("p", base, b.p);
       else if (b.ul) body += "\n    <ul class=\"tl\">" + b.ul.map((it, i) => txt("li", `${base}_${i}`, it)).join("") + "</ul>";
       else if (b.operator) {
         // v3.4.0: further operator details only when they are filled in config/operator.json (empty = not shown)

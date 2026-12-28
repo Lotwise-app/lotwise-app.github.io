@@ -3,7 +3,7 @@
 <html lang="de" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-ZlEz1l3qGYrkqmsM5l+2p9BECORDMunSvKIgAcis5C8=' 'sha256-uOyTfcCv6tO31gjlZwCad1GyUIRr4X+nD8hSS1VNTKo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-8FQhGmfVZZBI1IjWuajiTZ9WQRDw9womL2It6TFJdBI=' 'sha256-uOyTfcCv6tO31gjlZwCad1GyUIRr4X+nD8hSS1VNTKo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -72,7 +72,7 @@ footer a{color:var(--ink)}
   <h1 data-i18n="title">Datenschutz</h1>
   <p class="lead" data-i18n="lead">Kurz und verständlich. Lotwise ist eine statische Seite. Es gibt kein Backend, das deine Trades empfängt.</p>
 
-  <section class="card" id="controller" aria-labelledby="controllerH"><h2 id="controllerH">Verantwortlicher</h2><p>Verantwortlich für diese Website im Sinne des Datenschutzrechts (Art. 4 Nr. 7 DSGVO):</p><p><span>Name</span>: <span dir="auto">Deniz Yaman</span></p><p><span>Anschrift</span>: <span dir="auto">DINÇILER MAH. AYDINLIK SK AYDINLIK APT NO: 9 IÇ KAPI NO: 12, 10100 ALTIEYLÜL / BALIKESİR, Türkiye</span></p><p><span>E-Mail</span>: <span dir="auto">Yaman7590@gmail.com</span></p><p><a href="../legal/#operator">Impressum</a></p></section>
+  <section class="card" id="controller" aria-labelledby="controllerH"><h2 id="controllerH">Verantwortlicher</h2><p>Verantwortlich für diese Website im Sinne des Datenschutzrechts (Art. 4 Nr. 7 DSGVO):</p><p data-controller="tiktok">Lotwise – privates, nicht-kommerzielles Lernprojekt. Kontakt: per Direktnachricht auf TikTok <a href="https://www.tiktok.com/@lotwise_official" rel="noopener noreferrer" dir="ltr">@lotwise_official</a> (https://www.tiktok.com/<a href="https://www.tiktok.com/@lotwise_official" rel="noopener noreferrer" dir="ltr">@lotwise_official</a>).</p><p><a href="../legal/#operator">Impressum</a></p></section>
 
   <section class="card">
     <h2 data-i18n="h1">Hosting</h2>
@@ -117,14 +117,14 @@ footer a{color:var(--ink)}
     <h2 id="tiktok" data-i18n="hTikTok">TikTok-Poster (/tiktok/, nur für das eigene TikTok-Konto des Betreibers)</h2>
     <p data-i18n="pTikTok">Die Seite /tiktok/ nutzt der Betreiber, um eigene Lotwise-Lern-Videos im Lotwise-TikTok-Konto zu veröffentlichen. Bei der Anmeldung mit TikTok schickt TikTok einen einmaligen Code, den der Lotwise-Helfer (ein kleiner Cloudflare Worker des Betreibers; Cloudflare verarbeitet dabei die IP-Adresse der Anfragen zur Auslieferung und zum Schutz) gegen Zugangs-Token tauscht. Der Helfer speichert diese Token verschlüsselt in Cloudflare Workers KV, höchstens 7 Tage; dein Browser behält nur eine zufällige Verbindungs-ID (localStorage lw_tiktok_session) und während der Anmeldung einen einmaligen Prüfwert (sessionStorage). Um zu zeigen, welches Konto verbunden ist, liest der Helfer Anzeigename, Nutzername und Avatar bei TikTok (user.info.basic) und gibt sie an die Seite weiter; sie werden nicht gespeichert. Beim Drücken von „Post now“ oder „Send as draft“ gehen die Adresse des gewählten Videos, die Beschreibung und die Einstellungen an TikTok. „Disconnect“ widerruft den Zugriff bei TikTok und löscht die gespeicherte Anmeldung sofort; du kannst die App auch in den TikTok-Einstellungen für verbundene Apps entfernen. Auf dieser Seite gibt es keine Statistik und kein Tracking.</p>
     <h2 data-i18n="h5">Kontakt</h2>
-    <p data-i18n="p5">Wie auf der Kontaktseite: GitHub Issues, Fiverr und der optionale Chat. Keine Telefonnummer, keine Postadresse.</p>
+    <p data-i18n="p5">Kontakt nur per Direktnachricht auf TikTok (@lotwise_official). Keine E-Mail, kein Formular, keine Telefonnummer, keine Postadresse.</p>
     <p><a class="ink-link" href="../kontakt/" data-i18n="toContact">Zum Kontakt →</a></p>
   </section>
   <nav class="lw-trustnav" aria-label="Über Lotwise, Hilfe und Rechtliches"><h2>Über Lotwise, Hilfe und Rechtliches</h2><div><a href="../about/" data-trust-link="about">Über Lotwise</a><a href="../faq/" data-trust-link="faq">Häufige Fragen</a><a href="../storage/" data-trust-link="storage">Deine Daten</a><a href="../legal/" data-trust-link="legal">Rechtliches</a><a href="../kontakt/" data-trust-link="contact">Kontakt</a><a href="../datenschutz/" data-trust-link="privacy" aria-current="page">Datenschutz</a></div></nav>
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v5.2.0 · <a href="../calculator/" data-i18n="navCalc">Rechner</a> · <a href="../trade/" data-i18n="navTrade">Üben</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Lernen</a> · <a href="../markets/" data-i18n="navMarkets">Markt heute</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro-Daten</a> · <a href="../knowledge/" data-foot="knowledge">Wissen</a> · <a href="../brokers/" data-foot="brokers">Broker &amp; Börsen</a> · <a href="../about/" data-foot="about">Über Lotwise</a> · <a href="../faq/" data-foot="faq">Häufige Fragen</a> · <a href="../storage/" data-foot="storage">Deine Daten</a> · <a href="../legal/" data-foot="legal">Rechtliches</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Für Lehrer</a> · <a href="../kontakt/" data-i18n="navContact">Kontakt</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Datenschutz</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Fehler melden</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Übersetzungsfehler melden</a></div>
+    <div>Lotwise v5.2.0 · <a href="../calculator/" data-i18n="navCalc">Rechner</a> · <a href="../trade/" data-i18n="navTrade">Üben</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Lernen</a> · <a href="../markets/" data-i18n="navMarkets">Markt heute</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro-Daten</a> · <a href="../knowledge/" data-foot="knowledge">Wissen</a> · <a href="../brokers/" data-foot="brokers">Broker &amp; Börsen</a> · <a href="../about/" data-foot="about">Über Lotwise</a> · <a href="../faq/" data-foot="faq">Häufige Fragen</a> · <a href="../storage/" data-foot="storage">Deine Daten</a> · <a href="../legal/" data-foot="legal">Rechtliches</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Lotwise · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Für Lehrer</a> · <a href="../kontakt/" data-i18n="navContact">Kontakt</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Datenschutz</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Fehler melden</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Übersetzungsfehler melden</a></div>
   <p class="lw-foot-note" data-foot="note">Lernhilfe, kein Signal: keine Kauf- oder Verkaufsempfehlung, keine Anlageberatung.</p></div>
 </footer>
 <script>
@@ -165,7 +165,7 @@ const T = {
     toContact: "Go to Contact →",
     hChat: "Live chat",
     pChat: "Optional live chat is provided by tawk.to. Start it from the Help “?” dialog; the script loads only after you confirm. Your IP address and chat messages are then sent to tawk.to, which may set cookies.",
-    p5: "Same channels as on the contact page: GitHub Issues, Fiverr and the optional chat. No phone number, no postal address.",
+    p5: "Contact only by direct message on TikTok (@lotwise_official). No e-mail, no form, no phone number, no postal address.",
     hFx: "Exchange rates and price requests when a page opens",
     pFx: "Lotwise shows amounts in a local currency by default (for example USD, EUR, TRY or BRL, depending on the language). For this, every Lotwise page loads public exchange rates directly from your browser when it opens – even if you never open the currency menu: USDT spot prices from Binance (data-api.binance.vision) and OKX (www.okx.com), and ECB reference rates via Frankfurter (api.frankfurter.dev). Your IP address is sent to these services as part of the request; no API key, no account. Rates are kept for 10 minutes in sessionStorage, your choice in localStorage. If you choose “Show USDT only” under “My currency”, no rates are loaded any more. Conversions are approximate – all calculations stay in USDT.",
     bug: "Report a bug",
@@ -207,7 +207,7 @@ const T = {
     toContact: "Zum Kontakt →",
     hChat: "Live-Chat",
     pChat: "Optionaler Live-Chat wird von tawk.to bereitgestellt. Starte ihn über den Hilfe-Dialog „?“; das Script lädt erst nach deiner Bestätigung. Dabei werden deine IP-Adresse und Chat-Nachrichten an tawk.to übertragen; tawk.to kann dann Cookies setzen.",
-    p5: "Wie auf der Kontaktseite: GitHub Issues, Fiverr und der optionale Chat. Keine Telefonnummer, keine Postadresse.",
+    p5: "Kontakt nur per Direktnachricht auf TikTok (@lotwise_official). Keine E-Mail, kein Formular, keine Telefonnummer, keine Postadresse.",
     hFx: "Wechselkurse und Kursabrufe beim Öffnen einer Seite",
     pFx: "Lotwise zeigt Beträge standardmäßig in einer lokalen Währung (je nach Sprache z. B. USD, EUR, TRY oder BRL). Dafür lädt jede Lotwise-Seite beim Öffnen öffentliche Wechselkurse direkt aus deinem Browser – auch wenn du das Währungsmenü nie öffnest: USDT-Spotkurse von Binance (data-api.binance.vision) und OKX (www.okx.com) sowie EZB-Referenzkurse über Frankfurter (api.frankfurter.dev). Dabei wird deine IP-Adresse an diese Dienste übertragen; kein API-Schlüssel, kein Konto. Kurse bleiben 10 Minuten in sessionStorage, deine Auswahl in localStorage. Wählst du unter „Meine Währung“ die Option „Nur USDT anzeigen“, werden keine Kurse mehr geladen. Umrechnungen sind Näherungen – alle Berechnungen bleiben in USDT.",
     bug: "Fehler melden",
@@ -249,7 +249,7 @@ const T = {
     toContact: "İletişime git →",
     hChat: "Canlı sohbet",
     pChat: "İsteğe bağlı canlı sohbet tawk.to tarafından sağlanır. Yardım “?” penceresinden başlatın; betik yalnızca onayınızdan sonra yüklenir. IP adresiniz ve sohbet mesajlarınız tawk.to’ya iletilir; tawk.to çerez koyabilir.",
-    p5: "İletişim sayfasındaki kanallar: GitHub Issues, Fiverr ve isteğe bağlı sohbet. Telefon numarası ve posta adresi yoktur.",
+    p5: "İletişim yalnızca TikTok'ta doğrudan mesajla (@lotwise_official). E-posta, form, telefon numarası veya posta adresi yoktur.",
     hFx: "Sayfa açılınca döviz kurları ve fiyat istekleri",
     pFx: "Lotwise tutarları varsayılan olarak yerel bir para biriminde gösterir (dile göre örneğin USD, EUR, TRY veya BRL). Bunun için her Lotwise sayfası açıldığında herkese açık kurları doğrudan tarayıcınızdan yükler – para birimi menüsünü hiç açmasanız bile: Binance (data-api.binance.vision) ve OKX (www.okx.com) üzerinden USDT spot fiyatları ile Frankfurter (api.frankfurter.dev) üzerinden ECB referans kurları. Bu istekte IP adresiniz bu hizmetlere iletilir; API anahtarı ve hesap yoktur. Kurlar 10 dakika sessionStorage’da, seçiminiz localStorage’da tutulur. “Para birimim” altında “Yalnızca USDT göster” seçerseniz artık kur yüklenmez. Dönüşümler yaklaşıktır – tüm hesaplamalar USDT ile yapılır.",
     bug: "Hata bildir",
@@ -291,7 +291,7 @@ const T = {
     toContact: "اذهب إلى اتصل بنا →",
     hChat: "محادثة مباشرة",
     pChat: "محادثة اختيارية عبر tawk.to. يُحمَّل سكربت المحادثة فقط بعد النقر على Chat والموافقة. يُرسل عنوان IP ورسائل المحادثة إلى tawk.to، وقد تضع ملفات تعريف ارتباط.",
-    p5: "نفس القنوات في صفحة الاتصال: GitHub Issues وFiverr والمحادثة الاختيارية. لا هاتف ولا عنوان بريدي.",
+    p5: "التواصل فقط برسالة مباشرة على TikTok ‏(‎@lotwise_official‎). لا بريد إلكتروني ولا نموذج ولا رقم هاتف ولا عنوان بريدي.",
     hFx: "أسعار الصرف لـ «عملتي»",
     pFx: "إذا اخترت عملتك، يحمّل متصفحك أسعار صرف عامة مباشرة: أسعار USDT الفورية من Binance (data-api.binance.vision) وOKX (www.okx.com)، واحتياطيًا الأسعار المرجعية للبنك المركزي الأوروبي عبر Frankfurter (api.frankfurter.dev). يُرسل عنوان IP الخاص بك إلى هذه الخدمات ضمن الطلب؛ بلا مفتاح API وبلا حساب. تُحفظ الأسعار 10 دقائق في sessionStorage واختيارك في localStorage. مع «عرض USDT فقط» لا تُحمَّل أي أسعار. التحويلات تقريبية – كل الحسابات تبقى بـ USDT.",
     bug: "الإبلاغ عن خلل",
@@ -355,7 +355,7 @@ const T = {
     toContact: "Ir a Contacto →",
     hChat: "Chat en vivo",
     pChat: "Chat opcional con tawk.to. El script solo se carga después de pulsar Chat y confirmar. Tu IP y los mensajes se envían a tawk.to, que puede usar cookies.",
-    p5: "Mismos canales que en Contacto: GitHub Issues, Fiverr y el chat opcional. Sin teléfono ni dirección postal.",
+    p5: "Contacto solo por mensaje directo en TikTok (@lotwise_official). Sin correo, sin formulario, sin teléfono y sin dirección postal.",
     hFx: "Tipos de cambio para «Mi moneda»",
     pFx: "Si eliges tu propia moneda, tu navegador carga tipos de cambio públicos directamente: precios spot de USDT de Binance (data-api.binance.vision) y OKX (www.okx.com) y, como respaldo, tipos de referencia del BCE vía Frankfurter (api.frankfurter.dev). Tu dirección IP se envía a estos servicios como parte de la solicitud; sin clave API ni cuenta. Los tipos se guardan 10 minutos en sessionStorage y tu elección en localStorage. Con «Mostrar solo USDT» no se carga ningún tipo. Las conversiones son aproximadas: todos los cálculos siguen en USDT.",
     bug: "Reportar un error",
@@ -419,7 +419,7 @@ const T = {
     toContact: "Перейти в Контакты →",
     hChat: "Онлайн-чат",
     pChat: "Опциональный чат от tawk.to. Скрипт загружается только после нажатия «Чат» и подтверждения. IP и сообщения уходят в tawk.to; там могут ставиться cookies.",
-    p5: "Те же каналы, что на странице контактов: GitHub Issues, Fiverr и опциональный чат. Без телефона и почтового адреса.",
+    p5: "Связь только личным сообщением в TikTok (@lotwise_official). Без эл. почты, формы, телефона и почтового адреса.",
     hFx: "Курсы для «Моей валюты»",
     pFx: "Если вы выберете свою валюту, браузер напрямую загружает публичные курсы: спотовые цены USDT с Binance (data-api.binance.vision) и OKX (www.okx.com), а запасным вариантом — справочные курсы ЕЦБ через Frankfurter (api.frankfurter.dev). При запросе ваш IP-адрес передаётся этим сервисам; без API-ключа и аккаунта. Курсы хранятся 10 минут в sessionStorage, ваш выбор — в localStorage. При «Показывать только USDT» курсы не загружаются. Пересчёт приблизительный — все расчёты остаются в USDT.",
     bug: "Сообщить об ошибке",
@@ -483,7 +483,7 @@ const T = {
     toContact: "Ir para Contato →",
     hChat: "Chat ao vivo",
     pChat: "Chat opcional via tawk.to. O script só carrega depois de clicar em Chat e confirmar. Seu IP e as mensagens vão para o tawk.to, que pode definir cookies.",
-    p5: "Mesmos canais da página de contato: GitHub Issues, Fiverr e o chat opcional. Sem telefone nem endereço postal.",
+    p5: "Contato só por mensagem direta no TikTok (@lotwise_official). Sem e-mail, formulário, telefone ou endereço postal.",
     hFx: "Câmbio para “Minha moeda”",
     pFx: "Se você escolher sua própria moeda, o navegador carrega cotações públicas diretamente: preços spot de USDT da Binance (data-api.binance.vision) e da OKX (www.okx.com) e, como alternativa, taxas de referência do BCE via Frankfurter (api.frankfurter.dev). Seu endereço IP é enviado a esses serviços na solicitação; sem chave de API e sem conta. As cotações ficam 10 minutos no sessionStorage e sua escolha no localStorage. Com “Mostrar só USDT” nenhuma cotação é carregada. As conversões são aproximadas – todos os cálculos continuam em USDT.",
     bug: "Reportar um bug",
@@ -556,10 +556,10 @@ document.querySelectorAll("[data-i18n]").forEach((el) => {
   }
 })();
 </script>
-<script src="../../help-data.js?v=60a59695"></script>
+<script src="../../help-data.js?v=a84d2a82"></script>
 <script src="../../lotwise-chat.js?v=84b84c43"></script>
-<script src="../../lotwise-help.js?v=8944c835"></script>
-<script src="/lotwise-guide-i18n.js?v=ce6ea407"></script>
+<script src="../../lotwise-help.js?v=510ebb0e"></script>
+<script src="/lotwise-guide-i18n.js?v=5cf890ff"></script>
 <script src="/lotwise-guide-core.js?v=9de85344"></script>
 <script src="/search-data.js?v=e0109a02"></script>
 <script src="/lotwise-guide.js?v=5a00b25b"></script>
