@@ -793,7 +793,8 @@ def run_lessons_and_locale_pages():
             check(code in opts, f"lang select has {code}")
         check(pg.get_attribute("#langSelect", "data-en-path") in ("/", None) or True, "lang select data-en-path")
         pg.goto(KONTAKT)
-        check("GitHub" in pg.content() and "Fiverr" in pg.content(), "kontakt has GitHub + Fiverr")
+        check(pg.locator('#tiktokCard a[href="https://www.tiktok.com/@lotwise_official"]').count() == 1, "kontakt: one button 'Message on TikTok' (@lotwise_official)")
+        check("mailto:" not in pg.content().lower() and pg.locator("main form").count() == 0 and "fiverr" not in pg.content().lower(), "kontakt: no e-mail, no form, no Fiverr")
         check("tel:" not in pg.content().lower(), "kontakt no phone")
         pg.goto(DATENSCHUTZ)
         body = pg.inner_text("main").lower()
@@ -1156,9 +1157,6 @@ def run_v14_c_chat():
               "privacy hChat hidden when unset")
         check(pg.evaluate("!!document.getElementById('pChat') && document.getElementById('pChat').hidden"),
               "privacy pChat hidden when unset")
-        pg.goto(KONTAKT)
-        check(pg.evaluate("!!document.getElementById('chatCard') && document.getElementById('chatCard').hidden"),
-              "kontakt chatCard hidden when unset")
         ctx.close()
 
         # --- with test override ---
@@ -1183,8 +1181,7 @@ def run_v14_c_chat():
         check(pg.evaluate("!!document.getElementById('hChat') && !document.getElementById('hChat').hidden"),
               "privacy hChat visible with override")
         pg.goto(KONTAKT)
-        check(pg.evaluate("!!document.getElementById('chatCard') && !document.getElementById('chatCard').hidden"),
-              "kontakt chatCard visible with override")
+        check(pg.locator("main .card").count() == 1 and pg.locator("#tiktokCard").count() == 1, "kontakt: only the TikTok contact card, also with chat configured")
         ctx.close()
         b.close()
 
@@ -1898,7 +1895,7 @@ def run_v166_help_console():
             href: b && b.querySelector('a.hl') ? b.querySelector('a.hl').getAttribute('href') : ''
           };
         }""")
-        check("Ein Live-Chat ist gerade nicht verfügbar. Schreib uns über GitHub oder Fiverr." in last["text"],
+        check("Ein Live-Chat ist gerade nicht verfügbar. Schreib eine Direktnachricht auf TikTok (@lotwise_official)." in last["text"],
               "v166: Live-Chat unavailable DE copy")
         check("/kontakt" in (last["href"] or ""), "v166: unavailable links to kontakt")
         ctx.close()

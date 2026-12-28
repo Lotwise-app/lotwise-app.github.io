@@ -99,7 +99,7 @@ export function brokersLinkHtml(srcRel, lang) {
   return `<a href="${p}knowledge/" data-foot="knowledge">${esc(L.knowledge)}</a> · <a href="${p}brokers/" data-foot="brokers">${esc(L.brokers)}</a> · ` +
     TRUST.slice(0, 4).map(([id, rel]) => `<a href="${p}${rel}" data-foot="${id}">${esc(L[id])}</a> · `).join("") +
     // v3.4.0: same operator + licence statement as the legal page, on every page with this footer
-    `<a href="${p}legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · `;
+    `<a href="${p}legal/#operator" data-foot="operator" dir="ltr">© 2026 Lotwise · MIT</a> · `;
 }
 
 export const TRUSTNAV_MARK = "<!--LW_TRUSTNAV-->";
@@ -112,29 +112,39 @@ export function trustNavHtml(srcRel, lang, key) {
     TRUST.map(([id, rel]) => `<a href="${p}${rel}" data-trust-link="${id}"${id === cur ? ' aria-current="page"' : ""}>${esc(L[id])}</a>`).join("") + "</div></nav>";
 }
 
-/** v5.0.0: the controller (privacy page) – name + the operator details of config/operator.json, same source as the imprint. */
+/** Controller (privacy page): Lotwise as a private, non-commercial project – contact only by TikTok direct message.
+ *  No name, no address, no e-mail are published. */
 export const CONTROLLER_MARK = "<!--LW_CONTROLLER-->";
+export const OPERATOR_TIKTOK = "https://www.tiktok.com/@lotwise_official";
 const CTRL_I18N = {
-  en: ["Controller", "Responsible for this website under data protection law (Art. 4(7) GDPR):", "Name", "Address", "Email", "Imprint"],
-  de: ["Verantwortlicher", "Verantwortlich für diese Website im Sinne des Datenschutzrechts (Art. 4 Nr. 7 DSGVO):", "Name", "Anschrift", "E-Mail", "Impressum"],
-  tr: ["Veri sorumlusu", "Veri koruma mevzuatı açısından bu web sitesinden sorumlu kişi (GDPR md. 4/7):", "Ad", "Adres", "E-posta", "Künye"],
-  ar: ["المسؤول عن البيانات", "المسؤول عن هذا الموقع وفق قانون حماية البيانات (المادة 4 فقرة 7 من اللائحة العامة لحماية البيانات):", "الاسم", "العنوان", "البريد الإلكتروني", "بيانات الناشر"],
-  es: ["Responsable del tratamiento", "Responsable de este sitio web según la normativa de protección de datos (art. 4.7 RGPD):", "Nombre", "Dirección", "Correo", "Aviso legal"],
-  ru: ["Ответственное лицо", "Ответственный за этот сайт по законодательству о защите данных (ст. 4(7) GDPR):", "Имя", "Адрес", "Эл. почта", "Выходные данные"],
-  pt: ["Controlador", "Responsável por este site segundo a legislação de proteção de dados (art. 4.º, 7, RGPD):", "Nome", "Endereço", "E-mail", "Aviso legal"],
+  en: ["Controller", "Responsible for this website under data protection law (Art. 4(7) GDPR):", "Imprint"],
+  de: ["Verantwortlicher", "Verantwortlich für diese Website im Sinne des Datenschutzrechts (Art. 4 Nr. 7 DSGVO):", "Impressum"],
+  tr: ["Veri sorumlusu", "Veri koruma mevzuatı açısından bu web sitesinden sorumlu (GDPR md. 4/7):", "Künye"],
+  ar: ["المسؤول عن البيانات", "المسؤول عن هذا الموقع وفق قانون حماية البيانات (المادة 4 فقرة 7 من اللائحة العامة لحماية البيانات):", "بيانات الناشر"],
+  es: ["Responsable del tratamiento", "Responsable de este sitio web según la normativa de protección de datos (art. 4.7 RGPD):", "Aviso legal"],
+  ru: ["Ответственное лицо", "Ответственный за этот сайт по законодательству о защите данных (ст. 4(7) GDPR):", "Выходные данные"],
+  pt: ["Controlador", "Responsável por este site segundo a legislação de proteção de dados (art. 4.º, 7, RGPD):", "Aviso legal"],
 };
-function operatorJson() {
-  try { return JSON.parse(fs.readFileSync(new URL("../config/operator.json", import.meta.url), "utf8")); } catch (e) { return {}; }
+const CTRL_TEXT = {
+  "en": "Lotwise – private, non-commercial learning project. Contact: by direct message on TikTok @lotwise_official (https://www.tiktok.com/@lotwise_official).",
+  "de": "Lotwise – privates, nicht-kommerzielles Lernprojekt. Kontakt: per Direktnachricht auf TikTok @lotwise_official (https://www.tiktok.com/@lotwise_official).",
+  "tr": "Lotwise – özel, ticari olmayan öğrenme projesi. İletişim: TikTok'ta doğrudan mesajla @lotwise_official (https://www.tiktok.com/@lotwise_official).",
+  "ar": "Lotwise – مشروع تعليمي خاص وغير تجاري. التواصل: برسالة مباشرة على TikTok @lotwise_official (https://www.tiktok.com/@lotwise_official).",
+  "es": "Lotwise – proyecto de aprendizaje privado y sin fines comerciales. Contacto: por mensaje directo en TikTok @lotwise_official (https://www.tiktok.com/@lotwise_official).",
+  "ru": "Lotwise – частный некоммерческий учебный проект. Связь: личным сообщением в TikTok @lotwise_official (https://www.tiktok.com/@lotwise_official).",
+  "pt": "Lotwise – projeto de aprendizado privado e sem fins comerciais. Contato: por mensagem direta no TikTok @lotwise_official (https://www.tiktok.com/@lotwise_official)."
+};
+/** escaped text with the TikTok handle as a link */
+export function tiktokContactHtml(text) {
+  return esc(text).split("@lotwise_official").join(`<a href="${OPERATOR_TIKTOK}" rel="noopener noreferrer" dir="ltr">@lotwise_official</a>`);
 }
 export function controllerHtml(srcRel, lang) {
   const C = CTRL_I18N[lang] || CTRL_I18N.en;
-  const op = operatorJson();
   const pre = prefixFor(srcRel);
   const p = pre === "./" ? "" : pre;
-  const row = (label, val) => (typeof val === "string" && val.trim()) ? `<p><span>${esc(label)}</span>: <span dir="auto">${esc(val.trim())}</span></p>` : "";
   return `<section class="card" id="controller" aria-labelledby="controllerH"><h2 id="controllerH">${esc(C[0])}</h2><p>${esc(C[1])}</p>` +
-    row(C[2], "Deniz Yaman") + row(C[3], op.address) + row(C[4], op.email) +
-    `<p><a href="${p}legal/#operator">${esc(C[5])}</a></p></section>`;
+    `<p data-controller="tiktok">${tiktokContactHtml(CTRL_TEXT[lang] || CTRL_TEXT.en)}</p>` +
+    `<p><a href="${p}legal/#operator">${esc(C[2])}</a></p></section>`;
 }
 
 /** v5.0.0: one line in every footer, all 7 languages – "learning aid, not a signal". */

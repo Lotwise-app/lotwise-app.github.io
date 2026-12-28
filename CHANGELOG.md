@@ -1,3 +1,11 @@
+## v5.2.2 – Operator privacy: no private address, name or e-mail
+
+- Lotwise is presented as a private, non-commercial learning project (no advertising, no affiliate links, no income). Contact everywhere: direct message on TikTok @lotwise_official – no e-mail, no form, no postal address.
+- Privacy page (controller), legal page (operator, licence), footers, contact page, help answers, guide and page descriptions updated in all 7 languages; legal page carries the comment `VOLLSTÄNDIGES IMPRESSUM VOR MONETARISIERUNG EINTRAGEN`.
+- `config/operator.json` is empty; LICENSE and footers say “© 2026 Lotwise · MIT”.
+- Contact page: one “Message on TikTok” button only (GitHub, Fiverr and chat cards removed); calculator: personal Fiverr box removed.
+- New check in `tests/launch_test.mjs`: no private name, address or e-mail in any site or doc file.
+
 ## v5.2.1 – TikTok helper deploy: clear errors instead of a silent stop
 
 - `worker/deploy.sh` stopped without any output when Wrangler could not list the KV storage (its error was hidden, `set -e` ended the script). Rewritten in 7 checked steps (inputs → token → account → workers.dev subdomain → KV → upload → TikTok secrets); every failure prints a German message: which step, why, what to do – also as a GitHub error and in the job summary.
@@ -503,10 +511,10 @@ Lotwise v3.4.0 is a quality release:
 - None of the six brokers has a public, keyless price API. The details are in `docs/data-sources.md` and `QA_REPORT.md`.
 
 ### Legal
-- The placeholder boxes are replaced with “Operator: Deniz Yaman · Contact via the contact page.” in 7 languages.
+- The placeholder boxes are replaced with “Operator: Lotwise · Contact via the contact page.” in 7 languages.
 - New `config/operator.json`. If it is empty, nothing is shown. If it is filled, the address, email or phone appear on the legal page after a build.
-- New `LICENSE` (MIT, Copyright (c) 2026 Deniz Yaman).
-- Every footer shows “© 2026 Deniz Yaman · MIT” and links to the same repository as the legal page. Before, footers pointed to the old repository.
+- New `LICENSE` (MIT, Copyright (c) 2026 Lotwise).
+- Every footer shows “© 2026 Lotwise · MIT” and links to the same repository as the legal page. Before, footers pointed to the old repository.
 
 ### Security
 - `npm audit`: 0 vulnerabilities.

@@ -117,7 +117,7 @@ function loadHelp(lang, opts) {
   const live = ctx.LotwiseHelp.ask("Live-Chat");
   ok(live && live.type === "chatUnavailable", "Live-Chat → chatUnavailable when unset");
   ok(!!(live && live.answer && String(live.answer).trim()), "Live-Chat answer non-empty");
-  ok(live.answer === "Ein Live-Chat ist gerade nicht verfügbar. Schreib uns über GitHub oder Fiverr.",
+  ok(live.answer === "Ein Live-Chat ist gerade nicht verfügbar. Schreib eine Direktnachricht auf TikTok (@lotwise_official).",
     "DE unavailable sentence exact");
   ok(live.link && /kontakt/i.test(live.link.href), "unavailable has kontakt link");
   ok(live.link && live.link.label, "unavailable has contact label");
@@ -150,7 +150,7 @@ function loadHelp(lang, opts) {
 {
   const ctx = loadHelp("en");
   const en = ctx.LotwiseHelp.ask("live chat");
-  ok(en.answer === "Live chat is not available right now. Write to us via GitHub or Fiverr.",
+  ok(en.answer === "Live chat is not available right now. Send a direct message on TikTok (@lotwise_official).",
     "EN unavailable sentence exact");
 }
 
