@@ -92,20 +92,25 @@ def _flow(b, BASE, H, check, ART_DIR, dev, vp, touch):
             status, rh, body = resp.status, resp.headers, resp.read()
         except urllib.error.HTTPError as e:
             status, rh, body = e.code, e.headers, e.read()
+        loc = rh.get("Location") or ""
+        if status == 302 and loc.startswith("https://www.tiktok.com/v2/auth/authorize/"):
+            # play TikTok's part here (check the authorize request, send the user back with a code), so the browser
+            # only follows one redirect to our own page – redirect chains through intercepted hosts differ between versions
+            route.fulfill(status=302, headers={"Location": tiktok_back(loc)}, body=b"")
+            return
         route.fulfill(status=status, headers={k: v for k, v in rh.items() if k.lower() not in ("content-length", "transfer-encoding", "connection", "date")}, body=body)
     # predicates instead of glob patterns: glob matching of URLs with a query string differs between Playwright versions
     ctx.route(lambda url: url.startswith(W + "/"), to_helper)
 
-    def tiktok_authorize(route):
+    def tiktok_back(url):
         from urllib.parse import urlparse, parse_qs
-        q = parse_qs(urlparse(route.request.url).query)
+        q = parse_qs(urlparse(url).query)
         ok = (q.get("scope") == ["user.info.basic,video.publish,video.upload"] and q.get("redirect_uri") == [BASE + "/tiktok/"]
               and q.get("code_challenge_method") == ["S256"] and len(q.get("code_challenge", [""])[0]) == 64 and "client_secret" not in q)
         check(ok, f"tiktok {dev}: TikTok authorize request – 3 scopes, our redirect, PKCE, no secret")
-        route.fulfill(status=302, headers={"Location": f"{BASE}/tiktok/?code=test-code-123&scopes=user.info.basic&state={q['state'][0]}"})
-    ctx.route(lambda url: url.startswith("https://www.tiktok.com/v2/auth/authorize/"), tiktok_authorize)
-    # anything else at TikTok must never be reached from the test
-    ctx.route(lambda url: "tiktok.com" in url.split("/")[2] and not url.startswith("https://www.tiktok.com/v2/auth/authorize/"), lambda r: r.abort())
+        return f"{BASE}/tiktok/?code=test-code-123&scopes=user.info.basic&state={q['state'][0]}"
+    # TikTok itself must never be reached from the test
+    ctx.route(lambda url: "tiktok.com" in url.split("/")[2], lambda r: r.abort())
 
     pg.goto(f"{BASE}/tiktok/", wait_until="load")
     pg.wait_for_selector("#connectBox:not([hidden])")
