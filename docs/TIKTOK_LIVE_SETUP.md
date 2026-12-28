@@ -49,19 +49,36 @@ Lösche beide Werte aus den Notizen, sobald sie in Schritt 3 bei GitHub eingetra
 
 ## Schritt 3 – Secrets bei GitHub eintragen
 
+> **Zuerst SANDBOX.** Für das Demo-Video nutzen wir die Sandbox-App **„Lotwise Demo“**. `TIKTOK_CLIENT_KEY` und
+> `TIKTOK_CLIENT_SECRET` sind deshalb **erstmal die Sandbox-Werte**. Erst wenn TikTok die App freigegeben hat, stellen
+> wir auf Production um (siehe „Später: auf Production umstellen“ unten).
+
 1. https://github.com/Lotwise-app/lotwise-app.github.io öffnen, dann **Settings** → **Secrets and variables** → **Actions**.
-2. Für jeden der vier Werte auf **New repository secret** klicken, den Namen genau so schreiben, den Wert einfügen und auf **Add secret** klicken:
+2. Für jedes der **genau 4 Secrets** auf **New repository secret** klicken, den Namen **exakt so** schreiben (Großbuchstaben, Unterstriche), den Wert einfügen und auf **Add secret** klicken:
 
-| Name | Wert | woher |
-|---|---|---|
-| `CLOUDFLARE_API_TOKEN` | API Token | Schritt 2 |
-| `CLOUDFLARE_ACCOUNT_ID` | Account ID | Schritt 2 |
-| `TIKTOK_CLIENT_KEY` | Client Key | TikTok-Entwicklerportal → deine App → **Credentials** |
-| `TIKTOK_CLIENT_SECRET` | Client Secret | ebenda |
+| # | Name (exakt) | Wert | Woher genau |
+|---|---|---|---|
+| 1 | `CLOUDFLARE_API_TOKEN` | API Token | Cloudflare → Profil → **API Tokens** → Vorlage „Edit Cloudflare Workers“ (Schritt 2) |
+| 2 | `CLOUDFLARE_ACCOUNT_ID` | Account ID | Cloudflare → **Workers & Pages** → rechts „Account ID“ (Schritt 2) |
+| 3 | `TIKTOK_CLIENT_KEY` | Client Key der **Sandbox** | developers.tiktok.com → **Manage apps** → **Lotwise Demo** → oben auf **Sandbox** umschalten → **Credentials** → *Client key* |
+| 4 | `TIKTOK_CLIENT_SECRET` | Client Secret der **Sandbox** | ebenda → *Client secret* (auf das Auge klicken, dann kopieren) |
 
+Achtung:
+
+- **Sandbox und Production haben verschiedene Schlüssel.** Achte darauf, dass oben im TikTok-Portal **Sandbox** gewählt ist, bevor du Key und Secret kopierst. Mischen geht nicht: Key aus der Sandbox und Secret aus Production ergibt `invalid_client`.
 - GitHub zeigt Secrets nie wieder an. Der Deploy-Knopf gibt sie direkt als Secrets an Cloudflare weiter und schreibt sie nirgends hin.
-- **Sandbox und Production haben verschiedene Schlüssel.** Für das Demo-Video nimmst du die **Sandbox**-Schlüssel. Nach der Freigabe durch TikTok trägst du die Production-Schlüssel hier ein und drückst den Deploy-Knopf noch einmal.
+- Die Werte nie in den Chat, in eine Datei im Repository oder in ein Issue schreiben.
 - Statt über GitHub kannst du die beiden TikTok-Schlüssel auch direkt bei Cloudflare eintragen: **Workers & Pages** → `lotwise-tiktok` → **Settings** → **Variables and Secrets** → **Add**, Typ **Secret**, Namen wie oben. Das geht erst, wenn der Helfer einmal hochgeladen wurde (Schritt 4).
+
+### Später: auf Production umstellen
+
+Erst wenn TikTok die App geprüft und freigegeben hat:
+
+1. Im TikTok-Portal oben auf **Production** umschalten → **Credentials** → Client Key und Client Secret kopieren.
+2. Bei GitHub die Secrets `TIKTOK_CLIENT_KEY` und `TIKTOK_CLIENT_SECRET` öffnen → **Update** → die Production-Werte einfügen. Die beiden Cloudflare-Secrets bleiben, wie sie sind.
+3. Schritt 4 wiederholen (**Run workflow**). In der Summary muss wieder `"configured":true` stehen.
+4. Auf https://lotwise-app.github.io/tiktok/ einmal **Disconnect**, dann neu verbinden – alte Sandbox-Anmeldungen gelten in Production nicht.
+5. Prüfen, dass die Redirect-URI `https://lotwise-app.github.io/tiktok/` auch in **Production** eingetragen ist (Schritt 6).
 
 ## Schritt 4 – Helfer per Klick hochladen (GitHub Action)
 
@@ -169,6 +186,7 @@ Bildschirmaufnahme am Mac: **⇧⌘5** → „Gesamten Bildschirm aufnehmen“. 
 
 - [ ] Die **Adresszeile ist immer sichtbar** und zeigt `https://lotwise-app.github.io/tiktok/`, **nie 127.0.0.1 oder localhost**.
 - [ ] Zu Beginn kurz die Startseite `https://lotwise-app.github.io/`, dann `/tiktok/` öffnen.
+- [ ] Vorher geprüft: Der Helfer läuft mit den **Sandbox**-Schlüsseln der App „Lotwise Demo“ (Schritt 3), und dein Test-Konto steht unter *Sandbox → Target users*.
 - [ ] **Continue with TikTok** → die TikTok-Anmeldeseite mit dem **Sandbox-Banner** ist sichtbar.
 - [ ] Auf der Zustimmungsseite sind **alle 3 Scopes** zu sehen: `user.info.basic`, `video.publish`, `video.upload`. Kurz stehen bleiben.
 - [ ] Zurück auf `/tiktok/`: **Connected account** mit Name und Avatar (user.info.basic).
