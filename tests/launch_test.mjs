@@ -76,6 +76,27 @@ for (const [name, body] of PROTECTED) {
   ok(checkSite.includes(`"${name}"`), `protected file ${name} is required by check-site.mjs`);
 }
 
+/* 4d — v5.2.0 /tiktok/ (Lotwise Poster): one page EN + DE, not indexed, no statistics, connects only to the helper on *.workers.dev */
+{
+  const tp = fs.readFileSync(path.join(ROOT, "tiktok", "index.html"), "utf8");
+  ok(/<meta name="robots" content="noindex/.test(tp), "tiktok: noindex");
+  ok(/<meta name="lw-private" content="tiktok">/.test(tp) && /content="default-src 'none'[^"]*connect-src 'self' https:\/\/\*\.workers\.dev;/.test(tp), "tiktok: strict CSP, connects only to itself and the helper");
+  ok(/<meta name="referrer" content="no-referrer">/.test(tp), "tiktok: no referrer");
+  ok(!/lotwise-stats|goatcounter|<script src=|sendBeacon|console\./i.test(tp), "tiktok: no statistics, no external script, no logging");
+  ok(!/client_secret|TIKTOK_CLIENT|refresh_token|access_token[^_]/.test(tp), "tiktok: no secret or token handling in the page");
+  ok(/history\.replaceState/.test(tp), "tiktok: sign-in code removed from the address bar");
+  ok(["de", "tr", "ar", "es", "ru", "pt"].every((l) => !fs.existsSync(path.join(ROOT, l, "tiktok"))), "tiktok: no locale copies");
+  ok(!/\/tiktok\//.test(fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8")), "tiktok: not in the sitemap");
+  ok(/indexOf\("\/tiktok\/"\) === 0 \|\| new URL\(req\.url\)\.pathname\.indexOf\("\/media\/"\) === 0\) return;/.test(fs.readFileSync(path.join(ROOT, "sw.js"), "utf8")), "tiktok: service worker never caches the page or the videos");
+  const vids = JSON.parse(fs.readFileSync(path.join(ROOT, "media", "tiktok", "videos.json"), "utf8")).videos;
+  ok(vids.length >= 1 && vids.every((v) => /^[a-z0-9-]+\.mp4$/.test(v.file) && fs.existsSync(path.join(ROOT, "media", "tiktok", v.file)) && v.duration >= 3 && v.title_en && v.title_de), "tiktok: every listed video exists (mp4, ≥ 3 s, EN + DE title)");
+  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "tiktok", "worker.json"), "utf8"));
+  ok(cfg.url === "" || /^https:\/\/[a-z0-9.-]+\.workers\.dev$/.test(cfg.url), "tiktok: worker.json holds only the helper address (or nothing yet)");
+  const ds = fs.readFileSync(path.join(ROOT, "datenschutz", "index.html"), "utf8");
+  ok(/id="tiktok"/.test(ds) && /lw_tiktok_session/.test(ds) && /7 days/.test(ds) && /Disconnect/.test(ds), "privacy page: TikTok poster section (token, name, avatar, 7 days, Disconnect)");
+  ok(/id="tiktok"/.test(fs.readFileSync(path.join(ROOT, "legal", "index.html"), "utf8")) && /Nutzungsbedingungen: Lotwise Poster/.test(fs.readFileSync(path.join(ROOT, "de", "legal", "index.html"), "utf8")), "legal page: terms of use for the TikTok poster (also German)");
+}
+
 /* 4c — /tiktok-callback/: one private page, no translations, no statistics, not indexed, not in the sitemap */
 {
   const cb = fs.readFileSync(path.join(ROOT, "tiktok-callback", "index.html"), "utf8");

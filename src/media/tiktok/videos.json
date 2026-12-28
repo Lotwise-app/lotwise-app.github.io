@@ -1,0 +1,25 @@
+{
+  "note": "Own Lotwise learning videos (no music, no third-party footage). Built by scripts/gen-tiktok-videos.py.",
+  "videos": [
+    {
+      "file": "position-size.mp4",
+      "title_en": "Position size in 3 steps",
+      "title_de": "Positionsgröße in 3 Schritten",
+      "caption": "Position size in 3 steps: risk per trade, stop distance, size. Learning aid – no investment advice. #trading #learning #riskmanagement",
+      "duration": 16.0,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 392781
+    },
+    {
+      "file": "long-short.mp4",
+      "title_en": "One chart – two readings (long and short)",
+      "title_de": "Ein Chart – zwei Lesarten (Long und Short)",
+      "caption": "One chart, two readings: the long reading and the short reading of the same zone. Learning aid – reading of a model, no signal. #trading #learning #chartreading",
+      "duration": 16.0,
+      "width": 1080,
+      "height": 1920,
+      "bytes": 504546
+    }
+  ]
+}

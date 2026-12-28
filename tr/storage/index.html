@@ -3,7 +3,7 @@
 <html lang="tr" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-daWXCDNEdrlWOT7aNsSAXepxdxkDG7zrYXO0ueMO4Cs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-6XrT/8mz2ww/bE8tA8F/rjNZCA9uPzo6k1NKQyXIAoE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -100,7 +100,7 @@ footer a{color:var(--ink)}
   </section>
   <section class="card" id="keys" aria-labelledby="keysH">
     <h2 id="keysH" data-i18n="keys_h">Özelliğe göre ne saklanır</h2>
-    <div class="tbl-wrap"><table class="keys"><thead><tr><th scope="col" data-i18n="thFeature">Özellik</th><th scope="col" data-i18n="thKeys">Depolama anahtarları</th><th scope="col" data-i18n="thWhat">Ne saklanır</th></tr></thead><tbody><tr data-keys="lw_journal, lw_journal_equity, lw_journal_draft"><th scope="row" data-i18n="keys_0_0_f">Günlük</th><td class="k"><code dir="ltr">lw_journal, lw_journal_equity, lw_journal_draft</code></td><td data-i18n="keys_0_0_w">Notlar, setup'lar, kural ihlalleri ve etiketlerle işlemlerin; hesap büyüklüğün; kaydedilmemiş form taslağı.</td></tr><tr data-keys="lw_acc_live, lw_acc_replay, lw_acc_cfd_live, lw_acc_cfd_replay, lw_cfd_spread"><th scope="row" data-i18n="keys_0_1_f">İşlem pratiği</th><td class="k"><code dir="ltr">lw_acc_live, lw_acc_replay, lw_acc_cfd_live, lw_acc_cfd_replay, lw_cfd_spread</code></td><td data-i18n="keys_0_1_w">Canlı, Replay ve CFD için sanal hesaplar (bakiye, emirler, pozisyonlar, geçmiş); kendi girdiğin spread'ler.</td></tr><tr data-keys="lw_chart_ind, lw_chart_tf2, lw_chart_magnet, lw_chart_grp, lw_of, lw_drawings_…, lw_draw_…"><th scope="row" data-i18n="keys_0_2_f">Grafikler</th><td class="k"><code dir="ltr">lw_chart_ind, lw_chart_tf2, lw_chart_magnet, lw_chart_grp, lw_of, lw_drawings_…, lw_draw_…</code></td><td data-i18n="keys_0_2_w">Gösterge seçimi, ikinci zaman dilimi, her araç grubunda son seçilen araç, emir akışı anahtarları ve piyasa başına çizimlerin.</td></tr><tr data-keys="lw_learn_progress, lw_learn_last, lw_learn_plan, lw_learn_overlay, lw_chart_read, lw_knowledge"><th scope="row" data-i18n="keys_0_3_f">Öğren</th><td class="k"><code dir="ltr">lw_learn_progress, lw_learn_last, lw_learn_plan, lw_learn_overlay, lw_chart_read, lw_knowledge</code></td><td data-i18n="keys_0_3_w">Tamamlanan dersler ve aşama testleri, son açtığın ders, trading planı metnin, öğrenme katmanı anahtarları; Bilgi Merkezi ilerlemesi (tamamlanan dersler, en iyi test sonuçları, çizim alıştırması kontrolleri).</td></tr><tr data-keys="lw_pair, lw_risk_unit, lw_calc_input_cur, lw_markets_entry, lw_cfd_calc, lw_pro_calc"><th scope="row" data-i18n="keys_0_4_f">Hesaplayıcılar</th><td class="k"><code dir="ltr">lw_pair, lw_risk_unit, lw_calc_input_cur, lw_markets_entry, lw_cfd_calc, lw_pro_calc</code></td><td data-i18n="keys_0_4_w">Son girdilerin; geri döndüğünde form dolu olur.</td></tr><tr data-keys="lw_pro_market, lw_pro_journal, lw_teacher_last, lw_teacher_review, lw_task_…"><th scope="row" data-i18n="keys_0_5_f">Pro veriler ve eğitmen modu</th><td class="k"><code dir="ltr">lw_pro_market, lw_pro_journal, lw_teacher_last, lw_teacher_review, lw_task_…</code></td><td data-i18n="keys_0_5_w">Seçilen piyasa ve pro günlük; eğitmen değerlendirmeleri ve öğrenci görev ilerlemesi.</td></tr><tr data-keys="tc_lang, tc_lang_chosen, lw_lang, lw_currency, lw_fx_markets, lw_experience, lw_first_seen, lw_backup_at, lw_backup_snooze, lw_backup_remind, lw_tour_…, lw_checklist, lw_review_seen, lw_migrate_hint_seen, lw_install_dismiss_until, lw_fx_notice_seen, lw_stats_optout, lw_last_use"><th scope="row" data-i18n="keys_0_6_f">Ayarlar ve ipuçları</th><td class="k"><code dir="ltr">tc_lang, tc_lang_chosen, lw_lang, lw_currency, lw_fx_markets, lw_experience, lw_first_seen, lw_backup_at, lw_backup_snooze, lw_backup_remind, lw_tour_…, lw_checklist, lw_review_seen, lw_migrate_hint_seen, lw_install_dismiss_until, lw_fx_notice_seen, lw_stats_optout, lw_last_use</code></td><td data-i18n="keys_0_6_w">Dil, kendi para birimin, deneyim seviyen, gördüğün ipuçları ve turlar, son yedeğinin tarihi.</td></tr><tr data-keys="lw_fx_cache, lw_fx_last_try, lw_binance_blocked, lw_ex_blocked_…, lw_sample_…"><th scope="row" data-i18n="keys_0_7_f">Geçici ve teknik</th><td class="k"><code dir="ltr">lw_fx_cache, lw_fx_last_try, lw_binance_blocked, lw_ex_blocked_…, lw_sample_…</code></td><td data-i18n="keys_0_7_w">10 dakikalık döviz kurları (sessionStorage), ağından ulaşılamayan borsalar ve yeniden kaldırılabilmesi için örnek veri işaretleri.</td></tr></tbody></table></div>
+    <div class="tbl-wrap"><table class="keys"><thead><tr><th scope="col" data-i18n="thFeature">Özellik</th><th scope="col" data-i18n="thKeys">Depolama anahtarları</th><th scope="col" data-i18n="thWhat">Ne saklanır</th></tr></thead><tbody><tr data-keys="lw_journal, lw_journal_equity, lw_journal_draft"><th scope="row" data-i18n="keys_0_0_f">Günlük</th><td class="k"><code dir="ltr">lw_journal, lw_journal_equity, lw_journal_draft</code></td><td data-i18n="keys_0_0_w">Notlar, setup'lar, kural ihlalleri ve etiketlerle işlemlerin; hesap büyüklüğün; kaydedilmemiş form taslağı.</td></tr><tr data-keys="lw_acc_live, lw_acc_replay, lw_acc_cfd_live, lw_acc_cfd_replay, lw_cfd_spread"><th scope="row" data-i18n="keys_0_1_f">İşlem pratiği</th><td class="k"><code dir="ltr">lw_acc_live, lw_acc_replay, lw_acc_cfd_live, lw_acc_cfd_replay, lw_cfd_spread</code></td><td data-i18n="keys_0_1_w">Canlı, Replay ve CFD için sanal hesaplar (bakiye, emirler, pozisyonlar, geçmiş); kendi girdiğin spread'ler.</td></tr><tr data-keys="lw_chart_ind, lw_chart_tf2, lw_chart_magnet, lw_chart_grp, lw_of, lw_drawings_…, lw_draw_…"><th scope="row" data-i18n="keys_0_2_f">Grafikler</th><td class="k"><code dir="ltr">lw_chart_ind, lw_chart_tf2, lw_chart_magnet, lw_chart_grp, lw_of, lw_drawings_…, lw_draw_…</code></td><td data-i18n="keys_0_2_w">Gösterge seçimi, ikinci zaman dilimi, her araç grubunda son seçilen araç, emir akışı anahtarları ve piyasa başına çizimlerin.</td></tr><tr data-keys="lw_learn_progress, lw_learn_last, lw_learn_plan, lw_learn_overlay, lw_chart_read, lw_knowledge"><th scope="row" data-i18n="keys_0_3_f">Öğren</th><td class="k"><code dir="ltr">lw_learn_progress, lw_learn_last, lw_learn_plan, lw_learn_overlay, lw_chart_read, lw_knowledge</code></td><td data-i18n="keys_0_3_w">Tamamlanan dersler ve aşama testleri, son açtığın ders, trading planı metnin, öğrenme katmanı anahtarları; Bilgi Merkezi ilerlemesi (tamamlanan dersler, en iyi test sonuçları, çizim alıştırması kontrolleri).</td></tr><tr data-keys="lw_pair, lw_risk_unit, lw_calc_input_cur, lw_markets_entry, lw_cfd_calc, lw_pro_calc"><th scope="row" data-i18n="keys_0_4_f">Hesaplayıcılar</th><td class="k"><code dir="ltr">lw_pair, lw_risk_unit, lw_calc_input_cur, lw_markets_entry, lw_cfd_calc, lw_pro_calc</code></td><td data-i18n="keys_0_4_w">Son girdilerin; geri döndüğünde form dolu olur.</td></tr><tr data-keys="lw_pro_market, lw_pro_journal, lw_teacher_last, lw_teacher_review, lw_task_…"><th scope="row" data-i18n="keys_0_5_f">Pro veriler ve eğitmen modu</th><td class="k"><code dir="ltr">lw_pro_market, lw_pro_journal, lw_teacher_last, lw_teacher_review, lw_task_…</code></td><td data-i18n="keys_0_5_w">Seçilen piyasa ve pro günlük; eğitmen değerlendirmeleri ve öğrenci görev ilerlemesi.</td></tr><tr data-keys="tc_lang, tc_lang_chosen, lw_lang, lw_currency, lw_fx_markets, lw_experience, lw_first_seen, lw_backup_at, lw_backup_snooze, lw_backup_remind, lw_tour_…, lw_checklist, lw_review_seen, lw_migrate_hint_seen, lw_install_dismiss_until, lw_fx_notice_seen, lw_stats_optout, lw_last_use"><th scope="row" data-i18n="keys_0_6_f">Ayarlar ve ipuçları</th><td class="k"><code dir="ltr">tc_lang, tc_lang_chosen, lw_lang, lw_currency, lw_fx_markets, lw_experience, lw_first_seen, lw_backup_at, lw_backup_snooze, lw_backup_remind, lw_tour_…, lw_checklist, lw_review_seen, lw_migrate_hint_seen, lw_install_dismiss_until, lw_fx_notice_seen, lw_stats_optout, lw_last_use</code></td><td data-i18n="keys_0_6_w">Dil, kendi para birimin, deneyim seviyen, gördüğün ipuçları ve turlar, son yedeğinin tarihi.</td></tr><tr data-keys="lw_tiktok_session, lw_tiktok_nonce"><th scope="row" data-i18n="keys_0_7_f">TikTok paylaşım aracı (/tiktok/)</th><td class="k"><code dir="ltr">lw_tiktok_session, lw_tiktok_nonce</code></td><td data-i18n="keys_0_7_w">Lotwise yardımcısı için rastgele bir bağlantı kimliği (TikTok belirteci değil) ve yalnızca oturum açarken tek kullanımlık bir kontrol değeri (sessionStorage). Yalnızca işletmeci kullanır.</td></tr><tr data-keys="lw_fx_cache, lw_fx_last_try, lw_binance_blocked, lw_ex_blocked_…, lw_sample_…"><th scope="row" data-i18n="keys_0_8_f">Geçici ve teknik</th><td class="k"><code dir="ltr">lw_fx_cache, lw_fx_last_try, lw_binance_blocked, lw_ex_blocked_…, lw_sample_…</code></td><td data-i18n="keys_0_8_w">10 dakikalık döviz kurları (sessionStorage), ağından ulaşılamayan borsalar ve yeniden kaldırılabilmesi için örnek veri işaretleri.</td></tr></tbody></table></div>
     <p data-i18n="keys_1">Fiyatlar yüklenirken tarayıcın veri kaynağına doğrudan bağlanır ve kaynak, her web sitesinde olduğu gibi IP adresini görür. Ayrıntılar gizlilik sayfasında.</p>
     <div class="links"><a class="btn" href="../datenschutz/"><span data-i18n="keys_2_0">Gizlilik</span></a></div>
   </section>
@@ -113,7 +113,7 @@ footer a{color:var(--ink)}
 </main>
 <footer>
   <div class="wrap">
-    <div>Lotwise v5.1.2 · <a href="../calculator/" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../pro/" data-i18n="navPro">Pro veriler</a> · <a href="../knowledge/" data-foot="knowledge">Bilgi Merkezi</a> · <a href="../brokers/" data-foot="brokers">Aracı kurumlar ve borsalar</a> · <a href="../about/" data-foot="about">Lotwise hakkında</a> · <a href="../faq/" data-foot="faq">SSS</a> · <a href="../storage/" data-foot="storage">Verilerin</a> · <a href="../legal/" data-foot="legal">Yasal bilgiler</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Eğitmenler için</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Çeviri hatası bildir</a></div>
+    <div>Lotwise v5.2.0 · <a href="../calculator/" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../pro/" data-i18n="navPro">Pro veriler</a> · <a href="../knowledge/" data-foot="knowledge">Bilgi Merkezi</a> · <a href="../brokers/" data-foot="brokers">Aracı kurumlar ve borsalar</a> · <a href="../about/" data-foot="about">Lotwise hakkında</a> · <a href="../faq/" data-foot="faq">SSS</a> · <a href="../storage/" data-foot="storage">Verilerin</a> · <a href="../legal/" data-foot="legal">Yasal bilgiler</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Deniz Yaman · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Eğitmenler için</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Çeviri hatası bildir</a></div>
   <p class="lw-foot-note" data-foot="note">Öğrenme aracıdır, sinyal değildir: alım ya da satım tavsiyesi ve yatırım danışmanlığı değildir.</p></div>
 </footer>
 <script>
@@ -162,8 +162,10 @@ const T = {
     "keys_0_5_w": "Chosen market and pro journal; teacher reviews and student task progress.",
     "keys_0_6_f": "Settings and hints",
     "keys_0_6_w": "Language, own currency, experience level, which hints and tours you have seen, date of your last backup.",
-    "keys_0_7_f": "Temporary and technical",
-    "keys_0_7_w": "Exchange rates for 10 minutes (sessionStorage), exchanges that were unreachable from your network, and markers for sample data so it can be removed again.",
+    "keys_0_7_f": "TikTok poster (/tiktok/)",
+    "keys_0_7_w": "A random connection id for the Lotwise helper (no TikTok token) and, only during sign-in, a one-time check value (sessionStorage). Only used by the operator.",
+    "keys_0_8_f": "Temporary and technical",
+    "keys_0_8_w": "Exchange rates for 10 minutes (sessionStorage), exchanges that were unreachable from your network, and markers for sample data so it can be removed again.",
     "keys_1": "When you load prices, your browser contacts the data source directly, and the source sees your IP address like on any website. Details are on the privacy page.",
     "keys_2_0": "Privacy",
     "sources_h": "Data sources",
@@ -220,8 +222,10 @@ const T = {
     "keys_0_5_w": "Gewählter Markt und Pro-Journal; Lehrer-Auswertungen und Fortschritt bei Schüler-Aufgaben.",
     "keys_0_6_f": "Einstellungen und Hinweise",
     "keys_0_6_w": "Sprache, eigene Währung, Erfahrungsstufe, welche Hinweise und Touren du gesehen hast, Datum deiner letzten Sicherung.",
-    "keys_0_7_f": "Vorübergehend und technisch",
-    "keys_0_7_w": "Wechselkurse für 10 Minuten (sessionStorage), Börsen, die aus deinem Netz nicht erreichbar waren, und Markierungen für Beispieldaten, damit sie wieder entfernt werden können.",
+    "keys_0_7_f": "TikTok-Poster (/tiktok/)",
+    "keys_0_7_w": "Eine zufällige Verbindungs-ID für den Lotwise-Helfer (kein TikTok-Token) und nur während der Anmeldung ein einmaliger Prüfwert (sessionStorage). Nur vom Betreiber genutzt.",
+    "keys_0_8_f": "Vorübergehend und technisch",
+    "keys_0_8_w": "Wechselkurse für 10 Minuten (sessionStorage), Börsen, die aus deinem Netz nicht erreichbar waren, und Markierungen für Beispieldaten, damit sie wieder entfernt werden können.",
     "keys_1": "Wenn Kurse geladen werden, kontaktiert dein Browser die Datenquelle direkt, und die Quelle sieht deine IP-Adresse wie bei jeder Website. Details stehen auf der Datenschutzseite.",
     "keys_2_0": "Datenschutz",
     "sources_h": "Datenquellen",
@@ -278,8 +282,10 @@ const T = {
     "keys_0_5_w": "Seçilen piyasa ve pro günlük; eğitmen değerlendirmeleri ve öğrenci görev ilerlemesi.",
     "keys_0_6_f": "Ayarlar ve ipuçları",
     "keys_0_6_w": "Dil, kendi para birimin, deneyim seviyen, gördüğün ipuçları ve turlar, son yedeğinin tarihi.",
-    "keys_0_7_f": "Geçici ve teknik",
-    "keys_0_7_w": "10 dakikalık döviz kurları (sessionStorage), ağından ulaşılamayan borsalar ve yeniden kaldırılabilmesi için örnek veri işaretleri.",
+    "keys_0_7_f": "TikTok paylaşım aracı (/tiktok/)",
+    "keys_0_7_w": "Lotwise yardımcısı için rastgele bir bağlantı kimliği (TikTok belirteci değil) ve yalnızca oturum açarken tek kullanımlık bir kontrol değeri (sessionStorage). Yalnızca işletmeci kullanır.",
+    "keys_0_8_f": "Geçici ve teknik",
+    "keys_0_8_w": "10 dakikalık döviz kurları (sessionStorage), ağından ulaşılamayan borsalar ve yeniden kaldırılabilmesi için örnek veri işaretleri.",
     "keys_1": "Fiyatlar yüklenirken tarayıcın veri kaynağına doğrudan bağlanır ve kaynak, her web sitesinde olduğu gibi IP adresini görür. Ayrıntılar gizlilik sayfasında.",
     "keys_2_0": "Gizlilik",
     "sources_h": "Veri kaynakları",
@@ -358,8 +364,10 @@ const T = {
     "keys_0_5_w": "السوق المختار ويومية Pro؛ مراجعات المعلّم وتقدّم مهام الطلاب.",
     "keys_0_6_f": "الإعدادات والتلميحات",
     "keys_0_6_w": "اللغة وعملتك ومستوى الخبرة وأي تلميحات وجولات رأيتها وتاريخ آخر نسخة احتياطية.",
-    "keys_0_7_f": "مؤقت وتقني",
-    "keys_0_7_w": "أسعار صرف لمدة 10 دقائق (sessionStorage)، ومنصات تعذّر الوصول إليها من شبكتك، وعلامات لبيانات المثال لإزالتها لاحقًا.",
+    "keys_0_7_f": "أداة النشر على TikTok (‎/tiktok/‎)",
+    "keys_0_7_w": "معرّف اتصال عشوائي لمساعد Lotwise (ليس رمز TikTok)، وأثناء تسجيل الدخول فقط قيمة تحقق لمرة واحدة (sessionStorage). يستخدمه المشغّل فقط.",
+    "keys_0_8_f": "مؤقت وتقني",
+    "keys_0_8_w": "أسعار صرف لمدة 10 دقائق (sessionStorage)، ومنصات تعذّر الوصول إليها من شبكتك، وعلامات لبيانات المثال لإزالتها لاحقًا.",
     "keys_1": "عند تحميل الأسعار يتصل متصفحك بمصدر البيانات مباشرة، ويرى المصدر عنوان IP الخاص بك كما في أي موقع. التفاصيل في صفحة الخصوصية.",
     "keys_2_0": "الخصوصية",
     "sources_h": "مصادر البيانات",
@@ -438,8 +446,10 @@ const T = {
     "keys_0_5_w": "Mercado elegido y diario Pro; revisiones del profesor y progreso de tareas.",
     "keys_0_6_f": "Ajustes y avisos",
     "keys_0_6_w": "Idioma, moneda propia, nivel de experiencia, qué avisos y recorridos viste, fecha de tu última copia.",
-    "keys_0_7_f": "Temporal y técnico",
-    "keys_0_7_w": "Tipos de cambio durante 10 minutos (sessionStorage), exchanges inaccesibles desde tu red y marcas de datos de ejemplo para poder quitarlos.",
+    "keys_0_7_f": "Publicador de TikTok (/tiktok/)",
+    "keys_0_7_w": "Un id de conexión aleatorio para el asistente de Lotwise (no es un token de TikTok) y, solo durante el inicio de sesión, un valor de control de un solo uso (sessionStorage). Solo lo usa el responsable.",
+    "keys_0_8_f": "Temporal y técnico",
+    "keys_0_8_w": "Tipos de cambio durante 10 minutos (sessionStorage), exchanges inaccesibles desde tu red y marcas de datos de ejemplo para poder quitarlos.",
     "keys_1": "Al cargar precios, tu navegador contacta directamente con la fuente de datos, que ve tu dirección IP como cualquier web. Los detalles están en la página de privacidad.",
     "keys_2_0": "Privacidad",
     "sources_h": "Fuentes de datos",
@@ -518,8 +528,10 @@ const T = {
     "keys_0_5_w": "Выбранный рынок и Pro-журнал; проверки преподавателя и прогресс учебных заданий.",
     "keys_0_6_f": "Настройки и подсказки",
     "keys_0_6_w": "Язык, своя валюта, уровень опыта, какие подсказки и туры вы видели, дата последней резервной копии.",
-    "keys_0_7_f": "Временные и технические",
-    "keys_0_7_w": "Курсы валют на 10 минут (sessionStorage), биржи, недоступные из вашей сети, и пометки примерных данных, чтобы их можно было удалить.",
+    "keys_0_7_f": "Публикация в TikTok (/tiktok/)",
+    "keys_0_7_w": "Случайный идентификатор подключения к помощнику Lotwise (не токен TikTok) и только во время входа одноразовое контрольное значение (sessionStorage). Используется только оператором.",
+    "keys_0_8_f": "Временные и технические",
+    "keys_0_8_w": "Курсы валют на 10 минут (sessionStorage), биржи, недоступные из вашей сети, и пометки примерных данных, чтобы их можно было удалить.",
     "keys_1": "При загрузке цен браузер обращается к источнику напрямую, и источник видит ваш IP-адрес, как любой сайт. Подробнее – на странице конфиденциальности.",
     "keys_2_0": "Конфиденциальность",
     "sources_h": "Источники данных",
@@ -598,8 +610,10 @@ const T = {
     "keys_0_5_w": "Mercado escolhido e diário Pro; revisões do professor e progresso das tarefas.",
     "keys_0_6_f": "Configurações e dicas",
     "keys_0_6_w": "Idioma, moeda própria, nível de experiência, quais dicas e tours você viu, data do último backup.",
-    "keys_0_7_f": "Temporário e técnico",
-    "keys_0_7_w": "Câmbio por 10 minutos (sessionStorage), exchanges inacessíveis da sua rede e marcas de dados de exemplo para poder removê-los.",
+    "keys_0_7_f": "Publicador do TikTok (/tiktok/)",
+    "keys_0_7_w": "Um id de conexão aleatório para o assistente do Lotwise (não é token do TikTok) e, só durante o login, um valor de verificação de uso único (sessionStorage). Usado só pelo responsável.",
+    "keys_0_8_f": "Temporário e técnico",
+    "keys_0_8_w": "Câmbio por 10 minutos (sessionStorage), exchanges inacessíveis da sua rede e marcas de dados de exemplo para poder removê-los.",
     "keys_1": "Ao carregar preços, seu navegador contata a fonte de dados diretamente, e a fonte vê seu endereço IP como qualquer site. Detalhes na página de privacidade.",
     "keys_2_0": "Privacidade",
     "sources_h": "Fontes de dados",
@@ -669,7 +683,7 @@ document.querySelectorAll("[data-i18n]").forEach((el) => {
 <script src="/lotwise-guide-i18n.js?v=ce6ea407"></script>
 <script src="/lotwise-guide-core.js?v=9de85344"></script>
 <script src="/search-data.js?v=e0109a02"></script>
-<script src="/lotwise-guide.js?v=460d9df6"></script>
+<script src="/lotwise-guide.js?v=5a00b25b"></script>
 <script src="/lotwise-stats.js?v=179190e7" data-gc=""></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>

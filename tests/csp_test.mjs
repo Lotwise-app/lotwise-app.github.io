@@ -35,10 +35,15 @@ for (const f of site) {
   const priv = /<meta\s+name="lw-private"/.test(html);
   check(new RegExp(`<meta name="referrer" content="${priv ? "no-referrer" : "strict-origin-when-cross-origin"}">`).test(html), `${rel}: referrer meta`);
   check(!/unsafe-eval/.test(csp) && !/script-src[^;]*unsafe-inline/.test(csp), `${rel}: no unsafe-eval / script unsafe-inline`);
-  const need = priv ? ["default-src 'none'", "connect-src 'none'", "img-src 'none'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"]
+  // v5.2.0 /tiktok/: private like /tiktok-callback/, but may call the Lotwise helper (*.workers.dev), show a data: avatar, play own videos
+  const tiktok = /<meta\s+name="lw-private"\s+content="tiktok"/.test(html);
+  const need = tiktok ? ["default-src 'none'", "connect-src 'self' https://*.workers.dev;", "img-src 'self' data:;", "media-src 'self';", "object-src 'none'", "base-uri 'none'", "form-action 'none'", "frame-src 'none'"]
+    : priv ? ["default-src 'none'", "connect-src 'none'", "img-src 'none'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"]
     : ["object-src 'none'", "base-uri 'self'", "form-action 'self'", "default-src 'self'"];
   for (const d of need) check(csp.includes(d), `${rel}: ${d}`);
-  if (priv) check(!/<script\s+src=/i.test(html) && !/<link\b[^>]*rel="stylesheet"/i.test(html) && !/https?:\/\//.test(html.replace(/<meta[^>]*>/g, "")),
+  if (tiktok) check(!/<script\s+src=/i.test(html) && !/<link\b[^>]*rel="stylesheet"/i.test(html) && !/<(img|video|source|iframe)\b[^>]*\ssrc="https?:/i.test(html),
+    `${rel}: TikTok page loads no external script, stylesheet or media`);
+  if (priv && !tiktok) check(!/<script\s+src=/i.test(html) && !/<link\b[^>]*rel="stylesheet"/i.test(html) && !/https?:\/\//.test(html.replace(/<meta[^>]*>/g, "")),
     `${rel}: private page loads nothing (no script src, no stylesheet, no external URL)`);
   check(csp === cspFor(html.replace(m[0] + "\n", "")), `${rel}: CSP matches current inline scripts`);
   html.replace(/<script>([\s\S]*?)<\/script>/g, (_x, code) => {

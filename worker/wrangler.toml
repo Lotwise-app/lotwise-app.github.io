@@ -1,0 +1,18 @@
+# Lotwise Poster helper (Cloudflare Worker, free plan). No secrets in this file – see docs/TIKTOK_LIVE_SETUP.md.
+# Secrets: TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET (wrangler secret put … or Cloudflare dashboard → Settings → Variables and Secrets).
+name = "lotwise-tiktok"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://lotwise-app.github.io"
+REDIRECT_URI = "https://lotwise-app.github.io/tiktok/"
+MEDIA_PREFIX = "https://lotwise-app.github.io/media/tiktok/"
+PKCE = "hex"
+
+# The deploy workflow (.github/workflows/tiktok-worker.yml) and worker/deploy.sh create the namespace
+# "lotwise-tiktok-sessions" if needed and fill in its id here before deploying.
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "KV_NAMESPACE_ID"

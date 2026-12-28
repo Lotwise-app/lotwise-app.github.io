@@ -60,7 +60,18 @@ export function isPrivatePage(html) {
   return /<meta\s+name=["']lw-private["']/i.test(html);
 }
 
+/** /tiktok/ (<meta name="lw-private" content="tiktok">): like a private page, but it may call the Lotwise helper
+ * (a Cloudflare Worker on *.workers.dev), show the avatar as data: image and play our own videos. */
+export function isTikTokPage(html) {
+  return /<meta\s+name=["']lw-private["']\s+content=["']tiktok["']/i.test(html);
+}
+
 export function cspFor(html, opts = {}) {
+  if (isTikTokPage(html)) {
+    return ["default-src 'none'", "script-src " + inlineScriptHashes(html).join(" "), "style-src 'unsafe-inline'", "img-src 'self' data:",
+      "media-src 'self'", "connect-src 'self' https://*.workers.dev", "frame-src 'none'", "worker-src 'none'", "manifest-src 'none'",
+      "object-src 'none'", "base-uri 'none'", "form-action 'none'"].join("; ");
+  }
   if (isPrivatePage(html)) {
     return ["default-src 'none'", "script-src " + inlineScriptHashes(html).join(" "), "style-src 'unsafe-inline'", "img-src 'none'",
       "connect-src 'none'", "frame-src 'none'", "worker-src 'none'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"].join("; ");

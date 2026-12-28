@@ -646,3 +646,13 @@ The operator supplied address and e-mail; row 215 of the v4.3.1 addendum is now 
 |---|---|---|---|---|---|
 | 238 | `/tiktok-callback/`: English first, German smaller below (title, hint, button, errors, privacy note) | D P | German only | PASS | `browser_v511.py` |
 | 239 | Picking a drawing tool closes an already open (pinned) S&D zone card | D | card stayed over the chart | PASS | `browser_v360.py` |
+
+## Addendum v5.2.0 – TikTok integration live (Lotwise Poster)
+
+| # | Check | View | Before | After | Evidence |
+|---|---|---|---|---|---|
+| 240 | `/tiktok/`: whole flow sign-in → account → video → caption → privacy (no default) → interactions → disclosure → music confirmation → post + draft → status → disconnect, against the real helper code | D P | demo on 127.0.0.1 only | PASS | `browser_v520.py` |
+| 241 | Helper: CORS only for our site, state + PKCE + browser binding, encrypted tokens in KV (≤ 7 days), own videos only, privacy from creator_info, branded content not private, music confirmation, rate limits, revoke on disconnect, no logs | – | – | PASS | `tiktok_worker_test.mjs` (73 checks) |
+| 242 | `/tiktok/` strict CSP (connects only to itself + *.workers.dev), noindex, no statistics, no locale copies, service worker never caches page or videos | – | – | PASS | `csp_test.mjs`, `launch_test.mjs` |
+| 243 | Privacy + terms of use for the TikTok poster in 7 languages; storage keys listed | – | – | PASS | `launch_test.mjs` |
+| 244 | Phone 390×844: no sideways scrolling, buttons ≥ 44 px | P | – | PASS | `browser_v520.py` |

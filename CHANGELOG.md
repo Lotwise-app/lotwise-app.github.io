@@ -1,3 +1,21 @@
+## v5.2.0 – TikTok integration live on the website (Lotwise Poster)
+
+- New page `/tiktok/` – "Lotwise Poster – post our own learning videos to TikTok" (English first, German below, `noindex`,
+  no statistics): Login Kit sign-in → connected account (user.info.basic: name + avatar) → choose one of our own videos
+  (preview) → edit caption → privacy from creator_info with **no default** → comment / duet / stitch (off by default,
+  greyed out when the account turned them off) → commercial content disclosure ("Your brand" → "Promotional content",
+  "Branded content" → "Paid partnership", not "Only me") → Music Usage Confirmation (+ Branded Content Policy) →
+  "Post now" (video.publish, Direct Post) and "Send as draft" (video.upload) → status → Disconnect.
+- New helper `worker/` (Cloudflare Worker, free plan, no dependencies, no secrets in the repo): `/oauth/start` (state +
+  PKCE, bound to the browser), `/oauth/callback`, `/user`, `/creator_info`, `/post`, `/draft`, `/status`, `/disconnect`
+  (revoke). Tokens only in Workers KV, AES-GCM encrypted, at most 7 days. CORS only for https://lotwise-app.github.io,
+  rate limits, clear error messages (e.g. `unaudited_client_can_only_post_to_private_accounts`). Videos go to TikTok with
+  PULL_FROM_URL from `https://lotwise-app.github.io/media/tiktok/`.
+- Deploy by click: GitHub Action "Deploy TikTok helper (Cloudflare Worker)" (only on "Run workflow"), or `bash worker/deploy.sh`.
+- Two own learning videos in `/media/tiktok/` (no music, no third-party footage), built by `scripts/gen-tiktok-videos.py`.
+- Privacy page and legal page (terms of use) explain the TikTok poster in 7 languages; storage page lists the two keys.
+- Step-by-step guide in German: `docs/TIKTOK_LIVE_SETUP.md`. `/tiktok-callback/` stays unchanged.
+
 ## v5.1.2 – TikTok sign-in page in English + German
 
 - `/tiktok-callback/` is bilingual: English first ("TikTok sign-in: code received", "Paste this code in the terminal at

@@ -3080,6 +3080,8 @@ with sync_playwright() as _pw:
     if _want("v5.1.0 console"): print("=== v5.1.0 console"); _safe(lambda: run_v510_console(_pw, BASE, check, route_apis, FAKE_WS))
     if _want("v5.1.1 tiktok callback"):
         print("=== v5.1.1 tiktok callback"); from browser_v511 import run as run_v511; _safe(lambda: run_v511(_pw, BASE, check, ART_DIR))
+    if _want("v5.2.0 tiktok poster"):
+        print("=== v5.2.0 tiktok poster"); from browser_v520 import run as run_v520; _safe(lambda: run_v520(_pw, BASE, check, ART_DIR))
     if os.environ.get("LW_V51_SHOTS") and ART_DIR:  # report only: before / after screenshots of v5.1.0
         print("=== v5.1.0 shots"); _safe(lambda: shots_v510(_pw, BASE, route_apis, FAKE_WS, ART_DIR, os.environ["LW_V51_SHOTS"]))
     if _want("v3.7.0 SMC"): print("=== v3.7.0 SMC"); _safe(lambda: run_v370_smc(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR, NOW))
