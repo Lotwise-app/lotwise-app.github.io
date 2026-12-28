@@ -71,13 +71,14 @@ def _flow(b, BASE, H, check, ART_DIR, dev, vp, touch):
     check(pg.locator('meta[name="robots"][content*="noindex"]').count() == 1, f"tiktok {dev}: noindex")
 
     # 2) helper configured
-    ctx.route("**/tiktok/worker.json", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps({"url": W})))
+    ctx.route(lambda url: url.split("?")[0].endswith("/tiktok/worker.json"), lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps({"url": W})))
 
     def to_helper(route):
         req = route.request
         resp = route.fetch(url=H + req.url[len(W):], max_redirects=0)
         route.fulfill(response=resp)
-    ctx.route(W + "/**", to_helper)
+    # predicates instead of glob patterns: glob matching of URLs with a query string differs between Playwright versions
+    ctx.route(lambda url: url.startswith(W + "/"), to_helper)
 
     def tiktok_authorize(route):
         from urllib.parse import urlparse, parse_qs
@@ -86,7 +87,9 @@ def _flow(b, BASE, H, check, ART_DIR, dev, vp, touch):
               and q.get("code_challenge_method") == ["S256"] and len(q.get("code_challenge", [""])[0]) == 64 and "client_secret" not in q)
         check(ok, f"tiktok {dev}: TikTok authorize request – 3 scopes, our redirect, PKCE, no secret")
         route.fulfill(status=302, headers={"Location": f"{BASE}/tiktok/?code=test-code-123&scopes=user.info.basic&state={q['state'][0]}"})
-    ctx.route("https://www.tiktok.com/v2/auth/authorize/**", tiktok_authorize)
+    ctx.route(lambda url: url.startswith("https://www.tiktok.com/v2/auth/authorize/"), tiktok_authorize)
+    # anything else at TikTok must never be reached from the test
+    ctx.route(lambda url: "tiktok.com" in url.split("/")[2] and not url.startswith("https://www.tiktok.com/v2/auth/authorize/"), lambda r: r.abort())
 
     pg.goto(f"{BASE}/tiktok/", wait_until="load")
     pg.wait_for_selector("#connectBox:not([hidden])")
