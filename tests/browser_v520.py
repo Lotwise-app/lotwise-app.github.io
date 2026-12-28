@@ -70,6 +70,10 @@ def _flow(b, BASE, H, check, ART_DIR, dev, vp, touch):
     pg.on("request", on_req)
 
     # 1) helper not set up yet (worker.json without address): honest message, videos still visible
+    #    (worker.json is replaced here, so this does not depend on the address stored in the repository)
+    empty_cfg = lambda r: r.fulfill(status=200, content_type="application/json", body='{"url": ""}')
+    empty_pred = lambda url: url.split("?")[0].endswith("/tiktok/worker.json")
+    ctx.route(empty_pred, empty_cfg)
     pg.goto(f"{BASE}/tiktok/", wait_until="load")
     pg.wait_for_selector("#videoList label.vid")
     check(pg.is_visible("#setupBox") and not pg.is_visible("#connectBox") and not pg.is_visible("#composer"), f"tiktok {dev}: helper not set up → clear message, no sign-in button")
@@ -80,6 +84,7 @@ def _flow(b, BASE, H, check, ART_DIR, dev, vp, touch):
     check(pg.locator('meta[name="robots"][content*="noindex"]').count() == 1, f"tiktok {dev}: noindex")
 
     # 2) helper configured
+    ctx.unroute(empty_pred, empty_cfg)
     ctx.route(lambda url: url.split("?")[0].endswith("/tiktok/worker.json"), lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps({"url": W})))
 
     def to_helper(route):
