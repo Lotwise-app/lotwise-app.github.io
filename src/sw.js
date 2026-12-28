@@ -1,5 +1,5 @@
 /* Lotwise service worker – cache app shell; never cache market-data APIs. */
-var CACHE = "lotwise-v5.1.2";
+var CACHE = "lotwise-v5.2.0";
 var PRECACHE = [
   "/",
   "/index.html",
@@ -237,6 +237,8 @@ self.addEventListener("fetch", function (event) {
   if (new URL(req.url).pathname.indexOf("/data/") === 0) return;
   // v5.1.1: the TikTok sign-in page carries a one-time code in its address – never cached, always straight from the network
   if (new URL(req.url).pathname.indexOf("/tiktok-callback") === 0) return;
+  // v5.2.0: the TikTok poster page and its videos always come from the network (sign-in codes, fresh list, video range requests)
+  if (new URL(req.url).pathname.indexOf("/tiktok/") === 0 || new URL(req.url).pathname.indexOf("/media/") === 0) return;
   event.respondWith(
     caches.match(req).then(function (cached) {
       function network() {

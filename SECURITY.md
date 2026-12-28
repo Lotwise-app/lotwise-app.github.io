@@ -53,7 +53,12 @@ GitHub Pages cannot send custom HTTP headers, so `frame-ancestors`, `X-Frame-Opt
   - passwords in URLs;
   - assigned secrets.
 
-  Lotwise needs no API keys.
+  The website itself needs no API keys. The only secrets (since v5.2.0) are the TikTok client key and client secret of
+  the optional helper for `/tiktok/` (`worker/`, a Cloudflare Worker). They are stored only as Cloudflare secrets
+  (optionally also as GitHub Actions secrets for the deploy button), never in the repository, the browser or a log.
+  TikTok access tokens stay inside the helper, AES-GCM encrypted in Workers KV for at most 7 days; the browser only
+  holds a random connection id. The helper accepts calls only from https://lotwise-app.github.io (CORS), binds every
+  sign-in to the browser that started it (one-time value + state + PKCE) and writes no logs. Tests: `tests/tiktok_worker_test.mjs`.
 - XSS cases in `tests/browser_v340.py` feed `<img src=x onerror=…>` into:
   - the symbol search;
   - journal notes;

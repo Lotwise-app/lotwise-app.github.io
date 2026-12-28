@@ -62,7 +62,7 @@ function renderPage(page, chrome) {
   const txt = (tag, key, obj, attrs) => `<${tag}${attrs ? " " + attrs : ""} data-i18n="${put(key, obj)}">${esc(obj.en)}</${tag}>`;
   const linkHtml = (href, key, label, cls) => {
     const ext = /^https?:/.test(href);
-    const h = ext ? href : "../" + href;
+    const h = ext || href.startsWith("/") ? href : "../" + href; // "/x/" = page without locale copies (e.g. /tiktok/)
     return `<a class="${cls || "btn"}" href="${esc(h)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ""}><span data-i18n="${put(key, label)}">${esc(label.en)}</span>${ext ? EXT : ""}</a>`;
   };
   put("title", page.title);

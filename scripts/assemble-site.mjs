@@ -16,7 +16,7 @@ const OUT = path.resolve(process.argv[2] || path.join(ROOT, "_site"));
 
 export const SITE_DIRS = [
   "about", "brokers", "calculator", "datenschutz", "faq", "journal", "knowledge", "kontakt", "learn", "legal",
-  "markets", "news", "pro", "storage", "teacher", "tools", "trade", "tiktok-callback",
+  "markets", "news", "pro", "storage", "teacher", "tools", "trade", "tiktok-callback", "tiktok", "media",
   "data", "fonts", "img", "vendor", ".well-known",
   ...LOCALES,
 ];

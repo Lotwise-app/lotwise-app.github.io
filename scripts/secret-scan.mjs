@@ -24,7 +24,7 @@ const RULES = [
   ["assigned secret", /\b(?:api[_-]?key|apikey|secret|access[_-]?token|auth[_-]?token|client[_-]?secret|password)\b["']?\s*[:=]\s*["'][A-Za-z0-9_\-+/=]{20,}["']/i],
 ];
 const SKIP = /(^|\/)(node_modules|\.git|tests\/_shots|tests\/_results|tests\/_live)\//;
-const BIN = /\.(png|jpe?g|gif|webp|ico|woff2?|ttf|otf|pdf|zip|gz)$/i;
+const BIN = /\.(png|jpe?g|gif|webp|ico|woff2?|ttf|otf|pdf|zip|gz|mp4)$/i;
 
 function files() {
   try {

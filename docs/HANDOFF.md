@@ -214,3 +214,15 @@ der Sitemap. Datenschutz: der Code wird nicht gespeichert, nicht gesendet, nicht
 (`<meta name="lw-private">` → Build fügt kein `lotwise-stats.js` ein), strenge CSP (`default-src 'none'`,
 `connect-src 'none'`), `no-referrer`, der Service Worker cacht die Seite nie, `history.replaceState` entfernt den Code
 aus der Adresszeile. Tests: `tests/browser_v511.py`, `tests/launch_test.mjs`, `tests/csp_test.mjs`.
+
+### /tiktok/ – Lotwise Poster (seit v5.2.0)
+Kompletter TikTok-Ablauf auf der echten Domain (TikTok hatte die Demo auf 127.0.0.1 abgelehnt). Seite `src/tiktok/index.html`
+(EN zuerst, DE klein darunter, `noindex`, `<meta name="lw-private" content="tiktok">` → eigene CSP: nur `'self'` und
+`https://*.workers.dev`, keine Statistik, keine Sprachkopien). Der geheime Teil ist der Helfer `worker/` (Cloudflare
+Worker, Free-Plan): Client Key/Secret nur als Cloudflare-Secrets, Token verschlüsselt in Workers KV (≤ 7 Tage), Browser
+hält nur `lw_tiktok_session`. Helfer-Adresse steht in `tiktok/worker.json` (nur im Root, nicht in `src/`; leer = Seite
+sagt ehrlich „nicht eingerichtet“). Videos: `src/media/tiktok/*.mp4` + `videos.json` (gebaut mit
+`scripts/gen-tiktok-videos.py`), TikTok holt sie per PULL_FROM_URL (URL-Präfix `https://lotwise-app.github.io/`, verifiziert
+über `tiktokdnAssxr9xSpWBuvABTFap1mxGAnRfgej.txt` – nie löschen). Deploy: Action „Deploy TikTok helper (Cloudflare Worker)“
+oder `bash worker/deploy.sh`. Einrichtung für den Betreiber: `docs/TIKTOK_LIVE_SETUP.md`.
+Tests: `tests/tiktok_worker_test.mjs`, `tests/browser_v520.py` (+ `tests/tiktok_worker_dev.mjs`), `tests/launch_test.mjs` 4d, `tests/csp_test.mjs`.
