@@ -271,7 +271,7 @@ const good = { file: "position-size.mp4", title: "Position size in 3 steps #lear
   const wf = fs.readFileSync(path.join(ROOT, ".github", "workflows", "tiktok-worker.yml"), "utf8");
   ok(/workflow_dispatch/.test(wf) && !/\n\s+(push|pull_request|schedule):/.test(wf) && /secrets\.TIKTOK_CLIENT_SECRET/.test(wf) && !/echo[^\n]*TIKTOK_CLIENT_SECRET/.test(wf), "deploy workflow: only by click, secrets from GitHub secrets, never echoed");
   const sh = fs.readFileSync(path.join(ROOT, "worker", "deploy.sh"), "utf8");
-  ok(/printf '%s' "\$VAL" \| "\$\{W\[@\]\}" secret put/.test(sh) && !/echo "\$VAL"/.test(sh), "deploy.sh: secrets go to Cloudflare through stdin, not printed");
+  ok(/printf '%s' "\$2" \| node -e/.test(sh) && /put_secret "\$NAME" "\$VAL"/.test(sh) && !/(echo|say) "?\$VAL/.test(sh) && !/set -x/.test(sh), "deploy.sh: secrets go to Cloudflare through stdin, not the command line, never printed");
 }
 
 console.log(`\ntiktok worker: ${pass} passed, ${fail} failed`);

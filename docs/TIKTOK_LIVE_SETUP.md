@@ -85,13 +85,16 @@ Erst wenn TikTok die App geprüft und freigegeben hat:
 1. Im Repository auf **Actions** klicken und links **Deploy TikTok helper (Cloudflare Worker)** wählen.
 2. **Run workflow** → Branch `main` → **Run workflow**.
 3. Nach etwa einer Minute ist der Lauf grün. Klicke ihn an. In der **Summary** stehen:
-   - **Address:** `https://lotwise-tiktok.DEINNAME.workers.dev` – diese Adresse brauchst du in Schritt 5.
-   - **Health:** sollte `"configured":true` enthalten. Bei `false` fehlen die TikTok-Schlüssel (Schritt 3).
+   - **Adresse:** `https://lotwise-tiktok.DEINNAME.workers.dev` – diese Adresse brauchst du in Schritt 5.
+   - **Zustand:** „läuft, TikTok-Schlüssel sind gesetzt“. „Noch nicht erreichbar“ ist beim ersten Mal normal: eine neue workers.dev-Adresse braucht manchmal ein paar Minuten.
+4. Ist der Lauf **rot**, steht in der Summary und im Schritt **Deploy** eine Meldung „FEHLER im Schritt …“ mit **Warum** und **Was tun**. Das Skript prüft der Reihe nach (1/7 bis 7/7): Eingaben → Token → Konto → workers.dev-Subdomain → KV-Speicher → Hochladen → TikTok-Schlüssel.
 
 Was der Knopf macht:
 
+- Er entfernt Leerzeichen und Zeilenumbrüche vor/nach den Secrets (passiert oft beim Kopieren).
+- Er legt beim ersten Mal die **workers.dev-Subdomain** an, falls dein Konto noch keine hat (zuerst `lotwise`, sonst `lotwise-app` oder `lotwise-` plus 4 Zeichen). Willst du selbst einen Namen wählen: Cloudflare → **Workers & Pages** → rechts bei **Subdomain** → **Change**/**Set up**.
 - Er legt beim ersten Mal den Speicher `lotwise-tiktok-sessions` (Workers KV) an.
-- Er lädt `worker/` hoch und gibt die TikTok-Schlüssel als Cloudflare-Secrets weiter.
+- Er lädt `worker/` hoch und gibt die TikTok-Schlüssel als Cloudflare-Secrets weiter. Kein Schlüssel erscheint im Log.
 - Er läuft **nur, wenn du ihn drückst**, nie automatisch.
 
 **Alternative mit einem einzigen Terminal-Befehl** (nur nötig, wenn du GitHub Actions nicht nutzen willst):
@@ -208,6 +211,19 @@ Bildschirmaufnahme am Mac: **⇧⌘5** → „Gesamten Bildschirm aufnehmen“. 
 - [ ] Länge 2–4 Minuten, keine echten Schlüssel im Bild (die Seite zeigt keine).
 
 ## Wenn etwas nicht klappt
+
+**Beim Hochladen (GitHub Actions, Schritt „Deploy“):** Die Meldung „FEHLER im Schritt x/7“ sagt Warum und Was tun. Die häufigsten:
+
+| Schritt | Ursache | Was tun |
+|---|---|---|
+| 1/7 | Secret leer oder Account ID im falschen Format | Secret neu eintragen; Account ID = 32 Zeichen aus 0–9/a–f |
+| 2/7 | Token ungültig, abgelaufen oder falsch kopiert | Neuen Token mit Vorlage „Edit Cloudflare Workers“ erstellen, Secret ersetzen |
+| 3/7 | Account ID gehört nicht zum Token | Account ID prüfen; beim Token unter „Account Resources“ dein Konto wählen |
+| 4/7 | workers.dev-Subdomain konnte nicht angelegt werden | Cloudflare → Workers & Pages → Subdomain → Namen festlegen |
+| 5/7 | Token darf KV nicht nutzen | Token mit Vorlage „Edit Cloudflare Workers“ neu erstellen |
+| 6/7 | Upload fehlgeschlagen (z. B. E-Mail bei Cloudflare nicht bestätigt) | Hinweis in der Meldung folgen |
+
+**Auf der Seite:**
 
 | Meldung auf der Seite | Bedeutung | Was tun |
 |---|---|---|

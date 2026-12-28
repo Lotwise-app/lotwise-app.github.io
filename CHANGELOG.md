@@ -1,3 +1,10 @@
+## v5.2.1 – TikTok helper deploy: clear errors instead of a silent stop
+
+- `worker/deploy.sh` stopped without any output when Wrangler could not list the KV storage (its error was hidden, `set -e` ended the script). Rewritten in 7 checked steps (inputs → token → account → workers.dev subdomain → KV → upload → TikTok secrets); every failure prints a German message: which step, why, what to do – also as a GitHub error and in the job summary.
+- Secrets are trimmed (spaces, line breaks from copy & paste), masked in the log and never printed; TikTok keys go to Cloudflare via its API from a temporary file, not via the command line.
+- The workers.dev subdomain and the KV storage are checked and created automatically if missing; the helper address is printed at the end.
+- New test `tests/tiktok_deploy_test.mjs` (fake Cloudflare API + fake Wrangler, 36 checks incl. 9 error cases).
+
 ## v5.2.0 – TikTok integration live on the website (Lotwise Poster)
 
 - New page `/tiktok/` – "Lotwise Poster – post our own learning videos to TikTok" (English first, German below, `noindex`,
