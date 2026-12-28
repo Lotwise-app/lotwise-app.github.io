@@ -1,7 +1,63 @@
 {
-  "fetchedAt": "2026-12-27T20:54:52.142Z",
+  "fetchedAt": "2026-12-28T00:33:53.905Z",
   "count": 100,
   "items": [
+    {
+      "title": "Shark Tank’s Kevin O’Leary Said in 2023 That He Keeps 5% of His Portfolio in Gold. $100,000 in Gold That Day Grew to About $187,800 by Dec. 18, Far Ahead of Bonds",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/27/shark-tanks-kevin-oleary-said-in-2023-that-he-keeps-5-of-his-portfolio-in-gold-100000-in-gold-that-day-grew-to-about-187800-by-dec-18-far-ahead-of-bonds/?.tsrc=rss",
+      "publishedAt": "2026-12-27T23:43:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin Madenciliğinde 2009’dan Bu Yana Bir İlk: Zorluk Yılı Düşüşle Kapatabilir",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-madenciliginde-2009dan-bu-yana-bir-ilk-zorluk-yili-dususle-kapatabilir-296393.html",
+      "publishedAt": "2026-12-27T21:39:31.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold Hit a Record Near $5,600 in January and Has Fallen by About a Third Since. These 2 ETFs Let a Retiree Own a Little Without a Safe",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/investing/etf/2026/12/27/gold-hit-a-record-near-5600-in-january-and-has-fallen-by-about-a-third-since-these-2-etfs-let-a-retiree-own-a-little-without-a-safe/?.tsrc=rss",
+      "publishedAt": "2026-12-27T21:33:44.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin mining difficulty drops 5.9%, making 2026 its first down year ever",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-27-bitcoin-mining-difficulty-drops-5-9-making-2026-its-first-down-year-ever-457880",
+      "publishedAt": "2026-12-27T21:20:35.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "5 Events That Could Move Bitcoin, Gold and Stocks in the Final Week of 2026",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://beincrypto.com/bitcoin-gold-stocks-events-final-week/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+      "publishedAt": "2026-12-27T21:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "gold"
+      ]
+    },
     {
       "title": "Proponen en Ethereum que agentes de IA debatan sobre el desarrollo",
       "source": "CriptoNoticias",
@@ -115,6 +171,17 @@
       ]
     },
     {
+      "title": "Топ-менеджер Coinbase проверил одну из старейших зацепок в поисках Сатоши Накамото",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/news/top-menedzher-coinbase-proveril-odnu-iz-starejshih-zatsepok-v-poiskah-satoshi-nakamoto",
+      "publishedAt": "2026-12-27T12:20:56.000Z",
+      "lang": "ru",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
       "title": "Why Wall Street’s Gold Prediction Went Wrong in 2026",
       "source": "Yahoo Finance GC=F",
       "sourceId": "yahoo-gcf",
@@ -145,6 +212,17 @@
       "lang": "en",
       "topics": [
         "btc"
+      ]
+    },
+    {
+      "title": "В сообществе XRP Ledger предложили сжечь токены Ripple на $25 млрд",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/news/v-soobshhestve-xrp-ledger-predlozhili-szhech-tokeny-ripple-na-25-mlrd",
+      "publishedAt": "2026-12-27T10:59:30.000Z",
+      "lang": "ru",
+      "topics": [
+        "altcoins"
       ]
     },
     {
@@ -1040,84 +1118,6 @@
       "topics": [
         "gold",
         "macro"
-      ]
-    },
-    {
-      "title": "The SEC is breaking down the barriers between Wall Street and crypto",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tokenization/2026/12/25/the-sec-is-breaking-down-the-barriers-between-wall-street-and-crypto",
-      "publishedAt": "2026-12-25T13:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Coinbase Platformdaki Hatayı Giderdi: Şirket Kasasından Para Alındı, Müşteri Fonları Etkilenmedi",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/coinbase-platformdaki-hatayi-giderdi-sirket-kasasindan-para-alindi-musteri-fonlari-etkilenmedi-296304.html",
-      "publishedAt": "2026-12-25T12:53:18.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/25/sanctioned-russian-banking-giant-sberbank-rolls-out-bitcoin-trading-to-all-clients",
-      "publishedAt": "2026-12-25T12:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Coinbase’den 80 Milyon Dolarlık Çekim: ZachXBT İşlemleri Banka Saldırısına Benzetti",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/coinbaseden-80-milyon-dolarlik-cekim-zachxbt-islemleri-banka-saldirisina-benzetti-296299.html",
-      "publishedAt": "2026-12-25T12:17:19.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Gold And A Softer Dollar Make These 3 Funds A Stranger Match Than You Think",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-softer-dollar-3-funds-120912193.html?.tsrc=rss",
-      "publishedAt": "2026-12-25T12:09:12.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "NSA’nın Uyarısı Ripple’ın Takvimini Değiştirdi: XRP Ledger’da Kuantum Koruması Ne Zaman Geliyor?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/nsanin-uyarisi-ripplein-takvimini-degistirdi-xrp-ledgerda-kuantum-korumasi-ne-zaman-geliyor-296295.html",
-      "publishedAt": "2026-12-25T12:02:19.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Ripple brings forward XRP’s quantum security upgrade with March 2027 vote target",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/tech/2026/12/24/ripple-brings-forward-xrp-s-quantum-security-upgrade-with-march-2027-vote-target",
-      "publishedAt": "2026-12-25T11:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins"
       ]
     }
   ]
