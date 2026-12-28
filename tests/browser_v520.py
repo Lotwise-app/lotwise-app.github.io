@@ -9,6 +9,7 @@ import os
 import socket
 import subprocess
 import time
+import urllib.error
 import urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -36,6 +37,14 @@ def run(pw, BASE, check, ART_DIR=None):
         b.close()
     finally:
         dev.terminate()
+
+
+class _KeepRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+_NO_REDIRECT = urllib.request.build_opener(_KeepRedirect)
 
 
 def _calls(H):
@@ -74,9 +83,16 @@ def _flow(b, BASE, H, check, ART_DIR, dev, vp, touch):
     ctx.route(lambda url: url.split("?")[0].endswith("/tiktok/worker.json"), lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps({"url": W})))
 
     def to_helper(route):
+        # forwarded by hand (not route.fetch): the redirect from /oauth/start must reach the browser unchanged
         req = route.request
-        resp = route.fetch(url=H + req.url[len(W):], max_redirects=0)
-        route.fulfill(response=resp)
+        hdrs = {k: v for k, v in req.all_headers().items() if k.lower() in ("origin", "authorization", "content-type")}
+        r = urllib.request.Request(H + req.url[len(W):], data=req.post_data_buffer, method=req.method, headers=hdrs)
+        try:
+            resp = _NO_REDIRECT.open(r, timeout=20)
+            status, rh, body = resp.status, resp.headers, resp.read()
+        except urllib.error.HTTPError as e:
+            status, rh, body = e.code, e.headers, e.read()
+        route.fulfill(status=status, headers={k: v for k, v in rh.items() if k.lower() not in ("content-length", "transfer-encoding", "connection", "date")}, body=body)
     # predicates instead of glob patterns: glob matching of URLs with a query string differs between Playwright versions
     ctx.route(lambda url: url.startswith(W + "/"), to_helper)
 
