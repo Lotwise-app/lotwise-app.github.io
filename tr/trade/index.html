@@ -3,7 +3,7 @@
 <html lang="tr" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-m8/86ljpG8b/V4THo++U/K7jmDsTZCTEK73Pxg8Jc/c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-A17IcN8KA5CKNZKMLEocql6NEQU9WOnwdUeij6MgPWc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -232,6 +232,32 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .jhints{display:grid;gap:6px;margin:0 0 10px}.jhints:empty{display:none}
 .jhint{font-size:13px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.5);border-radius:8px;padding:8px 10px;color:var(--ink)}
 .jnostop{font-size:12px;color:var(--muted)}
+/* v5.4.0 several take-profits */
+.tpbox{margin-top:8px}
+.tprow{display:grid;grid-template-columns:40px minmax(0,1fr) 84px 40px;gap:6px;align-items:center;margin-bottom:6px}
+.tprow .tpn{font:700 12px/1 ui-monospace,Menlo,monospace;color:var(--long)}
+.tprow input{width:100%;min-height:40px;font-family:ui-monospace,Menlo,monospace}
+.tprow .tpsh{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--muted)}
+.tprow .tpx{min-width:40px;min-height:40px;border:1px solid var(--line);background:none;border-radius:8px;color:var(--muted);font-size:18px;cursor:pointer}
+.tprow .tprun{grid-column:2/-1;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);min-height:32px}
+.tprow.bad input{border-color:var(--short)}
+.tp-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tp-quick{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px;color:var(--muted)}.tp-quick .btn{min-height:36px;padding:4px 8px;font-size:12px}
+.tp-sum{font-size:12px;margin:6px 0 0;color:var(--muted)}.tp-sum.bad{color:#FCA5A5}
+.tp-opts{margin-top:6px;font-size:13px;display:grid;gap:4px}.tp-opts label{display:flex;gap:8px;align-items:center;min-height:36px}
+.tp-opts .hint{margin:0;font-size:12px;color:var(--muted)}
+.ptg{display:grid;grid-template-columns:40px minmax(0,1fr) 84px 40px;gap:6px;align-items:center;margin:4px 0;font-size:13px}
+.ptg.hit{grid-template-columns:40px 1fr;color:var(--muted)}.ptg.hit .tpn::after{content:" ✓";color:var(--long)}
+.ptg input{width:100%;min-height:40px;font-family:ui-monospace,Menlo,monospace}
+.ptg .tpx{min-width:40px;min-height:40px;border:1px solid var(--line);background:none;border-radius:8px;color:var(--muted);font-size:18px;cursor:pointer}
+.ptg .tpn{font:700 12px/1 ui-monospace,Menlo,monospace;color:var(--long)}
+.ptg .tpsh{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--muted)}
+.ptg .tprun{grid-column:2/-1;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);min-height:32px}
+.postg{margin-top:8px}.postg .tools{margin-top:4px}
+.tgd summary{cursor:pointer;list-style:none}.tgd summary::-webkit-details-marker{display:none}.tgd summary::after{content:" ▾";color:var(--muted)}
+.tgfills{font-size:12px;margin:4px 0 0;padding:0;list-style:none;text-align:start;white-space:nowrap}
+.tprun input[type=checkbox],.tp-opts input[type=checkbox]{width:20px;height:20px;min-height:0;flex:0 0 auto;margin:0}
+.tgstat{font-size:12px;color:var(--muted);margin:0 0 10px}.tgstat b{color:var(--ink);font-weight:600}
 .row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
 .row span:first-child{color:var(--muted)}
 .row span:last-child{text-align:right}
@@ -391,9 +417,16 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
           <label class="f" id="limitBox" hidden><span id="opriceLabel" data-i18n="price">Limit fiyatı</span><input id="oprice" inputmode="decimal"></label>
           <label class="f"><span data-i18n="lev">Kaldıraç</span><input id="olev" inputmode="decimal" value="5"></label>
           <label class="f"><span data-i18n="sl">Zarar durdur</span><input id="osl" inputmode="decimal"></label>
-          <label class="f"><span data-i18n="tp">Kâr al</span><input id="otp" inputmode="decimal"></label>
+          <label class="f" id="otpBox"><span data-i18n="tp">Kâr al</span><input id="otp" inputmode="decimal"></label>
           <label class="f"><span data-i18n="trail">Trailing stop</span><select id="otrailMode"><option value="" data-i18n="trailOff">off</option><option value="pct" data-i18n="trailPct">distance in %</option><option value="price" data-i18n="trailPrice">distance in price</option></select></label>
           <label class="f" id="otrailBox" hidden><span data-i18n="trailDist">Distance</span><input id="otrail" inputmode="decimal"></label>
+        </div>
+        <div class="tpbox" id="tpBox">
+          <div id="tpRows"></div>
+          <div class="tp-tools"><button type="button" class="btn" id="tpAdd">+ Add target</button>
+            <span class="tp-quick" id="tpQuick" hidden><span id="tpQuickL">Split:</span><button type="button" class="btn" data-tq="50/50">50/50</button><button type="button" class="btn" data-tq="50/30/20">50/30/20</button><button type="button" class="btn" data-tq="33/33/34">33/33/34</button></span></div>
+          <p class="tp-sum" id="tpSum" hidden></p>
+          <div class="tp-opts" id="tpOpts" hidden><label><input type="checkbox" id="tpBe"> <span id="tpBeL">After TP1: stop to entry</span></label><label><input type="checkbox" id="tpTrail"> <span id="tpTrailL">Move the stop to the previous target</span></label><p class="hint" id="tpOptNote"></p></div>
         </div>
         <div class="seg sizemode" role="group" id="sizeMode" hidden>
           <button type="button" data-sizemode="risk" aria-pressed="false" id="smRisk">Risk %</button>
@@ -456,13 +489,13 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Öğrenmek için simülasyon. Sinyal yok, yatırım tavsiyesi değildir. Gerçek gerçekleşmeler, komisyonlar ve tasfiye kuralları borsaya göre değişir. Binance, OKX, Bybit ve diğer borsalardan herkese açık piyasa verileri.</p>
-    <p>Lotwise v5.3.0 · <a href="../calculator/" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../pro/" data-i18n="navPro">Pro veriler</a> · <a href="../knowledge/" data-foot="knowledge">Bilgi Merkezi</a> · <a href="../brokers/" data-foot="brokers">Aracı kurumlar ve borsalar</a> · <a href="../about/" data-foot="about">Lotwise hakkında</a> · <a href="../faq/" data-foot="faq">SSS</a> · <a href="../storage/" data-foot="storage">Verilerin</a> · <a href="../legal/" data-foot="legal">Yasal bilgiler</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Lotwise · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Eğitmenler için</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Çeviri hatası bildir</a></p>
+    <p>Lotwise v5.4.0 · <a href="../calculator/" data-i18n="navCalc">Hesaplayıcı</a> · <a href="../trade/" data-i18n="navTrade">Pratik</a> · <a href="../journal/" data-i18n="navJournal">Günlük</a> · <a href="../learn/" data-i18n="navLearn">Öğren</a> · <a href="../markets/" data-i18n="navMarkets">Piyasa bugün</a> · <a href="../news/" data-i18n="navNews">Haberler</a> · <a href="../pro/" data-i18n="navPro">Pro veriler</a> · <a href="../knowledge/" data-foot="knowledge">Bilgi Merkezi</a> · <a href="../brokers/" data-foot="brokers">Aracı kurumlar ve borsalar</a> · <a href="../about/" data-foot="about">Lotwise hakkında</a> · <a href="../faq/" data-foot="faq">SSS</a> · <a href="../storage/" data-foot="storage">Verilerin</a> · <a href="../legal/" data-foot="legal">Yasal bilgiler</a> · <a href="../legal/#operator" data-foot="operator" dir="ltr">© 2026 Lotwise · MIT</a> · <a href="../teacher/" data-i18n="navTeacher">Eğitmenler için</a> · <a href="../kontakt/" data-i18n="navContact">İletişim</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Gizlilik</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug" rel="noopener noreferrer">Hata bildir</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation" rel="noopener noreferrer">Çeviri hatası bildir</a></p>
   <p class="lw-foot-note" data-foot="note">Öğrenme aracıdır, sinyal değildir: alım ya da satım tavsiyesi ve yatırım danışmanlığı değildir.</p></div>
 </footer>
 
 <script src="../../lotwise-state.js?v=6b73d495"></script>
 <script src="../../engine.js?v=c8d100cb"></script>
-<script src="../../paper.js?v=ff506a61"></script>
+<script src="../../paper.js?v=2984553c"></script>
 <script src="../../symbols-core.js?v=e4cb1cbb"></script>
 <script src="../../symbols-ui.js?v=3679a40f"></script>
 <script src="../../trade-card.js?v=e48ceff1"></script>
@@ -478,8 +511,9 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <script src="../../chart-clean.js?v=71ce57d1"></script>
 <script src="../../chart-touch.js?v=2eec245c"></script>
 <script src="/trade/orders-i18n.js?v=9e2a9114"></script>
-<script src="../../risk-coach.js?v=7170a772"></script>
+<script src="../../risk-coach.js?v=34d3efdf"></script>
 <script src="/trade/risk-i18n.js?v=11d4e9a3"></script>
+<script src="/trade/targets-i18n.js?v=d832e02a"></script>
 <script>
 const T = {
   en: {
@@ -1834,6 +1868,7 @@ const T = {
 let lang = "en";
 if (window.LotwiseOrdersI18n) LotwiseOrdersI18n.merge(T);
 if (window.LotwiseRiskI18n) LotwiseRiskI18n.merge(T);
+if (window.LotwiseTargetsI18n) LotwiseTargetsI18n.merge(T);
 (function initLang() {
   let pageLang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
   if (pageLang.indexOf("pt") === 0) pageLang = "pt";
@@ -1964,6 +1999,7 @@ function coachPlan() {
   const sl = v("#osl") || null, tp = v("#otp") || null, lev = v("#olev") || "1";
   if (![entry, sl, tp, lev].every((x) => x === null || validNum(x)) || !D(entry).gt("0") || !D(lev).gt("0")) return null;
   const o = { side, entry, sl, tp, lev, type: otype, settings: a.settings, spec: spec || {} };
+  if (tgMulti()) o.tps = TG.map((x) => x.run ? "" : tgVal(x.price)).filter((x) => x && validNum(x));
   try {
     if (sizeMode() === "risk") {
       const pct = riskPctNow();
@@ -1988,6 +2024,10 @@ function coachText(code, c) {
 function renderCoach(c) {
   const box = $("#ocoach"), btn = $("#oplace");
   let html = "", lock = false;
+  if (tgLock) {
+    lock = true;
+    html += '<div class="coach bad" data-coach="TARGETS">'.concat(esc(tgLock), "</div>");
+  }
   if (c) {
     const p = c.p, levNote = "<small>".concat(esc(t("rkLevNote")), "</small>");
     if (c.kind === "risk" && p.block) {
@@ -2019,6 +2059,214 @@ function askConfirm(code) {
     $("#oplace").click();
   });
   $("#askFix").focus();
+}
+let TG = [{ price: "", share: "100", run: false }];
+let tgLock = null;
+const tgVal = (x) => String(x == null ? "" : x).trim().replace(",", ".");
+function tgMulti() {
+  return TG.length > 1 && !!window.LotwiseRisk;
+}
+function tgEven() {
+  const sh = LotwiseRisk.evenShares(TG.length);
+  TG.forEach((x, i) => {
+    x.share = sh[i];
+  });
+}
+const tgPctTxt = (d) => fmt(d, D(d).toPlain().indexOf(".") >= 0 ? 2 : 0);
+function renderTargetsForm(focusIdx) {
+  const box = $("#tpBox");
+  if (!window.LotwiseRisk) {
+    box.hidden = true;
+    return;
+  }
+  TG[0].price = tgVal($("#otp").value);
+  const n = TG.length, multi = n > 1;
+  $("#otpBox").hidden = multi;
+  let h = "";
+  if (multi) TG.forEach((x, i) => {
+    h += '<div class="tprow" data-tgrow="'.concat(i, '"><span class="tpn">TP').concat(i + 1, "</span>") + '<input data-tgp="'.concat(i, '" inputmode="decimal" aria-label="TP').concat(i + 1, '" value="').concat(esc(x.run ? "" : x.price), '" placeholder="').concat(esc(x.run ? t("tgRest") : t("tp")), '"').concat(x.run ? " disabled" : "", ">") + '<label class="tpsh"><input data-tgs="'.concat(i, '" inputmode="decimal" aria-label="TP').concat(i + 1, " ").concat(esc(t("tgShare")), '" value="').concat(esc(x.share), '"><span>%</span></label>') + '<button type="button" class="tpx" data-tgx="'.concat(i, '" aria-label="').concat(esc(t("tgRemove", { n: i + 1 })), '" title="').concat(esc(t("tgRemove", { n: i + 1 })), '">×</button>') + (i === n - 1 ? '<label class="tprun" title="'.concat(esc(t("tgRunHint")), '"><input type="checkbox" data-tgr="').concat(i, '"').concat(x.run ? " checked" : "", "> ").concat(esc(t("tgRun")), "</label>") : "") + "</div>";
+  });
+  $("#tpRows").innerHTML = h;
+  $("#tpAdd").disabled = n >= LotwiseRisk.MAX_TARGETS;
+  $("#tpQuick").hidden = !multi;
+  $("#tpOpts").hidden = !multi;
+  tgLabels();
+  if (focusIdx != null) {
+    const el = document.querySelector('[data-tgp="'.concat(focusIdx, '"]'));
+    if (el && !el.disabled) el.focus();
+  }
+}
+function tgLabels() {
+  if (!window.LotwiseRisk) return;
+  $("#tpAdd").textContent = t("tgAdd");
+  $("#tpQuickL").textContent = t("tgQuick");
+  $("#tpBeL").textContent = t("tgOptBe");
+  $("#tpTrailL").textContent = t("tgOptTrail");
+  $("#tpOptNote").textContent = t("tgOptNote");
+}
+function tgMsg(chk, ref) {
+  const n = chk.idx + 1, c = chk.block;
+  if (c === "TARGET_SUM") return t("tgSumBad", { sum: tgPctTxt(chk.sum) });
+  if (c === "TP_LONG") return t("tgWrongLong", { n, price: fmt(ref, pd()) });
+  if (c === "TP_SHORT") return t("tgWrongShort", { n, price: fmt(ref, pd()) });
+  if (c === "TARGET_SAME") return t("tgSame", { n });
+  if (c === "TARGET_SHARE") return t("tgShareBad", { n });
+  if (c === "RUNNER_ONE") return t("tgRunOne");
+  if (c === "RUNNER_STOP") return t("tgRunStop");
+  return t("err").INVALID;
+}
+function formTargets(o, ref) {
+  if (!tgMulti()) return null;
+  const rows = TG.map((x) => ({ price: x.run ? "" : tgVal(x.price), share: tgVal(x.share) }));
+  const badNum = rows.findIndex((x) => x.price && !validNum(x.price) || x.share && !validNum(x.share));
+  if (badNum >= 0) return { err: t("err").INVALID, idx: badNum };
+  const chk = LotwiseRisk.checkTargets(side, ref || null, rows, !!(o.sl || o.trail));
+  if (chk.block) return { err: tgMsg(chk, ref), idx: chk.idx };
+  const out = { sorted: chk.sorted, opts: { be: $("#tpBe").checked, trail: $("#tpTrail").checked } };
+  if (!o.qty || !validNum(o.qty) || !D(o.qty).gt("0")) return out;
+  const sp = o.spec || {}, split = LotwiseRisk.splitQty(o.qty, chk.sorted.map((x) => x.share), sp.step || null, sp.minQty || null);
+  if (split.block) {
+    const show = (q) => o.cfd ? fmt(D(q).div(o.cfd.contract), qd()) + " " + ct("lots") : fmt(q, qd());
+    return { err: t("tgMin", { n: split.idx + 1, q: show(split.qtys[split.idx]), min: show(sp.minQty || sp.step || "0") }), idx: chk.sorted[split.idx].from };
+  }
+  out.tps = chk.sorted.map((x, i) => ({ price: x.price, qty: split.qtys[i].toPlain() }));
+  return out;
+}
+function renderTgStatus(o) {
+  const el = $("#tpSum");
+  tgLock = null;
+  if (!tgMulti()) {
+    el.hidden = true;
+    return;
+  }
+  const v = (id) => tgVal($(id).value);
+  const ref = otype !== "market" && v("#oprice") && validNum(v("#oprice")) ? v("#oprice") : lastPrice;
+  const f = o && (o.tgErr || o.tgSorted) ? o.tgErr || { sorted: o.tgSorted } : formTargets({ sl: v("#osl") || null, trail: $("#otrailMode").value && v("#otrail") ? 1 : null, qty: null }, ref);
+  let sum = D("0");
+  TG.forEach((x) => {
+    const sh = tgVal(x.share);
+    if (sh && validNum(sh)) sum = sum.add(sh);
+  });
+  el.hidden = false;
+  el.className = "tp-sum" + (sum.cmp(D("100")) !== 0 ? " bad" : "");
+  el.textContent = t("tgSum", { sum: tgPctTxt(sum) }) + (f && f.sorted && f.sorted.some((x, i) => x.from !== i) ? " · " + t("tgSorted") : "");
+  document.querySelectorAll(".tprow").forEach((r) => r.classList.toggle("bad", !!(f && f.err && Number(r.dataset.tgrow) === f.idx)));
+  if (f && f.err) tgLock = f.err;
+}
+function tgPreview(o, ref) {
+  if (!o.tps) return "";
+  const a = A(), L = side === "LONG";
+  let entry, qty = o.qty, settings = a.settings;
+  if (o.cfd) {
+    entry = otype === "limit" ? D(ref) : Paper.cfdEntry(side, ref, o.cfd, true);
+    qty = D(o.qty).mul(o.cfd.qc).toPlain();
+    settings = { takerFee: "0", makerFee: "0", slipBps: "0" };
+  } else {
+    const sl = D(settings.slipBps || "0").div("10000");
+    entry = otype === "limit" ? D(ref) : D(ref).mul(L ? D("1").add(sl) : D("1").sub(sl));
+  }
+  const pv = LotwiseRisk.targetPreview({
+    side,
+    entry: entry.toPlain(),
+    sl: o.sl,
+    qty,
+    settings,
+    entryFee: otype === "limit" ? "maker" : "taker",
+    targets: o.tps.map((x) => ({ price: x.price, qty: o.cfd ? D(x.qty).mul(o.cfd.qc).toPlain() : x.qty }))
+  });
+  const ccy = " " + (o.cfd ? "USD" : quoteCcy());
+  const qShow = (q) => o.cfd ? fmt(D(q).div(o.cfd.contract), qd()) + " " + ct("lots") : fmt(q, qd());
+  let h = '<div id="tgPrev">';
+  pv.rows.forEach((r, i) => {
+    const money = r.profit ? '<span class="'.concat(r.profit.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(r.profit, 2)).concat(esc(ccy), "</span>") : "–";
+    h += row("TP".concat(i + 1, " · ") + (r.price ? fmt(r.price, pd()) : t("tgRest")), esc(qShow(o.tps[i].qty)) + " · " + money + " · " + (r.r ? fmt(r.r, 2) + " R" : "–"), "tgp");
+  });
+  h += row(t("tgTotal") + (pv.runner ? " + " + t("tgRest") : ""), "<b>".concat(fmt(pv.totalProfit, 2)).concat(esc(ccy), "</b> · ") + (pv.totalR ? '<b id="tgTotalR">'.concat(fmt(pv.totalR, 2), " R</b> (").concat(esc(t("tgWeighted")), ")") : esc(t("tgNoR"))));
+  return h + "</div>";
+}
+function tgFormLines(o) {
+  const list = o.tgSorted || TG.map((x, i) => ({ price: x.run ? null : tgVal(x.price), from: i }));
+  const ok = list.filter((x) => x.price && validNum(x.price));
+  tgLineMap = ok.map((x) => x.from);
+  return ok.map((x, i) => ({ price: Number(x.price), color: "rgba(53,201,130,.7)", label: "TP" + (i + 1), dash: [6, 4] }));
+}
+function wireTargetsForm() {
+  const box = $("#tpBox");
+  box.addEventListener("input", (e) => {
+    const el = e.target, i = Number(el.dataset.tgp != null ? el.dataset.tgp : el.dataset.tgs);
+    if (el.dataset.tgp != null) {
+      TG[i].price = el.value;
+      if (i === 0) $("#otp").value = el.value;
+    } else if (el.dataset.tgs != null) TG[i].share = el.value;
+    else return;
+    renderSummary();
+  });
+  box.addEventListener("change", (e) => {
+    const el = e.target;
+    if (el.dataset.tgr != null) {
+      const x = TG[Number(el.dataset.tgr)];
+      x.run = el.checked;
+      if (x.run) x.price = "";
+      if (Number(el.dataset.tgr) === 0) $("#otp").value = "";
+      renderTargetsForm();
+      renderSummary();
+    } else if (el.id === "tpBe" || el.id === "tpTrail") renderSummary();
+  });
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.id === "tpAdd") {
+      TG[0].price = tgVal($("#otp").value);
+      if (TG.length >= LotwiseRisk.MAX_TARGETS) {
+        message(t("tgMax"));
+        return;
+      }
+      TG.forEach((x) => {
+        x.run = false;
+      });
+      TG.push({ price: "", share: "0", run: false });
+      tgEven();
+      renderTargetsForm(TG.length - 1);
+      renderSummary();
+      return;
+    }
+    if (b.dataset.tgx != null) {
+      const i = Number(b.dataset.tgx);
+      TG.splice(i, 1);
+      if (i === 0) $("#otp").value = TG[0].run ? "" : TG[0].price;
+      if (TG.length === 1) {
+        TG[0].share = "100";
+        if (TG[0].run) {
+          TG[0].run = false;
+          TG[0].price = "";
+        }
+      } else tgEven();
+      renderTargetsForm();
+      renderSummary();
+      const nx = document.querySelector('[data-tgx="'.concat(Math.min(i, TG.length - 1), '"]')) || $("#tpAdd");
+      nx.focus();
+      return;
+    }
+    if (b.dataset.tq) {
+      const sh = LotwiseRisk.QUICK[b.dataset.tq];
+      if (!sh) return;
+      TG[0].price = tgVal($("#otp").value);
+      while (TG.length < sh.length) TG.push({ price: "", share: "0", run: false });
+      TG.length = sh.length;
+      TG.forEach((x, i) => {
+        x.share = sh[i];
+        if (i < sh.length - 1) x.run = false;
+      });
+      renderTargetsForm();
+      renderSummary();
+    }
+  });
+}
+function tgReset() {
+  TG = [{ price: "", share: "100", run: false }];
+  $("#tpBe").checked = false;
+  $("#tpTrail").checked = false;
+  renderTargetsForm();
 }
 function Chart(canvas, legend) {
   this.cv = canvas;
@@ -3876,6 +4124,18 @@ function handleEvents(ev) {
       const ps = $("#psl");
       if (ps && document.activeElement !== ps) ps.value = e.sl;
     }
+    if (e.type === "TARGET") {
+      const p = A().position;
+      message(t("tgFill", { n: e.n, q: p ? posQtyTxt(p, e.qty) : fmt(e.qty, qd()), price: fmt(e.price, pd()) }), true);
+    }
+    if (e.type === "STOP_MOVED") {
+      const ps = $("#psl");
+      if (ps && document.activeElement !== ps) ps.value = e.sl;
+      const m = $("#omsg");
+      const txt = t("tgStopMoved", { price: fmt(e.sl, pd()) });
+      if (m.textContent) m.firstChild.textContent += " " + txt;
+      else message(txt, true);
+    }
     if (e.type === "CLOSE") {
       message(t("closed", { ccy: quoteCcy(), net: fmt(e.trade.net, 2) }), !D(e.trade.net).lt("0"));
       renderJournal();
@@ -3886,11 +4146,13 @@ function message(text, ok) {
   $("#omsg").innerHTML = text ? '<div class="msg '.concat(ok ? "ok" : "err", '">').concat(esc(text), "</div>") : "";
 }
 function errText(e) {
+  if (e && e.tgMsg) return e.tgMsg;
   const code = e && (e.code && e.code !== "PAPER" ? e.code : e.message);
+  if (code && /^(TARGET|RUNNER)/.test(code) && t("tgE_" + code) !== "tgE_" + code) return t("tgE_" + code);
   if (CFD && code && ct("e_" + code) !== "e_" + code) return ct("e_" + code);
   return t("err")[code] ? t("err")[code].replace("{step}", spec && spec.step ? spec.step : "") : t("err").INVALID;
 }
-function readOrder() {
+function readOrder(soft) {
   const v = (id) => $(id).value.trim().replace(",", ".");
   const o = {
     side,
@@ -3917,6 +4179,22 @@ function readOrder() {
     o.cfd = ext;
     o.spec = spec ? { step: D(spec.step).mul(ext.contract).toPlain(), minQty: D(spec.minQty).mul(ext.contract).toPlain() } : null;
   }
+  if (tgMulti()) {
+    const f = formTargets(o, (otype === "limit" || otype === "stop") && o.price ? o.price : lastPrice);
+    if (f.err) {
+      if (soft) o.tgErr = f;
+      else {
+        const e = new Error("TARGETS");
+        e.tgMsg = f.err;
+        throw e;
+      }
+    } else {
+      o.tp = null;
+      o.tgSorted = f.sorted;
+      o.tpOpts = f.opts;
+      if (f.tps) o.tps = f.tps;
+    }
+  }
   return o;
 }
 function placeOrder() {
@@ -3925,6 +4203,15 @@ function placeOrder() {
   if (!lastPrice) {
     message(t("needPrice"));
     return;
+  }
+  if (tgMulti()) {
+    renderSummary();
+    if (tgLock) {
+      message("");
+      const el = document.querySelector(".tprow.bad input:not([disabled])");
+      if (el) el.focus();
+      return;
+    }
   }
   if (cfdOn() && cfdClosedFn()(cfdNowMs())) {
     message(ct("closedNoFill"));
@@ -3971,6 +4258,7 @@ function placeOrder() {
     ["#oqty", "#osl", "#otp", "#otrail"].forEach((id) => {
       $(id).value = "";
     });
+    tgReset();
   } catch (e) {
     message(errText(e));
   }
@@ -4027,8 +4315,13 @@ function renderSummary() {
   const coach = coachPlan();
   if (coach && coach.kind === "risk") $("#oqty").value = coach.p.qty ? coach.p.qty.toPlain() : "";
   else if (!coach && sizeMode() === "risk" && !cfdOn()) $("#oqty").value = "";
+  let tgO = null;
+  const r0 = document.querySelector('[data-tgp="0"]');
+  if (r0 && document.activeElement !== r0 && r0.value !== $("#otp").value && !TG[0].run) r0.value = $("#otp").value;
+  if (TG.length) TG[0].price = TG[0].run ? "" : tgVal($("#otp").value);
   try {
-    const o = readOrder(), ref = otype !== "market" && o.price ? o.price : lastPrice, priced = otype === "limit" ? "Limit" : "Stop";
+    const o = readOrder(true), ref = otype !== "market" && o.price ? o.price : lastPrice, priced = otype === "limit" ? "Limit" : "Stop";
+    tgO = o;
     if (!ref) throw new Error("x");
     if (o.cfd) {
       const c = o.cfd, q = D(o.qty), lev = D(o.lev), U = "USD";
@@ -4068,6 +4361,10 @@ function renderSummary() {
       if (o.tp) lines.push({ price: Number(o.tp), color: "rgba(53,201,130,.7)", label: "TP", dash: [6, 4] });
       if (otype !== "market" && o.price) lines.push({ price: Number(o.price), color: "rgba(161,170,163,.8)", label: priced, dash: [6, 4] });
     }
+    if (o.tgSorted || o.tgErr) {
+      html += tgPreview(o, ref);
+      lines = lines.filter((l) => l.label !== "TP").concat(tgFormLines(o));
+    }
   } catch (e) {
     html = "";
     lines = [];
@@ -4078,6 +4375,10 @@ function renderSummary() {
     live.push({ price: Number(pos.entry), color: "#E4E8E5", label: "Entry" }, { price: Number(pos.liq), color: "#F59E0B", label: pos.cfd ? "Stop-out" : "Liq", dash: [4, 4] });
     if (pos.sl) live.push({ price: Number(pos.sl), color: "#EF4444", label: "SL" });
     if (pos.tp) live.push({ price: Number(pos.tp), color: "#35C982", label: "TP" });
+    if (pos.tps) pos.tps.forEach((x) => {
+      if (!x.price) return;
+      live.push(x.hit ? { price: Number(x.price), color: "rgba(53,201,130,.4)", label: "TP" + x.n + " ✓", dash: [2, 3] } : { price: Number(x.price), color: "#35C982", label: "TP" + x.n });
+    });
     lines = [];
   }
   if (pos && pos.trail) live.push({ price: Number(pos.trail.best), color: "rgba(161,170,163,.6)", label: "Trail", dash: [1, 3] });
@@ -4085,10 +4386,14 @@ function renderSummary() {
     live.push({ price: Number(o.price), color: "#A1AAA3", label: o.type === "stop" ? "Stop" : "Limit", dash: [4, 4] });
     if (o.sl) live.push({ price: Number(o.sl), color: "#EF4444", label: "SL", dash: [2, 3] });
     if (o.tp) live.push({ price: Number(o.tp), color: "#35C982", label: "TP", dash: [2, 3] });
+    if (o.tps) o.tps.forEach((x, i) => {
+      if (x.price) live.push({ price: Number(x.price), color: "#35C982", label: "TP" + (i + 1), dash: [2, 3] });
+    });
   });
   chart.setLines(mode === "live" && (pos || a.orders.length) && !sameMarket(a) ? lines : live.concat(lines));
   $("#oplace").textContent = t(otype === "market" ? "place" : otype === "stop" ? "placeStop" : "placeLimit", { side });
   $("#oplace").className = "btn place " + side;
+  renderTgStatus(tgO);
   renderCoach(coach);
 }
 function ENGrr(o, entry, q) {
@@ -4116,7 +4421,20 @@ function positionUiKey(a) {
   const p = a.position;
   const orderIds = (a.orders || []).map((o) => o.id).join(",");
   if (!p) return "none|" + orderIds;
-  return [p.side, p.symbol, p.exchange || "", String(p.qty), String(p.entry), String(p.lev), orderIds, p.trail ? p.trail.mode + p.trail.dist : "", (p.exits || []).length].join("|");
+  return [
+    p.side,
+    p.symbol,
+    p.exchange || "",
+    String(p.qty),
+    String(p.entry),
+    String(p.lev),
+    orderIds,
+    p.trail ? p.trail.mode + p.trail.dist : "",
+    (p.exits || []).length,
+    (p.tps || []).map((x) => x.n + ":" + (x.hit ? 1 : 0) + ":" + x.price + ":" + x.qty).join(","),
+    p.tpOpts ? (p.tpOpts.be ? "b" : "") + (p.tpOpts.trail ? "t" : "") : "",
+    posTgDraft === p.id ? "d" : ""
+  ].join("|");
 }
 function updatePositionLive(a, p) {
   const mark = $("#posMark"), upnlEl = $("#posUpnl"), fund = $("#posFund");
@@ -4148,7 +4466,7 @@ function wirePositionControls() {
   const bs = $("#pstops");
   if (bs) bs.onclick = () => {
     try {
-      const v = (id) => $(id).value.trim().replace(",", ".") || null;
+      const v = (id) => $(id) ? $(id).value.trim().replace(",", ".") || null : null;
       Paper.setStops(A(), v("#psl"), v("#ptp"), lastPrice);
       save();
       message(t("saved"), true);
@@ -4205,6 +4523,167 @@ function wirePositionControls() {
     };
   });
 }
+let PTG = [], posTgDraft = null;
+function posTgInit(p) {
+  if (!p.tps) {
+    PTG = [{ price: p.tp || "", share: "50", run: false }, { price: "", share: "50", run: false }];
+    return;
+  }
+  const open = p.tps.filter((x) => !x.hit && D(x.qty).gt("0")), q = D(p.qty);
+  let used = D("0");
+  PTG = open.map((x, i) => {
+    let sh;
+    if (i === open.length - 1) sh = D("100").sub(used);
+    else {
+      sh = D(x.qty).div(q).mul("100").floorToStep("0.01");
+      used = used.add(sh);
+    }
+    return { price: x.price || "", share: sh.toPlain(), run: !x.price };
+  });
+}
+function posQtyTxt(p, q) {
+  return p.cfd ? fmt(D(q).div(p.cfd.contract), qd()) + " " + ct("lots") : fmt(q, qd());
+}
+function posTargetsHtml(p, init) {
+  if (init) posTgInit(p);
+  const hit = (p.tps || []).filter((x) => x.hit), planned = (p.tps || []).filter((x) => x.price).length;
+  let h = '<div id="posTg" class="postg">' + (p.tps ? row(t("tgColHit"), '<span id="posTgHit">'.concat(hit.length, "/").concat(planned, "</span>")) : "");
+  hit.forEach((x) => {
+    h += '<div class="ptg hit" data-ptghit="'.concat(x.n, '"><span class="tpn">TP').concat(x.n, '</span><span class="num">').concat(fmt(x.fill || x.price, pd()), " · ").concat(esc(posQtyTxt(p, x.qty)), " · ").concat(esc(t("tgHit")), " ").concat(esc(x.time ? fmtTime(x.time, true) : ""), "</span></div>");
+  });
+  PTG.forEach((x, i) => {
+    const n = hit.length + i + 1;
+    h += '<div class="ptg" data-ptgrow="'.concat(i, '"><span class="tpn">TP').concat(n, '</span><input data-ptgp="').concat(i, '" inputmode="decimal" aria-label="TP').concat(n, '" value="').concat(esc(x.run ? "" : x.price), '"').concat(x.run ? ' disabled placeholder="'.concat(esc(t("tgRest")), '"') : "", ">") + '<label class="tpsh"><input data-ptgs="'.concat(i, '" inputmode="decimal" aria-label="TP').concat(n, " ").concat(esc(t("tgShare")), '" value="').concat(esc(x.share), '"><span>%</span></label>') + '<button type="button" class="tpx" data-ptgx="'.concat(i, '" aria-label="').concat(esc(t("tgRemove", { n })), '" title="').concat(esc(t("tgRemove", { n })), '">×</button>') + (i === PTG.length - 1 ? '<label class="tprun"><input type="checkbox" data-ptgr="'.concat(i, '"').concat(x.run ? " checked" : "", "> ").concat(esc(t("tgRun")), "</label>") : "") + "</div>";
+  });
+  const o = p.tpOpts || {};
+  h += '<div class="tools"><button class="btn" type="button" id="ptgAdd"'.concat(hit.length + PTG.length >= 10 ? " disabled" : "", ">").concat(esc(t("tgAdd")), '</button><button class="btn" type="button" id="ptgSave">').concat(esc(t("tgSave")), "</button></div>") + '<div class="tp-opts"><label><input type="checkbox" id="ptgBe"'.concat(o.be ? " checked" : "", "> ").concat(esc(t("tgOptBe")), '</label><label><input type="checkbox" id="ptgTrail"').concat(o.trail ? " checked" : "", "> ").concat(esc(t("tgOptTrail")), '</label><p class="hint">').concat(esc(t("tgOptNote")), "</p></div></div>");
+  return h;
+}
+function renderPosTg() {
+  const a = A(), el = $("#posTg");
+  if (el && a.position) el.outerHTML = posTargetsHtml(a.position, false);
+}
+function posTgList(p, rows) {
+  const L = p.side === "LONG";
+  const bad = rows.findIndex((x) => x.price && !validNum(x.price) || !validNum(x.share || ""));
+  if (bad >= 0) {
+    const e = new Error("INVALID");
+    throw e;
+  }
+  const chk = LotwiseRisk.checkTargets(p.side, lastPrice, rows, !!(p.sl || p.trail));
+  if (chk.block) {
+    const e = new Error("TARGETS");
+    e.tgMsg = tgMsg(chk, lastPrice);
+    throw e;
+  }
+  const stp = p.cfd ? spec && spec.step ? D(spec.step).mul(p.cfd.contract).toPlain() : null : spec && spec.step ? spec.step : null;
+  const mn = p.cfd ? spec && spec.minQty ? D(spec.minQty).mul(p.cfd.contract).toPlain() : null : spec && spec.minQty ? spec.minQty : null;
+  const split = LotwiseRisk.splitQty(p.qty, chk.sorted.map((x) => x.share), stp, mn);
+  if (split.block) {
+    const e = new Error("TARGETS");
+    e.tgMsg = t("tgMin", { n: split.idx + 1, q: posQtyTxt(p, split.qtys[split.idx]), min: posQtyTxt(p, mn || stp || "0") });
+    throw e;
+  }
+  void L;
+  return chk.sorted.map((x, i) => ({ price: x.price, qty: split.qtys[i].toPlain() }));
+}
+function savePosTargets() {
+  const a = A(), p = a.position;
+  if (!p || !lastPrice) return;
+  try {
+    const list = posTgList(p, PTG.map((x) => ({ price: x.run ? "" : tgVal(x.price), share: tgVal(x.share) })));
+    Paper.setTargets(a, list, lastPrice, { be: $("#ptgBe").checked, trail: $("#ptgTrail").checked });
+    posTgDraft = null;
+    save();
+    message(t("saved"), true);
+  } catch (e) {
+    message(errText(e));
+    return;
+  }
+  renderAll();
+}
+function movePosTarget(n, price) {
+  const a = A(), p = a.position;
+  if (!p || !p.tps) return;
+  const L = p.side === "LONG";
+  const open = p.tps.filter((x) => !x.hit).map((x) => ({ price: x.n === n ? price : x.price, qty: x.qty }));
+  const px = open.filter((x) => x.price).sort((x, y) => {
+    const c = D(x.price).cmp(D(y.price));
+    return L ? c : -c;
+  }), rest = open.filter((x) => !x.price);
+  Paper.setTargets(a, px.concat(rest), lastPrice);
+}
+let tgLineMap = [];
+function moveFormTarget(n, price) {
+  const from = tgLineMap[n - 1];
+  if (from == null || !TG[from]) return;
+  TG[from].price = price;
+  TG[from].run = false;
+  if (from === 0) $("#otp").value = price;
+  renderTargetsForm();
+}
+window.LW_TG = { movePos: movePosTarget, moveForm: moveFormTarget };
+function wirePosTargets() {
+  const box = $("#posCard");
+  box.addEventListener("input", (e) => {
+    const el = e.target;
+    if (el.dataset.ptgp != null) PTG[Number(el.dataset.ptgp)].price = el.value;
+    else if (el.dataset.ptgs != null) PTG[Number(el.dataset.ptgs)].share = el.value;
+  });
+  box.addEventListener("change", (e) => {
+    const el = e.target;
+    if (el.dataset.ptgr != null) {
+      const x = PTG[Number(el.dataset.ptgr)];
+      x.run = el.checked;
+      if (x.run) x.price = "";
+      renderPosTg();
+    }
+  });
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const p = A().position;
+    if (!p) return;
+    if (b.id === "ptgStart") {
+      posTgDraft = p.id;
+      renderPosition(true);
+      const el = document.querySelector('[data-ptgp="1"]');
+      if (el) el.focus();
+      return;
+    }
+    if (b.id === "ptgAdd") {
+      const hit = (p.tps || []).filter((x) => x.hit).length;
+      if (hit + PTG.length >= 10) {
+        message(t("tgMax"));
+        return;
+      }
+      PTG.forEach((x) => {
+        x.run = false;
+      });
+      PTG.push({ price: "", share: "0", run: false });
+      const sh = LotwiseRisk.evenShares(PTG.length);
+      PTG.forEach((x, i) => {
+        x.share = sh[i];
+      });
+      renderPosTg();
+      const el = document.querySelector('[data-ptgp="'.concat(PTG.length - 1, '"]'));
+      if (el) el.focus();
+      return;
+    }
+    if (b.dataset.ptgx != null) {
+      PTG.splice(Number(b.dataset.ptgx), 1);
+      if (PTG.length) {
+        const sh = LotwiseRisk.evenShares(PTG.length);
+        PTG.forEach((x, i) => {
+          x.share = sh[i];
+        });
+      }
+      renderPosTg();
+      return;
+    }
+    if (b.id === "ptgSave") savePosTargets();
+  });
+}
 function renderPosition(force) {
   const a = A(), p = a.position, box = $("#posCard");
   const key = positionUiKey(a);
@@ -4219,7 +4698,7 @@ function renderPosition(force) {
     const upnlHtml = u === null ? '<b id="posUpnl">–</b>' : '<b id="posUpnl" class="'.concat(u.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(u, 2), " ").concat(quoteCcy(), "</b>");
     const upnlFx = '<span id="posUpnlFx">'.concat(u === null ? "" : fxSub(u), "</span>");
     const qtyTxt = p.cfd ? fmt(D(p.qty).div(p.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(p.qty, qd());
-    html += '<div class="big '.concat(p.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(esc(p.side), " ").concat(esc(p.symbol), " · ").concat(qtyTxt, " · ").concat(fmt(p.lev, 0), '×</div><div class="num">') + row(t("entry"), fmt(p.entry, pd())) + row(t("mark"), '<span id="posMark">'.concat(lastPrice ? fmt(lastPrice, pd()) : "–", "</span>")) + row(t("upnl"), upnlHtml + upnlFx) + row(t("margin"), fmt(p.margin, 2)) + row(p.cfd ? ct("stopOut") : t("liq"), fmt(p.liq, pd())) + (p.cfd ? row("Swap", esc(ct("notModelled"))) : row(t("fundingPaid"), '<span id="posFund">'.concat(fmt(p.funding, 4), "</span>"))) + '</div>\n      <div class="grid2" style="margin-top:8px"><label class="f"><span>'.concat(esc(t("sl")), '</span><input id="psl" inputmode="decimal" value="').concat(esc(p.sl || ""), '"></label>\n      <label class="f"><span>').concat(esc(t("tp")), '</span><input id="ptp" inputmode="decimal" value="').concat(esc(p.tp || ""), '"></label></div>\n      <p class="hint" id="posOco" style="margin:6px 0 0">').concat(esc(t("ocoNote")), '</p>\n      <div class="tools"><button class="btn" id="pstops" type="button">').concat(esc(t("saveStops")), '</button><button class="btn" id="pclose" type="button">').concat(esc(t("close")), '</button></div>\n      <details id="posTrail" style="margin-top:8px"').concat(p.trail ? " open" : "", "><summary>").concat(esc(t("trail"))).concat(p.trail ? " · " + esc(p.trail.mode === "pct" ? fmt(p.trail.dist, 2) + " %" : fmt(p.trail.dist, pd())) : "", '</summary>\n        <div class="grid2" style="margin-top:6px"><label class="f"><span>').concat(esc(t("trail")), '</span><select id="ptrailMode"><option value="pct"').concat(!p.trail || p.trail.mode === "pct" ? " selected" : "", ">").concat(esc(t("trailPct")), '</option><option value="price"').concat(p.trail && p.trail.mode === "price" ? " selected" : "", ">").concat(esc(t("trailPrice")), '</option><option value=""').concat("", ">").concat(esc(t("trailOff")), '</option></select></label>\n        <label class="f"><span>').concat(esc(t("trailDist")), '</span><input id="ptrail" inputmode="decimal" value="').concat(esc(p.trail ? p.trail.dist : ""), '"></label></div>\n        <p class="hint" style="margin:4px 0">').concat(esc(t("trailHint")), '</p>\n        <button class="btn" id="ptrailSet" type="button">').concat(esc(t("trailSet")), '</button></details>\n      <details id="posPart" style="margin-top:8px"><summary>').concat(esc(t("partClose"))).concat(p.exits && p.exits.length ? " · " + esc(t("exitsN", { n: p.exits.length })) : "", '</summary>\n        <div class="tools" style="margin-top:6px">').concat([25, 50, 75].map((x) => '<button class="btn" type="button" data-part="'.concat(x, '">').concat(esc(t("partBtn", { p: x })), "</button>")).join(""), '</div>\n        <div class="sizerow"><label class="f"><span>').concat(esc(t("partFree")), '</span><input id="ppart" inputmode="decimal" placeholder="10"></label><button class="btn" type="button" id="ppartGo">').concat(esc(t("partBtn", { p: "…" })), "</button></div>\n        ").concat(p.exits && p.exits.length ? '<div class="num" id="posExits">'.concat(p.exits.map((x) => row(fmtTime(x.time, true), (p.cfd ? fmt(D(x.qty).div(p.cfd.contract), qd()) : fmt(x.qty, qd())) + " @ " + fmt(x.price, pd()))).join(""), "</div>") : "", "</details>");
+    html += '<div class="big '.concat(p.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(esc(p.side), " ").concat(esc(p.symbol), " · ").concat(qtyTxt, " · ").concat(fmt(p.lev, 0), '×</div><div class="num">') + row(t("entry"), fmt(p.entry, pd())) + row(t("mark"), '<span id="posMark">'.concat(lastPrice ? fmt(lastPrice, pd()) : "–", "</span>")) + row(t("upnl"), upnlHtml + upnlFx) + row(t("margin"), fmt(p.margin, 2)) + row(p.cfd ? ct("stopOut") : t("liq"), fmt(p.liq, pd())) + (p.cfd ? row("Swap", esc(ct("notModelled"))) : row(t("fundingPaid"), '<span id="posFund">'.concat(fmt(p.funding, 4), "</span>"))) + '</div>\n      <div class="grid2" style="margin-top:8px"><label class="f"><span>'.concat(esc(t("sl")), '</span><input id="psl" inputmode="decimal" value="').concat(esc(p.sl || ""), '"></label>\n      ').concat(p.tps || posTgDraft === p.id ? "" : '<label class="f"><span>'.concat(esc(t("tp")), '</span><input id="ptp" inputmode="decimal" value="').concat(esc(p.tp || ""), '"></label>'), '</div>\n      <p class="hint" id="posOco" style="margin:6px 0 0">').concat(esc(t("ocoNote")), '</p>\n      <div class="tools"><button class="btn" id="pstops" type="button">').concat(esc(t("saveStops")), '</button><button class="btn" id="pclose" type="button">').concat(esc(t("close")), "</button>").concat(!p.tps && posTgDraft !== p.id && window.LotwiseRisk ? '<button class="btn" id="ptgStart" type="button">'.concat(esc(t("tgAdd")), "</button>") : "", "</div>\n      ").concat((p.tps || posTgDraft === p.id) && window.LotwiseRisk ? posTargetsHtml(p, true) : "", '\n      <details id="posTrail" style="margin-top:8px"').concat(p.trail ? " open" : "", "><summary>").concat(esc(t("trail"))).concat(p.trail ? " · " + esc(p.trail.mode === "pct" ? fmt(p.trail.dist, 2) + " %" : fmt(p.trail.dist, pd())) : "", '</summary>\n        <div class="grid2" style="margin-top:6px"><label class="f"><span>').concat(esc(t("trail")), '</span><select id="ptrailMode"><option value="pct"').concat(!p.trail || p.trail.mode === "pct" ? " selected" : "", ">").concat(esc(t("trailPct")), '</option><option value="price"').concat(p.trail && p.trail.mode === "price" ? " selected" : "", ">").concat(esc(t("trailPrice")), '</option><option value=""').concat("", ">").concat(esc(t("trailOff")), '</option></select></label>\n        <label class="f"><span>').concat(esc(t("trailDist")), '</span><input id="ptrail" inputmode="decimal" value="').concat(esc(p.trail ? p.trail.dist : ""), '"></label></div>\n        <p class="hint" style="margin:4px 0">').concat(esc(t("trailHint")), '</p>\n        <button class="btn" id="ptrailSet" type="button">').concat(esc(t("trailSet")), '</button></details>\n      <details id="posPart" style="margin-top:8px"><summary>').concat(esc(t("partClose"))).concat(p.exits && p.exits.length ? " · " + esc(t("exitsN", { n: p.exits.length })) : "", '</summary>\n        <div class="tools" style="margin-top:6px">').concat([25, 50, 75].map((x) => '<button class="btn" type="button" data-part="'.concat(x, '">').concat(esc(t("partBtn", { p: x })), "</button>")).join(""), '</div>\n        <div class="sizerow"><label class="f"><span>').concat(esc(t("partFree")), '</span><input id="ppart" inputmode="decimal" placeholder="10"></label><button class="btn" type="button" id="ppartGo">').concat(esc(t("partBtn", { p: "…" })), "</button></div>\n        ").concat(p.exits && p.exits.length ? '<div class="num" id="posExits">'.concat(p.exits.map((x) => row(fmtTime(x.time, true), (p.cfd ? fmt(D(x.qty).div(p.cfd.contract), qd()) : fmt(x.qty, qd())) + " @ " + fmt(x.price, pd()))).join(""), "</div>") : "", "</details>");
   } else html += '<p id="posEmpty" style="color:var(--muted);margin:0">'.concat(esc(t("none")), "</p>");
   a.orders.forEach((o) => {
     html += '<div class="row num" style="margin-top:8px"><span>'.concat(esc(t("order"))).concat(o.type === "stop" ? " (" + esc(t("oStop")) + ")" : "", ": ").concat(esc(o.side), " ").concat(o.cfd ? fmt(D(o.qty).div(o.cfd.contract), qd()) + " " + esc(ct("lots")) : fmt(o.qty, qd()), " @ ").concat(fmt(o.price, pd()), '</span><span><button class="btn" data-cancel="').concat(esc(String(o.id)), '" type="button">').concat(esc(t("cancel")), "</button></span></div>");
@@ -4259,6 +4738,16 @@ function renderAccount() {
     $("#sym").value = p.symbol;
   }
 }
+function tgHitCell(tr) {
+  const h = LotwiseRisk.targetsHit(tr);
+  if (!h) return "–";
+  const fills = (tr.exits || []).map((x) => {
+    const name = x.target ? "TP" + x.target : x.kind === "PARTIAL" ? t("partClose") : t("r" + x.kind);
+    const res = x.gross != null ? D(x.gross).sub(x.fee || "0") : null;
+    return "<li>".concat(esc(name), " · ").concat(esc(fmtTime(x.time, true)), " · ").concat(fmt(x.price, pd()), " × ").concat(tr.cfd && tr.lots ? fmt(D(x.qty).div(D(tr.qty).div(tr.lots)), 2) : fmt(x.qty, 4)).concat(res ? ' · <span class="'.concat(res.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(res, 2), "</span>") : "", "</li>");
+  }).join("");
+  return '<details class="tgd"><summary>'.concat(h.hit, "/").concat(h.n, '</summary><ul class="tgfills">').concat(fills, "</ul></details>");
+}
 function renderJournal() {
   const a = A(), s = Paper.stats(a), ins = window.LotwiseRisk ? LotwiseRisk.insights(a.trades) : null;
   const stat = (k, v) => '<div class="stat"><span>'.concat(esc(t(k)), "</span><b>").concat(v, "</b></div>");
@@ -4271,16 +4760,18 @@ function renderJournal() {
     });
     if (ins.noStop) jh += '<div class="jnostop" data-hint="NO_STOP">'.concat(esc(t(ins.noStop === 1 ? "rkNoStop1" : "rkNoStop", { n: ins.noStop })), "</div>");
   }
+  const ts = window.LotwiseRisk ? LotwiseRisk.targetStats(a.trades) : [];
+  if (ts.length) jh += '<p class="tgstat" id="tgStat">'.concat(esc(t("tgStatTitle")), ": ").concat(ts.map((x) => "<b>".concat(esc(t("tgStatRow", { n: x.n, hit: x.hit, of: x.of })), "</b>")).join(" · "), "</p>");
   $("#jhints").innerHTML = jh;
   if (!a.trades.length) {
     $("#jt").innerHTML = '<tr><td class="l" style="color:var(--muted)">'.concat(esc(t("noTrades")), "</td></tr>");
     if (window.LotwiseGuide) window.LotwiseGuide.onPracticeJournal(0);
     return;
   }
-  let html = "<thead><tr>" + ["cTime", "cMarket", "cSide", "cQty", "cEntry", "cExit", "cNet", "cR"].concat(window.LotwiseRisk ? ["rkColRisk"] : []).concat(["cReason"]).map((k) => "<th>".concat(esc(t(k)), "</th>")).join("") + '<th class="l">'.concat(esc(t("cNote")), "</th></tr></thead><tbody>");
+  let html = "<thead><tr>" + ["cTime", "cMarket", "cSide", "cQty", "cEntry", "cExit", "cNet", "cR"].concat(window.LotwiseRisk ? ["rkColRisk", "tgColHit"] : []).concat(["cReason"]).map((k) => "<th>".concat(esc(t(k)), "</th>")).join("") + '<th class="l">'.concat(esc(t("cNote")), "</th></tr></thead><tbody>");
   a.trades.slice().reverse().forEach((tr) => {
     const net = D(tr.net);
-    html += "<tr><td>".concat(esc(fmtTime(tr.closeTime, true)), "</td><td>").concat(esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange), " ").concat(esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : tr.symbol + "/USDT"), '</td><td class="').concat(tr.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(esc(tr.side), '</td>\n      <td class="num">').concat(tr.lots ? fmt(tr.lots, 2) + " " + esc(ct("lots")) : fmt(tr.qty, 4), '</td><td class="num">').concat(fmt(tr.entry, pd()), '</td><td class="num"').concat(tr.exits ? ' title="'.concat(esc(tr.exits.map((x) => fmt(x.qty, 4) + " @ " + fmt(x.price, pd())).join(" · ")), '"') : "", ">").concat(tr.exits ? "Ø " : "").concat(fmt(tr.exit, pd())).concat(tr.exits ? "<br><small>".concat(esc(t("exitsN", { n: tr.exits.length })), "</small>") : "", '</td>\n      <td class="num ').concat(net.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(net, 2), '</td><td class="num">').concat(tr.r ? fmt(tr.r, 2) : "–", "</td>").concat(window.LotwiseRisk ? '<td class="num">'.concat(((rp) => rp ? fmt(rp, 2) + " %" : "–")(LotwiseRisk.tradeRiskPct(tr)), "</td>") : "", "\n      <td>").concat(esc(t("r" + tr.reason))).concat(tr.uncertain ? '<span class="tag" title="'.concat(esc(t("uncertainTip")), '">').concat(esc(t("uncertain")), "</span>") : "", '</td>\n      <td class="l"><input data-note="').concat(esc(String(tr.id)), '" value="').concat(esc(tr.note || ""), '" placeholder="').concat(esc(t("notePh")), '"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="').concat(esc(String(tr.id)), '" data-lwg="toJournalPractice"></button>').concat(window.LotwiseCard ? '<button type="button" class="btn lw-card-btn" data-card="'.concat(esc(String(tr.id)), '">').concat(esc(LotwiseCard.t("share")), "</button>") : "", "</td></tr>");
+    html += "<tr><td>".concat(esc(fmtTime(tr.closeTime, true)), "</td><td>").concat(esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange), " ").concat(esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : tr.symbol + "/USDT"), '</td><td class="').concat(tr.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(esc(tr.side), '</td>\n      <td class="num">').concat(tr.lots ? fmt(tr.lots, 2) + " " + esc(ct("lots")) : fmt(tr.qty, 4), '</td><td class="num">').concat(fmt(tr.entry, pd()), '</td><td class="num"').concat(tr.exits ? ' title="'.concat(esc(tr.exits.map((x) => fmt(x.qty, 4) + " @ " + fmt(x.price, pd())).join(" · ")), '"') : "", ">").concat(tr.exits ? "Ø " : "").concat(fmt(tr.exit, pd())).concat(tr.exits ? "<br><small>".concat(esc(t("exitsN", { n: tr.exits.length })), "</small>") : "", '</td>\n      <td class="num ').concat(net.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(net, 2), '</td><td class="num">').concat(tr.r ? fmt(tr.r, 2) : "–", "</td>").concat(window.LotwiseRisk ? '<td class="num">'.concat(((rp) => rp ? fmt(rp, 2) + " %" : "–")(LotwiseRisk.tradeRiskPct(tr)), '</td><td class="num" data-tghit="').concat(esc(String(tr.id)), '">').concat(tgHitCell(tr), "</td>") : "", "\n      <td>").concat(esc(t("r" + tr.reason))).concat(tr.uncertain ? '<span class="tag" title="'.concat(esc(t("uncertainTip")), '">').concat(esc(t("uncertain")), "</span>") : "", '</td>\n      <td class="l"><input data-note="').concat(esc(String(tr.id)), '" value="').concat(esc(tr.note || ""), '" placeholder="').concat(esc(t("notePh")), '"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="').concat(esc(String(tr.id)), '" data-lwg="toJournalPractice"></button>').concat(window.LotwiseCard ? '<button type="button" class="btn lw-card-btn" data-card="'.concat(esc(String(tr.id)), '">').concat(esc(LotwiseCard.t("share")), "</button>") : "", "</td></tr>");
   });
   $("#jt").innerHTML = html + "</tbody>";
   $("#jt").querySelectorAll("[data-note]").forEach((inp) => inp.addEventListener("change", () => {
@@ -4385,6 +4876,10 @@ function syncExchangeForSymbol() {
 }
 function renderTexts() {
   lwsymTexts();
+  if (window.LotwiseRisk && $("#tpBox")) {
+    if (!$("#tpBox").contains(document.activeElement)) renderTargetsForm();
+    else tgLabels();
+  }
   fillExchangeSelect();
   document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
   if (lang === "ar") document.documentElement.dir = "rtl";
@@ -4447,6 +4942,9 @@ $("#otrailMode").addEventListener("change", () => {
 $("#otrail").addEventListener("input", renderSummary);
 ["#oqty", "#olev", "#osl", "#otp", "#oprice"].forEach((id) => $(id).addEventListener("input", renderSummary));
 $("#oplace").addEventListener("click", () => placeOrder());
+wireTargetsForm();
+renderTargetsForm();
+wirePosTargets();
 document.querySelectorAll("[data-sizemode]").forEach((b) => b.addEventListener("click", () => {
   SIZE.mode = b.dataset.sizemode;
   saveSize();
@@ -5105,7 +5603,7 @@ else setMode("live");
 <script src="../../pro-math.js?v=faf8a017"></script>
 <script src="/trade/draw-core.js?v=06822735"></script>
 <script src="/trade/draw-i18n.js?v=daab9d7d"></script>
-<script src="/trade/chart-tools.js?v=7f45bd0b"></script>
+<script src="/trade/chart-tools.js?v=389402d3"></script>
 <script src="/trade/chart-mobile.js?v=720119d7"></script>
 <script src="/trade/sd-exercise.js?v=bbee759d"></script>
 <script src="/trade/sd-overlay.js?v=25bfa3e9"></script>
@@ -5133,7 +5631,7 @@ else setMode("live");
 <script src="../../lotwise-native.js?v=08a0483f"></script>
 
 <script src="../../lotwise-config.js?v=f416a5ed"></script>
-<script src="../../knowledge-terms.js?v=64c89c95"></script>
+<script src="../../knowledge-terms.js?v=fd6f4d88"></script>
 <script src="../../lotwise-terms.js?v=528a3fba"></script>
 <script src="../../help-data.js?v=a84d2a82"></script>
 <script src="../../lotwise-chat.js?v=84b84c43"></script>
@@ -5141,7 +5639,7 @@ else setMode("live");
 <script src="/lotwise-guide-i18n.js?v=5cf890ff"></script>
 <script src="/lotwise-guide-core.js?v=9de85344"></script>
 <script src="/search-data.js?v=e0109a02"></script>
-<script src="/lotwise-guide.js?v=d3c83b96"></script>
+<script src="/lotwise-guide.js?v=10e1ea65"></script>
 <script src="/lotwise-stats.js?v=179190e7" data-gc=""></script>
 <script src="/lotwise-nav.js?v=36efdbb6"></script>
 </body>

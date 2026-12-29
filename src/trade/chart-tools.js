@@ -230,7 +230,8 @@
     return best;
   }
   function stopLines() {
-    return (chart.lines || []).filter(function (l) { return (l.label === "SL" || l.label === "TP") && !(l.dash && l.dash[0] === 2); });
+    // v5.4.0: the target lines TP1 … TP10 can be dragged too (reached targets are dotted and stay put)
+    return (chart.lines || []).filter(function (l) { return /^(SL|TP\d*)$/.test(l.label) && !(l.dash && l.dash[0] === 2); });
   }
   function hitStop(p, g, tol) {
     var best = null, bd = tol + 1;
@@ -514,7 +515,7 @@
     if (dd) drawOne(g, geo, dd, false, true);
     var pend = [];
     if (S.slDrag) pend.push({ label: S.slDrag.label, price: S.slDrag.price });
-    if (S.pendingStops) ["SL", "TP"].forEach(function (k) { if (S.pendingStops[k] != null && !(S.slDrag && S.slDrag.label === k)) pend.push({ label: k, price: S.pendingStops[k] }); });
+    if (S.pendingStops) Object.keys(S.pendingStops).forEach(function (k) { if (S.pendingStops[k] != null && !(S.slDrag && S.slDrag.label === k)) pend.push({ label: k, price: S.pendingStops[k] }); });
     pend.forEach(function (q) {
       var yy = Math.round(geo.y(q.price)) + .5;
       g.save(); g.strokeStyle = q.label === "SL" ? "#FCA5A5" : "#7FE0B0"; g.setLineDash([8, 4]); g.lineWidth = 1.6;
@@ -774,15 +775,17 @@
     var box = $("#ctPending");
     if (!box) return;
     var ps = S.pendingStops;
-    if (!ps || (ps.SL == null && ps.TP == null)) { box.hidden = true; box.innerHTML = ""; return; }
-    var what = [];
-    if (ps.SL != null) what.push("SL " + fmtP(ps.SL));
-    if (ps.TP != null) what.push("TP " + fmtP(ps.TP));
+    var keys = ps ? Object.keys(ps).filter(function (k) { return ps[k] != null; }) : [];
+    if (!keys.length) { box.hidden = true; box.innerHTML = ""; return; }
+    var what = keys.map(function (k) { return k + " " + fmtP(ps[k]); });
     box.hidden = false;
     box.innerHTML = "<span>" + P.esc(t("c_pending", { what: what.join(" · ") })) + '</span> <button type="button" class="btn primary" id="ctApply">' +
       P.esc(t("c_apply")) + '</button> <button type="button" class="btn" id="ctDiscard">' + P.esc(t("c_discard")) + "</button>";
     $("#ctApply").onclick = applyStops;
     $("#ctDiscard").onclick = function () { S.pendingStops = null; renderPending(); chart.draw(); };
+  }
+  function tgKeys(ps) {
+    return Object.keys(ps).map(function (k) { var m = /^TP(\d+)$/.exec(k); return m && ps[k] != null ? Number(m[1]) : 0; }).filter(Boolean);
   }
   function applyStops() {
     var ps = S.pendingStops;
@@ -793,12 +796,14 @@
       var tp = ps.TP != null ? fmtP(ps.TP) : (a.position.tp || null);
       try {
         Paper.setStops(a, sl, tp, lastPrice);
+        tgKeys(ps).forEach(function (n) { if (window.LW_TG) window.LW_TG.movePos(n, fmtP(ps["TP" + n])); });
         save();
         message(t("c_applied"), true);
       } catch (e) { message(errText(e)); }
     } else {
       if (ps.SL != null) $("#osl").value = fmtP(ps.SL);
       if (ps.TP != null) $("#otp").value = fmtP(ps.TP);
+      tgKeys(ps).forEach(function (n) { if (window.LW_TG) window.LW_TG.moveForm(n, fmtP(ps["TP" + n])); });
       message(t("c_applied"), true);
     }
     S.pendingStops = null;

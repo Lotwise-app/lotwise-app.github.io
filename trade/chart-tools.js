@@ -358,7 +358,7 @@
   }
   function stopLines() {
     return (chart.lines || []).filter(function(l) {
-      return (l.label === "SL" || l.label === "TP") && !(l.dash && l.dash[0] === 2);
+      return /^(SL|TP\d*)$/.test(l.label) && !(l.dash && l.dash[0] === 2);
     });
   }
   function hitStop(p, g, tol) {
@@ -899,7 +899,7 @@
     if (dd) drawOne(g, geo, dd, false, true);
     var pend = [];
     if (S.slDrag) pend.push({ label: S.slDrag.label, price: S.slDrag.price });
-    if (S.pendingStops) ["SL", "TP"].forEach(function(k) {
+    if (S.pendingStops) Object.keys(S.pendingStops).forEach(function(k) {
       if (S.pendingStops[k] != null && !(S.slDrag && S.slDrag.label === k)) pend.push({ label: k, price: S.pendingStops[k] });
     });
     pend.forEach(function(q) {
@@ -1277,14 +1277,17 @@
     var box2 = $("#ctPending");
     if (!box2) return;
     var ps = S.pendingStops;
-    if (!ps || ps.SL == null && ps.TP == null) {
+    var keys2 = ps ? Object.keys(ps).filter(function(k) {
+      return ps[k] != null;
+    }) : [];
+    if (!keys2.length) {
       box2.hidden = true;
       box2.innerHTML = "";
       return;
     }
-    var what = [];
-    if (ps.SL != null) what.push("SL " + fmtP(ps.SL));
-    if (ps.TP != null) what.push("TP " + fmtP(ps.TP));
+    var what = keys2.map(function(k) {
+      return k + " " + fmtP(ps[k]);
+    });
     box2.hidden = false;
     box2.innerHTML = "<span>" + P.esc(t("c_pending", { what: what.join(" · ") })) + '</span> <button type="button" class="btn primary" id="ctApply">' + P.esc(t("c_apply")) + '</button> <button type="button" class="btn" id="ctDiscard">' + P.esc(t("c_discard")) + "</button>";
     $("#ctApply").onclick = applyStops;
@@ -1293,6 +1296,12 @@
       renderPending();
       chart.draw();
     };
+  }
+  function tgKeys(ps) {
+    return Object.keys(ps).map(function(k) {
+      var m = /^TP(\d+)$/.exec(k);
+      return m && ps[k] != null ? Number(m[1]) : 0;
+    }).filter(Boolean);
   }
   function applyStops() {
     var ps = S.pendingStops;
@@ -1303,6 +1312,9 @@
       var tp = ps.TP != null ? fmtP(ps.TP) : a.position.tp || null;
       try {
         Paper.setStops(a, sl, tp, lastPrice);
+        tgKeys(ps).forEach(function(n) {
+          if (window.LW_TG) window.LW_TG.movePos(n, fmtP(ps["TP" + n]));
+        });
         save();
         message(t("c_applied"), true);
       } catch (e) {
@@ -1311,6 +1323,9 @@
     } else {
       if (ps.SL != null) $("#osl").value = fmtP(ps.SL);
       if (ps.TP != null) $("#otp").value = fmtP(ps.TP);
+      tgKeys(ps).forEach(function(n) {
+        if (window.LW_TG) window.LW_TG.moveForm(n, fmtP(ps["TP" + n]));
+      });
       message(t("c_applied"), true);
     }
     S.pendingStops = null;

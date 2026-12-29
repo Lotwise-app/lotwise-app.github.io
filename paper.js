@@ -884,6 +884,7 @@ var Paper = (function() {
     if (o.tp) {
       if (isLong(o.side) ? !Dd(o.tp).gt(p) : !Dd(o.tp).lt(p)) err(isLong(o.side) ? "TP_LONG" : "TP_SHORT");
     }
+    if (o.tps) checkTargets(o, p, o.spec);
     var liq = liqPrice(o.side, p, lev, st.settings.mmr);
     if (o.sl && (isLong(o.side) ? Dd(o.sl).le(liq) : Dd(o.sl).ge(liq))) err("SL_BEYOND_LIQ");
     var margin = q.mul(p).div(lev);
@@ -902,6 +903,7 @@ var Paper = (function() {
     if (o.tp) {
       if (L ? !Dd(o.tp).gt(p) : !Dd(o.tp).lt(p)) err(L ? "TP_LONG" : "TP_SHORT");
     }
+    if (o.tps) checkTargets(o, p, o.spec);
     var entry = o.type === "limit" ? p : cfdEntry(o.side, p, cfd, true);
     var margin = q.mul(entry).mul(cfd.qc).div(lev);
     var fee = cfdComm(cfd, q, entry);
@@ -909,6 +911,99 @@ var Paper = (function() {
     var liq = cfdLiq(o.side, entry, q, cfd, Dd(st.cash).sub(margin).sub(fee), margin);
     if (o.sl && (L ? Dd(o.sl).le(liq) : Dd(o.sl).ge(liq))) err("SL_BEYOND_LIQ");
     return { margin, liq, fee, entry };
+  }
+  function hasPrice(x) {
+    return x !== null && x !== void 0 && String(x).trim() !== "";
+  }
+  function checkTargets(o, ref, spec) {
+    var L = isLong(o.side), list = o.tps, tot = ZERO, runner = 0, last = null;
+    if (!Array.isArray(list) || !list.length || list.length > 10) err("TARGETS");
+    list.forEach(function(x, i) {
+      var q = Dd(x.qty);
+      if (!q.gt(ZERO)) err("TARGET_QTY");
+      if (spec && spec.minQty && q.lt(spec.minQty)) err("TARGET_MIN");
+      tot = tot.add(q);
+      if (!hasPrice(x.price)) {
+        runner++;
+        if (i !== list.length - 1) err("RUNNER_LAST");
+        return;
+      }
+      var px = Dd(x.price);
+      if (L ? !px.gt(ref) : !px.lt(ref)) err(L ? "TP_LONG" : "TP_SHORT");
+      if (last && (L ? !px.gt(last) : !px.lt(last))) err("TARGET_ORDER");
+      last = px;
+    });
+    if (runner > 1) err("RUNNER_LAST");
+    if (runner && !o.sl && !o.trail) err("RUNNER_STOP");
+    if (tot.cmp(Dd(o.qty)) !== 0) err("TARGET_SUM");
+  }
+  function initTargets(st, o) {
+    var p = st.position;
+    if (!o.tps) return;
+    p.tps = o.tps.map(function(x, i) {
+      return { n: i + 1, price: hasPrice(x.price) ? Dd(x.price).toPlain() : null, qty: Dd(x.qty).toPlain(), hit: false };
+    });
+    p.tp = null;
+    p.tpOpts = { be: !!(o.tpOpts && o.tpOpts.be), trail: !!(o.tpOpts && o.tpOpts.trail) };
+    p.qty0 = p.qty;
+    if (o.spec && o.spec.tick) p.tick = String(o.spec.tick);
+  }
+  function breakEvenStop(st, p) {
+    var e = Dd(p.entry), L = isLong(p.side);
+    if (p.cfd) {
+      var c = p.cfd, perUnit = Dd(c.commUnit || "0").mul("2").div(c.qc).add(e.mul(c.commRate || "0").mul("2")).add(c.slip || "0");
+      return L ? e.add(perUnit) : e.sub(perUnit);
+    }
+    var fIn = pct(p.entryRate || st.settings.takerFee), fOut = pct(st.settings.takerFee), s = Dd(st.settings.slipBps).div(TENK);
+    return L ? e.mul(ONE.add(fIn)).div(ONE.sub(s).mul(ONE.sub(fOut))) : e.mul(ONE.sub(fIn)).div(ONE.add(s).mul(ONE.add(fOut)));
+  }
+  function fitTargets(p) {
+    if (!p.tps) return;
+    var open = p.tps.filter(function(x) {
+      return !x.hit && Dd(x.qty).gt(ZERO);
+    }), rest = Dd(p.qty), sum = ZERO;
+    open.forEach(function(x) {
+      sum = sum.add(x.qty);
+    });
+    for (var i = open.length - 1; i >= 0 && sum.gt(rest); i--) {
+      var cut = decMin(open[i].qty, sum.sub(rest).toPlain());
+      open[i].qty = Dd(open[i].qty).sub(cut).toPlain();
+      sum = sum.sub(cut);
+    }
+    if (sum.lt(rest) && open.length) {
+      var lastT = open[open.length - 1];
+      lastT.qty = Dd(lastT.qty).add(rest.sub(sum)).toPlain();
+    }
+  }
+  function setTargets(st, list, price, opts) {
+    var p = st.position;
+    if (!p) err("NO_POSITION");
+    var hit = (p.tps || []).filter(function(x) {
+      return x.hit;
+    });
+    if (!Array.isArray(list) || hit.length + list.length > 10) err("TARGETS");
+    checkTargets({ side: p.side, tps: list, qty: p.qty, sl: p.sl, trail: p.trail }, Dd(price), null);
+    var n0 = hit.length;
+    p.tps = hit.concat(list.map(function(x, i) {
+      return { n: n0 + i + 1, price: hasPrice(x.price) ? Dd(x.price).toPlain() : null, qty: Dd(x.qty).toPlain(), hit: false };
+    }));
+    p.tp = null;
+    if (!p.qty0) p.qty0 = p.qty;
+    if (opts) p.tpOpts = { be: !!opts.be, trail: !!opts.trail };
+    else if (!p.tpOpts) p.tpOpts = { be: false, trail: false };
+    return p;
+  }
+  function fillTarget(st, t, rawPrice, time) {
+    var p = st.position, k = decMin(t.qty, p.qty);
+    t.hit = true;
+    t.time = time;
+    t.fill = Dd(rawPrice).toPlain();
+    if (Dd(k).cmp(Dd(p.qty)) >= 0) {
+      p._tgt = t.n;
+      return closePosition(st, rawPrice, time, "TP");
+    }
+    takePart(st, Dd(k), rawPrice, time, t.n);
+    return null;
   }
   function openPosition(st, o, fillPrice, time, maker) {
     if (o.cfd) return openCfdPosition(st, o, fillPrice, time);
@@ -940,6 +1035,7 @@ var Paper = (function() {
       eq0
     };
     initTrail(st, o, fp);
+    initTargets(st, o);
     return st.position;
   }
   function initTrail(st, o, fp) {
@@ -979,6 +1075,7 @@ var Paper = (function() {
       eq0
     };
     initTrail(st, o, fp);
+    initTargets(st, o);
     return st.position;
   }
   function cfdPlannedRisk(side, q, entry, sl, cfd) {
@@ -1064,14 +1161,20 @@ var Paper = (function() {
     if (!p) err("NO_POSITION");
     var q = Dd(p.qty), k = Dd(part);
     if (!k.gt(ZERO) || !k.lt(q)) err("PART");
+    var x = takePart(st, k, rawPrice, time, null);
+    fitTargets(p);
+    return x;
+  }
+  function takePart(st, k, rawPrice, time, target) {
+    var p = st.position, q = Dd(p.qty);
     var cfd = p.cfd || null, entry = Dd(p.entry), exit, fee, gross;
     if (cfd) {
-      exit = cfdSlipExit(p.side, cfdExitSide(p.side, rawPrice, cfd), cfd);
+      exit = target ? Dd(rawPrice) : cfdSlipExit(p.side, cfdExitSide(p.side, rawPrice, cfd), cfd);
       gross = (isLong(p.side) ? exit.sub(entry) : entry.sub(exit)).mul(k).mul(cfd.qc);
       fee = cfdComm(cfd, k, exit);
     } else {
-      exit = slipped(p.side, rawPrice, st.settings.slipBps, false);
-      fee = k.mul(exit).mul(pct(st.settings.takerFee));
+      exit = target ? Dd(rawPrice) : slipped(p.side, rawPrice, st.settings.slipBps, false);
+      fee = k.mul(exit).mul(pct(target ? st.settings.makerFee : st.settings.takerFee));
       gross = isLong(p.side) ? exit.sub(entry).mul(k) : entry.sub(exit).mul(k);
     }
     var mPart = Dd(p.margin).mul(k).div(q);
@@ -1079,9 +1182,11 @@ var Paper = (function() {
     if (!p.qty0) p.qty0 = p.qty;
     p.qty = q.sub(k).toPlain();
     p.margin = Dd(p.margin).sub(mPart).toPlain();
-    p.exits = (p.exits || []).concat([{ qty: k.toPlain(), price: exit.toPlain(), time, kind: "PARTIAL", gross: gross.toPlain(), fee: fee.toPlain() }]);
-    if (cfd) p.liq = cfdLiq(p.side, entry, Dd(p.qty), cfd, st.cash, Dd(p.margin)).toPlain();
-    return p.exits[p.exits.length - 1];
+    var ex = { qty: k.toPlain(), price: exit.toPlain(), time, kind: target ? "TP" : "PARTIAL", gross: gross.toPlain(), fee: fee.toPlain() };
+    if (target) ex.target = target;
+    p.exits = (p.exits || []).concat([ex]);
+    p.liq = cfd ? cfdLiq(p.side, entry, Dd(p.qty), cfd, st.cash, Dd(p.margin)).toPlain() : liqPrice(p.side, entry, p.lev, st.settings.mmr).toPlain();
+    return ex;
   }
   function partQty(st, sharePct, step) {
     var p = st.position;
@@ -1111,7 +1216,7 @@ var Paper = (function() {
       if (isLong(p.side) ? !Dd(tp).gt(ref) : !Dd(tp).lt(ref)) err(isLong(p.side) ? "TP_LONG" : "TP_SHORT");
     }
     p.sl = sl || null;
-    p.tp = tp || null;
+    p.tp = p.tps ? null : tp || null;
   }
   function closePosition(st, rawPrice, time, kind, uncertain) {
     var p = st.position;
@@ -1137,7 +1242,9 @@ var Paper = (function() {
     st.cash = Dd(st.cash).add(margin).add(gross).sub(fee).toPlain();
     var exitPx = exit, qtyAll = p.qty, exits = null;
     if (p.exits && p.exits.length) {
-      exits = p.exits.concat([{ qty: p.qty, price: exit.toPlain(), time, kind, gross: gross.toPlain(), fee: fee.toPlain() }]);
+      var lastEx = { qty: p.qty, price: exit.toPlain(), time, kind, gross: gross.toPlain(), fee: fee.toPlain() };
+      if (p._tgt) lastEx.target = p._tgt;
+      exits = p.exits.concat([lastEx]);
       var qa = ZERO, val = ZERO;
       exits.forEach(function(x) {
         qa = qa.add(x.qty);
@@ -1177,6 +1284,24 @@ var Paper = (function() {
     };
     if (p.plannedRisk) tr.risk0 = p.plannedRisk;
     if (p.eq0) tr.eq0 = p.eq0;
+    if (p.tps) {
+      tr.tps = p.tps.map(function(x) {
+        var y = { n: x.n, price: x.price, qty: x.qty, hit: !!x.hit };
+        if (x.time) y.time = x.time;
+        if (x.fill) y.fill = x.fill;
+        return y;
+      });
+      var priced = p.tps.filter(function(x) {
+        return x.price;
+      });
+      tr.targets = { hit: priced.filter(function(x) {
+        return x.hit;
+      }).length, n: priced.length };
+      if (p.tpOpts) tr.tpOpts = p.tpOpts;
+      if (p.qty0) tr.qty = p.qty0;
+      if (!exits && p._tgt) tr.exits = [{ qty: p.qty, price: exit.toPlain(), time, kind, gross: gross.toPlain(), fee: fee.toPlain(), target: p._tgt }];
+    }
+    delete p._tgt;
     if (exits) tr.exits = exits;
     if (p.trail) tr.trail = { mode: p.trail.mode, dist: p.trail.dist };
     if (cfd) {
@@ -1209,6 +1334,7 @@ var Paper = (function() {
     var better = function(a, b) {
       return L ? a.ge(b) : a.le(b);
     };
+    if (p.tps) return checkTargetsExits(st, p, o, h, l, sl, liq, worse, better, L, time, sameCandleAsEntry);
     if (!sameCandleAsEntry) {
       if (worse(o, liq)) return closePosition(st, o, time, "LIQ");
       if (sl && worse(o, sl)) return closePosition(st, o, time, "SL");
@@ -1220,6 +1346,62 @@ var Paper = (function() {
     if (hitLiq) return closePosition(st, liq, time, "LIQ", hitTP || sameCandleAsEntry);
     if (hitTP) return closePosition(st, tp, time, "TP");
     return null;
+  }
+  function checkTargetsExits(st, p, o, h, l, sl, liq, worse, better, L, time, same) {
+    var open = function() {
+      return p.tps.filter(function(x) {
+        return !x.hit && x.price && Dd(x.qty).gt(ZERO);
+      });
+    };
+    var hits = [], tr = null;
+    if (!same) {
+      if (worse(o, liq)) return closePosition(st, o, time, "LIQ");
+      if (sl && worse(o, sl)) return closePosition(st, o, time, "SL");
+      var gap = open().filter(function(x) {
+        return better(o, Dd(x.price));
+      });
+      for (var i = 0; i < gap.length; i++) {
+        hits.push(gap[i]);
+        tr = fillTarget(st, gap[i], o, time);
+        if (tr) return tr;
+      }
+    }
+    var ext = L ? l : h, fav = L ? h : l;
+    var reach = same ? [] : open().filter(function(x) {
+      return better(fav, Dd(x.price));
+    });
+    if (sl && worse(ext, sl)) return closePosition(st, sl, time, "SL", reach.length > 0 || same);
+    if (worse(ext, liq)) return closePosition(st, liq, time, "LIQ", reach.length > 0 || same);
+    for (var j = 0; j < reach.length; j++) {
+      hits.push(reach[j]);
+      tr = fillTarget(st, reach[j], Dd(reach[j].price), time);
+      if (tr) return tr;
+    }
+    if (hits.length) moveStopAfterTargets(st, p, hits);
+    return null;
+  }
+  function moveStopAfterTargets(st, p, hits) {
+    var opts = p.tpOpts || {}, L = isLong(p.side), cand = [];
+    hits.forEach(function(t) {
+      if (opts.be && t.n === 1) cand.push(breakEvenStop(st, p));
+      if (opts.trail && t.n >= 2) {
+        var prev = p.tps.filter(function(x) {
+          return x.n === t.n - 1 && x.price;
+        })[0];
+        if (prev) cand.push(Dd(prev.price));
+      }
+    });
+    if (p.tick && Dd(p.tick).gt(ZERO)) cand = cand.map(function(x) {
+      var f = x.floorToStep(p.tick);
+      if (L && f.lt(x)) f = f.add(p.tick);
+      return f;
+    });
+    cand.forEach(function(x) {
+      if (!p.sl || (L ? x.gt(p.sl) : x.lt(p.sl))) {
+        p.sl = x.toPlain();
+        p.slMoved = true;
+      }
+    });
   }
   function onCandle(st, c, time, opts) {
     opts = opts || {};
@@ -1260,8 +1442,14 @@ var Paper = (function() {
         }
       }
     } else if (st.position) {
+      var p0 = st.position, nEx = (p0.exits || []).length, sl0 = p0.sl;
       var tr = checkExits(st, c, time, false);
+      var exl = tr ? tr.exits || [] : p0.exits || [];
+      exl.slice(nEx).forEach(function(x) {
+        if (x.target) events.push({ type: "TARGET", n: x.target, qty: x.qty, price: x.price });
+      });
       if (tr) events.push({ type: "CLOSE", trade: tr });
+      else if (st.position && st.position.sl !== sl0) events.push({ type: "STOP_MOVED", sl: st.position.sl });
     }
     if (st.position && st.position.trail && !events.some(function(e) {
       return e.type === "FILL";
@@ -1514,6 +1702,9 @@ var Paper = (function() {
     trailStop,
     closePart,
     partQty,
+    setTargets,
+    checkTargets,
+    breakEvenStop,
     cancelOrder,
     setStops,
     closePosition,

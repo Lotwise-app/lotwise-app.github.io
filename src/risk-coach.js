@@ -178,8 +178,112 @@ var LotwiseRisk = (function () {
     return { n: n, totalR: rCount ? totalR : null, rCount: rCount, noStop: noStop, hints: hints.slice(0, MAX_HINTS) };
   }
 
+  /* ------------------------------------------------------------ v5.4.0 several take-profits */
+  var MAX_TARGETS = 10;
+  var QUICK = { "50/50": ["50", "50"], "50/30/20": ["50", "30", "20"], "33/33/34": ["33", "33", "34"] };
+  /** n whole percentages that add up to 100 (the last one takes the rest): 3 → 33/33/34, 6 → 16×5 + 20. */
+  function evenShares(n) {
+    n = Math.max(1, Math.min(MAX_TARGETS, n | 0));
+    var each = Math.floor(100 / n), out = [];
+    for (var i = 0; i < n; i++) out.push(String(i === n - 1 ? 100 - each * (n - 1) : each));
+    return out;
+  }
+  /**
+   * Checks the targets of an order form and sorts them.
+   * list = [{ price (string or "" for "let the rest run"), share (percent string) }]; ref = entry (or current price).
+   * Returns { block: code | null, idx (row of the problem in the given list), sum, sorted: [{ price|null, share, from }] }.
+   * Codes: TARGET_SHARE (share not above 0), TARGET_SUM (shares ≠ 100), TP_LONG / TP_SHORT (wrong side of the entry),
+   *        TARGET_SAME (two targets at one price), RUNNER_ONE (more than one "rest"), RUNNER_STOP ("rest" needs a stop or trailing).
+   */
+  function checkTargets(side, ref, list, hasStop) {
+    var L = isLong(side), sum = ZERO, out = { block: null, idx: -1, sum: null, sorted: [] };
+    var fail = function (code, i) { if (!out.block) { out.block = code; out.idx = i; } };
+    var runners = 0;
+    list.forEach(function (x, i) {
+      var sh = has(x.share) ? Dd(x.share) : ZERO;
+      if (!sh.gt(ZERO)) fail("TARGET_SHARE", i);
+      sum = sum.add(sh);
+      if (!has(x.price)) { runners++; if (runners > 1) fail("RUNNER_ONE", i); return; }
+      if (has(ref)) { var d = Dd(x.price).sub(ref); if (L ? !d.gt(ZERO) : !d.lt(ZERO)) fail(L ? "TP_LONG" : "TP_SHORT", i); }
+    });
+    out.sum = sum;
+    if (!out.block && sum.cmp(HUNDRED) !== 0) fail("TARGET_SUM", -1);
+    var priced = list.map(function (x, i) { return { price: has(x.price) ? Dd(x.price).toPlain() : null, share: x.share, from: i }; });
+    var withPx = priced.filter(function (x) { return x.price; }), rest = priced.filter(function (x) { return !x.price; });
+    withPx.sort(function (a, b) { var c = Dd(a.price).cmp(Dd(b.price)); return L ? c : -c; });
+    for (var k = 1; k < withPx.length; k++) if (Dd(withPx[k].price).cmp(Dd(withPx[k - 1].price)) === 0) fail("TARGET_SAME", withPx[k].from);
+    if (rest.length && !hasStop) fail("RUNNER_STOP", rest[0].from);
+    out.sorted = withPx.concat(rest);
+    return out;
+  }
+  /**
+   * Splits the quantity by the shares: every part is rounded DOWN to the step, the rounding rest goes to the last target.
+   * Returns { block: null | "TARGET_MIN", idx, qtys: [Decimal] }. A part below the minimum quantity (or 0) is refused.
+   */
+  function splitQty(qty, shares, step, minQty) {
+    var q = Dd(qty), out = { block: null, idx: -1, qtys: [] }, used = ZERO;
+    shares.forEach(function (sh, i) {
+      var part;
+      if (i === shares.length - 1) part = q.sub(used);
+      else {
+        part = q.mul(Dd(sh)).div(HUNDRED);
+        if (has(step) && Dd(step).gt(ZERO)) part = part.floorToStep(step);
+        used = used.add(part);
+      }
+      out.qtys.push(part);
+      if (!out.block && (!part.gt(ZERO) || (has(minQty) && part.lt(minQty)))) { out.block = "TARGET_MIN"; out.idx = i; }
+    });
+    return out;
+  }
+  /**
+   * Preview per target. o = { side, entry, sl, qty, targets: [{ price|null, qty }], settings: { takerFee, makerFee, slipBps } | null,
+   *   entryFee: "taker" | "maker" }. Costs as in the paper engine: target = limit (maker fee, no slippage), stop = taker + slippage.
+   * Returns { risk0, rows: [{ price, qty, profit, r }], totalR, totalProfit, runner } – r of a target = its profit ÷ start risk,
+   * so the R of all targets add up to the total R (the weighted average of the targets).
+   */
+  function targetPreview(o) {
+    var st = o.settings || {}, L = isLong(o.side), e = Dd(o.entry), q = Dd(o.qty);
+    var fIn = pct(o.entryFee === "maker" ? (st.makerFee || "0") : (st.takerFee || "0")), fTp = pct(st.makerFee || "0");
+    var risk0 = null;
+    if (has(o.sl) && !stopProblem(o.side, o.entry, o.sl)) {
+      var s = Dd(st.slipBps || "0").div(TENK), sx = L ? Dd(o.sl).mul(ONE.sub(s)) : Dd(o.sl).mul(ONE.add(s));
+      risk0 = (L ? e.sub(sx) : sx.sub(e)).mul(q).add(q.mul(sx).mul(pct(st.takerFee || "0"))).add(q.mul(e).mul(fIn));
+    }
+    var total = ZERO, all = true;
+    var rows = o.targets.map(function (x) {
+      var k = Dd(x.qty);
+      if (!has(x.price)) { all = false; return { price: null, qty: k, profit: null, r: null }; }
+      var px = Dd(x.price), gross = (L ? px.sub(e) : e.sub(px)).mul(k);
+      var profit = gross.sub(k.mul(px).mul(fTp)).sub(k.mul(e).mul(fIn));
+      total = total.add(profit);
+      return { price: px, qty: k, profit: profit, r: risk0 && risk0.gt(ZERO) ? profit.div(risk0) : null };
+    });
+    return { risk0: risk0, rows: rows, totalProfit: total, runner: !all,
+      totalR: risk0 && risk0.gt(ZERO) ? total.div(risk0) : null };
+  }
+  /** Journal: "2/3" (targets with a price reached / planned) or null for trades without several targets. */
+  function targetsHit(tr) {
+    if (!tr || !tr.targets || !(tr.targets.n > 0)) return null;
+    return { hit: tr.targets.hit | 0, n: tr.targets.n | 0 };
+  }
+  /** How often TP1, TP2 … were reached over all trades with several targets: [{ n, hit, of }]. */
+  function targetStats(trades) {
+    var by = [];
+    (trades || []).forEach(function (tr) {
+      if (!tr || !Array.isArray(tr.tps)) return;
+      tr.tps.forEach(function (x) {
+        if (!x || !x.price || !(x.n > 0) || x.n > MAX_TARGETS) return;
+        var b = by[x.n - 1] || (by[x.n - 1] = { n: x.n, hit: 0, of: 0 });
+        b.of++; if (x.hit) b.hit++;
+      });
+    });
+    return by.filter(Boolean);
+  }
+
   return { PRESETS: PRESETS, DEFAULT_PCT: DEFAULT_PCT, MIN_R: MIN_R, LIQ_NEAR: LIQ_NEAR, MIN_TRADES: MIN_TRADES,
     stopProblem: stopProblem, liqPrice: liqPrice, liqCheck: liqCheck, targetR: targetR, plan: plan, manualCheck: manualCheck,
-    tradeRiskPct: tradeRiskPct, median: median, insights: insights };
+    tradeRiskPct: tradeRiskPct, median: median, insights: insights,
+    MAX_TARGETS: MAX_TARGETS, QUICK: QUICK, evenShares: evenShares, checkTargets: checkTargets, splitQty: splitQty,
+    targetPreview: targetPreview, targetsHit: targetsHit, targetStats: targetStats };
 })();
 if (typeof module !== "undefined") module.exports = LotwiseRisk;
