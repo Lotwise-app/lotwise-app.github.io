@@ -39,9 +39,10 @@ def _watch(pg):
 
 
 # v5.3.0: new users size by risk % in Practice. The older sections were written for a user who types the
+# (only on Practice pages /trade/ – other pages must stay free of stored data)
 # quantity, so every test browser starts as such a user ("Enter quantity myself"), unless the page URL
 # contains "lwfresh" (the v5.3.0 section tests the real first visit) or a choice is already stored.
-LEGACY_SIZE = ("try{if(location.search.indexOf('lwfresh')<0&&!localStorage.getItem('lw-practice-size'))"
+LEGACY_SIZE = ("try{if(/\\/trade\\//.test(location.pathname)&&location.search.indexOf('lwfresh')<0&&!localStorage.getItem('lw-practice-size'))"
                "localStorage.setItem('lw-practice-size','{\"mode\":\"qty\",\"pct\":\"0.5\",\"own\":false}')}catch(e){}")
 
 
