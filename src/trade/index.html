@@ -221,6 +221,32 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .jhints{display:grid;gap:6px;margin:0 0 10px}.jhints:empty{display:none}
 .jhint{font-size:13px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.5);border-radius:8px;padding:8px 10px;color:var(--ink)}
 .jnostop{font-size:12px;color:var(--muted)}
+/* v5.4.0 several take-profits */
+.tpbox{margin-top:8px}
+.tprow{display:grid;grid-template-columns:40px minmax(0,1fr) 84px 40px;gap:6px;align-items:center;margin-bottom:6px}
+.tprow .tpn{font:700 12px/1 ui-monospace,Menlo,monospace;color:var(--long)}
+.tprow input{width:100%;min-height:40px;font-family:ui-monospace,Menlo,monospace}
+.tprow .tpsh{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--muted)}
+.tprow .tpx{min-width:40px;min-height:40px;border:1px solid var(--line);background:none;border-radius:8px;color:var(--muted);font-size:18px;cursor:pointer}
+.tprow .tprun{grid-column:2/-1;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);min-height:32px}
+.tprow.bad input{border-color:var(--short)}
+.tp-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tp-quick{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px;color:var(--muted)}.tp-quick .btn{min-height:36px;padding:4px 8px;font-size:12px}
+.tp-sum{font-size:12px;margin:6px 0 0;color:var(--muted)}.tp-sum.bad{color:#FCA5A5}
+.tp-opts{margin-top:6px;font-size:13px;display:grid;gap:4px}.tp-opts label{display:flex;gap:8px;align-items:center;min-height:36px}
+.tp-opts .hint{margin:0;font-size:12px;color:var(--muted)}
+.ptg{display:grid;grid-template-columns:40px minmax(0,1fr) 84px 40px;gap:6px;align-items:center;margin:4px 0;font-size:13px}
+.ptg.hit{grid-template-columns:40px 1fr;color:var(--muted)}.ptg.hit .tpn::after{content:" ✓";color:var(--long)}
+.ptg input{width:100%;min-height:40px;font-family:ui-monospace,Menlo,monospace}
+.ptg .tpx{min-width:40px;min-height:40px;border:1px solid var(--line);background:none;border-radius:8px;color:var(--muted);font-size:18px;cursor:pointer}
+.ptg .tpn{font:700 12px/1 ui-monospace,Menlo,monospace;color:var(--long)}
+.ptg .tpsh{display:flex;align-items:center;gap:3px;font-size:12px;color:var(--muted)}
+.ptg .tprun{grid-column:2/-1;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);min-height:32px}
+.postg{margin-top:8px}.postg .tools{margin-top:4px}
+.tgd summary{cursor:pointer;list-style:none}.tgd summary::-webkit-details-marker{display:none}.tgd summary::after{content:" ▾";color:var(--muted)}
+.tgfills{font-size:12px;margin:4px 0 0;padding:0;list-style:none;text-align:start;white-space:nowrap}
+.tprun input[type=checkbox],.tp-opts input[type=checkbox]{width:20px;height:20px;min-height:0;flex:0 0 auto;margin:0}
+.tgstat{font-size:12px;color:var(--muted);margin:0 0 10px}.tgstat b{color:var(--ink);font-weight:600}
 .row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
 .row span:first-child{color:var(--muted)}
 .row span:last-child{text-align:right}
@@ -380,9 +406,16 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
           <label class="f" id="limitBox" hidden><span id="opriceLabel" data-i18n="price">Limit price</span><input id="oprice" inputmode="decimal"></label>
           <label class="f"><span data-i18n="lev">Leverage</span><input id="olev" inputmode="decimal" value="5"></label>
           <label class="f"><span data-i18n="sl">Stop-loss</span><input id="osl" inputmode="decimal"></label>
-          <label class="f"><span data-i18n="tp">Take-profit</span><input id="otp" inputmode="decimal"></label>
+          <label class="f" id="otpBox"><span data-i18n="tp">Take-profit</span><input id="otp" inputmode="decimal"></label>
           <label class="f"><span data-i18n="trail">Trailing stop</span><select id="otrailMode"><option value="" data-i18n="trailOff">off</option><option value="pct" data-i18n="trailPct">distance in %</option><option value="price" data-i18n="trailPrice">distance in price</option></select></label>
           <label class="f" id="otrailBox" hidden><span data-i18n="trailDist">Distance</span><input id="otrail" inputmode="decimal"></label>
+        </div>
+        <div class="tpbox" id="tpBox">
+          <div id="tpRows"></div>
+          <div class="tp-tools"><button type="button" class="btn" id="tpAdd">+ Add target</button>
+            <span class="tp-quick" id="tpQuick" hidden><span id="tpQuickL">Split:</span><button type="button" class="btn" data-tq="50/50">50/50</button><button type="button" class="btn" data-tq="50/30/20">50/30/20</button><button type="button" class="btn" data-tq="33/33/34">33/33/34</button></span></div>
+          <p class="tp-sum" id="tpSum" hidden></p>
+          <div class="tp-opts" id="tpOpts" hidden><label><input type="checkbox" id="tpBe"> <span id="tpBeL">After TP1: stop to entry</span></label><label><input type="checkbox" id="tpTrail"> <span id="tpTrailL">Move the stop to the previous target</span></label><p class="hint" id="tpOptNote"></p></div>
         </div>
         <div class="seg sizemode" role="group" id="sizeMode" hidden>
           <button type="button" data-sizemode="risk" aria-pressed="false" id="smRisk">Risk %</button>
@@ -445,7 +478,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <footer>
   <div class="wrap">
     <p data-i18n="disclaimer">Simulation for learning. No signals, no investment advice. Real fills, fees and liquidation rules differ by exchange. Public market data from Binance, OKX, Bybit and other exchanges.</p>
-    <p>Lotwise v5.3.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
+    <p>Lotwise v5.4.0 · <a href="../calculator/" data-i18n="navCalc">Calculator</a> · <a href="../trade/" data-i18n="navTrade">Practice</a> · <a href="../journal/" data-i18n="navJournal">Journal</a> · <a href="../learn/" data-i18n="navLearn">Learn</a> · <a href="../markets/" data-i18n="navMarkets">Markets today</a> · <a href="../news/" data-i18n="navNews">News</a> · <a href="../pro/" data-i18n="navPro">Pro data</a> · <!--LW_BROKERS--><a href="../teacher/" data-i18n="navTeacher">For teachers</a> · <a href="../kontakt/" data-i18n="navContact">Contact</a> · <a href="../datenschutz/" data-i18n="navPrivacy">Privacy</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io">GitHub</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues" data-i18n="bug">Report a bug</a> · <a href="https://github.com/Lotwise-app/lotwise-app.github.io/issues/new?template=translation.yml" data-i18n="reportTranslation">Report a translation issue</a></p>
   </div>
 </footer>
 
@@ -469,6 +502,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <script src="/trade/orders-i18n.js"></script>
 <script src="../risk-coach.js"></script>
 <script src="/trade/risk-i18n.js"></script>
+<script src="/trade/targets-i18n.js"></script>
 <script>
 /* ============================================================ texts ===== */
 const T = {
@@ -1824,6 +1858,7 @@ const T = {
 let lang = "en";
 if (window.LotwiseOrdersI18n) LotwiseOrdersI18n.merge(T);   // v3.7.0 order types
 if (window.LotwiseRiskI18n) LotwiseRiskI18n.merge(T);       // v5.3.0 risk coach
+if (window.LotwiseTargetsI18n) LotwiseTargetsI18n.merge(T); // v5.4.0 several take-profits
 (function initLang() {
   let pageLang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
   if (pageLang.indexOf("pt") === 0) pageLang = "pt"; else pageLang = pageLang.slice(0, 2);
@@ -1913,6 +1948,7 @@ function coachPlan() {
   const sl = v("#osl") || null, tp = v("#otp") || null, lev = v("#olev") || "1";
   if (![entry, sl, tp, lev].every(x => x === null || validNum(x)) || !D(entry).gt("0") || !D(lev).gt("0")) return null;
   const o = { side: side, entry: entry, sl: sl, tp: tp, lev: lev, type: otype, settings: a.settings, spec: spec || {} };
+  if (tgMulti()) o.tps = TG.map(x => x.run ? "" : tgVal(x.price)).filter(x => x && validNum(x));   // v5.4.0: the 2R note uses the farthest target
   try {
     if (sizeMode() === "risk") {
       const pct = riskPctNow();
@@ -1936,6 +1972,7 @@ function coachText(code, c) {
 function renderCoach(c) {
   const box = $("#ocoach"), btn = $("#oplace");
   let html = "", lock = false;
+  if (tgLock) { lock = true; html += `<div class="coach bad" data-coach="TARGETS">${esc(tgLock)}</div>`; }
   if (c) {
     const p = c.p, levNote = `<small>${esc(t("rkLevNote"))}</small>`;
     if (c.kind === "risk" && p.block) {
@@ -1961,6 +1998,158 @@ function askConfirm(code) {
   $("#askGo").addEventListener("click", () => { askForced = code; $("#oplace").click(); });
   $("#askFix").focus();
 }
+
+/* ================================== v5.4.0 several take-profits (order form) ===== */
+let TG = [{ price: "", share: "100", run: false }];   // TG[0].price is the field #otp
+let tgLock = null;                                     // text when the targets lock the place button
+const tgVal = x => String(x == null ? "" : x).trim().replace(",", ".");
+function tgMulti() { return TG.length > 1 && !!window.LotwiseRisk; }
+function tgEven() { const sh = LotwiseRisk.evenShares(TG.length); TG.forEach((x, i) => { x.share = sh[i]; }); }
+const tgPctTxt = d => fmt(d, D(d).toPlain().indexOf(".") >= 0 ? 2 : 0);
+function renderTargetsForm(focusIdx) {
+  const box = $("#tpBox");
+  if (!window.LotwiseRisk) { box.hidden = true; return; }
+  TG[0].price = tgVal($("#otp").value);
+  const n = TG.length, multi = n > 1;
+  $("#otpBox").hidden = multi;
+  let h = "";
+  if (multi) TG.forEach((x, i) => {
+    h += `<div class="tprow" data-tgrow="${i}"><span class="tpn">TP${i + 1}</span>` +
+      `<input data-tgp="${i}" inputmode="decimal" aria-label="TP${i + 1}" value="${esc(x.run ? "" : x.price)}" placeholder="${esc(x.run ? t("tgRest") : t("tp"))}"${x.run ? " disabled" : ""}>` +
+      `<label class="tpsh"><input data-tgs="${i}" inputmode="decimal" aria-label="TP${i + 1} ${esc(t("tgShare"))}" value="${esc(x.share)}"><span>%</span></label>` +
+      `<button type="button" class="tpx" data-tgx="${i}" aria-label="${esc(t("tgRemove", { n: i + 1 }))}" title="${esc(t("tgRemove", { n: i + 1 }))}">×</button>` +
+      (i === n - 1 ? `<label class="tprun" title="${esc(t("tgRunHint"))}"><input type="checkbox" data-tgr="${i}"${x.run ? " checked" : ""}> ${esc(t("tgRun"))}</label>` : "") + `</div>`;
+  });
+  $("#tpRows").innerHTML = h;
+  $("#tpAdd").disabled = n >= LotwiseRisk.MAX_TARGETS;
+  $("#tpQuick").hidden = !multi;
+  $("#tpOpts").hidden = !multi;
+  tgLabels();
+  if (focusIdx != null) { const el = document.querySelector(`[data-tgp="${focusIdx}"]`); if (el && !el.disabled) el.focus(); }
+}
+function tgLabels() {
+  if (!window.LotwiseRisk) return;
+  $("#tpAdd").textContent = t("tgAdd"); $("#tpQuickL").textContent = t("tgQuick");
+  $("#tpBeL").textContent = t("tgOptBe"); $("#tpTrailL").textContent = t("tgOptTrail"); $("#tpOptNote").textContent = t("tgOptNote");
+}
+function tgMsg(chk, ref) {
+  const n = chk.idx + 1, c = chk.block;
+  if (c === "TARGET_SUM") return t("tgSumBad", { sum: tgPctTxt(chk.sum) });
+  if (c === "TP_LONG") return t("tgWrongLong", { n: n, price: fmt(ref, pd()) });
+  if (c === "TP_SHORT") return t("tgWrongShort", { n: n, price: fmt(ref, pd()) });
+  if (c === "TARGET_SAME") return t("tgSame", { n: n });
+  if (c === "TARGET_SHARE") return t("tgShareBad", { n: n });
+  if (c === "RUNNER_ONE") return t("tgRunOne");
+  if (c === "RUNNER_STOP") return t("tgRunStop");
+  return t("err").INVALID;
+}
+/* checks + sorts the form targets and splits the quantity (engine units). { err, idx } | { sorted, opts, tps? } | null */
+function formTargets(o, ref) {
+  if (!tgMulti()) return null;
+  const rows = TG.map(x => ({ price: x.run ? "" : tgVal(x.price), share: tgVal(x.share) }));
+  const badNum = rows.findIndex(x => (x.price && !validNum(x.price)) || (x.share && !validNum(x.share)));
+  if (badNum >= 0) return { err: t("err").INVALID, idx: badNum };
+  const chk = LotwiseRisk.checkTargets(side, ref || null, rows, !!(o.sl || o.trail));
+  if (chk.block) return { err: tgMsg(chk, ref), idx: chk.idx };
+  const out = { sorted: chk.sorted, opts: { be: $("#tpBe").checked, trail: $("#tpTrail").checked } };
+  if (!o.qty || !validNum(o.qty) || !D(o.qty).gt("0")) return out;
+  const sp = o.spec || {}, split = LotwiseRisk.splitQty(o.qty, chk.sorted.map(x => x.share), sp.step || null, sp.minQty || null);
+  if (split.block) {
+    const show = q => o.cfd ? fmt(D(q).div(o.cfd.contract), qd()) + " " + ct("lots") : fmt(q, qd());
+    return { err: t("tgMin", { n: split.idx + 1, q: show(split.qtys[split.idx]), min: show(sp.minQty || sp.step || "0") }), idx: chk.sorted[split.idx].from };
+  }
+  out.tps = chk.sorted.map((x, i) => ({ price: x.price, qty: split.qtys[i].toPlain() }));
+  return out;
+}
+/* sum line, sorted note, the row with the problem, and the lock text */
+function renderTgStatus(o) {
+  const el = $("#tpSum");
+  tgLock = null;
+  if (!tgMulti()) { el.hidden = true; return; }
+  const v = id => tgVal($(id).value);
+  const ref = otype !== "market" && v("#oprice") && validNum(v("#oprice")) ? v("#oprice") : lastPrice;
+  const f = o && (o.tgErr || o.tgSorted) ? (o.tgErr || { sorted: o.tgSorted })
+    : formTargets({ sl: v("#osl") || null, trail: $("#otrailMode").value && v("#otrail") ? 1 : null, qty: null }, ref);
+  let sum = D("0"); TG.forEach(x => { const sh = tgVal(x.share); if (sh && validNum(sh)) sum = sum.add(sh); });
+  el.hidden = false;
+  el.className = "tp-sum" + (sum.cmp(D("100")) !== 0 ? " bad" : "");
+  el.textContent = t("tgSum", { sum: tgPctTxt(sum) }) + (f && f.sorted && f.sorted.some((x, i) => x.from !== i) ? " · " + t("tgSorted") : "");
+  document.querySelectorAll(".tprow").forEach(r => r.classList.toggle("bad", !!(f && f.err && Number(r.dataset.tgrow) === f.idx)));
+  if (f && f.err) tgLock = f.err;
+}
+/* preview per target: price, quantity, profit and R (start risk); the sum of the R = the weighted average */
+function tgPreview(o, ref) {
+  if (!o.tps) return "";
+  const a = A(), L = side === "LONG";
+  let entry, qty = o.qty, settings = a.settings;
+  if (o.cfd) {
+    entry = otype === "limit" ? D(ref) : Paper.cfdEntry(side, ref, o.cfd, true);
+    qty = D(o.qty).mul(o.cfd.qc).toPlain(); settings = { takerFee: "0", makerFee: "0", slipBps: "0" };   // CFD: spread in the entry, commission not in the preview
+  } else {
+    const sl = D(settings.slipBps || "0").div("10000");
+    entry = otype === "limit" ? D(ref) : D(ref).mul(L ? D("1").add(sl) : D("1").sub(sl));
+  }
+  const pv = LotwiseRisk.targetPreview({ side: side, entry: entry.toPlain(), sl: o.sl, qty: qty, settings: settings, entryFee: otype === "limit" ? "maker" : "taker",
+    targets: o.tps.map(x => ({ price: x.price, qty: o.cfd ? D(x.qty).mul(o.cfd.qc).toPlain() : x.qty })) });
+  const ccy = " " + (o.cfd ? "USD" : quoteCcy());
+  const qShow = q => o.cfd ? fmt(D(q).div(o.cfd.contract), qd()) + " " + ct("lots") : fmt(q, qd());
+  let h = `<div id="tgPrev">`;
+  pv.rows.forEach((r, i) => {
+    const money = r.profit ? `<span class="${r.profit.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(r.profit, 2)}${esc(ccy)}</span>` : "–";
+    h += row(`TP${i + 1} · ` + (r.price ? fmt(r.price, pd()) : t("tgRest")), esc(qShow(o.tps[i].qty)) + " · " + money + " · " + (r.r ? fmt(r.r, 2) + " R" : "–"), "tgp");
+  });
+  h += row(t("tgTotal") + (pv.runner ? " + " + t("tgRest") : ""), `<b>${fmt(pv.totalProfit, 2)}${esc(ccy)}</b> · ` +
+    (pv.totalR ? `<b id="tgTotalR">${fmt(pv.totalR, 2)} R</b> (${esc(t("tgWeighted"))})` : esc(t("tgNoR"))));
+  return h + "</div>";
+}
+function tgFormLines(o) {
+  const list = o.tgSorted || TG.map((x, i) => ({ price: x.run ? null : tgVal(x.price), from: i }));
+  const ok = list.filter(x => x.price && validNum(x.price));
+  tgLineMap = ok.map(x => x.from);
+  return ok.map((x, i) => ({ price: Number(x.price), color: "rgba(53,201,130,.7)", label: "TP" + (i + 1), dash: [6, 4] }));
+}
+function wireTargetsForm() {
+  const box = $("#tpBox");
+  box.addEventListener("input", e => {
+    const el = e.target, i = Number(el.dataset.tgp != null ? el.dataset.tgp : el.dataset.tgs);
+    if (el.dataset.tgp != null) { TG[i].price = el.value; if (i === 0) $("#otp").value = el.value; }
+    else if (el.dataset.tgs != null) TG[i].share = el.value;
+    else return;
+    renderSummary();
+  });
+  box.addEventListener("change", e => {
+    const el = e.target;
+    if (el.dataset.tgr != null) { const x = TG[Number(el.dataset.tgr)]; x.run = el.checked; if (x.run) x.price = ""; if (Number(el.dataset.tgr) === 0) $("#otp").value = ""; renderTargetsForm(); renderSummary(); }
+    else if (el.id === "tpBe" || el.id === "tpTrail") renderSummary();
+  });
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "tpAdd") {
+      TG[0].price = tgVal($("#otp").value);
+      if (TG.length >= LotwiseRisk.MAX_TARGETS) { message(t("tgMax")); return; }
+      TG.forEach(x => { x.run = false; });
+      TG.push({ price: "", share: "0", run: false }); tgEven();
+      renderTargetsForm(TG.length - 1); renderSummary(); return;
+    }
+    if (b.dataset.tgx != null) {
+      const i = Number(b.dataset.tgx);
+      TG.splice(i, 1);
+      if (i === 0) $("#otp").value = TG[0].run ? "" : TG[0].price;
+      if (TG.length === 1) { TG[0].share = "100"; if (TG[0].run) { TG[0].run = false; TG[0].price = ""; } } else tgEven();
+      renderTargetsForm(); renderSummary();
+      const nx = document.querySelector(`[data-tgx="${Math.min(i, TG.length - 1)}"]`) || $("#tpAdd"); nx.focus(); return;
+    }
+    if (b.dataset.tq) {
+      const sh = LotwiseRisk.QUICK[b.dataset.tq]; if (!sh) return;
+      TG[0].price = tgVal($("#otp").value);
+      while (TG.length < sh.length) TG.push({ price: "", share: "0", run: false });
+      TG.length = sh.length;
+      TG.forEach((x, i) => { x.share = sh[i]; if (i < sh.length - 1) x.run = false; });
+      renderTargetsForm(); renderSummary();
+    }
+  });
+}
+function tgReset() { TG = [{ price: "", share: "100", run: false }]; $("#tpBe").checked = false; $("#tpTrail").checked = false; renderTargetsForm(); }
 
 /* ============================================================== the chart ===== */
 function Chart(canvas, legend) {
@@ -3248,15 +3437,20 @@ function handleEvents(ev) {
   ev.forEach(e => {
     if (e.type === "REJECT") message(t("rejected", { price: fmt(e.price, pd()) }), false);
     if (e.type === "TRAIL") { const ps = $("#psl"); if (ps && document.activeElement !== ps) ps.value = e.sl; }
+    if (e.type === "TARGET") { const p = A().position; message(t("tgFill", { n: e.n, q: p ? posQtyTxt(p, e.qty) : fmt(e.qty, qd()), price: fmt(e.price, pd()) }), true); }
+    if (e.type === "STOP_MOVED") { const ps = $("#psl"); if (ps && document.activeElement !== ps) ps.value = e.sl;
+      const m = $("#omsg"); const txt = t("tgStopMoved", { price: fmt(e.sl, pd()) }); if (m.textContent) m.firstChild.textContent += " " + txt; else message(txt, true); }
     if (e.type === "CLOSE") { message(t("closed", { ccy: quoteCcy(), net: fmt(e.trade.net, 2) }), !D(e.trade.net).lt("0")); renderJournal(); } });
 }
 function message(text, ok) { $("#omsg").innerHTML = text ? `<div class="msg ${ok ? "ok" : "err"}">${esc(text)}</div>` : ""; }
 function errText(e) {
+  if (e && e.tgMsg) return e.tgMsg;
   const code = e && (e.code && e.code !== "PAPER" ? e.code : e.message);
+  if (code && /^(TARGET|RUNNER)/.test(code) && t("tgE_" + code) !== "tgE_" + code) return t("tgE_" + code);
   if (CFD && code && ct("e_" + code) !== "e_" + code) return ct("e_" + code);
   return t("err")[code] ? t("err")[code].replace("{step}", spec && spec.step ? spec.step : "") : t("err").INVALID;
 }
-function readOrder() {
+function readOrder(soft) {
   const v = id => $(id).value.trim().replace(",", ".");
   const o = { side, qty: v("#oqty"), lev: v("#olev") || "1", sl: v("#osl") || null, tp: v("#otp") || null,
     symbol: base(), exchange: $("#ex").value, mode: mode, spec: spec };
@@ -3273,11 +3467,18 @@ function readOrder() {
     o.cfd = ext;
     o.spec = spec ? { step: D(spec.step).mul(ext.contract).toPlain(), minQty: D(spec.minQty).mul(ext.contract).toPlain() } : null;
   }
+  // v5.4.0 several targets: checked, sorted and the quantity split (rounded down; the rest goes to the last target)
+  if (tgMulti()) {
+    const f = formTargets(o, (otype === "limit" || otype === "stop") && o.price ? o.price : lastPrice);
+    if (f.err) { if (soft) o.tgErr = f; else { const e = new Error("TARGETS"); e.tgMsg = f.err; throw e; } }
+    else { o.tp = null; o.tgSorted = f.sorted; o.tpOpts = f.opts; if (f.tps) o.tps = f.tps; }
+  }
   return o;
 }
 function placeOrder() {
   const forced = askForced; askForced = null;
   if (!lastPrice) { message(t("needPrice")); return; }
+  if (tgMulti()) { renderSummary(); if (tgLock) { message(""); const el = document.querySelector(".tprow.bad input:not([disabled])"); if (el) el.focus(); return; } }
   if (cfdOn() && cfdClosedFn()(cfdNowMs())) { message(ct("closedNoFill")); renderCfdInfo(); return; }
   // v5.3.0 risk coach: the risk way needs a stop and a size that fits; the manual way asks first without a stop
   const coach = coachPlan();
@@ -3301,6 +3502,7 @@ function placeOrder() {
     a.lastTime = mode === "live" ? Date.now() : a.lastTime; save();
     try { window.LotwiseStats && LotwiseStats.event("paper-open"); } catch (e) {}
     ["#oqty", "#osl", "#otp", "#otrail"].forEach(id => { $(id).value = ""; });
+    tgReset();
   } catch (e) { message(errText(e)); }
   renderAll();
 }
@@ -3334,8 +3536,13 @@ function renderSummary() {
   const coach = coachPlan();
   if (coach && coach.kind === "risk") $("#oqty").value = coach.p.qty ? coach.p.qty.toPlain() : "";
   else if (!coach && sizeMode() === "risk" && !cfdOn()) $("#oqty").value = "";
+  let tgO = null;
+  const r0 = document.querySelector('[data-tgp="0"]');
+  if (r0 && document.activeElement !== r0 && r0.value !== $("#otp").value && !TG[0].run) r0.value = $("#otp").value;
+  if (TG.length) TG[0].price = TG[0].run ? "" : tgVal($("#otp").value);
   try {
-    const o = readOrder(), ref = otype !== "market" && o.price ? o.price : lastPrice, priced = otype === "limit" ? "Limit" : "Stop";
+    const o = readOrder(true), ref = otype !== "market" && o.price ? o.price : lastPrice, priced = otype === "limit" ? "Limit" : "Stop";
+    tgO = o;
     if (!ref) throw new Error("x");
     if (o.cfd) {
       const c = o.cfd, q = D(o.qty), lev = D(o.lev), U = "USD";
@@ -3379,6 +3586,7 @@ function renderSummary() {
     if (o.tp) lines.push({ price: Number(o.tp), color: "rgba(53,201,130,.7)", label: "TP", dash: [6, 4] });
     if (otype !== "market" && o.price) lines.push({ price: Number(o.price), color: "rgba(161,170,163,.8)", label: priced, dash: [6, 4] });
     }
+    if (o.tgSorted || o.tgErr) { html += tgPreview(o, ref); lines = lines.filter(l => l.label !== "TP").concat(tgFormLines(o)); }
   } catch (e) { html = ""; lines = []; }
   box.innerHTML = html;
   const pos = a.position, live = [];
@@ -3386,14 +3594,19 @@ function renderSummary() {
     live.push({ price: Number(pos.entry), color: "#E4E8E5", label: "Entry" }, { price: Number(pos.liq), color: "#F59E0B", label: pos.cfd ? "Stop-out" : "Liq", dash: [4, 4] });
     if (pos.sl) live.push({ price: Number(pos.sl), color: "#EF4444", label: "SL" });
     if (pos.tp) live.push({ price: Number(pos.tp), color: "#35C982", label: "TP" });
+    // v5.4.0: one line per target – open ones can be dragged, reached ones are ticked off
+    if (pos.tps) pos.tps.forEach(x => { if (!x.price) return;
+      live.push(x.hit ? { price: Number(x.price), color: "rgba(53,201,130,.4)", label: "TP" + x.n + " ✓", dash: [2, 3] } : { price: Number(x.price), color: "#35C982", label: "TP" + x.n }); });
     lines = [];
   }
   if (pos && pos.trail) live.push({ price: Number(pos.trail.best), color: "rgba(161,170,163,.6)", label: "Trail", dash: [1, 3] });
   a.orders.forEach(o => { live.push({ price: Number(o.price), color: "#A1AAA3", label: o.type === "stop" ? "Stop" : "Limit", dash: [4, 4] });
-    if (o.sl) live.push({ price: Number(o.sl), color: "#EF4444", label: "SL", dash: [2, 3] }); if (o.tp) live.push({ price: Number(o.tp), color: "#35C982", label: "TP", dash: [2, 3] }); });
+    if (o.sl) live.push({ price: Number(o.sl), color: "#EF4444", label: "SL", dash: [2, 3] }); if (o.tp) live.push({ price: Number(o.tp), color: "#35C982", label: "TP", dash: [2, 3] });
+    if (o.tps) o.tps.forEach((x, i) => { if (x.price) live.push({ price: Number(x.price), color: "#35C982", label: "TP" + (i + 1), dash: [2, 3] }); }); });
   chart.setLines((mode === "live" && (pos || a.orders.length) && !sameMarket(a)) ? lines : live.concat(lines));
   $("#oplace").textContent = t(otype === "market" ? "place" : otype === "stop" ? "placeStop" : "placeLimit", { side: side });
   $("#oplace").className = "btn place " + side;
+  renderTgStatus(tgO);
   renderCoach(coach);
 }
 /* loss at stop and net R:R for the form, with the same costs as the simulation */
@@ -3420,7 +3633,8 @@ function positionUiKey(a) {
   const p = a.position;
   const orderIds = (a.orders || []).map(o => o.id).join(",");
   if (!p) return "none|" + orderIds;
-  return [p.side, p.symbol, p.exchange || "", String(p.qty), String(p.entry), String(p.lev), orderIds, p.trail ? p.trail.mode + p.trail.dist : "", (p.exits || []).length].join("|");
+  return [p.side, p.symbol, p.exchange || "", String(p.qty), String(p.entry), String(p.lev), orderIds, p.trail ? p.trail.mode + p.trail.dist : "", (p.exits || []).length,
+    (p.tps || []).map(x => x.n + ":" + (x.hit ? 1 : 0) + ":" + x.price + ":" + x.qty).join(","), p.tpOpts ? (p.tpOpts.be ? "b" : "") + (p.tpOpts.trail ? "t" : "") : "", posTgDraft === p.id ? "d" : ""].join("|");
 }
 function updatePositionLive(a, p) {
   const mark = $("#posMark"), upnlEl = $("#posUpnl"), fund = $("#posFund");
@@ -3452,7 +3666,7 @@ function wirePositionControls() {
   const bs = $("#pstops");
   if (bs) bs.onclick = () => {
     try {
-      const v = id => $(id).value.trim().replace(",", ".") || null;
+      const v = id => $(id) ? $(id).value.trim().replace(",", ".") || null : null;
       Paper.setStops(A(), v("#psl"), v("#ptp"), lastPrice);
       save();
       message(t("saved"), true);
@@ -3490,6 +3704,108 @@ function wirePositionControls() {
     b.onclick = () => { Paper.cancelOrder(A(), Number(b.dataset.cancel)); save(); renderAll(); };
   });
 }
+/* ---- v5.4.0 targets of the open position: reached ones ticked off, open ones changeable (price + share of the rest) ---- */
+let PTG = [], posTgDraft = null;
+function posTgInit(p) {
+  if (!p.tps) { PTG = [{ price: p.tp || "", share: "50", run: false }, { price: "", share: "50", run: false }]; return; }
+  const open = p.tps.filter(x => !x.hit && D(x.qty).gt("0")), q = D(p.qty);
+  let used = D("0");
+  PTG = open.map((x, i) => {
+    let sh;
+    if (i === open.length - 1) sh = D("100").sub(used);
+    else { sh = D(x.qty).div(q).mul("100").floorToStep("0.01"); used = used.add(sh); }
+    return { price: x.price || "", share: sh.toPlain(), run: !x.price };
+  });
+}
+function posQtyTxt(p, q) { return p.cfd ? fmt(D(q).div(p.cfd.contract), qd()) + " " + ct("lots") : fmt(q, qd()); }
+function posTargetsHtml(p, init) {
+  if (init) posTgInit(p);
+  const hit = (p.tps || []).filter(x => x.hit), planned = (p.tps || []).filter(x => x.price).length;
+  let h = `<div id="posTg" class="postg">` + (p.tps ? row(t("tgColHit"), `<span id="posTgHit">${hit.length}/${planned}</span>`) : "");
+  hit.forEach(x => { h += `<div class="ptg hit" data-ptghit="${x.n}"><span class="tpn">TP${x.n}</span><span class="num">${fmt(x.fill || x.price, pd())} · ${esc(posQtyTxt(p, x.qty))} · ${esc(t("tgHit"))} ${esc(x.time ? fmtTime(x.time, true) : "")}</span></div>`; });
+  PTG.forEach((x, i) => {
+    const n = hit.length + i + 1;
+    h += `<div class="ptg" data-ptgrow="${i}"><span class="tpn">TP${n}</span><input data-ptgp="${i}" inputmode="decimal" aria-label="TP${n}" value="${esc(x.run ? "" : x.price)}"${x.run ? ` disabled placeholder="${esc(t("tgRest"))}"` : ""}>` +
+      `<label class="tpsh"><input data-ptgs="${i}" inputmode="decimal" aria-label="TP${n} ${esc(t("tgShare"))}" value="${esc(x.share)}"><span>%</span></label>` +
+      `<button type="button" class="tpx" data-ptgx="${i}" aria-label="${esc(t("tgRemove", { n: n }))}" title="${esc(t("tgRemove", { n: n }))}">×</button>` +
+      (i === PTG.length - 1 ? `<label class="tprun"><input type="checkbox" data-ptgr="${i}"${x.run ? " checked" : ""}> ${esc(t("tgRun"))}</label>` : "") + `</div>`;
+  });
+  const o = p.tpOpts || {};
+  h += `<div class="tools"><button class="btn" type="button" id="ptgAdd"${hit.length + PTG.length >= 10 ? " disabled" : ""}>${esc(t("tgAdd"))}</button><button class="btn" type="button" id="ptgSave">${esc(t("tgSave"))}</button></div>` +
+    `<div class="tp-opts"><label><input type="checkbox" id="ptgBe"${o.be ? " checked" : ""}> ${esc(t("tgOptBe"))}</label><label><input type="checkbox" id="ptgTrail"${o.trail ? " checked" : ""}> ${esc(t("tgOptTrail"))}</label><p class="hint">${esc(t("tgOptNote"))}</p></div></div>`;
+  return h;
+}
+function renderPosTg() { const a = A(), el = $("#posTg"); if (el && a.position) el.outerHTML = posTargetsHtml(a.position, false); }
+/* the open targets as engine list (sorted, quantities from the shares of the rest); throws an Error with tgMsg */
+function posTgList(p, rows) {
+  const L = p.side === "LONG";
+  const bad = rows.findIndex(x => (x.price && !validNum(x.price)) || !validNum(x.share || ""));
+  if (bad >= 0) { const e = new Error("INVALID"); throw e; }
+  const chk = LotwiseRisk.checkTargets(p.side, lastPrice, rows, !!(p.sl || p.trail));
+  if (chk.block) { const e = new Error("TARGETS"); e.tgMsg = tgMsg(chk, lastPrice); throw e; }
+  const stp = p.cfd ? (spec && spec.step ? D(spec.step).mul(p.cfd.contract).toPlain() : null) : (spec && spec.step ? spec.step : null);
+  const mn = p.cfd ? (spec && spec.minQty ? D(spec.minQty).mul(p.cfd.contract).toPlain() : null) : (spec && spec.minQty ? spec.minQty : null);
+  const split = LotwiseRisk.splitQty(p.qty, chk.sorted.map(x => x.share), stp, mn);
+  if (split.block) { const e = new Error("TARGETS"); e.tgMsg = t("tgMin", { n: split.idx + 1, q: posQtyTxt(p, split.qtys[split.idx]), min: posQtyTxt(p, mn || stp || "0") }); throw e; }
+  void L;
+  return chk.sorted.map((x, i) => ({ price: x.price, qty: split.qtys[i].toPlain() }));
+}
+function savePosTargets() {
+  const a = A(), p = a.position; if (!p || !lastPrice) return;
+  try {
+    const list = posTgList(p, PTG.map(x => ({ price: x.run ? "" : tgVal(x.price), share: tgVal(x.share) })));
+    Paper.setTargets(a, list, lastPrice, { be: $("#ptgBe").checked, trail: $("#ptgTrail").checked });
+    posTgDraft = null; save(); message(t("saved"), true);
+  } catch (e) { message(errText(e)); return; }
+  renderAll();
+}
+/* chart drag of the line "TPn" of the open position: price of target n changes, quantities stay, order sorted again */
+function movePosTarget(n, price) {
+  const a = A(), p = a.position; if (!p || !p.tps) return;
+  const L = p.side === "LONG";
+  const open = p.tps.filter(x => !x.hit).map(x => ({ price: x.n === n ? price : x.price, qty: x.qty }));
+  const px = open.filter(x => x.price).sort((x, y) => { const c = D(x.price).cmp(D(y.price)); return L ? c : -c; }), rest = open.filter(x => !x.price);
+  Paper.setTargets(a, px.concat(rest), lastPrice);
+}
+let tgLineMap = [];
+function moveFormTarget(n, price) {
+  const from = tgLineMap[n - 1]; if (from == null || !TG[from]) return;
+  TG[from].price = price; TG[from].run = false; if (from === 0) $("#otp").value = price;
+  renderTargetsForm();
+}
+window.LW_TG = { movePos: movePosTarget, moveForm: moveFormTarget };
+function wirePosTargets() {
+  const box = $("#posCard");
+  box.addEventListener("input", e => {
+    const el = e.target;
+    if (el.dataset.ptgp != null) PTG[Number(el.dataset.ptgp)].price = el.value;
+    else if (el.dataset.ptgs != null) PTG[Number(el.dataset.ptgs)].share = el.value;
+  });
+  box.addEventListener("change", e => {
+    const el = e.target;
+    if (el.dataset.ptgr != null) { const x = PTG[Number(el.dataset.ptgr)]; x.run = el.checked; if (x.run) x.price = ""; renderPosTg(); }
+  });
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const p = A().position; if (!p) return;
+    if (b.id === "ptgStart") { posTgDraft = p.id; renderPosition(true); const el = document.querySelector('[data-ptgp="1"]'); if (el) el.focus(); return; }
+    if (b.id === "ptgAdd") {
+      const hit = (p.tps || []).filter(x => x.hit).length;
+      if (hit + PTG.length >= 10) { message(t("tgMax")); return; }
+      PTG.forEach(x => { x.run = false; });
+      PTG.push({ price: "", share: "0", run: false });
+      const sh = LotwiseRisk.evenShares(PTG.length); PTG.forEach((x, i) => { x.share = sh[i]; });
+      renderPosTg(); const el = document.querySelector(`[data-ptgp="${PTG.length - 1}"]`); if (el) el.focus(); return;
+    }
+    if (b.dataset.ptgx != null) {
+      PTG.splice(Number(b.dataset.ptgx), 1);
+      if (PTG.length) { const sh = LotwiseRisk.evenShares(PTG.length); PTG.forEach((x, i) => { x.share = sh[i]; }); }
+      renderPosTg(); return;
+    }
+    if (b.id === "ptgSave") savePosTargets();
+  });
+}
+
 function renderPosition(force) {
   const a = A(), p = a.position, box = $("#posCard");
   const key = positionUiKey(a);
@@ -3513,9 +3829,10 @@ function renderPosition(force) {
       row(t("margin"), fmt(p.margin, 2)) + row(p.cfd ? ct("stopOut") : t("liq"), fmt(p.liq, pd())) +
       (p.cfd ? row("Swap", esc(ct("notModelled"))) : row(t("fundingPaid"), `<span id="posFund">${fmt(p.funding, 4)}</span>`)) + `</div>
       <div class="grid2" style="margin-top:8px"><label class="f"><span>${esc(t("sl"))}</span><input id="psl" inputmode="decimal" value="${esc(p.sl || "")}"></label>
-      <label class="f"><span>${esc(t("tp"))}</span><input id="ptp" inputmode="decimal" value="${esc(p.tp || "")}"></label></div>
+      ${p.tps || posTgDraft === p.id ? "" : `<label class="f"><span>${esc(t("tp"))}</span><input id="ptp" inputmode="decimal" value="${esc(p.tp || "")}"></label>`}</div>
       <p class="hint" id="posOco" style="margin:6px 0 0">${esc(t("ocoNote"))}</p>
-      <div class="tools"><button class="btn" id="pstops" type="button">${esc(t("saveStops"))}</button><button class="btn" id="pclose" type="button">${esc(t("close"))}</button></div>
+      <div class="tools"><button class="btn" id="pstops" type="button">${esc(t("saveStops"))}</button><button class="btn" id="pclose" type="button">${esc(t("close"))}</button>${!p.tps && posTgDraft !== p.id && window.LotwiseRisk ? `<button class="btn" id="ptgStart" type="button">${esc(t("tgAdd"))}</button>` : ""}</div>
+      ${(p.tps || posTgDraft === p.id) && window.LotwiseRisk ? posTargetsHtml(p, true) : ""}
       <details id="posTrail" style="margin-top:8px"${p.trail ? " open" : ""}><summary>${esc(t("trail"))}${p.trail ? " · " + esc(p.trail.mode === "pct" ? fmt(p.trail.dist, 2) + " %" : fmt(p.trail.dist, pd())) : ""}</summary>
         <div class="grid2" style="margin-top:6px"><label class="f"><span>${esc(t("trail"))}</span><select id="ptrailMode"><option value="pct"${!p.trail || p.trail.mode === "pct" ? " selected" : ""}>${esc(t("trailPct"))}</option><option value="price"${p.trail && p.trail.mode === "price" ? " selected" : ""}>${esc(t("trailPrice"))}</option><option value=""${""}>${esc(t("trailOff"))}</option></select></label>
         <label class="f"><span>${esc(t("trailDist"))}</span><input id="ptrail" inputmode="decimal" value="${esc(p.trail ? p.trail.dist : "")}"></label></div>
@@ -3551,6 +3868,17 @@ function renderAccount() {
   $("#ex").disabled = !!locked; $("#sym").disabled = !!locked;
   if (locked && !sameMarket(a)) { const p = a.position || a.orders[0]; $("#ex").value = p.exchange; $("#sym").value = p.symbol; }
 }
+/* journal cell "targets reached": 2/3 with the partial fills (target, time, price, quantity, result); old trades "–" */
+function tgHitCell(tr) {
+  const h = LotwiseRisk.targetsHit(tr);
+  if (!h) return "–";
+  const fills = (tr.exits || []).map(x => {
+    const name = x.target ? "TP" + x.target : x.kind === "PARTIAL" ? t("partClose") : t("r" + x.kind);
+    const res = x.gross != null ? D(x.gross).sub(x.fee || "0") : null;
+    return `<li>${esc(name)} · ${esc(fmtTime(x.time, true))} · ${fmt(x.price, pd())} × ${tr.cfd && tr.lots ? fmt(D(x.qty).div(D(tr.qty).div(tr.lots)), 2) : fmt(x.qty, 4)}${res ? ` · <span class="${res.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(res, 2)}</span>` : ""}</li>`;
+  }).join("");
+  return `<details class="tgd"><summary>${h.hit}/${h.n}</summary><ul class="tgfills">${fills}</ul></details>`;
+}
 function renderJournal() {
   const a = A(), s = Paper.stats(a), ins = window.LotwiseRisk ? LotwiseRisk.insights(a.trades) : null;
   const stat = (k, v) => `<div class="stat"><span>${esc(t(k))}</span><b>${v}</b></div>`;
@@ -3567,18 +3895,21 @@ function renderJournal() {
     });
     if (ins.noStop) jh += `<div class="jnostop" data-hint="NO_STOP">${esc(t(ins.noStop === 1 ? "rkNoStop1" : "rkNoStop", { n: ins.noStop }))}</div>`;
   }
+  // v5.4.0: how often each target was reached (only trades with several targets)
+  const ts = window.LotwiseRisk ? LotwiseRisk.targetStats(a.trades) : [];
+  if (ts.length) jh += `<p class="tgstat" id="tgStat">${esc(t("tgStatTitle"))}: ${ts.map(x => `<b>${esc(t("tgStatRow", { n: x.n, hit: x.hit, of: x.of }))}</b>`).join(" · ")}</p>`;
   $("#jhints").innerHTML = jh;
   if (!a.trades.length) {
     $("#jt").innerHTML = `<tr><td class="l" style="color:var(--muted)">${esc(t("noTrades"))}</td></tr>`;
     if (window.LotwiseGuide) window.LotwiseGuide.onPracticeJournal(0);
     return;
   }
-  let html = "<thead><tr>" + ["cTime", "cMarket", "cSide", "cQty", "cEntry", "cExit", "cNet", "cR"].concat(window.LotwiseRisk ? ["rkColRisk"] : []).concat(["cReason"]).map(k => `<th>${esc(t(k))}</th>`).join("") + `<th class="l">${esc(t("cNote"))}</th></tr></thead><tbody>`;
+  let html = "<thead><tr>" + ["cTime", "cMarket", "cSide", "cQty", "cEntry", "cExit", "cNet", "cR"].concat(window.LotwiseRisk ? ["rkColRisk", "tgColHit"] : []).concat(["cReason"]).map(k => `<th>${esc(t(k))}</th>`).join("") + `<th class="l">${esc(t("cNote"))}</th></tr></thead><tbody>`;
   a.trades.slice().reverse().forEach(tr => {
     const net = D(tr.net);
     html += `<tr><td>${esc(fmtTime(tr.closeTime, true))}</td><td>${esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange)} ${esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : (tr.symbol + "/USDT"))}</td><td class="${tr.side === "LONG" ? "pnl-pos" : "pnl-neg"}">${esc(tr.side)}</td>
       <td class="num">${tr.lots ? fmt(tr.lots, 2) + " " + esc(ct("lots")) : fmt(tr.qty, 4)}</td><td class="num">${fmt(tr.entry, pd())}</td><td class="num"${tr.exits ? ` title="${esc(tr.exits.map(x => fmt(x.qty, 4) + " @ " + fmt(x.price, pd())).join(" · "))}"` : ""}>${tr.exits ? "Ø " : ""}${fmt(tr.exit, pd())}${tr.exits ? `<br><small>${esc(t("exitsN", { n: tr.exits.length }))}</small>` : ""}</td>
-      <td class="num ${net.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(net, 2)}</td><td class="num">${tr.r ? fmt(tr.r, 2) : "–"}</td>${window.LotwiseRisk ? `<td class="num">${(rp => rp ? fmt(rp, 2) + " %" : "–")(LotwiseRisk.tradeRiskPct(tr))}</td>` : ""}
+      <td class="num ${net.lt("0") ? "pnl-neg" : "pnl-pos"}">${fmt(net, 2)}</td><td class="num">${tr.r ? fmt(tr.r, 2) : "–"}</td>${window.LotwiseRisk ? `<td class="num">${(rp => rp ? fmt(rp, 2) + " %" : "–")(LotwiseRisk.tradeRiskPct(tr))}</td><td class="num" data-tghit="${esc(String(tr.id))}">${tgHitCell(tr)}</td>` : ""}
       <td>${esc(t("r" + tr.reason))}${tr.uncertain ? `<span class="tag" title="${esc(t("uncertainTip"))}">${esc(t("uncertain"))}</span>` : ""}</td>
       <td class="l"><input data-note="${esc(String(tr.id))}" value="${esc(tr.note || "")}" placeholder="${esc(t("notePh"))}"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="${esc(String(tr.id))}" data-lwg="toJournalPractice"></button>${window.LotwiseCard ? `<button type="button" class="btn lw-card-btn" data-card="${esc(String(tr.id))}">${esc(LotwiseCard.t("share"))}</button>` : ""}</td></tr>`;
   });
@@ -3665,6 +3996,7 @@ function syncExchangeForSymbol() {
 }
 function renderTexts() {
   lwsymTexts();
+  if (window.LotwiseRisk && $("#tpBox")) { if (!$("#tpBox").contains(document.activeElement)) renderTargetsForm(); else tgLabels(); }
   fillExchangeSelect();
   document.documentElement.lang = (lang === "pt" ? "pt-BR" : lang);
   if (lang === "ar") document.documentElement.dir = "rtl";
@@ -3705,6 +4037,7 @@ $("#otrailMode").addEventListener("change", () => { $("#otrailBox").hidden = !$(
 $("#otrail").addEventListener("input", renderSummary);
 ["#oqty", "#olev", "#osl", "#otp", "#oprice"].forEach(id => $(id).addEventListener("input", renderSummary));
 $("#oplace").addEventListener("click", () => placeOrder());
+wireTargetsForm(); renderTargetsForm(); wirePosTargets();
 // v5.3.0 risk coach: way to size + risk presets (kept in this browser)
 document.querySelectorAll("[data-sizemode]").forEach(b => b.addEventListener("click", () => {
   SIZE.mode = b.dataset.sizemode; saveSize(); message("");

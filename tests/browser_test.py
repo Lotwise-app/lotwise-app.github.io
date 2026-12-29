@@ -30,6 +30,7 @@ from browser_v410 import run_v410  # noqa: E402
 from browser_v420 import run_v420  # noqa: E402
 from browser_v430 import run_v430  # noqa: E402
 from browser_v530 import run_v530  # noqa: E402
+from browser_v540 import run_v540  # noqa: E402
 from browser_console import run_console  # noqa: E402
 from browser_launch import run_launch, run_click_all, run_clean_5m, run_user_data  # noqa: E402
 
@@ -1936,7 +1937,7 @@ def run_v180_learn():
     sw = (ROOT / "sw.js").read_text()
     check("/learn/" in sw and "learn-math.js" in sw and "course-data.js" in sw, "SW precaches learn")
     # the service-worker cache name follows the app version (lotwise-guide.js VERSION), so a release always refreshes the cache
-    _ver = re.search(r'var VERSION = "([0-9.]+)"', (ROOT / "src" / "lotwise-guide.js").read_text()).group(1)
+    _ver = json.loads((ROOT / "package.json").read_text())["version"]   # one place for the version
     check(f'var CACHE = "lotwise-v{_ver}"' in sw, f"SW cache lotwise-v{_ver} = app version")
     langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
     with sync_playwright() as pw:
@@ -3073,6 +3074,7 @@ with sync_playwright() as _pw:
     if _want("v4.2.0 fixes"): print("=== v4.2.0 fixes"); _safe(lambda: run_v420(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v4.3.0 clean chart"): print("=== v4.3.0 clean chart"); _safe(lambda: run_v430(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v5.3.0 risk coach"): print("=== v5.3.0 risk coach"); _safe(lambda: run_v530(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
+    if _want("v5.4.0 targets"): print("=== v5.4.0 targets"); _safe(lambda: run_v540(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v4.3.0 console"): print("=== v4.3.0 console"); _safe(lambda: run_console(_pw, BASE, check, route_apis, FAKE_WS))
     if _want("v5.0.0 launch"): print("=== v5.0.0 launch"); _safe(lambda: run_launch(_pw, BASE, check, route_apis, FAKE_WS))
     if _want("v5.0.0 clean 5m"): print("=== v5.0.0 clean 5m"); _safe(lambda: run_clean_5m(_pw, BASE, check, route_apis, FAKE_WS))

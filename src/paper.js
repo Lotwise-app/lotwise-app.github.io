@@ -27,6 +27,14 @@
    - OCO: stop-loss and take-profit of a position are one OCO pair – when one fills, the other is gone.
    - Partial close: closes part of the quantity at market (slippage + taker fee). Margin is released pro rata.
      The trade in the journal keeps every exit (exits[]) and shows the average exit price weighted by quantity.
+   v5.4.0 several take-profits: o.tps = [{ price, qty }] (nearest first, up to 10; price null = "let the rest run"),
+     quantities add up to the order quantity. Each target is a limit order for its part: it fills at the open if the open
+     is already beyond it, otherwise exactly at its price (maker fee, no slippage) – the same rule as the single TP.
+   - Stop and a target inside the same candle: the order of prices inside a candle is unknown → the stop is taken
+     for the whole remaining position (marked "uncertain"). Targets are checked from the candle after the fill on.
+   - Options (o.tpOpts): be = after TP1 the stop goes to the entry plus costs (break-even), trail = after TP2 the stop goes
+     to TP1, after TP3 to TP2 … A moved stop counts from the NEXT candle (no look-ahead). The start risk for R never changes.
+   - The trade stays ONE journal entry; every target fill is an exit (exits[] with target n), R = total net ÷ start risk.
 */
 var Paper = (function () {
   "use strict";
@@ -739,6 +747,7 @@ var Paper = (function () {
     if (o.spec && o.spec.step && !q.floorToStep(o.spec.step).sub(q).isZero()) err("STEP");
     if (o.sl) { if (isLong(o.side) ? !Dd(o.sl).lt(p) : !Dd(o.sl).gt(p)) err(isLong(o.side) ? "SL_LONG" : "SL_SHORT"); }
     if (o.tp) { if (isLong(o.side) ? !Dd(o.tp).gt(p) : !Dd(o.tp).lt(p)) err(isLong(o.side) ? "TP_LONG" : "TP_SHORT"); }
+    if (o.tps) checkTargets(o, p, o.spec);
     var liq = liqPrice(o.side, p, lev, st.settings.mmr);
     if (o.sl && (isLong(o.side) ? Dd(o.sl).le(liq) : Dd(o.sl).ge(liq))) err("SL_BEYOND_LIQ");
     var margin = q.mul(p).div(lev);
@@ -753,6 +762,7 @@ var Paper = (function () {
     if (o.spec && o.spec.step && !q.floorToStep(o.spec.step).sub(q).isZero()) err("STEP");
     if (o.sl) { if (L ? !Dd(o.sl).lt(p) : !Dd(o.sl).gt(p)) err(L ? "SL_LONG" : "SL_SHORT"); }
     if (o.tp) { if (L ? !Dd(o.tp).gt(p) : !Dd(o.tp).lt(p)) err(L ? "TP_LONG" : "TP_SHORT"); }
+    if (o.tps) checkTargets(o, p, o.spec);
     var entry = o.type === "limit" ? p : cfdEntry(o.side, p, cfd, true);
     var margin = q.mul(entry).mul(cfd.qc).div(lev);
     var fee = cfdComm(cfd, q, entry);
@@ -760,6 +770,81 @@ var Paper = (function () {
     var liq = cfdLiq(o.side, entry, q, cfd, Dd(st.cash).sub(margin).sub(fee), margin);
     if (o.sl && (L ? Dd(o.sl).le(liq) : Dd(o.sl).ge(liq))) err("SL_BEYOND_LIQ");
     return { margin: margin, liq: liq, fee: fee, entry: entry };
+  }
+
+  /* ---- v5.4.0 several take-profits ---- */
+  function hasPrice(x) { return x !== null && x !== undefined && String(x).trim() !== ""; }
+  /** Checks o.tps against the reference price; quantities must add up to o.qty. Throws a CalcError code. */
+  function checkTargets(o, ref, spec) {
+    var L = isLong(o.side), list = o.tps, tot = ZERO, runner = 0, last = null;
+    if (!Array.isArray(list) || !list.length || list.length > 10) err("TARGETS");
+    list.forEach(function (x, i) {
+      var q = Dd(x.qty);
+      if (!q.gt(ZERO)) err("TARGET_QTY");
+      if (spec && spec.minQty && q.lt(spec.minQty)) err("TARGET_MIN");
+      tot = tot.add(q);
+      if (!hasPrice(x.price)) { runner++; if (i !== list.length - 1) err("RUNNER_LAST"); return; }
+      var px = Dd(x.price);
+      if (L ? !px.gt(ref) : !px.lt(ref)) err(L ? "TP_LONG" : "TP_SHORT");
+      if (last && (L ? !px.gt(last) : !px.lt(last))) err("TARGET_ORDER");
+      last = px;
+    });
+    if (runner > 1) err("RUNNER_LAST");
+    if (runner && !o.sl && !o.trail) err("RUNNER_STOP");
+    if (tot.cmp(Dd(o.qty)) !== 0) err("TARGET_SUM");
+  }
+  function initTargets(st, o) {
+    var p = st.position;
+    if (!o.tps) return;
+    p.tps = o.tps.map(function (x, i) { return { n: i + 1, price: hasPrice(x.price) ? Dd(x.price).toPlain() : null, qty: Dd(x.qty).toPlain(), hit: false }; });
+    p.tp = null;
+    p.tpOpts = { be: !!(o.tpOpts && o.tpOpts.be), trail: !!(o.tpOpts && o.tpOpts.trail) };
+    p.qty0 = p.qty;
+    if (o.spec && o.spec.tick) p.tick = String(o.spec.tick);
+  }
+  /** Stop price at which closing the rest loses nothing (entry + entry fee + exit fee + slippage). */
+  function breakEvenStop(st, p) {
+    var e = Dd(p.entry), L = isLong(p.side);
+    if (p.cfd) {
+      var c = p.cfd, perUnit = Dd(c.commUnit || "0").mul("2").div(c.qc).add(e.mul(c.commRate || "0").mul("2")).add(c.slip || "0");
+      return L ? e.add(perUnit) : e.sub(perUnit);
+    }
+    var fIn = pct(p.entryRate || st.settings.takerFee), fOut = pct(st.settings.takerFee), s = Dd(st.settings.slipBps).div(TENK);
+    return L ? e.mul(ONE.add(fIn)).div(ONE.sub(s).mul(ONE.sub(fOut))) : e.mul(ONE.sub(fIn)).div(ONE.add(s).mul(ONE.add(fOut)));
+  }
+  /** Keeps the open targets within the remaining quantity (after a manual partial close the last targets get smaller). */
+  function fitTargets(p) {
+    if (!p.tps) return;
+    var open = p.tps.filter(function (x) { return !x.hit && Dd(x.qty).gt(ZERO); }), rest = Dd(p.qty), sum = ZERO;
+    open.forEach(function (x) { sum = sum.add(x.qty); });
+    for (var i = open.length - 1; i >= 0 && sum.gt(rest); i--) {
+      var cut = decMin(open[i].qty, sum.sub(rest).toPlain());
+      open[i].qty = Dd(open[i].qty).sub(cut).toPlain(); sum = sum.sub(cut);
+    }
+    // a "let the rest run" target (or the last open one) takes what is left over
+    if (sum.lt(rest) && open.length) { var lastT = open[open.length - 1]; lastT.qty = Dd(lastT.qty).add(rest.sub(sum)).toPlain(); }
+  }
+  /** v5.4.0: change the open targets of a position. list = [{ price, qty }] for the targets not reached yet. */
+  function setTargets(st, list, price, opts) {
+    var p = st.position; if (!p) err("NO_POSITION");
+    var hit = (p.tps || []).filter(function (x) { return x.hit; });
+    if (!Array.isArray(list) || hit.length + list.length > 10) err("TARGETS");
+    checkTargets({ side: p.side, tps: list, qty: p.qty, sl: p.sl, trail: p.trail }, Dd(price), null);
+    var n0 = hit.length;
+    p.tps = hit.concat(list.map(function (x, i) { return { n: n0 + i + 1, price: hasPrice(x.price) ? Dd(x.price).toPlain() : null, qty: Dd(x.qty).toPlain(), hit: false }; }));
+    p.tp = null;
+    if (!p.qty0) p.qty0 = p.qty;
+    if (opts) p.tpOpts = { be: !!opts.be, trail: !!opts.trail };
+    else if (!p.tpOpts) p.tpOpts = { be: false, trail: false };
+    return p;
+  }
+  /** Fills target t at rawPrice (already on the closing side). Returns the closed trade when nothing is left, else null. */
+  function fillTarget(st, t, rawPrice, time) {
+    var p = st.position, k = decMin(t.qty, p.qty);
+    t.hit = true; t.time = time; t.fill = Dd(rawPrice).toPlain();
+    if (Dd(k).cmp(Dd(p.qty)) >= 0) { p._tgt = t.n; return closePosition(st, rawPrice, time, "TP"); }
+    takePart(st, Dd(k), rawPrice, time, t.n);
+    return null;
   }
 
   function openPosition(st, o, fillPrice, time, maker) {
@@ -776,6 +861,7 @@ var Paper = (function () {
       openTime: time, symbol: o.symbol || "", exchange: o.exchange || "", mode: o.mode || "",
       plannedRisk: o.sl ? plannedRisk(o.side, q, fp, Dd(o.sl), st.settings).toPlain() : null, uncertain: false, eq0: eq0 };
     initTrail(st, o, fp);
+    initTargets(st, o);
     return st.position;
   }
   function initTrail(st, o, fp) {
@@ -798,6 +884,7 @@ var Paper = (function () {
       openTime: time, symbol: o.symbol || "", exchange: o.exchange || "", mode: o.mode || "",
       plannedRisk: o.sl ? cfdPlannedRisk(o.side, q, fp, Dd(o.sl), cfd).toPlain() : null, uncertain: false, cfd: cfd, eq0: eq0 };
     initTrail(st, o, fp);
+    initTargets(st, o);
     return st.position;
   }
   function cfdPlannedRisk(side, q, entry, sl, cfd) {
@@ -879,14 +966,21 @@ var Paper = (function () {
     var p = st.position; if (!p) err("NO_POSITION");
     var q = Dd(p.qty), k = Dd(part);
     if (!k.gt(ZERO) || !k.lt(q)) err("PART");
+    var x = takePart(st, k, rawPrice, time, null);
+    fitTargets(p);
+    return x;
+  }
+  /* part of the position out: at market (manual, slippage + taker fee) or as target n (limit: its price, maker fee, no slippage) */
+  function takePart(st, k, rawPrice, time, target) {
+    var p = st.position, q = Dd(p.qty);
     var cfd = p.cfd || null, entry = Dd(p.entry), exit, fee, gross;
     if (cfd) {
-      exit = cfdSlipExit(p.side, cfdExitSide(p.side, rawPrice, cfd), cfd);
+      exit = target ? Dd(rawPrice) : cfdSlipExit(p.side, cfdExitSide(p.side, rawPrice, cfd), cfd);
       gross = (isLong(p.side) ? exit.sub(entry) : entry.sub(exit)).mul(k).mul(cfd.qc);
       fee = cfdComm(cfd, k, exit);
     } else {
-      exit = slipped(p.side, rawPrice, st.settings.slipBps, false);
-      fee = k.mul(exit).mul(pct(st.settings.takerFee));
+      exit = target ? Dd(rawPrice) : slipped(p.side, rawPrice, st.settings.slipBps, false);
+      fee = k.mul(exit).mul(pct(target ? st.settings.makerFee : st.settings.takerFee));
       gross = isLong(p.side) ? exit.sub(entry).mul(k) : entry.sub(exit).mul(k);
     }
     var mPart = Dd(p.margin).mul(k).div(q);
@@ -894,9 +988,12 @@ var Paper = (function () {
     if (!p.qty0) p.qty0 = p.qty;
     p.qty = q.sub(k).toPlain();
     p.margin = Dd(p.margin).sub(mPart).toPlain();
-    p.exits = (p.exits || []).concat([{ qty: k.toPlain(), price: exit.toPlain(), time: time, kind: "PARTIAL", gross: gross.toPlain(), fee: fee.toPlain() }]);
-    if (cfd) p.liq = cfdLiq(p.side, entry, Dd(p.qty), cfd, st.cash, Dd(p.margin)).toPlain();
-    return p.exits[p.exits.length - 1];
+    var ex = { qty: k.toPlain(), price: exit.toPlain(), time: time, kind: target ? "TP" : "PARTIAL", gross: gross.toPlain(), fee: fee.toPlain() };
+    if (target) ex.target = target;
+    p.exits = (p.exits || []).concat([ex]);
+    // liquidation and margin again after every partial close (isolated crypto: same price; CFD stop-out moves)
+    p.liq = cfd ? cfdLiq(p.side, entry, Dd(p.qty), cfd, st.cash, Dd(p.margin)).toPlain() : liqPrice(p.side, entry, p.lev, st.settings.mmr).toPlain();
+    return ex;
   }
   /* quantity for a share of the open position (25 / 50 / 75 % or any %), rounded down to the exchange step */
   function partQty(st, sharePct, step) {
@@ -918,7 +1015,7 @@ var Paper = (function () {
     if (sl) { if (isLong(p.side) ? !Dd(sl).lt(ref) : !Dd(sl).gt(ref)) err(isLong(p.side) ? "SL_LONG" : "SL_SHORT");
       if (isLong(p.side) ? Dd(sl).le(p.liq) : Dd(sl).ge(p.liq)) err("SL_BEYOND_LIQ"); }
     if (tp) { if (isLong(p.side) ? !Dd(tp).gt(ref) : !Dd(tp).lt(ref)) err(isLong(p.side) ? "TP_LONG" : "TP_SHORT"); }
-    p.sl = sl || null; p.tp = tp || null;
+    p.sl = sl || null; p.tp = p.tps ? null : (tp || null);   // v5.4.0: with several targets the targets are changed with setTargets
   }
 
   /* Closes the position. kind: "SL" | "TP" | "MANUAL" | "LIQ" | "END". rawPrice = price before slippage. */
@@ -945,7 +1042,9 @@ var Paper = (function () {
     var exitPx = exit, qtyAll = p.qty, exits = null;
     if (p.exits && p.exits.length) {
       // v3.7.0: earlier partial closes – one trade with every exit and the quantity-weighted average exit price
-      exits = p.exits.concat([{ qty: p.qty, price: exit.toPlain(), time: time, kind: kind, gross: gross.toPlain(), fee: fee.toPlain() }]);
+      var lastEx = { qty: p.qty, price: exit.toPlain(), time: time, kind: kind, gross: gross.toPlain(), fee: fee.toPlain() };
+      if (p._tgt) lastEx.target = p._tgt;
+      exits = p.exits.concat([lastEx]);
       var qa = ZERO, val = ZERO;
       exits.forEach(function (x) { qa = qa.add(x.qty); val = val.add(Dd(x.qty).mul(x.price)); });
       p.exits.forEach(function (x) { gross = gross.add(x.gross); fee = fee.add(x.fee); });
@@ -961,6 +1060,16 @@ var Paper = (function () {
     // v5.3.0: start risk (entry → FIRST stop, fixed at the open – a moved stop never changes it) and the account at the open
     if (p.plannedRisk) tr.risk0 = p.plannedRisk;
     if (p.eq0) tr.eq0 = p.eq0;
+    // v5.4.0: targets of the trade (price, quantity, reached) and "reached / planned" (targets with a price)
+    if (p.tps) {
+      tr.tps = p.tps.map(function (x) { var y = { n: x.n, price: x.price, qty: x.qty, hit: !!x.hit }; if (x.time) y.time = x.time; if (x.fill) y.fill = x.fill; return y; });
+      var priced = p.tps.filter(function (x) { return x.price; });
+      tr.targets = { hit: priced.filter(function (x) { return x.hit; }).length, n: priced.length };
+      if (p.tpOpts) tr.tpOpts = p.tpOpts;
+      if (p.qty0) tr.qty = p.qty0;
+      if (!exits && p._tgt) tr.exits = [{ qty: p.qty, price: exit.toPlain(), time: time, kind: kind, gross: gross.toPlain(), fee: fee.toPlain(), target: p._tgt }];
+    }
+    delete p._tgt;
     if (exits) tr.exits = exits;
     if (p.trail) tr.trail = { mode: p.trail.mode, dist: p.trail.dist };
     if (cfd) {
@@ -990,6 +1099,7 @@ var Paper = (function () {
     var sl = p.sl ? Dd(p.sl) : null, tp = p.tp ? Dd(p.tp) : null, liq = Dd(p.liq);
     var worse = function (a, b) { return L ? a.le(b) : a.ge(b); };   // a is at or beyond b against the trader
     var better = function (a, b) { return L ? a.ge(b) : a.le(b); };
+    if (p.tps) return checkTargetsExits(st, p, o, h, l, sl, liq, worse, better, L, time, sameCandleAsEntry);
     // 1. gap at the open
     if (!sameCandleAsEntry) {
       // opened beyond the liquidation price: with isolated margin the loss is capped at the margin → liquidation
@@ -1004,6 +1114,45 @@ var Paper = (function () {
     if (hitLiq) return closePosition(st, liq, time, "LIQ", hitTP || sameCandleAsEntry);
     if (hitTP) return closePosition(st, tp, time, "TP");
     return null;
+  }
+
+  /* v5.4.0: one candle against stop, liquidation and several targets (nearest first). Conservative: stop before targets. */
+  function checkTargetsExits(st, p, o, h, l, sl, liq, worse, better, L, time, same) {
+    var open = function () { return p.tps.filter(function (x) { return !x.hit && x.price && Dd(x.qty).gt(ZERO); }); };
+    var hits = [], tr = null;
+    if (!same) {
+      if (worse(o, liq)) return closePosition(st, o, time, "LIQ");
+      if (sl && worse(o, sl)) return closePosition(st, o, time, "SL");
+      var gap = open().filter(function (x) { return better(o, Dd(x.price)); });
+      for (var i = 0; i < gap.length; i++) { hits.push(gap[i]); tr = fillTarget(st, gap[i], o, time); if (tr) return tr; }
+    }
+    var ext = L ? l : h, fav = L ? h : l;
+    var reach = same ? [] : open().filter(function (x) { return better(fav, Dd(x.price)); });
+    if (sl && worse(ext, sl)) return closePosition(st, sl, time, "SL", reach.length > 0 || same);
+    if (worse(ext, liq)) return closePosition(st, liq, time, "LIQ", reach.length > 0 || same);
+    for (var j = 0; j < reach.length; j++) { hits.push(reach[j]); tr = fillTarget(st, reach[j], Dd(reach[j].price), time); if (tr) return tr; }
+    if (hits.length) moveStopAfterTargets(st, p, hits);
+    return null;
+  }
+  /* after targets were reached in this candle: break-even after TP1 and/or stop to the previous target (only towards the price) */
+  function moveStopAfterTargets(st, p, hits) {
+    var opts = p.tpOpts || {}, L = isLong(p.side), cand = [];
+    hits.forEach(function (t) {
+      if (opts.be && t.n === 1) cand.push(breakEvenStop(st, p));
+      if (opts.trail && t.n >= 2) {
+        var prev = p.tps.filter(function (x) { return x.n === t.n - 1 && x.price; })[0];
+        if (prev) cand.push(Dd(prev.price));
+      }
+    });
+    // on the price grid of the market: Long rounds up, Short down (never a stop that loses a little)
+    if (p.tick && Dd(p.tick).gt(ZERO)) cand = cand.map(function (x) {
+      var f = x.floorToStep(p.tick);
+      if (L && f.lt(x)) f = f.add(p.tick);
+      return f;
+    });
+    cand.forEach(function (x) {
+      if (!p.sl || (L ? x.gt(p.sl) : x.lt(p.sl))) { p.sl = x.toPlain(); p.slMoved = true; }
+    });
   }
 
   /* Processes one finished candle (replay) or one price (live: pass o=h=l=c=price).
@@ -1047,8 +1196,13 @@ var Paper = (function () {
         if (ex) { events.push({ type: "CLOSE", trade: ex }); }
       }
     } else if (st.position) {
+      var p0 = st.position, nEx = (p0.exits || []).length, sl0 = p0.sl;
       var tr = checkExits(st, c, time, false);
+      // v5.4.0: one event per target reached (also when the last one closes the trade) and the moved stop
+      var exl = tr ? (tr.exits || []) : (p0.exits || []);
+      exl.slice(nEx).forEach(function (x) { if (x.target) events.push({ type: "TARGET", n: x.target, qty: x.qty, price: x.price }); });
       if (tr) events.push({ type: "CLOSE", trade: tr });
+      else if (st.position && st.position.sl !== sl0) events.push({ type: "STOP_MOVED", sl: st.position.sl });
     }
     // the fill candle does not move a fresh trailing stop: its high/low may have come before the fill
     if (st.position && st.position.trail && !events.some(function (e) { return e.type === "FILL"; })) {
@@ -1229,7 +1383,7 @@ var Paper = (function () {
     FALLBACK_EX: FALLBACK_EX, DEFAULT_SETTINGS: DEFAULT_SETTINGS,
     marketsForExchange: marketsForExchange, symbolsForExchange: symbolsForExchange, marketById: marketById, addMarket: addMarket, listSpec: listSpec,
     newAccount: newAccount, liqPrice: liqPrice, checkOrder: checkOrder, marketOrder: marketOrder, limitOrder: limitOrder, stopOrder: stopOrder, setTrail: setTrail, moveTrail: moveTrail, trailStop: trailStop,
-    closePart: closePart, partQty: partQty,
+    closePart: closePart, partQty: partQty, setTargets: setTargets, checkTargets: checkTargets, breakEvenStop: breakEvenStop,
     cancelOrder: cancelOrder, setStops: setStops, closePosition: closePosition, applyFunding: applyFunding,
     onCandle: onCandle, unrealized: unrealized, equity: equity, sizeByRisk: sizeByRisk, stats: stats,
     Replay: Replay, validAccount: validAccount, sanitizeAccount: sanitizeAccount, cleanJson: cleanJson,

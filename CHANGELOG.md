@@ -1,3 +1,15 @@
+## v5.4.0 – Practice: several take-profits (as many as you want)
+
+- Order form (paper trading + replay, crypto and CFD): one TP field by default; **"+ Add target"** adds TP2, TP3 … up to TP10, every target has a × to remove it. Per target: price + share of the position in %. Adding spreads the shares evenly; quick picks 50/50, 50/30/20, 33/33/34.
+- Shares must add up to 100 %, otherwise a clear note and the place button is locked. A target on the wrong side of the entry is refused with an explanation (the row is marked). Two targets at one price are refused.
+- The last target can be **"Let the rest run"** (no price: closed only by the stop or the trailing stop – needs one of them).
+- Targets are sorted automatically (Long ascending, Short descending), with a note. The quantity per target is rounded DOWN to the market step; the rounding rest goes to the last target; a part below the smallest quantity gives a message instead of an order.
+- Preview per target: price, quantity, profit and R (start risk), plus the total (the weighted average R). The 2R note uses the farthest target.
+- Options after a target (off by default): "After TP1: stop to entry (+ fees)" – rounded to the price grid on the safe side – and "Move the stop to the previous target". A moved stop counts from the next candle. R always uses the start risk.
+- Open position: chart lines TP1, TP2 … (live and replay); open targets can be dragged (applied after confirmation) or changed in the position card (price + share of the rest), added, removed; reached targets are ticked off with time, price and quantity. Every target is a limit order for its part (its price, maker fee; better price on a gap at the open). Stop and target in the same candle → the stop first (marked "uncertain"). Liquidation and margin are worked out again after every partial close; a manual partial close shrinks the last targets.
+- Journal: a trade stays ONE entry with every partial fill (target, time, price, quantity, result); total R = sum of the parts ÷ start risk. New column "Targets reached" (e.g. 2/3, tap for the fills) and the line "How often each target was reached" (TP1: 3 of 4 …). Old trades with one TP load as before and show "–".
+- New: `src/trade/targets-i18n.js` (7 languages incl. Arabic RTL); target logic in `src/risk-coach.js` and `src/paper.js`; tests `tests/multi_tp_test.mjs` (unit, incl. the example 25/30/40 USDT = 0.5/0.6/0.8 R = 1.9 R, Short mirrored, replay without look-ahead) and `tests/browser_v540.py` (desktop + phone, de + ar).
+
 ## v5.3.0 – Practice: the same risk on every trade, an honest journal
 
 - Order form (paper trading + replay): two ways to size – **"Risk %"** (default for new users) and **"Enter quantity myself"**. The choice is kept in this browser; who already has trades keeps typing the quantity until switching.
