@@ -45,7 +45,11 @@ for (const f of pages) {
 ok(dead.length === 0, "no dead internal links (" + dead.length + "): " + dead.slice(0, 8).join(" | "));
 
 /* 2 — footer version = app version on every page */
-const VERSION = /var VERSION = "([0-9.]+)"/.exec(fs.readFileSync(path.join(ROOT, "src/lotwise-guide.js"), "utf8"))[1];
+// one place for the version: package.json – the build stamps it into footers, guide and service worker
+const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).version;
+ok(/^\d+\.\d+\.\d+$/.test(VERSION || ""), "package.json has a version (" + VERSION + ")");
+ok(fs.readFileSync(path.join(ROOT, "lotwise-guide.js"), "utf8").includes(`var VERSION = "${VERSION}"`), "guide shows the package.json version");
+ok(/## v(\d+\.\d+\.\d+)/.exec(fs.readFileSync(path.join(ROOT, "CHANGELOG.md"), "utf8"))[1] === VERSION, "newest CHANGELOG entry = package.json version");
 const wrong = pages.filter((f) => { const v = /Lotwise v([0-9]+\.[0-9]+\.[0-9]+) ·/.exec(fs.readFileSync(f, "utf8")); return v && v[1] !== VERSION; });
 ok(wrong.length === 0, "every footer shows v" + VERSION + " (" + wrong.slice(0, 5).map((f) => path.relative(ROOT, f)).join(", ") + ")");
 ok(fs.readFileSync(path.join(ROOT, "sw.js"), "utf8").includes(`var CACHE = "lotwise-v${VERSION}"`), "service-worker cache = app version");

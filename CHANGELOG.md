@@ -9,6 +9,7 @@
 - Liquidation before the stop or too close to it: red note "Lower the leverage", plus "leverage does not change your risk – only the margin and the distance to liquidation". Locked on the risk way, a question on the manual way (a stop behind the liquidation is still refused by the engine, as before).
 - The start risk (entry → first stop) and the account at the open are stored with each trade and never change when the stop is moved; R always uses that start risk.
 - Journal: new tile "Total in R", new column "Risk %" per trade; at most two calm hints (one trade > 50 % of the profit from 5 trades, biggest risk > 3 × median risk, fewer than 30 trades); "X trades without a stop, not measurable in R". Old trades without the new values show "–" – nothing estimated, nothing deleted.
+- Version shown everywhere from ONE place: `package.json` → the build stamps it into every footer (“Lotwise vX.Y.Z”), the guide and the service-worker cache (footers still said v5.2.0).
 - New: `src/risk-coach.js` (pure logic) + `src/trade/risk-i18n.js` (7 languages incl. Arabic RTL); tests `tests/risk_coach_test.mjs` (unit) and `tests/browser_v530.py` (desktop + phone, de + ar). The older browser sections start as a user who types the quantity (`tests/csp_harness.py`).
 
 ## v5.2.2 – Operator privacy: no private address, name or e-mail
