@@ -1937,7 +1937,7 @@ def run_v180_learn():
     sw = (ROOT / "sw.js").read_text()
     check("/learn/" in sw and "learn-math.js" in sw and "course-data.js" in sw, "SW precaches learn")
     # the service-worker cache name follows the app version (lotwise-guide.js VERSION), so a release always refreshes the cache
-    _ver = re.search(r'var VERSION = "([0-9.]+)"', (ROOT / "src" / "lotwise-guide.js").read_text()).group(1)
+    _ver = json.loads((ROOT / "package.json").read_text())["version"]   # one place for the version
     check(f'var CACHE = "lotwise-v{_ver}"' in sw, f"SW cache lotwise-v{_ver} = app version")
     langs = ["", "de/", "tr/", "ar/", "es/", "ru/", "pt/"]
     with sync_playwright() as pw:
