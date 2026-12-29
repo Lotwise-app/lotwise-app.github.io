@@ -38,6 +38,13 @@ def _watch(pg):
     pg.on("console", on_console)
 
 
+# v5.3.0: new users size by risk % in Practice. The older sections were written for a user who types the
+# quantity, so every test browser starts as such a user ("Enter quantity myself"), unless the page URL
+# contains "lwfresh" (the v5.3.0 section tests the real first visit) or a choice is already stored.
+LEGACY_SIZE = ("try{if(location.search.indexOf('lwfresh')<0&&!localStorage.getItem('lw-practice-size'))"
+               "localStorage.setItem('lw-practice-size','{\"mode\":\"qty\",\"pct\":\"0.5\",\"own\":false}')}catch(e){}")
+
+
 def install():
     if getattr(Page, "_lw_csp_harness", False):
         return
@@ -53,6 +60,7 @@ def install():
             raise RuntimeError("bypass_csp is not allowed: the suite must run under the real CSP")
         ctx = orig_ctx(self, *a, **kw)
         ctx.on("page", _watch)
+        ctx.add_init_script(LEGACY_SIZE)
         return ctx
 
     def new_page(self, *a, **kw):
@@ -60,6 +68,7 @@ def install():
             raise RuntimeError("bypass_csp is not allowed: the suite must run under the real CSP")
         pg = orig_page(self, *a, **kw)
         _watch(pg)
+        pg.context.add_init_script(LEGACY_SIZE)
         return pg
 
     Browser.new_context = new_context

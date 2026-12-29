@@ -275,3 +275,4 @@ Honest flags for human review before shipping ar / es / ru / pt locales.
 |---|---|---|
 | `/tiktok-callback/` (Code-Anzeige, Fehlermeldungen) | en + de (ab v5.1.2: Englisch zuerst, Deutsch klein darunter) | Werkzeugseite für die eigene TikTok-Anmeldung; keine weiteren Sprachen nötig |
 | `/tiktok/` Lotwise Poster (v5.2.0) | en + de (Englisch zuerst, Deutsch klein darunter) | Werkzeugseite nur für den Betreiber (TikTok-Prüfung auf Englisch); Datenschutz- und Nutzungsbedingungen-Abschnitte dazu in allen 7 Sprachen |
+| Üben: Risiko-Coach (v5.3.0) – Größe aus Risiko, Stop-Pflicht, 2R-Hinweis, Liquidation, Journal-Hinweise (`src/trade/risk-i18n.js`) | alle 7 (de, en, tr, ar RTL, es, ru, pt) | Maschinell vorübersetzt und von Hand geprüft; einfache Sätze, keine Signale/Empfehlungen; Einzahl für „1 Trade“ eigens übersetzt |

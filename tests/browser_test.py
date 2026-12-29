@@ -29,6 +29,7 @@ from browser_v400 import run_v400, run_examples  # noqa: E402
 from browser_v410 import run_v410  # noqa: E402
 from browser_v420 import run_v420  # noqa: E402
 from browser_v430 import run_v430  # noqa: E402
+from browser_v530 import run_v530  # noqa: E402
 from browser_console import run_console  # noqa: E402
 from browser_launch import run_launch, run_click_all, run_clean_5m, run_user_data  # noqa: E402
 
@@ -2169,6 +2170,10 @@ def run_v190_teacher():
                 else:
                     sp.fill("#osl", ""); sp.fill("#oqty", "1")
                 sp.click("#oplace")
+                if not tr["sl"]:
+                    # v5.3.0: without a stop Practice asks first; the student answers "Open anyway"
+                    check(sp.is_visible("#askGo"), f"{name}: no stop → question before opening")
+                    sp.click("#askGo")
                 check(sp.evaluate("!!acc.replay.position"), f"{name}: trade {k+1} opened")
                 if not tr["sl"]:
                     check("stop-loss" in sp.inner_text("#omsg").lower(), f"{name}: missing SL is reported")
@@ -3067,6 +3072,7 @@ with sync_playwright() as _pw:
     if _want("v4.1.0 pairs"): print("=== v4.1.0 pairs"); _safe(lambda: run_v410(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v4.2.0 fixes"): print("=== v4.2.0 fixes"); _safe(lambda: run_v420(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v4.3.0 clean chart"): print("=== v4.3.0 clean chart"); _safe(lambda: run_v430(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
+    if _want("v5.3.0 risk coach"): print("=== v5.3.0 risk coach"); _safe(lambda: run_v530(_pw, BASE, check, route_apis, FAKE_WS, ART_DIR))
     if _want("v4.3.0 console"): print("=== v4.3.0 console"); _safe(lambda: run_console(_pw, BASE, check, route_apis, FAKE_WS))
     if _want("v5.0.0 launch"): print("=== v5.0.0 launch"); _safe(lambda: run_launch(_pw, BASE, check, route_apis, FAKE_WS))
     if _want("v5.0.0 clean 5m"): print("=== v5.0.0 clean 5m"); _safe(lambda: run_clean_5m(_pw, BASE, check, route_apis, FAKE_WS))
