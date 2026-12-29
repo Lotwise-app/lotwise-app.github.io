@@ -21,7 +21,7 @@ import { applyCsp } from "./csp.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "staging");
 const BASE = "/staging";
-const VERSION = (/const VERSION = "([\d.]+)"/.exec(fs.readFileSync(path.join(ROOT, "scripts", "gen-knowledge.mjs"), "utf8")) || [])[1] || "?";
+const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).version || "?";
 
 const TOP = ["about", "brokers", "calculator", "datenschutz", "faq", "journal", "knowledge", "kontakt", "learn", "legal", "markets", "news",
   "pro", "storage", "teacher", "tools", "trade", "data", "fonts", "img", "vendor", "de", "tr", "ar", "es", "ru", "pt"];

@@ -27,6 +27,16 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "src");
 
+/* The one place for the app version: package.json "version". The build writes it into every footer
+   ("Lotwise vX.Y.Z ·"), the guide (var VERSION) and the service-worker cache name – never edit those by hand. */
+export const APP_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).version;
+function stampVersion(text) {
+  return text
+    .replace(/Lotwise v\d+\.\d+\.\d+(?= ·)/g, "Lotwise v" + APP_VERSION)
+    .replace(/var VERSION = "\d+\.\d+\.\d+";/g, 'var VERSION = "' + APP_VERSION + '";')
+    .replace(/var CACHE = "lotwise-v\d+\.\d+\.\d+";/g, 'var CACHE = "lotwise-v' + APP_VERSION + '";');
+}
+
 const BANNER_JS = "/* Generated from src/ – do not edit, run npm run build */\n";
 const BANNER_HTML = "<!-- Generated from src/ – do not edit, run npm run build -->\n";
 
@@ -108,7 +118,7 @@ function buildJs(srcFile) {
   const rel = path.relative(SRC, srcFile);
   const outFile = path.join(ROOT, rel);
   ensureDir(outFile);
-  const code = BANNER_JS + lower(withOrigin(fs.readFileSync(srcFile, "utf8")));
+  const code = BANNER_JS + lower(withOrigin(stampVersion(fs.readFileSync(srcFile, "utf8"))));
   fs.writeFileSync(outFile, code);
   jsHashes.set(path.basename(rel), shortHash(code));
 }
@@ -158,7 +168,7 @@ function buildHtml(srcFile) {
   text = applyChrome(text, spec
     ? { key: spec.key, srcRel: spec.src, enPath: spec.enPath, lang: "en" }
     : { key: "", srcRel: rel, enPath: "/" + rel.replace(/index\.html$/, "").split(path.sep).join("/"), lang: "en" });
-  text = applyCsp(bustLocalScripts(text));
+  text = applyCsp(bustLocalScripts(stampVersion(text)));
   fs.writeFileSync(outFile, BANNER_HTML + text);
 }
 
@@ -241,7 +251,7 @@ for (const spec of PAGE_SPECS) {
     html = html.replace(/<script>([\s\S]*?)<\/script>/g, (_m, code) => {
       return "<script>\n" + lower(code) + "</script>";
     });
-    html = applyCsp(bustLocalScripts(html));
+    html = applyCsp(bustLocalScripts(stampVersion(html)));
     const outRel = localeOutRel(lang, spec.src);
     const outFile = path.join(ROOT, outRel);
     ensureDir(outFile);
@@ -254,7 +264,7 @@ for (const spec of PAGE_SPECS) {
 for (const pg of knowledgePages(knowledgeModel).concat(landingPages()).concat(smcMethodPages())) {
   for (const lang of LOCALES) {
     let html = pg.render(lang).replace(/<script>([\s\S]*?)<\/script>/g, (_m, code) => "<script>\n" + lower(code) + "</script>");
-    html = applyCsp(bustLocalScripts(html));
+    html = applyCsp(bustLocalScripts(stampVersion(html)));
     const outFile = path.join(ROOT, localeOutRel(lang, pg.srcRel));
     ensureDir(outFile);
     fs.writeFileSync(outFile, BANNER_HTML + html);
