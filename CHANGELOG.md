@@ -1,3 +1,16 @@
+## v5.3.0 – Practice: the same risk on every trade, an honest journal
+
+- Order form (paper trading + replay): two ways to size – **"Risk %"** (default for new users) and **"Enter quantity myself"**. The choice is kept in this browser; who already has trades keeps typing the quantity until switching.
+- Risk way: 0.25 % / 0.5 % / 1 % / own value (default 0.5 %). Quantity = account × risk % ÷ (entry–stop distance + fees in and out + slippage per unit), always rounded DOWN to the market step – the loss at the stop is never above the chosen risk. Long and Short, Market, Limit (with the limit price) and Stop.
+- Preview before opening: quantity, position value, margin, loss at the stop (USDT and %), target in R, liquidation (estimated).
+- The stop-loss is required on the risk way (button locked with a short note). Stop on the wrong side or equal to the entry is always refused. "Enter quantity myself" without a stop asks first: "Set stop" (highlighted) or "Open anyway".
+- Not enough balance for the margin, or even the smallest quantity too big for the risk: clear note, no order, nothing changed silently.
+- Target below 2R: calm yellow note (the trade stays allowed); several targets → the farthest; no TP → no note.
+- Liquidation before the stop or too close to it: red note "Lower the leverage", plus "leverage does not change your risk – only the margin and the distance to liquidation". Locked on the risk way, a question on the manual way (a stop behind the liquidation is still refused by the engine, as before).
+- The start risk (entry → first stop) and the account at the open are stored with each trade and never change when the stop is moved; R always uses that start risk.
+- Journal: new tile "Total in R", new column "Risk %" per trade; at most two calm hints (one trade > 50 % of the profit from 5 trades, biggest risk > 3 × median risk, fewer than 30 trades); "X trades without a stop, not measurable in R". Old trades without the new values show "–" – nothing estimated, nothing deleted.
+- New: `src/risk-coach.js` (pure logic) + `src/trade/risk-i18n.js` (7 languages incl. Arabic RTL); tests `tests/risk_coach_test.mjs` (unit) and `tests/browser_v530.py` (desktop + phone, de + ar). The older browser sections start as a user who types the quantity (`tests/csp_harness.py`).
+
 ## v5.2.2 – Operator privacy: no private address, name or e-mail
 
 - Lotwise is presented as a private, non-commercial learning project (no advertising, no affiliate links, no income). Contact everywhere: direct message on TikTok @lotwise_official – no e-mail, no form, no postal address.

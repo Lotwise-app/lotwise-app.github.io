@@ -3,7 +3,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-o0LQlBJND4ZlDFFcbhAKKmCMlDM8Cf3v7yBtsRvcnh8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-stfmjfi4g9LSbaWtybH96l545B2RbAClULl5FLu5kh8=' 'sha256-m8/86ljpG8b/V4THo++U/K7jmDsTZCTEK73Pxg8Jc/c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://coin-images.coingecko.com https://assets.coingecko.com; font-src 'self'; connect-src 'self' https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.okx.com wss://ws.okx.com:8443 https://api.bybit.com wss://stream.bybit.com https://api.bitget.com wss://ws.bitget.com https://api.gateio.ws wss://fx-ws.gateio.ws wss://contract.mexc.com wss://open-api-swap.bingx.com https://api.hyperliquid.xyz wss://api.hyperliquid.xyz https://api.kraken.com wss://ws.kraken.com https://api.frankfurter.dev https://www.deribit.com; frame-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 if (location.pathname.indexOf("/src/") === 0) {
@@ -213,6 +213,25 @@ input:focus,select:focus{border-color:var(--accent);outline:none}
 .f input{width:100%;font-family:ui-monospace,Menlo,monospace}
 .sizerow{display:grid;grid-template-columns:1fr 80px auto;gap:6px;align-items:end;margin-top:8px}
 .summary{margin:10px 0;font-size:13px;border-top:1px solid var(--line)}
+/* v5.3.0 risk coach */
+.seg.sizemode{margin-top:10px}
+.sizerow.rk{grid-template-columns:1fr 90px}.sizerow #oqty[readonly]{background:var(--panel2);color:var(--ink)}
+.riskpick{margin:2px 0 4px}.rp-l{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.rp-btns{display:flex;gap:4px;flex-wrap:wrap}.rp-btns button{flex:1 1 60px;border:1px solid var(--line);background:none;border-radius:8px;padding:6px;cursor:pointer;color:var(--muted);font-weight:600;min-height:36px}
+.rp-btns button[aria-pressed=true]{background:var(--panel2);color:var(--ink);border-color:var(--accent)}
+.rp-intro{font-size:12px;color:var(--muted);margin:6px 0 0}
+.coach{font-size:13px;border-radius:8px;padding:8px 10px;margin:0 0 8px;line-height:1.4}
+.coach.info{background:var(--panel2);color:var(--muted)}
+.coach.warn{background:rgba(245,158,11,.12);border:1px solid var(--warn);color:#FCD34D}
+.coach.bad{background:rgba(239,68,68,.12);border:1px solid var(--short);color:#FCA5A5}
+.coach small{display:block;margin-top:4px;color:var(--muted)}
+.place.blocked{opacity:.45;cursor:not-allowed}
+.msg.ask{background:var(--panel2);border:1px solid var(--warn);color:var(--ink)}.msg.ask p{margin:0}
+.msg.ask .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.msg.ask .btn{flex:1 1 120px;min-height:44px}
+.msg.ask .btn.hl{background:var(--accent);border-color:var(--accent);color:#153D2B}
+.jhints{display:grid;gap:6px;margin:0 0 10px}.jhints:empty{display:none}
+.jhint{font-size:13px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.5);border-radius:8px;padding:8px 10px;color:var(--ink)}
+.jnostop{font-size:12px;color:var(--muted)}
 .row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
 .row span:first-child{color:var(--muted)}
 .row span:last-child{text-align:right}
@@ -376,12 +395,24 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
           <label class="f"><span data-i18n="trail">Trailing stop</span><select id="otrailMode"><option value="" data-i18n="trailOff">off</option><option value="pct" data-i18n="trailPct">distance in %</option><option value="price" data-i18n="trailPrice">distance in price</option></select></label>
           <label class="f" id="otrailBox" hidden><span data-i18n="trailDist">Distance</span><input id="otrail" inputmode="decimal"></label>
         </div>
+        <div class="seg sizemode" role="group" id="sizeMode" hidden>
+          <button type="button" data-sizemode="risk" aria-pressed="false" id="smRisk">Risk %</button>
+          <button type="button" data-sizemode="qty" aria-pressed="false" id="smQty">Enter quantity myself</button>
+        </div>
+        <div class="riskpick" id="riskPick" hidden>
+          <span class="rp-l" id="riskPickL">Risk per trade</span>
+          <div class="rp-btns" role="group" aria-labelledby="riskPickL">
+            <button type="button" data-rp="0.25" aria-pressed="false">0.25 %</button><button type="button" data-rp="0.5" aria-pressed="false">0.5 %</button><button type="button" data-rp="1" aria-pressed="false">1 %</button><button type="button" data-rp="own" aria-pressed="false">own value</button>
+          </div>
+          <p class="rp-intro" id="riskIntro"></p>
+        </div>
         <div class="sizerow">
           <label class="f"><span id="qtyLabel">Quantity</span><input id="oqty" inputmode="decimal"></label>
-          <label class="f"><span data-i18n="riskPct">Risk %</span><input id="orisk" inputmode="decimal" value="1"></label>
+          <label class="f" id="oriskBox"><span data-i18n="riskPct">Risk %</span><input id="orisk" inputmode="decimal" value="1"></label>
           <button class="btn" id="osize" type="button" data-i18n="sizeBtn">Size</button>
         </div>
         <div class="summary num" id="osum"></div>
+        <div id="ocoach" aria-live="polite"></div>
         <button class="btn place LONG" id="oplace" type="button"></button>
         <div id="omsg"></div>
       </section>
@@ -417,6 +448,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
   <section class="card journal">
     <h2 data-i18n="journal">Journal and statistics</h2>
     <div class="stats num" id="stats"></div>
+    <div class="jhints" id="jhints"></div>
     <div class="tablewrap"><table id="jt"></table></div>
   </section>
 </main>
@@ -430,7 +462,7 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 
 <script src="../lotwise-state.js?v=6b73d495"></script>
 <script src="../engine.js?v=c8d100cb"></script>
-<script src="../paper.js?v=26843dbc"></script>
+<script src="../paper.js?v=ff506a61"></script>
 <script src="../symbols-core.js?v=e4cb1cbb"></script>
 <script src="../symbols-ui.js?v=3679a40f"></script>
 <script src="../trade-card.js?v=e48ceff1"></script>
@@ -446,6 +478,8 @@ html.lw-fs-on #orderCard.obar-fs.obar-collapsed .obar-toggle{margin-bottom:0;bor
 <script src="../chart-clean.js?v=71ce57d1"></script>
 <script src="../chart-touch.js?v=2eec245c"></script>
 <script src="/trade/orders-i18n.js?v=9e2a9114"></script>
+<script src="../risk-coach.js?v=7170a772"></script>
+<script src="/trade/risk-i18n.js?v=11d4e9a3"></script>
 <script>
 const T = {
   en: {
@@ -1799,6 +1833,7 @@ const T = {
 };
 let lang = "en";
 if (window.LotwiseOrdersI18n) LotwiseOrdersI18n.merge(T);
+if (window.LotwiseRiskI18n) LotwiseRiskI18n.merge(T);
 (function initLang() {
   let pageLang = (document.documentElement.getAttribute("lang") || "en").toLowerCase();
   if (pageLang.indexOf("pt") === 0) pageLang = "pt";
@@ -1873,6 +1908,117 @@ function validNum(v) {
   } catch (e) {
     return false;
   }
+}
+const SIZE_KEY = "lw-practice-size";
+const SIZE = (function() {
+  let s = null;
+  try {
+    s = JSON.parse(localStorage.getItem(SIZE_KEY) || "null");
+  } catch (e) {
+  }
+  const ok = s && typeof s === "object";
+  return {
+    mode: ok && (s.mode === "risk" || s.mode === "qty") ? s.mode : null,
+    pct: ok && typeof s.pct === "string" && validNum(s.pct) && D(s.pct).gt("0") && !D(s.pct).gt("100") ? s.pct : window.LotwiseRisk ? LotwiseRisk.DEFAULT_PCT : "0.5",
+    own: !!(ok && s.own)
+  };
+})();
+let askForced = null;
+function saveSize() {
+  try {
+    localStorage.setItem(SIZE_KEY, JSON.stringify({ mode: SIZE.mode, pct: SIZE.pct, own: SIZE.own }));
+  } catch (e) {
+  }
+}
+function sizeMode() {
+  if (!window.LotwiseRisk || cfdOn()) return "qty";
+  return SIZE.mode || (Object.keys(acc).some((k) => acc[k] && acc[k].trades && acc[k].trades.length) ? "qty" : "risk");
+}
+function riskPctNow() {
+  return SIZE.own ? $("#orisk").value.trim().replace(",", ".") : SIZE.pct;
+}
+function renderSizeMode() {
+  const m = sizeMode(), on = !!window.LotwiseRisk && !cfdOn();
+  $("#sizeMode").hidden = !on;
+  $("#smRisk").textContent = t("rkModeRisk");
+  $("#smQty").textContent = t("rkModeQty");
+  $("#smRisk").setAttribute("aria-pressed", String(m === "risk"));
+  $("#smQty").setAttribute("aria-pressed", String(m === "qty"));
+  $("#riskPick").hidden = m !== "risk";
+  $("#riskPickL").textContent = t("rkRiskLabel");
+  $("#riskIntro").textContent = t("rkIntro");
+  document.querySelectorAll("[data-rp]").forEach((b) => {
+    const v = b.dataset.rp;
+    b.textContent = v === "own" ? t("rkOwn") : fmt(v, (v.split(".")[1] || "").length) + " %";
+    b.setAttribute("aria-pressed", String(v === "own" ? SIZE.own : !SIZE.own && v === SIZE.pct));
+  });
+  $("#osize").hidden = m === "risk";
+  $("#oriskBox").hidden = m === "risk" && !SIZE.own;
+  $("#oqty").readOnly = m === "risk";
+  document.querySelector(".sizerow").classList.toggle("rk", m === "risk");
+}
+function coachPlan() {
+  if (!window.LotwiseRisk || cfdOn() || !lastPrice) return null;
+  const v = (id) => $(id).value.trim().replace(",", ".");
+  const a = A(), entry = otype !== "market" && v("#oprice") ? v("#oprice") : String(lastPrice);
+  const sl = v("#osl") || null, tp = v("#otp") || null, lev = v("#olev") || "1";
+  if (![entry, sl, tp, lev].every((x) => x === null || validNum(x)) || !D(entry).gt("0") || !D(lev).gt("0")) return null;
+  const o = { side, entry, sl, tp, lev, type: otype, settings: a.settings, spec: spec || {} };
+  try {
+    if (sizeMode() === "risk") {
+      const pct = riskPctNow();
+      return { kind: "risk", pct, p: LotwiseRisk.plan(Object.assign(o, { equity: Paper.equity(a, lastPrice).toPlain(), cash: a.cash, riskPct: validNum(pct) ? pct : "" })) };
+    }
+    return { kind: "qty", p: LotwiseRisk.manualCheck(o) };
+  } catch (e) {
+    return null;
+  }
+}
+function coachText(code, c) {
+  const p = c.p, ccy = " " + quoteCcy();
+  if (code === "NO_SL") return t("rkNeedSl");
+  if (code === "SL_EQ") return t("rkSlEq");
+  if (code === "SL_LONG" || code === "SL_SHORT") return t("err")[code];
+  if (code === "RISK") return t("rkRiskBad");
+  if (code === "CASH") return t("rkCash", { need: fmt(p.need, 2) + ccy, free: fmt(p.free, 2) + ccy });
+  if (code === "QTY_ZERO" || code === "MIN_QTY" || code === "MIN_NOTIONAL") return t("rkMin", { pct: fmt(c.pct || "0", Math.min(4, (String(c.pct || "").split(".")[1] || "").length)) });
+  if (code === "LIQ") return t(p.liqState === "beyond" ? "rkLiqBeyond" : "rkLiqNear");
+  return t("err").INVALID;
+}
+function renderCoach(c) {
+  const box = $("#ocoach"), btn = $("#oplace");
+  let html = "", lock = false;
+  if (c) {
+    const p = c.p, levNote = "<small>".concat(esc(t("rkLevNote")), "</small>");
+    if (c.kind === "risk" && p.block) {
+      lock = true;
+      html += '<div class="coach '.concat(p.block === "NO_SL" ? "info" : "bad", '" data-coach="').concat(esc(p.block), '">').concat(esc(coachText(p.block, c))).concat(p.block === "LIQ" ? levNote : "", "</div>");
+    } else if (c.kind === "qty" && p.block) {
+      html += '<div class="coach bad" data-coach="'.concat(esc(p.block), '">').concat(esc(coachText(p.block, c)), "</div>");
+    } else if (c.kind === "qty" && p.liqState !== "ok") {
+      html += '<div class="coach bad" data-coach="LIQ">'.concat(esc(t(p.liqState === "beyond" ? "rkLiqBeyond" : "rkLiqNear"))).concat(levNote, "</div>");
+    }
+    if (p.lowR && p.r) html += '<div class="coach warn" data-coach="LOW_R">'.concat(esc(t("rkLowR", { r: fmt(p.r, 1) })), "</div>");
+  }
+  box.innerHTML = html;
+  btn.classList.toggle("blocked", lock);
+  btn.setAttribute("aria-disabled", String(lock));
+  if (lock) btn.setAttribute("title", box.textContent.trim());
+  else btn.removeAttribute("title");
+}
+function askConfirm(code) {
+  $("#omsg").innerHTML = '<div class="msg ask" role="alertdialog" aria-labelledby="askText"><p id="askText">'.concat(esc(t(code === "NO_SL" ? "rkAskNoSl" : "rkAskLiq")), '</p>\n    <div class="btns"><button type="button" class="btn hl" id="askFix">').concat(esc(t(code === "NO_SL" ? "rkSetStop" : "rkLowerLev")), '</button><button type="button" class="btn" id="askGo">').concat(esc(t("rkOpenAnyway")), "</button></div></div>");
+  $("#askFix").addEventListener("click", () => {
+    message("");
+    const el = $(code === "NO_SL" ? "#osl" : "#olev");
+    el.focus();
+    if (el.select) el.select();
+  });
+  $("#askGo").addEventListener("click", () => {
+    askForced = code;
+    $("#oplace").click();
+  });
+  $("#askFix").focus();
 }
 function Chart(canvas, legend) {
   this.cv = canvas;
@@ -3774,6 +3920,8 @@ function readOrder() {
   return o;
 }
 function placeOrder() {
+  const forced = askForced;
+  askForced = null;
   if (!lastPrice) {
     message(t("needPrice"));
     return;
@@ -3782,6 +3930,25 @@ function placeOrder() {
     message(ct("closedNoFill"));
     renderCfdInfo();
     return;
+  }
+  const coach = coachPlan();
+  if (coach && coach.kind === "risk" && coach.p.block) {
+    message("");
+    renderSummary();
+    const b = coach.p.block, el = $(b === "LIQ" ? "#olev" : b === "RISK" ? "#orisk" : b === "CASH" || b === "QTY_ZERO" || b === "MIN_QTY" || b === "MIN_NOTIONAL" ? null : "#osl");
+    if (el && !el.hidden && el.offsetParent !== null) el.focus();
+    return;
+  }
+  if (coach && coach.kind === "qty") {
+    if (coach.p.block) {
+      message(coachText(coach.p.block, coach));
+      return;
+    }
+    const ask = coach.p.confirm.filter((k) => k === "NO_SL" || k === "LIQ" && coach.p.liqState === "near")[0];
+    if (ask && forced !== ask) {
+      askConfirm(ask);
+      return;
+    }
   }
   try {
     const o = readOrder(), a = A();
@@ -3856,6 +4023,10 @@ function sizeByRisk() {
 function renderSummary() {
   const box = $("#osum"), a = A();
   let html = "", lines = [];
+  renderSizeMode();
+  const coach = coachPlan();
+  if (coach && coach.kind === "risk") $("#oqty").value = coach.p.qty ? coach.p.qty.toPlain() : "";
+  else if (!coach && sizeMode() === "risk" && !cfdOn()) $("#oqty").value = "";
   try {
     const o = readOrder(), ref = otype !== "market" && o.price ? o.price : lastPrice, priced = otype === "limit" ? "Limit" : "Stop";
     if (!ref) throw new Error("x");
@@ -3884,12 +4055,14 @@ function renderSummary() {
       const q = D(o.qty), lev = D(o.lev), st = a.settings, entry = otype !== "limit" ? D(ref).mul(D("1").add(D(st.slipBps).div("10000").mul(side === "LONG" ? "1" : "-1"))) : D(ref);
       const value = q.mul(entry), margin = value.div(lev), liq = Paper.liqPrice(side, entry, lev, st.mmr);
       const feeIn = value.mul(D(otype !== "limit" ? st.takerFee : st.makerFee).div("100"));
+      if (coach && coach.kind === "risk") html += row(t("rkQty"), fmt(q, qd()) + " " + esc(base()));
       html += row(t("pv"), fmt(value, 2) + " " + quoteCcy()) + row(t("margin"), fmt(margin, 2) + " " + quoteCcy()) + row(t("fee"), fmt(feeIn, 4) + " " + quoteCcy()) + row(t("liq"), fmt(liq, pd()));
       lines.push({ price: liq.toNumber(), color: "rgba(245,158,11,.7)", label: "Liq", dash: [6, 4] });
       if (o.sl) {
         const r = ENGrr(o, entry, q);
         html += row(t("lossSl"), fmt(r.loss, 2) + " " + quoteCcy() + " (" + fmt(r.loss.div(Paper.equity(a, ref)).mul("100"), 2) + " %)");
         if (r.rr) html += row(t("rr"), "1 : " + fmt(r.rr, 2));
+        if (coach && coach.p.r) html += row(t("rkTarget"), fmt(coach.p.r, 2) + " R");
         lines.push({ price: Number(o.sl), color: "rgba(239,68,68,.7)", label: "SL", dash: [6, 4] });
       }
       if (o.tp) lines.push({ price: Number(o.tp), color: "rgba(53,201,130,.7)", label: "TP", dash: [6, 4] });
@@ -3916,6 +4089,7 @@ function renderSummary() {
   chart.setLines(mode === "live" && (pos || a.orders.length) && !sameMarket(a) ? lines : live.concat(lines));
   $("#oplace").textContent = t(otype === "market" ? "place" : otype === "stop" ? "placeStop" : "placeLimit", { side });
   $("#oplace").className = "btn place " + side;
+  renderCoach(coach);
 }
 function ENGrr(o, entry, q) {
   const st = A().settings, s = D(st.slipBps).div("10000"), L = side === "LONG";
@@ -4086,18 +4260,27 @@ function renderAccount() {
   }
 }
 function renderJournal() {
-  const a = A(), s = Paper.stats(a);
+  const a = A(), s = Paper.stats(a), ins = window.LotwiseRisk ? LotwiseRisk.insights(a.trades) : null;
   const stat = (k, v) => '<div class="stat"><span>'.concat(esc(t(k)), "</span><b>").concat(v, "</b></div>");
-  $("#stats").innerHTML = stat("trades", s.trades) + stat("winRate", s.winRate ? fmt(s.winRate, 1) + " %" : "–") + stat("pf", s.profitFactor ? fmt(s.profitFactor, 2) : "–") + stat("expectancy", s.expectancy ? fmt(s.expectancy, 2) : "–") + stat("avgR", s.avgR ? fmt(s.avgR, 2) : "–") + stat("maxDd", fmt(s.maxDrawdown, 2) + " %") + stat("total", fmt(s.total, 2) + " " + quoteCcy());
+  $("#stats").innerHTML = stat("trades", s.trades) + stat("winRate", s.winRate ? fmt(s.winRate, 1) + " %" : "–") + stat("pf", s.profitFactor ? fmt(s.profitFactor, 2) : "–") + stat("expectancy", s.expectancy ? fmt(s.expectancy, 2) : "–") + stat("avgR", s.avgR ? fmt(s.avgR, 2) : "–") + stat("maxDd", fmt(s.maxDrawdown, 2) + " %") + stat("total", fmt(s.total, 2) + " " + quoteCcy()) + (window.LotwiseRisk ? stat("rkTotalR", ins && ins.totalR ? fmt(ins.totalR, 2) + " R" : "–") : "");
+  let jh = "";
+  if (ins) {
+    ins.hints.forEach((h) => {
+      const txt = h.code === "ONE_TRADE" ? t("rkHintOne", { pct: fmt(h.pct, 0), rest: fmt(h.rest, 2) + " " + quoteCcy() }) : h.code === "SIZE_SPREAD" ? t("rkHintSpread") : t(h.left === 1 ? "rkHintSample1" : "rkHintSample", { n: h.left });
+      jh += '<div class="jhint" data-hint="'.concat(esc(h.code), '">').concat(esc(txt), "</div>");
+    });
+    if (ins.noStop) jh += '<div class="jnostop" data-hint="NO_STOP">'.concat(esc(t(ins.noStop === 1 ? "rkNoStop1" : "rkNoStop", { n: ins.noStop })), "</div>");
+  }
+  $("#jhints").innerHTML = jh;
   if (!a.trades.length) {
     $("#jt").innerHTML = '<tr><td class="l" style="color:var(--muted)">'.concat(esc(t("noTrades")), "</td></tr>");
     if (window.LotwiseGuide) window.LotwiseGuide.onPracticeJournal(0);
     return;
   }
-  let html = "<thead><tr>" + ["cTime", "cMarket", "cSide", "cQty", "cEntry", "cExit", "cNet", "cR", "cReason"].map((k) => "<th>".concat(esc(t(k)), "</th>")).join("") + '<th class="l">'.concat(esc(t("cNote")), "</th></tr></thead><tbody>");
+  let html = "<thead><tr>" + ["cTime", "cMarket", "cSide", "cQty", "cEntry", "cExit", "cNet", "cR"].concat(window.LotwiseRisk ? ["rkColRisk"] : []).concat(["cReason"]).map((k) => "<th>".concat(esc(t(k)), "</th>")).join("") + '<th class="l">'.concat(esc(t("cNote")), "</th></tr></thead><tbody>");
   a.trades.slice().reverse().forEach((tr) => {
     const net = D(tr.net);
-    html += "<tr><td>".concat(esc(fmtTime(tr.closeTime, true)), "</td><td>").concat(esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange), " ").concat(esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : tr.symbol + "/USDT"), '</td><td class="').concat(tr.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(esc(tr.side), '</td>\n      <td class="num">').concat(tr.lots ? fmt(tr.lots, 2) + " " + esc(ct("lots")) : fmt(tr.qty, 4), '</td><td class="num">').concat(fmt(tr.entry, pd()), '</td><td class="num"').concat(tr.exits ? ' title="'.concat(esc(tr.exits.map((x) => fmt(x.qty, 4) + " @ " + fmt(x.price, pd())).join(" · ")), '"') : "", ">").concat(tr.exits ? "Ø " : "").concat(fmt(tr.exit, pd())).concat(tr.exits ? "<br><small>".concat(esc(t("exitsN", { n: tr.exits.length })), "</small>") : "", '</td>\n      <td class="num ').concat(net.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(net, 2), '</td><td class="num">').concat(tr.r ? fmt(tr.r, 2) : "–", "</td>\n      <td>").concat(esc(t("r" + tr.reason))).concat(tr.uncertain ? '<span class="tag" title="'.concat(esc(t("uncertainTip")), '">').concat(esc(t("uncertain")), "</span>") : "", '</td>\n      <td class="l"><input data-note="').concat(esc(String(tr.id)), '" value="').concat(esc(tr.note || ""), '" placeholder="').concat(esc(t("notePh")), '"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="').concat(esc(String(tr.id)), '" data-lwg="toJournalPractice"></button>').concat(window.LotwiseCard ? '<button type="button" class="btn lw-card-btn" data-card="'.concat(esc(String(tr.id)), '">').concat(esc(LotwiseCard.t("share")), "</button>") : "", "</td></tr>");
+    html += "<tr><td>".concat(esc(fmtTime(tr.closeTime, true)), "</td><td>").concat(esc(Paper.EXCHANGES[tr.exchange] ? Paper.EXCHANGES[tr.exchange].name : tr.exchange), " ").concat(esc(Paper.pairLabel ? Paper.pairLabel(tr.exchange, tr.symbol) : tr.symbol + "/USDT"), '</td><td class="').concat(tr.side === "LONG" ? "pnl-pos" : "pnl-neg", '">').concat(esc(tr.side), '</td>\n      <td class="num">').concat(tr.lots ? fmt(tr.lots, 2) + " " + esc(ct("lots")) : fmt(tr.qty, 4), '</td><td class="num">').concat(fmt(tr.entry, pd()), '</td><td class="num"').concat(tr.exits ? ' title="'.concat(esc(tr.exits.map((x) => fmt(x.qty, 4) + " @ " + fmt(x.price, pd())).join(" · ")), '"') : "", ">").concat(tr.exits ? "Ø " : "").concat(fmt(tr.exit, pd())).concat(tr.exits ? "<br><small>".concat(esc(t("exitsN", { n: tr.exits.length })), "</small>") : "", '</td>\n      <td class="num ').concat(net.lt("0") ? "pnl-neg" : "pnl-pos", '">').concat(fmt(net, 2), '</td><td class="num">').concat(tr.r ? fmt(tr.r, 2) : "–", "</td>").concat(window.LotwiseRisk ? '<td class="num">'.concat(((rp) => rp ? fmt(rp, 2) + " %" : "–")(LotwiseRisk.tradeRiskPct(tr)), "</td>") : "", "\n      <td>").concat(esc(t("r" + tr.reason))).concat(tr.uncertain ? '<span class="tag" title="'.concat(esc(t("uncertainTip")), '">').concat(esc(t("uncertain")), "</span>") : "", '</td>\n      <td class="l"><input data-note="').concat(esc(String(tr.id)), '" value="').concat(esc(tr.note || ""), '" placeholder="').concat(esc(t("notePh")), '"><button type="button" class="btn lwg-tojournal" data-lwg-tojournal="').concat(esc(String(tr.id)), '" data-lwg="toJournalPractice"></button>').concat(window.LotwiseCard ? '<button type="button" class="btn lw-card-btn" data-card="'.concat(esc(String(tr.id)), '">').concat(esc(LotwiseCard.t("share")), "</button>") : "", "</td></tr>");
   });
   $("#jt").innerHTML = html + "</tbody>";
   $("#jt").querySelectorAll("[data-note]").forEach((inp) => inp.addEventListener("change", () => {
@@ -4263,7 +4446,35 @@ $("#otrailMode").addEventListener("change", () => {
 });
 $("#otrail").addEventListener("input", renderSummary);
 ["#oqty", "#olev", "#osl", "#otp", "#oprice"].forEach((id) => $(id).addEventListener("input", renderSummary));
-$("#oplace").addEventListener("click", placeOrder);
+$("#oplace").addEventListener("click", () => placeOrder());
+document.querySelectorAll("[data-sizemode]").forEach((b) => b.addEventListener("click", () => {
+  SIZE.mode = b.dataset.sizemode;
+  saveSize();
+  message("");
+  if (SIZE.mode === "qty") $("#oqty").value = "";
+  renderSummary();
+}));
+document.querySelectorAll("[data-rp]").forEach((b) => b.addEventListener("click", () => {
+  if (b.dataset.rp === "own") {
+    SIZE.own = true;
+    $("#orisk").value = SIZE.pct;
+  } else {
+    SIZE.own = false;
+    SIZE.pct = b.dataset.rp;
+  }
+  saveSize();
+  renderSummary();
+  if (SIZE.own) $("#orisk").focus();
+}));
+if (SIZE.own) $("#orisk").value = SIZE.pct;
+$("#orisk").addEventListener("input", () => {
+  const v = $("#orisk").value.trim().replace(",", ".");
+  if (SIZE.own && sizeMode() === "risk" && validNum(v) && D(v).gt("0") && !D(v).gt("100")) {
+    SIZE.pct = D(v).toPlain();
+    saveSize();
+  }
+  renderSummary();
+});
 $("#osize").addEventListener("click", sizeByRisk);
 function setMode(m) {
   mode = m;

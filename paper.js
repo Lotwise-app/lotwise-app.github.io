@@ -915,6 +915,7 @@ var Paper = (function() {
     var q = Dd(o.qty), lev = Dd(o.lev || "1"), fp = Dd(fillPrice);
     var margin = q.mul(fp).div(lev);
     var fee = q.mul(fp).mul(pct(maker ? st.settings.makerFee : st.settings.takerFee));
+    var eq0 = equity(st, fp).toPlain();
     st.cash = Dd(st.cash).sub(margin).sub(fee).toPlain();
     st.seq += 1;
     st.position = {
@@ -935,7 +936,8 @@ var Paper = (function() {
       exchange: o.exchange || "",
       mode: o.mode || "",
       plannedRisk: o.sl ? plannedRisk(o.side, q, fp, Dd(o.sl), st.settings).toPlain() : null,
-      uncertain: false
+      uncertain: false,
+      eq0
     };
     initTrail(st, o, fp);
     return st.position;
@@ -951,6 +953,7 @@ var Paper = (function() {
     var cfd = o.cfd, q = Dd(o.qty), lev = Dd(o.lev || "1"), fp = Dd(fillPrice);
     var margin = q.mul(fp).mul(cfd.qc).div(lev);
     var fee = cfdComm(cfd, q, fp);
+    var eq0 = equity(st, fp).toPlain();
     st.cash = Dd(st.cash).sub(margin).sub(fee).toPlain();
     st.seq += 1;
     st.position = {
@@ -972,7 +975,8 @@ var Paper = (function() {
       mode: o.mode || "",
       plannedRisk: o.sl ? cfdPlannedRisk(o.side, q, fp, Dd(o.sl), cfd).toPlain() : null,
       uncertain: false,
-      cfd
+      cfd,
+      eq0
     };
     initTrail(st, o, fp);
     return st.position;
@@ -1171,6 +1175,8 @@ var Paper = (function() {
       uncertain: !!(uncertain || p.uncertain),
       note: ""
     };
+    if (p.plannedRisk) tr.risk0 = p.plannedRisk;
+    if (p.eq0) tr.eq0 = p.eq0;
     if (exits) tr.exits = exits;
     if (p.trail) tr.trail = { mode: p.trail.mode, dist: p.trail.dist };
     if (cfd) {

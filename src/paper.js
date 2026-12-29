@@ -767,13 +767,14 @@ var Paper = (function () {
     var q = Dd(o.qty), lev = Dd(o.lev || "1"), fp = Dd(fillPrice);
     var margin = q.mul(fp).div(lev);
     var fee = q.mul(fp).mul(pct(maker ? st.settings.makerFee : st.settings.takerFee));
+    var eq0 = equity(st, fp).toPlain();                           // v5.3.0: account at the open (for risk % per trade)
     st.cash = Dd(st.cash).sub(margin).sub(fee).toPlain();
     st.seq += 1;
     st.position = { id: st.seq, side: o.side, qty: q.toPlain(), entry: fp.toPlain(), lev: lev.toPlain(), margin: margin.toPlain(),
       sl: o.sl || null, tp: o.tp || null, liq: liqPrice(o.side, fp, lev, st.settings.mmr).toPlain(),
       entryFee: fee.toPlain(), entryRate: (maker ? st.settings.makerFee : st.settings.takerFee), funding: "0",
       openTime: time, symbol: o.symbol || "", exchange: o.exchange || "", mode: o.mode || "",
-      plannedRisk: o.sl ? plannedRisk(o.side, q, fp, Dd(o.sl), st.settings).toPlain() : null, uncertain: false };
+      plannedRisk: o.sl ? plannedRisk(o.side, q, fp, Dd(o.sl), st.settings).toPlain() : null, uncertain: false, eq0: eq0 };
     initTrail(st, o, fp);
     return st.position;
   }
@@ -788,13 +789,14 @@ var Paper = (function () {
     var cfd = o.cfd, q = Dd(o.qty), lev = Dd(o.lev || "1"), fp = Dd(fillPrice);
     var margin = q.mul(fp).mul(cfd.qc).div(lev);
     var fee = cfdComm(cfd, q, fp);
+    var eq0 = equity(st, fp).toPlain();
     st.cash = Dd(st.cash).sub(margin).sub(fee).toPlain();
     st.seq += 1;
     st.position = { id: st.seq, side: o.side, qty: q.toPlain(), entry: fp.toPlain(), lev: lev.toPlain(), margin: margin.toPlain(),
       sl: o.sl || null, tp: o.tp || null, liq: cfdLiq(o.side, fp, q, cfd, st.cash, margin).toPlain(),
       entryFee: fee.toPlain(), entryRate: "cfd", funding: "0",
       openTime: time, symbol: o.symbol || "", exchange: o.exchange || "", mode: o.mode || "",
-      plannedRisk: o.sl ? cfdPlannedRisk(o.side, q, fp, Dd(o.sl), cfd).toPlain() : null, uncertain: false, cfd: cfd };
+      plannedRisk: o.sl ? cfdPlannedRisk(o.side, q, fp, Dd(o.sl), cfd).toPlain() : null, uncertain: false, cfd: cfd, eq0: eq0 };
     initTrail(st, o, fp);
     return st.position;
   }
@@ -956,6 +958,9 @@ var Paper = (function () {
       gross: gross.toPlain(), fees: fees.toPlain(), funding: funding.toPlain(), net: net.toPlain(),
       r: p.plannedRisk && Dd(p.plannedRisk).gt(ZERO) ? net.div(p.plannedRisk).toPlain() : null,
       sl: p.sl, tp: p.tp, uncertain: !!(uncertain || p.uncertain), note: "" };
+    // v5.3.0: start risk (entry → FIRST stop, fixed at the open – a moved stop never changes it) and the account at the open
+    if (p.plannedRisk) tr.risk0 = p.plannedRisk;
+    if (p.eq0) tr.eq0 = p.eq0;
     if (exits) tr.exits = exits;
     if (p.trail) tr.trail = { mode: p.trail.mode, dist: p.trail.dist };
     if (cfd) {

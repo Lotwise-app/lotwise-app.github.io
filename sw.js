@@ -96,7 +96,7 @@ var PRECACHE = [
   "/chart-touch.js?v=2eec245c",
   "/trade/chart-mobile.js",
   "/engine.js?v=c8d100cb",
-  "/paper.js?v=26843dbc",
+  "/paper.js?v=ff506a61",
   "/migrate.js?v=76c3bda3",
   "/journal.js?v=61dee86f",
   "/journal-dash.js?v=8904fa7a",
