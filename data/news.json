@@ -1,7 +1,222 @@
 {
-  "fetchedAt": "2026-12-28T18:31:24.019Z",
+  "fetchedAt": "2026-12-29T02:09:08.235Z",
   "count": 100,
   "items": [
+    {
+      "title": "Horizon Gold targets pivotal 2027 as Gum Creek advances towards development – ICYMI",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.proactiveinvestors.com/companies/news/1103934/horizon-gold-targets-pivotal-2027-as-gum-creek-advances-towards-development-icymi-1103934.html?.tsrc=rss",
+      "publishedAt": "2026-12-29T00:26:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-29T00:20:45.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Goldman Sachs offers clear advice to gold investors for 2027",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.thestreet.com/investing/goldman-sachs-offers-clear-advice-to-gold-investors-for-2027?.tsrc=rss",
+      "publishedAt": "2026-12-29T00:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "At 61, He Put $80,000 Into Wheaton Precious Metals, a Company That Buys Gold From Other People’s Mines. Now 70, He Has About $510,100 and a Dividend Twice as Big",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/28/at-61-he-put-80000-into-wheaton-precious-metals-a-company-that-buys-gold-from-other-peoples-mines-now-70-he-has-about-510100-and-a-dividend-twice-as-big/?.tsrc=rss",
+      "publishedAt": "2026-12-28T23:46:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "ABD’de Bitcoin ve Hisseler Aynı Hesaptan Alınabilecek mi? SEC’den Aracı Kurumlara Yeni Teklif",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/abdde-bitcoin-ve-hisseler-ayni-hesaptan-alinabilecek-mi-secden-araci-kurumlara-yeni-teklif-296473.html",
+      "publishedAt": "2026-12-28T22:05:43.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "regulation"
+      ]
+    },
+    {
+      "title": "Bitget Wallet denies breach after discovery of fake AI agent tools",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/bitget-wallet-denies-breach-discovery-fake-ai-agent-tools?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-28T21:14:45.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Aave approves up to $63M to settle Kelp exploit debt on Ethereum",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-28T20:56:12.000Z",
+      "lang": "en",
+      "topics": [
+        "eth",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "El dólar y el peso bailan juntos al ritmo de bitcoin en Argentina",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/dolar-peso-bailan-ritmo-bitcoin-argentina",
+      "publishedAt": "2026-12-28T20:53:45.000Z",
+      "lang": "es",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin Dipten Yaklaşık Yüzde 12 Yükseldi: Geçmiş Çöküşlerde Ne Oldu?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-dipten-yaklasik-yuzde-12-yukseldi-gecmis-cokuslerde-ne-oldu-296469.html",
+      "publishedAt": "2026-12-28T20:50:10.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Crypto, tokenized assets could be coming to a brokerage account near you under SEC proposal",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/tokenization/2026/12/28/crypto-tokenized-assets-could-be-coming-to-a-brokerage-account-near-you-under-sec-proposal",
+      "publishedAt": "2026-12-28T20:34:24.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Bitcoin está a 3 días de romper un patrón histórico en su precio",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bitcoin-3-dias-romper-historico-patron-precio",
+      "publishedAt": "2026-12-28T20:26:49.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold’s Volatile Year Is Coming to a Close. 5 Things to Know Before Rolling Over a 401(k) Into a Gold IRA",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-volatile-coming-close-5-200506408.html?.tsrc=rss",
+      "publishedAt": "2026-12-28T20:05:06.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "BC-Gold-Silver",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200014354.html?.tsrc=rss",
+      "publishedAt": "2026-12-28T20:00:14.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "Peter Schiff Sees a Disaster Brewing at MicroStrategy After Latest Bitcoin Move",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://beincrypto.com/peter-schiff-microstrategy-strc-bitcoin-warning/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+      "publishedAt": "2026-12-28T19:51:53.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "BitMine ya posee el 5% del suministro de Ethereum",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bitmine-posee-5-suministro-ethereum",
+      "publishedAt": "2026-12-28T19:44:30.000Z",
+      "lang": "es",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Ethereum L2 HPP to shut down mainnet, migrate to Base",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/ethereum-l2-hpp-shut-down-mainnet-migrate-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-28T19:40:06.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Gold prices on track for worst year in over a decade — here’s where they could go in 2027",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://nypost.com/2026/12/28/business/gold-prices-on-track-for-worst-year-in-over-a-decade-heres-where-they-could-go-in-2027/?.tsrc=rss",
+      "publishedAt": "2026-12-28T19:38:14.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Gold faces worst year since 2013, Bitcoin braces for back-to-back annual losses",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/gold-worst-year-since-2013-bitcoin-braces-back-to-back-annual-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-28T19:17:10.000Z",
+      "lang": "en",
+      "topics": [
+        "btc",
+        "gold"
+      ]
+    },
+    {
+      "title": "Vietnam grants SCEX its first crypto exchange license as regulated market takes shape",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/regulation/2026-12-28-vietnam-grants-scex-first-crypto-exchange-license-regulated-market-takes-shape-457936",
+      "publishedAt": "2026-12-28T18:45:16.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation",
+        "exchanges"
+      ]
+    },
     {
       "title": "Why 10-year yields and gold are ignoring the Cuba strikes",
       "source": "Yahoo Finance GC=F",
@@ -909,217 +1124,6 @@
       "lang": "en",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "В сообществе XRP Ledger предложили сжечь токены Ripple на $29 млрд",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/news/v-soobshhestve-xrp-ledger-predlozhili-szhech-tokeny-ripple-na-25-mlrd",
-      "publishedAt": "2026-12-27T10:59:30.000Z",
-      "lang": "ru",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Eric Balchunas Says Bitcoin Survived Seven 50% Crashes In 17 Years — And ETFs Fixed Its Biggest Weakness",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://stocktwits.com/news-articles/markets/equity/eric-balchunas-says-bitcoin-survived-seven-50-crashes-in-17-years-and-et-fs-fixed-its-biggest-weakness/cNdAOikRaBA?.tsrc=rss",
-      "publishedAt": "2026-12-27T10:56:39.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Arthur Hayes Says An Oracle Or SoftBank Bankruptcy Would Signal The AI Bubble Has Popped — He'd Bet On Crypto And Gold For 5x Returns",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://stocktwits.com/news-articles/markets/equity/arthur-hayes-says-an-oracle-or-soft-bank-bankruptcy-would-signal-the-ai-bubble-has-popped-he-d-bet-on-crypto-and-gold-for-5x-returns/cNdAaFlRaBp?.tsrc=rss",
-      "publishedAt": "2026-12-27T10:26:02.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Michael Saylor? “Das Schlimmste, was Bitcoin passieren konnte”",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/michael-saylor-das-schlimmste-was-bitcoin-passieren-konnte-242985",
-      "publishedAt": "2026-12-27T10:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin aus heißen Quellen? Japanische Firma plant Mining im Onsen",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-aus-heissen-quellen-japan-start-up-plant-mining-243097",
-      "publishedAt": "2026-12-27T09:43:48.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Eski Huobi Yöneticisi Yapay Zekâyla 376 Bin Satırlık Borsa Yazılımı Geliştirdi: OKX CEO’su Ne Dedi?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/eski-huobi-yoneticisi-yapay-zekayla-376-bin-satirlik-borsa-yazilimi-gelistirdi-okx-ceosu-ne-dedi-296385.html",
-      "publishedAt": "2026-12-27T09:27:10.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "30,8 Milliarden XRP im Visier: Sollte der Ripple-Escrow verbrannt werden?",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/308-milliarden-xrp-im-visier-ripple-escrow-verbrennen-243093",
-      "publishedAt": "2026-12-27T09:00:14.000Z",
-      "lang": "de",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "USDC потерял почти 40% капитализации в сети Solana с начала года",
-      "source": "ForkLog",
-      "sourceId": "forklog",
-      "link": "https://forklog.com/usdc-poteryal-pochti-40-kapitalizatsii-v-seti-solana-s-nachala-goda",
-      "publishedAt": "2026-12-27T08:30:00.000Z",
-      "lang": "ru",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Bitcoin Yükselirken Bu Altcoin Bir Haftada Yüzde 77 Düştü: Haftanın Kazananları ve Kaybedenleri",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-yukselirken-bu-altcoin-bir-haftada-yuzde-77-dustu-haftanin-kazananlari-ve-kaybedenleri-296381.html",
-      "publishedAt": "2026-12-27T08:00:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "altcoins"
-      ]
-    },
-    {
-      "title": "“Das ist die wohl größte Bitcoin-Kaufchance überhaupt”",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/die-groesste-bitcoin-kaufchance-aller-zeiten-243090",
-      "publishedAt": "2026-12-27T07:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (27 Aralık 2026)",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-27-aralik-2026-296373.html",
-      "publishedAt": "2026-12-27T06:15:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "His Late Wife Bought Two Kilo Gold Bars With Her Inheritance in 2009 for $56,392. The 71-Year-Old Widower Found Them in Her Safe Deposit Box Worth $235,194, and the Gain From Her Lifetime Will Never Be Taxed",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/26/his-late-wife-bought-two-kilo-gold-bars-with-her-inheritance-in-2009-for-56392-the-71-year-old-widower-found-them-in-her-safe-deposit-box-worth-235194-and-the-gain-from-her-lifetime-will-never-b/?.tsrc=rss",
-      "publishedAt": "2026-12-27T04:24:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Krypto-News: Bitcoin-Weihnachtsrallye, Haltefrist-Rettung und Coinbase-Drama",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/krypto-news-bitcoin-rallye-haltefrist-rettung-und-coinbase-hack-243087",
-      "publishedAt": "2026-12-27T03:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Solana’da USDC’nin Payı Yüzde 50’nin Altına Düştü: Hangi İki Stablecoin Öne Çıktı?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/solanada-usdcnin-payi-yuzde-50nin-altina-dustu-hangi-iki-stablecoin-one-cikti-296369.html",
-      "publishedAt": "2026-12-27T02:46:42.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Royal Gold (RGLD) Stock May Be Reasonably Priced As Royalty Deal Expands Exposure",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/royal-gold-rgld-stock-may-020651145.html?.tsrc=rss",
-      "publishedAt": "2026-12-27T02:06:51.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "What Investors Got Wrong About Gold Royalty (GROY) Before The Drop",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/investors-got-wrong-gold-royalty-230741758.html?.tsrc=rss",
-      "publishedAt": "2026-12-26T23:07:41.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "North Korean hackers breached two Binance executives’ computers before separate group stole $6.3 billion: WSJ",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/regulation/2026-12-26-north-korean-hackers-breached-two-binance-executives-computers-before-separate-group-stole-6-3-billion-wsj-457856",
-      "publishedAt": "2026-12-26T19:09:56.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin’de Noel Rallisi Gerçek mi? 11 Yıllık Ortalamayı İki Yükseliş Değiştirdi",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoinde-noel-rallisi-gercek-mi-11-yillik-ortalamayi-iki-yukselis-degistirdi-296365.html",
-      "publishedAt": "2026-12-26T18:43:32.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Coinbase Saldırısında 86 Milyon Dolarlık Kayıp Tahmini: Son Çeyreğin Faaliyet Kârını Aştı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/coinbase-saldirisinda-86-milyon-dolarlik-kayip-tahmini-son-ceyregin-faaliyet-karini-asti-296361.html",
-      "publishedAt": "2026-12-26T18:19:12.000Z",
-      "lang": "tr",
-      "topics": [
-        "exchanges"
       ]
     }
   ]
