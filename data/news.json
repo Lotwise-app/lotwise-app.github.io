@@ -1,7 +1,85 @@
 {
-  "fetchedAt": "2026-12-29T23:03:47.027Z",
+  "fetchedAt": "2026-12-30T03:38:03.734Z",
   "count": 100,
   "items": [
+    {
+      "title": "Bitcoin-Prognose 2027: Bodenbildung oder neuer Bullrun? Das sagen Analysten",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-prognose-2027-bodenbildung-oder-neuer-bullrun-242973",
+      "publishedAt": "2026-12-30T03:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-30T01:54:18.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Gold holds losses as investors await Fed minutes amid rate-hike concerns",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-holds-losses-investors-await-015140402.html?.tsrc=rss",
+      "publishedAt": "2026-12-30T01:51:40.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Gold Faces Worst Year Since 2013 — Mohamed El-Erian Calls It ‘Attractive’ As History Hints At A 2027 Comeback",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://stocktwits.com/news-articles/markets/equity/gold-faces-worst-year-since-2013-mohamed-el-erian-calls-it-attractive-as-history-hints-at-a-2027-comeback/cNdySqwRafL?.tsrc=rss",
+      "publishedAt": "2026-12-30T01:28:40.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Gold Could See a $5 Billion Buying Spree in January. Will It End the Crash?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://beincrypto.com/gold-price-january-2027-outlook/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+      "publishedAt": "2026-12-30T01:28:06.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Massachusetts judge holds firm, denies Kalshi’s bid to dismiss state’s sports betting lawsuit",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/regulation/2026-12-29-massachusetts-judge-firm-denies-kalshis-bid-dismiss-states-sports-betting-lawsuit-458013",
+      "publishedAt": "2026-12-30T01:07:39.000Z",
+      "lang": "en",
+      "topics": [
+        "regulation"
+      ]
+    },
+    {
+      "title": "Stock Market Today, Dec. 29: Nasdaq Slides as Micron Leads Tech Sell-Off and Treasury Yields Rise",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/29/stock-market-today-dec-29-nasdaq-slides-as-micron-leads-tech-sell-off-and-treasury-yields-rise/?.tsrc=rss",
+      "publishedAt": "2026-12-29T23:40:08.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
     {
       "title": "BlackRock’ın Bitcoin ETF’si Opsiyonlarda Dört Büyük Kripto Borsasının Toplamına Yaklaştı",
       "source": "Koin Bülteni",
@@ -11,6 +89,17 @@
       "lang": "tr",
       "topics": [
         "btc"
+      ]
+    },
+    {
+      "title": "Baru Gold Corp. (TSX-V:BARU) Settles Debt Through Share Issuance",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://canadianmarkets.news/baru-gold-corp-tsx-vbaru-settles-debt-through-share-issuance/?.tsrc=rss",
+      "publishedAt": "2026-12-29T22:20:12.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
       ]
     },
     {
@@ -33,6 +122,17 @@
       "lang": "en",
       "topics": [
         "altcoins"
+      ]
+    },
+    {
+      "title": "Blossom Gold Inc. Reviews 2026 Progress and Outlines 2027 Priorities for Rosebud Project (TSX:BGAU)",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://canadianmarkets.news/blossom-gold-inc-reviews-2026-progress-and-outlines-2027-priorities-for-rosebud-project-tsxbgau/?.tsrc=rss",
+      "publishedAt": "2026-12-29T22:00:05.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
       ]
     },
     {
@@ -111,6 +211,18 @@
       "lang": "en",
       "topics": [
         "exchanges"
+      ]
+    },
+    {
+      "title": "Weak Stocks and Higher Bond Yields Boost the Dollar and Weigh on Gold",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.barchart.com/story/news/9469953/weak-stocks-and-higher-bond-yields-boost-the-dollar-and-weigh-on-gold?.tsrc=rss",
+      "publishedAt": "2026-12-29T20:31:54.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
       ]
     },
     {
@@ -1008,120 +1120,6 @@
       "lang": "tr",
       "topics": [
         "exchanges"
-      ]
-    },
-    {
-      "title": "Gold edges higher amid geopolitical risks, but Fed hike bets cap upside",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-edges-higher-amid-geopolitical-021935503.html?.tsrc=rss",
-      "publishedAt": "2026-12-29T02:19:35.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Horizon Gold targets pivotal 2027 as Gum Creek advances towards development – ICYMI",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.proactiveinvestors.com/companies/news/1103934/horizon-gold-targets-pivotal-2027-as-gum-creek-advances-towards-development-icymi-1103934.html?.tsrc=rss",
-      "publishedAt": "2026-12-29T00:26:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-29T00:20:45.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Goldman Sachs offers clear advice to gold investors for 2027",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.thestreet.com/investing/goldman-sachs-offers-clear-advice-to-gold-investors-for-2027?.tsrc=rss",
-      "publishedAt": "2026-12-29T00:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "At 61, He Put $80,000 Into Wheaton Precious Metals, a Company That Buys Gold From Other People’s Mines. Now 70, He Has About $510,100 and a Dividend Twice as Big",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/28/at-61-he-put-80000-into-wheaton-precious-metals-a-company-that-buys-gold-from-other-peoples-mines-now-70-he-has-about-510100-and-a-dividend-twice-as-big/?.tsrc=rss",
-      "publishedAt": "2026-12-28T23:46:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "ABD’de Bitcoin ve Hisseler Aynı Hesaptan Alınabilecek mi? SEC’den Aracı Kurumlara Yeni Teklif",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/abdde-bitcoin-ve-hisseler-ayni-hesaptan-alinabilecek-mi-secden-araci-kurumlara-yeni-teklif-296473.html",
-      "publishedAt": "2026-12-28T22:05:43.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "regulation"
-      ]
-    },
-    {
-      "title": "Bitget Wallet denies breach after discovery of fake AI agent tools",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/bitget-wallet-denies-breach-discovery-fake-ai-agent-tools?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T21:14:45.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Aave approves up to $63M to settle Kelp exploit debt on Ethereum",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T20:56:12.000Z",
-      "lang": "en",
-      "topics": [
-        "eth",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "El dólar y el peso bailan juntos en Argentina al ritmo de bitcoin",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/dolar-peso-bailan-ritmo-bitcoin-argentina",
-      "publishedAt": "2026-12-28T20:53:45.000Z",
-      "lang": "es",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin Dipten Yaklaşık Yüzde 12 Yükseldi: Geçmiş Çöküşlerde Ne Oldu?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-dipten-yaklasik-yuzde-12-yukseldi-gecmis-cokuslerde-ne-oldu-296469.html",
-      "publishedAt": "2026-12-28T20:50:10.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
       ]
     }
   ]
