@@ -1,7 +1,210 @@
 {
-  "fetchedAt": "2026-12-30T19:00:36.731Z",
+  "fetchedAt": "2026-12-31T00:34:26.675Z",
   "count": 100,
   "items": [
+    {
+      "title": "Vitalik Buterin’den Ethereum İçin Acil Plan: Konsensüs Gerekirse Üç Haftada Değişebilir",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/vitalik-buterinden-ethereum-icin-acil-plan-konsensus-gerekirse-uc-haftada-degisebilir-297103.html",
+      "publishedAt": "2026-12-31T00:09:13.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "A Mechanic Bought One Gold Coin With His Tax Refund Every April From 2005 to 2015. Now 70, He Has 11 Coins That Cost About $11,700 and Are Worth About $40,000",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/30/a-mechanic-bought-one-gold-coin-with-his-tax-refund-every-april-from-2005-to-2015-now-70-he-has-11-coins-that-cost-about-11700-and-are-worth-about-40000/?.tsrc=rss",
+      "publishedAt": "2026-12-30T23:52:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin’de En Az Dört Ay Yatay Seyir Beklentisi: 2027’de 100 Bin Dolar İçin Hangi Şart Öne Çıkıyor?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-en-az-dort-ay-yatay-seyir-beklentisi-2027de-100-bin-dolar-icin-hangi-sart-one-cikiyor-297099.html",
+      "publishedAt": "2026-12-30T22:51:43.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Crypto’s 2027 outlook: Bitcoin’s recovery, quantum security and a $600 billion stablecoin market",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/markets/2026-12-30-bitcoin-recovery-quantum-security-600-billion-stablecoin-market-cryptos-2027-outlook-455360",
+      "publishedAt": "2026-12-30T22:31:02.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "‘All done behind the scenes’: Vitalik Buterin details Ethereum’s planned switch to quantum-safe wallets",
+      "source": "The Block",
+      "sourceId": "theblock",
+      "link": "https://www.theblock.co/news/ecosystems/2026-12-30-all-done-behind-the-scenes-vitalik-buterin-details-ethereums-planned-switch-to-quantum-safe-wallets-458064",
+      "publishedAt": "2026-12-30T22:00:42.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Fed officials float larger rate hikes as inflation progress stalls",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/fed-officials-float-larger-rate-hikes-asinflation-progress-stalls?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-30T21:46:13.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "'Rough consensus' in sight as Bitcoin developers update initial Waystone quantum upgrade proposal",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/30/rough-consensus-in-sight-as-bitcoin-developers-update-initial-waystone-quantum-upgrade-proposal",
+      "publishedAt": "2026-12-30T21:43:03.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin’de Waystone Önerisi Değişti: Mevcut İmzalar Neden Seçenek Olarak Kalacak?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-waystone-onerisi-degisti-mevcut-imzalar-neden-secenek-olarak-kalacak-297095.html",
+      "publishedAt": "2026-12-30T21:30:10.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "How the Fed’s Interest Rate Decisions Shaped Gold in 2026, and What Retirement Investors Should Know for 2027",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/fed-interest-rate-decisions-shaped-201516554.html?.tsrc=rss",
+      "publishedAt": "2026-12-30T20:15:16.000Z",
+      "lang": "en",
+      "topics": [
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "¿Eres latino y vives en España? Qué hacer con tus criptomonedas ante el cierre de Binance",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/regulacion/eres-latino-vives-espana-hacer-criptomonedas-binance-cierre",
+      "publishedAt": "2026-12-30T20:08:34.000Z",
+      "lang": "es",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "El banco más grande de Rusia lanza token en Ethereum",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/comunidad/adopcion/banco-mas-grande-rusia-lanza-token-ethereum",
+      "publishedAt": "2026-12-30T20:02:52.000Z",
+      "lang": "es",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "BC-Gold-Silver",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200014272.html?.tsrc=rss",
+      "publishedAt": "2026-12-30T20:00:14.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "Fed Tutanakları Sonrası Bitcoin 48.200 Dolara Geriledi: İki Yıllık Tahvil Getirisi Neden Düştü?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/fed-tutanaklari-sonrasi-bitcoin-48-200-dolara-geriledi-iki-yillik-tahvil-getirisi-neden-dustu-297089.html",
+      "publishedAt": "2026-12-30T19:46:26.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "macro"
+      ]
+    },
+    {
+      "title": "FOMC minutes show Fed going full hawk; Nasdaq sinks to session low",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2026/12/30/fomc-minutes-show-fed-going-full-hawk-nasdaq-sinks-to-session-low",
+      "publishedAt": "2026-12-30T19:32:04.000Z",
+      "lang": "en",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "Bitcoin se utiliza cada vez más, pero ¿para qué?",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/bitcoin-utiliza-cada-vez-mas-para-que",
+      "publishedAt": "2026-12-30T19:25:32.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Wall Street Expects Gold, Silver To Recover After Crashing To Multi-Year Lows — Why Fed Rate Hike Breather Could Be The Key",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://stocktwits.com/news-articles/markets/equity/wall-street-expects-gold-silver-to-recover-after-crashing-to-multi-year-lows-why-fed-rate-hike-breather-could-be-the-key/cNdzBfmRaQC?.tsrc=rss",
+      "publishedAt": "2026-12-30T19:19:39.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold",
+        "macro"
+      ]
+    },
+    {
+      "title": "Long-Term Signal Says 'Buy the Dip' on This Gold Mining Stock",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/long-term-signal-says-buy-191533573.html?.tsrc=rss",
+      "publishedAt": "2026-12-30T19:15:33.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/ethereum-foundation-researcher-claims-unverified-advance-in-elliptic-curve-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-30T19:09:45.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
     {
       "title": "Bittensor co-founder pledges to repay users after $39M hack",
       "source": "Cointelegraph",
@@ -82,7 +285,7 @@
       ]
     },
     {
-      "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug",
+      "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Deposit Bug in Its Software",
       "source": "Decrypt",
       "sourceId": "decrypt",
       "link": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
@@ -933,207 +1136,6 @@
       "topics": [
         "btc",
         "exchanges"
-      ]
-    },
-    {
-      "title": "‘Extremely Bullish’: Anthony Scaramucci Sees a New Asset Class Emerging in 2027, Says It Could Become the Next Gold and Silver",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/extremely-bullish-anthony-scaramucci-sees-043007434.html?.tsrc=rss",
-      "publishedAt": "2026-12-30T04:30:07.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Their Late Aunt Bought 36 Gold Bars in 2004, When an Ounce Cost Less Than $400. Two Sisters, 59 and 63, Found Them in Her Safe Deposit Box, and Each One’s Half Is Worth About $65,461",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/29/their-late-aunt-bought-36-gold-bars-in-2004-when-an-ounce-cost-less-than-400-two-sisters-59-and-63-found-them-in-her-safe-deposit-box-and-each-ones-half-is-worth-about-65461/?.tsrc=rss",
-      "publishedAt": "2026-12-30T04:24:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T03:58:16.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Bitcoin-Prognose 2027: Bodenbildung oder neuer Bullrun? Das sagen Analysten",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-prognose-2027-bodenbildung-oder-neuer-bullrun-242973",
-      "publishedAt": "2026-12-30T03:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T01:54:18.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Gold edges higher after two-session slide; Fed minutes in focus",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-holds-losses-investors-await-015140402.html?.tsrc=rss",
-      "publishedAt": "2026-12-30T01:51:40.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Gold Faces Worst Year Since 2013 — Mohamed El-Erian Calls It ‘Attractive’ As History Hints At A 2027 Comeback",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://stocktwits.com/news-articles/markets/equity/gold-faces-worst-year-since-2013-mohamed-el-erian-calls-it-attractive-as-history-hints-at-a-2027-comeback/cNdySqwRafL?.tsrc=rss",
-      "publishedAt": "2026-12-30T01:28:40.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold Could See a $5 Billion Buying Spree in January. Will It End the Crash?",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://beincrypto.com/gold-price-january-2027-outlook/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-      "publishedAt": "2026-12-30T01:28:06.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Massachusetts judge holds firm, denies Kalshi’s bid to dismiss state’s sports betting lawsuit",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/regulation/2026-12-29-massachusetts-judge-firm-denies-kalshis-bid-dismiss-states-sports-betting-lawsuit-458013",
-      "publishedAt": "2026-12-30T01:07:39.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Stock Market Today, Dec. 29: Nasdaq Slides as Micron Leads Tech Sell-Off and Treasury Yields Rise",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/29/stock-market-today-dec-29-nasdaq-slides-as-micron-leads-tech-sell-off-and-treasury-yields-rise/?.tsrc=rss",
-      "publishedAt": "2026-12-29T23:40:08.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "BlackRock’ın Bitcoin ETF’si Opsiyonlarda Dört Büyük Kripto Borsasının Toplamına Yaklaştı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/blackrockin-bitcoin-etfsi-opsiyonlarda-dort-buyuk-kripto-borsasinin-toplamina-yaklasti-296579.html",
-      "publishedAt": "2026-12-29T22:53:59.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Baru Gold Corp. (TSX-V:BARU) Settles Debt Through Share Issuance",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://canadianmarkets.news/baru-gold-corp-tsx-vbaru-settles-debt-through-share-issuance/?.tsrc=rss",
-      "publishedAt": "2026-12-29T22:20:12.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/strategy-bought-2500-bitcoin-but-btc-per-share-fell-5?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-29T22:12:43.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Polygon’s $1T stablecoin year follows shift toward payments",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/polygons-1-trillion-stablecoin-year-follows-shift-toward-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-29T22:09:54.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Blossom Gold Inc. Reviews 2026 Progress and Outlines 2027 Priorities for Rosebud Project (TSX:BGAU)",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://canadianmarkets.news/blossom-gold-inc-reviews-2026-progress-and-outlines-2027-priorities-for-rosebud-project-tsxbgau/?.tsrc=rss",
-      "publishedAt": "2026-12-29T22:00:05.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Blossom Gold Provides 2026 Year-End Update and 2027 Outlook",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/blossom-gold-provides-2026-end-220000795.html?.tsrc=rss",
-      "publishedAt": "2026-12-29T22:00:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Solana lender Save to shut down after exploit, citing AI security risks",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/solana-lender-save-shut-down-exploit-ai-security-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-29T21:59:45.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Wall Street's Gold Comeback Bet Hinges on One Big Risk",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/wall-streets-gold-comeback-bet-214251430.html?.tsrc=rss",
-      "publishedAt": "2026-12-29T21:42:51.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
       ]
     }
   ]
