@@ -1,7 +1,151 @@
 {
-  "fetchedAt": "2027-01-01T02:25:36.616Z",
+  "fetchedAt": "2027-01-01T10:00:48.656Z",
   "count": 100,
   "items": [
+    {
+      "title": "2027 Metals Outlook: Gold Buys Time, Copper Buys Capacity",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/2027-metals-outlook-gold-buys-time-copper-buys-capacity-200694519",
+      "publishedAt": "2027-01-01T09:40:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Is Franco Nevada (TSX:FNV) Undervalued After Gold Volatility And Project Risk Concerns?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/franco-nevada-tsx-fnv-undervalued-091009278.html?.tsrc=rss",
+      "publishedAt": "2027-01-01T09:10:09.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "120.000 US-Dollar Strafe pro Tag: Kalshi missachtet Gerichtsverfügung",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/120-000-us-dollar-strafe-pro-tag-243270",
+      "publishedAt": "2027-01-01T09:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "January effect: Could gold and copper lead markets higher in 2027?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.euronews.com/2027/01/01/january-effect-could-gold-and-copper-lead-markets-higher-in-2027?.tsrc=rss",
+      "publishedAt": "2027-01-01T08:08:32.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin en 2027: cuánto margen de seguridad le queda frente a la IA y la cuántica",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/tecnologia/bitcoin-ante-2027-cuanto-margen-seguridad-le-queda",
+      "publishedAt": "2027-01-01T08:00:00.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin’de Zarardaki Arz Yüzde 75’le Rekor Kırdı: Hangi BTC’ler Hesaba Katılmadı?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-zarardaki-arz-yuzde-75le-rekor-kirdi-hangi-btcler-hesaba-katilmadi-297205.html",
+      "publishedAt": "2027-01-01T07:51:09.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold’s Year-End Close Points to Deepening Bearish Momentum",
+      "source": "Investing.com Commodities",
+      "sourceId": "investing-commodities",
+      "link": "https://www.investing.com/analysis/golds-yearend-close-points-to-deepening-bearish-momentum-200694521",
+      "publishedAt": "2027-01-01T07:43:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin startet ins neue Jahr: Steigende Ölpreise trüben die Aussichten",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-startet-ins-neue-jahr-steigende-oelpreise-trueben-die-aussichten-243269",
+      "publishedAt": "2027-01-01T07:10:06.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (1 Ocak 2027)",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-1-ocak-2027-297201.html",
+      "publishedAt": "2027-01-01T06:15:00.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin’de 8,97 Milyon Dolar Kazanan Balina Ethereum’a Geçti: 20 Kat Kaldıraçlı Long Zararda",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-897-milyon-dolar-kazanan-balina-ethereuma-gecti-20-kat-kaldiracli-long-zararda-297197.html",
+      "publishedAt": "2027-01-01T05:25:22.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc",
+        "eth"
+      ]
+    },
+    {
+      "title": "His Grandmother Bought 28 Gold Coins for About $8,100 Two Days Before the Year 2000 and Hid Them in a Flour Tin. Her 44-Year-Old Grandson Found Them Worth About $101,800",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/31/his-grandmother-bought-28-gold-coins-for-about-8100-two-days-before-the-year-2000-and-hid-them-in-a-flour-tin-her-44-year-old-grandson-found-them-worth-about-101800/?.tsrc=rss",
+      "publishedAt": "2027-01-01T04:26:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Peter Schiff Tells Bitcoin Holders to Stop Hoping but His Own Pick Fell Just as Far",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://beincrypto.com/peter-schiff-bitcoin-silver-crash/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+      "publishedAt": "2027-01-01T03:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin-Haltefrist vor der Abschaffung: Das müssen Anleger für 2027 wissen",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-haltefrist-vor-der-abschaffung-das-muessen-anleger-fuer-2027-wissen-243135",
+      "publishedAt": "2027-01-01T03:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "A 53-Year-Old Bought $80,000 of a Gold Stock in 2013 That Paid Her $1,414 a Year. Now 66, After 13 Raises in a Row, She Collects $3,456 a Year, and Her Shares Are Worth About $503,800",
       "source": "Yahoo Finance GC=F",
@@ -971,155 +1115,6 @@
       "lang": "es",
       "topics": [
         "eth"
-      ]
-    },
-    {
-      "title": "BC-Gold-Silver",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/bc-gold-silver-200014272.html?.tsrc=rss",
-      "publishedAt": "2026-12-30T20:00:14.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold"
-      ]
-    },
-    {
-      "title": "Fed Tutanakları Sonrası Bitcoin 48.200 Dolara Geriledi: İki Yıllık Tahvil Getirisi Neden Düştü?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/fed-tutanaklari-sonrasi-bitcoin-48-200-dolara-geriledi-iki-yillik-tahvil-getirisi-neden-dustu-297089.html",
-      "publishedAt": "2026-12-30T19:46:26.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "FOMC minutes show Fed going full hawk; Nasdaq sinks to session low",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/30/fomc-minutes-show-fed-going-full-hawk-nasdaq-sinks-to-session-low",
-      "publishedAt": "2026-12-30T19:32:04.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin se utiliza cada vez más, pero ¿para qué?",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/bitcoin-utiliza-cada-vez-mas-para-que",
-      "publishedAt": "2026-12-30T19:25:32.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Wall Street Expects Gold, Silver To Recover After Crashing To Multi-Year Lows — Why Fed Rate Hike Breather Could Be The Key",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://stocktwits.com/news-articles/markets/equity/wall-street-expects-gold-silver-to-recover-after-crashing-to-multi-year-lows-why-fed-rate-hike-breather-could-be-the-key/cNdzBfmRaQC?.tsrc=rss",
-      "publishedAt": "2026-12-30T19:19:39.000Z",
-      "lang": "en",
-      "topics": [
-        "silver",
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Long-Term Signal Says 'Buy the Dip' on This Gold Mining Stock",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/long-term-signal-says-buy-191533573.html?.tsrc=rss",
-      "publishedAt": "2026-12-30T19:15:33.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/ethereum-foundation-researcher-claims-unverified-advance-in-elliptic-curve-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T19:09:45.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Bittensor co-founder pledges to repay users after $39M hack",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T18:25:50.000Z",
-      "lang": "en",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "US Dollar Nudges Higher Against Canada's Loonie on Rate Hike Expectations",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-nudges-higher-against-182446896.html?.tsrc=rss",
-      "publishedAt": "2026-12-30T18:24:46.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin-Prognose: Kann der Kurs seine Erholung fortsetzen?",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/bitcoin-prognose-kann-der-kurs-seine-erholung-fortsetzen-243226",
-      "publishedAt": "2026-12-30T18:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "The Trillion-Dollar Haircut",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/newsletters/data-and-insights/2026-12-30-the-trillion-dollar-haircut-etf-carnage-456572",
-      "publishedAt": "2026-12-30T17:35:00.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "Eigenheim statt Bitcoin? Was an der Anekdote wirklich dran ist",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/eigenheim-statt-bitcoin-was-an-der-anekdote-wirklich-dran-ist-243247",
-      "publishedAt": "2026-12-30T17:10:03.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/385812/21shares-closing-dogecoin-ethereum-solana-etfs",
-      "publishedAt": "2026-12-30T17:01:02.000Z",
-      "lang": "en",
-      "topics": [
-        "eth",
-        "memecoins",
-        "altcoins"
       ]
     }
   ]
