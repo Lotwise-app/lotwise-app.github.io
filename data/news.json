@@ -1,7 +1,253 @@
 {
-  "fetchedAt": "2027-01-01T10:00:48.656Z",
+  "fetchedAt": "2027-01-01T18:24:27.295Z",
   "count": 100,
   "items": [
+    {
+      "title": "Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/385838/satoshi-era-wallets-waking-up-who-moved-bitcoin-2026",
+      "publishedAt": "2027-01-01T18:01:03.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin und Ethereum überzeugen: Muss sich XRP noch beweisen?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-und-ethereum-ueberzeugen-muss-sich-xrp-noch-beweisen-243219",
+      "publishedAt": "2027-01-01T18:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc",
+        "eth",
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Binance Wallet suspende el puente Relay tras un incidente de seguridad",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/seguridad-bitcoin/binance-wallet-suspende-puente-relay-tras-incidente-seguridad",
+      "publishedAt": "2027-01-01T17:47:55.000Z",
+      "lang": "es",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "Bitcoin mining difficulty posts first annual decline as AI reshapes the industry",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/magazine/bitcoin-mining-difficulty-posts-first-annual-decline-ai-reshapes-industry?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2027-01-01T16:14:13.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Is Your Bitcoin Exposed to Quantum Computers? Here's How to Check",
+      "source": "Decrypt",
+      "sourceId": "decrypt",
+      "link": "https://decrypt.co/385787/is-your-bitcoin-exposed-quantum-computers-how-to-check",
+      "publishedAt": "2027-01-01T16:01:04.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "94 Prozent Zustimmung: XRP Ledger aktiviert neues Update zum Jahreswechsel",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/94-prozent-zustimmung-xrp-ledger-aktiviert-neues-update-zum-jahreswechsel-243273",
+      "publishedAt": "2027-01-01T16:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Strategy’nin Bitcoin Varlığı 182.500 BTC Arttı, Hisse Başına Düşen Miktar Azaldı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/strategynin-bitcoin-varligi-182-500-btc-artti-hisse-basina-dusen-miktar-azaldi-297227.html",
+      "publishedAt": "2027-01-01T15:51:15.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "En 2027 Bitcoin entra en nuestra vida por una puerta distinta",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/comunidad/adopcion/2027-bitcoin-entra-nuestra-vida-puerta-distinta",
+      "publishedAt": "2027-01-01T15:50:00.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Acht Monate nach Kelp-DAO-Hack: Aave schließt Finanzlücke von 84 Millionen US-Dollar",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/acht-monate-nach-kelp-dao-hack-aave-schliesst-finanzluecke-von-84-millionen-us-dollar-243272",
+      "publishedAt": "2027-01-01T14:30:00.000Z",
+      "lang": "de",
+      "topics": [
+        "macro",
+        "exchanges"
+      ]
+    },
+    {
+      "title": "US Bitcoin ETFs post first annual net outflows as investors pull $7.3B",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/bitcoin-etfs-2026-first-year-net-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2027-01-01T13:33:03.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Atualizações do Ethereum podem travar 317 mil ETH de validadores antigos em preparo contra risco quântico",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/atualizacoes-do-ethereum-podem-travar-317-mil-eth-de-validadores-antigos-em-preparo-contra-risco-quantico",
+      "publishedAt": "2027-01-01T13:04:10.000Z",
+      "lang": "pt",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Chainlink baut seine Reserve aus: Gelingt LINK die Trendwende?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/chainlink-baut-seine-reserve-aus-gelingt-link-die-trendwende-243274",
+      "publishedAt": "2027-01-01T13:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Your Iamgold Shares Are A Bet On $4,000 Gold",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.trefis.com/stock/iag/articles/640278/your-iamgold-shares-are-a-bet-on-4-000-gold/2026-12-31?.tsrc=rss",
+      "publishedAt": "2027-01-01T12:50:17.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin Üst Üste İki Yılı Kayıpla Kapattı: 2027’ye Beş Yıl Önceki Fiyatına Yakın Girdi",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-ust-uste-iki-yili-kayipla-kapatti-2027ye-bes-yil-onceki-fiyatina-yakin-girdi-297219.html",
+      "publishedAt": "2027-01-01T12:29:02.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin starts 2027 below $50K as economist warns of familiar risks",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/markets/bitcoin-starts-2027-50k-analyst-warns-old-macro-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2027-01-01T12:20:41.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin se sirve en copas: la apuesta de un emprendedor argentino",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/entrevistas/bitcoin-sirve-copas-emprendedor-argentino",
+      "publishedAt": "2027-01-01T12:01:00.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Relay halts services as 2027 kicks off with suspected $11M exploit",
+      "source": "Cointelegraph",
+      "sourceId": "cointelegraph",
+      "link": "https://cointelegraph.com/news/relay-protocol-halts-services-zachxbt-11m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2027-01-01T11:43:13.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "UBS Maintains $5,000 Gold Price Target for End-2027 and Forecasts Silver at $90 as Precious Metals Recovery Expected",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://investorshub.advfn.com/market-news/article/42246/ubs-maintains-5000-gold-price-target-for-end-2027-and-forecasts-silver-at-90-as-precious-metals-recovery-expected?.tsrc=rss",
+      "publishedAt": "2027-01-01T11:02:32.000Z",
+      "lang": "en",
+      "topics": [
+        "silver",
+        "gold"
+      ]
+    },
+    {
+      "title": "Nur noch neun statt ursprünglich 73 Tage: Ethereum verkürzt geplante Staking-Sperrfrist",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/nur-noch-neun-statt-urspruenglich-73-tage-ethereum-verkuerzt-geplante-staking-sperrfrist-243271",
+      "publishedAt": "2027-01-01T11:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "'Mysterious' Crypto Whale Scoops Up $4 Million in Tokenized Gold—Betting on a 2027 Bullion Comeback?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/crypto/articles/mysterious-crypto-whale-scoops-4-104504508.html?.tsrc=rss",
+      "publishedAt": "2027-01-01T10:45:04.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Will Tokenized Gold Buyers Stay in 2027? The Next Clue Comes From Tether",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://beincrypto.com/tokenized-gold-demand-2026-price-drop/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+      "publishedAt": "2027-01-01T10:36:58.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin kaufen in 2027? Dazu rät ein Trading-Experte beim Vermögensaufbau",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-in-2027-kaufen-das-raet-ein-experte-243130",
+      "publishedAt": "2027-01-01T10:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
     {
       "title": "2027 Metals Outlook: Gold Buys Time, Copper Buys Capacity",
       "source": "Investing.com Commodities",
@@ -868,253 +1114,6 @@
       "lang": "tr",
       "topics": [
         "altcoins"
-      ]
-    },
-    {
-      "title": "Bitcoin dev stands by Waystone compromise despite NSA warning",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-31T05:09:07.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin jumps above $51,000, and ZEC and DASH steal the show",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/31/bitcoin-jumps-above-usd51-000-and-zec-and-dash-steal-the-show",
-      "publishedAt": "2026-12-31T04:39:51.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "El año en que las predicciones sobre el precio de bitcoin chocaron con la realidad",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/ano-predicciones-sobre-precio-bitcoin-chocaron-realidad",
-      "publishedAt": "2026-12-31T04:00:00.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Nur 10 bis 15 Prozent in Bitcoin? So würde Benjamin Cowen investieren",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/nur-10-bis-15-prozent-in-bitcoin-so-wuerde-benjamin-cowen-investieren-243240",
-      "publishedAt": "2026-12-31T03:30:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Quanten-Wettlauf: Wo Bitcoin, Ethereum und Solana jetzt stehen",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/quanten-wettlauf-wo-bitcoin-ethereum-und-solana-jetzt-stehen-243215",
-      "publishedAt": "2026-12-31T03:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "eth",
-        "altcoins"
-      ]
-    },
-    {
-      "title": "La NSA pide abandonar la criptografía que usa Bitcoin y ya hay una alternativa",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/nsa-abandonar-criptografia-bitcoin-desarrolladores-tienen-plan",
-      "publishedAt": "2026-12-31T02:58:06.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Gold heads for 4th monthly loss on hawkish Fed outlook, set for annual drop",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/gold-heads-4th-monthly-loss-023556242.html?.tsrc=rss",
-      "publishedAt": "2026-12-31T02:35:56.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-31T02:14:05.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Ethereum Balinası 7 Yıl Sonra Harekete Geçti: Binance’e 4,62 Milyon Dolarlık ETH Gönderdi",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/ethereum-balinasi-7-yil-sonra-harekete-gecti-binancee-462-milyon-dolarlik-eth-gonderdi-297108.html",
-      "publishedAt": "2026-12-31T01:58:17.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Eldorado Gold (TSX:ELD) Stock Gets Fair Value Trim As Analysts Turn More Measured",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/eldorado-gold-tsx-eld-stock-011040998.html?.tsrc=rss",
-      "publishedAt": "2026-12-31T01:10:40.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Vitalik Buterin’den Ethereum İçin Acil Plan: Konsensüs Gerekirse Üç Haftada Değişebilir",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/vitalik-buterinden-ethereum-icin-acil-plan-konsensus-gerekirse-uc-haftada-degisebilir-297103.html",
-      "publishedAt": "2026-12-31T00:09:13.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "A Mechanic Bought One Gold Coin With His Tax Refund Every April From 2005 to 2015. Now 70, He Has 11 Coins That Cost About $11,700 and Are Worth About $40,000",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://247wallst.com/personal-finance/2026/12/30/a-mechanic-bought-one-gold-coin-with-his-tax-refund-every-april-from-2005-to-2015-now-70-he-has-11-coins-that-cost-about-11700-and-are-worth-about-40000/?.tsrc=rss",
-      "publishedAt": "2026-12-30T23:52:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin’de En Az Dört Ay Yatay Seyir Beklentisi: 2027’de 100 Bin Dolar İçin Hangi Şart Öne Çıkıyor?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoinde-en-az-dort-ay-yatay-seyir-beklentisi-2027de-100-bin-dolar-icin-hangi-sart-one-cikiyor-297099.html",
-      "publishedAt": "2026-12-30T22:51:43.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Crypto’s 2027 outlook: Bitcoin’s recovery, quantum security and a $600 billion stablecoin market",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/markets/2026-12-30-bitcoin-recovery-quantum-security-600-billion-stablecoin-market-cryptos-2027-outlook-455360",
-      "publishedAt": "2026-12-30T22:31:02.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "‘All done behind the scenes’: Vitalik Buterin details Ethereum’s planned switch to quantum-safe wallets",
-      "source": "The Block",
-      "sourceId": "theblock",
-      "link": "https://www.theblock.co/news/ecosystems/2026-12-30-all-done-behind-the-scenes-vitalik-buterin-details-ethereums-planned-switch-to-quantum-safe-wallets-458064",
-      "publishedAt": "2026-12-30T22:00:42.000Z",
-      "lang": "en",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Fed officials float larger rate hikes as inflation progress stalls",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/fed-officials-float-larger-rate-hikes-asinflation-progress-stalls?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T21:46:13.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
-      ]
-    },
-    {
-      "title": "World Gold Council Expects Gold Prices to Hold Steady in 2027. Here’s How Investors Can Own Gold in an IRA",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/world-gold-council-expects-gold-214557388.html?.tsrc=rss",
-      "publishedAt": "2026-12-30T21:45:57.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "'Rough consensus' in sight as Bitcoin developers update initial Waystone quantum upgrade proposal",
-      "source": "CoinDesk",
-      "sourceId": "coindesk",
-      "link": "https://www.coindesk.com/markets/2026/12/30/rough-consensus-in-sight-as-bitcoin-developers-update-initial-waystone-quantum-upgrade-proposal",
-      "publishedAt": "2026-12-30T21:43:03.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin’de Waystone Önerisi Değişti: Mevcut İmzalar Neden Seçenek Olarak Kalacak?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoinde-waystone-onerisi-degisti-mevcut-imzalar-neden-secenek-olarak-kalacak-297095.html",
-      "publishedAt": "2026-12-30T21:30:10.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "How the Fed’s Interest Rate Decisions Shaped Gold in 2026, and What Retirement Investors Should Know for 2027",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/commodities/articles/fed-interest-rate-decisions-shaped-201516554.html?.tsrc=rss",
-      "publishedAt": "2026-12-30T20:15:16.000Z",
-      "lang": "en",
-      "topics": [
-        "gold",
-        "macro"
-      ]
-    },
-    {
-      "title": "¿Eres latino y vives en España? Qué hacer con tus criptomonedas ante el cierre de Binance",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/regulacion/eres-latino-vives-espana-hacer-criptomonedas-binance-cierre",
-      "publishedAt": "2026-12-30T20:08:34.000Z",
-      "lang": "es",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "El banco más grande de Rusia lanza token en Ethereum",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/comunidad/adopcion/banco-mas-grande-rusia-lanza-token-ethereum",
-      "publishedAt": "2026-12-30T20:02:52.000Z",
-      "lang": "es",
-      "topics": [
-        "eth"
       ]
     }
   ]
