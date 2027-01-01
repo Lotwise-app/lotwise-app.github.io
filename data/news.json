@@ -1,7 +1,40 @@
 {
-  "fetchedAt": "2027-01-01T18:24:27.295Z",
+  "fetchedAt": "2027-01-01T23:57:15.524Z",
   "count": 100,
   "items": [
+    {
+      "title": "Gold Just Had Its Worst Year Since 2013. Last Time, It Kept Falling for 2 More Years",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.fool.com/investing/2027/01/01/gold-just-had-its-worst-year-since-2013-last-time-it-kept-falling-for-2-more-years/?.tsrc=rss",
+      "publishedAt": "2027-01-01T20:43:06.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin Bir Haftada Yüzde 20’den Fazla Düştü: CIG’ye Rapor Veren Piyasa-Nötr Fonlar Zarar Bildirmedi",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-bir-haftada-yuzde-20den-fazla-dustu-cigye-rapor-veren-piyasa-notr-fonlar-zarar-bildirmedi-297239.html",
+      "publishedAt": "2027-01-01T20:13:20.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Gold Had a Terrible 2026. Can It Rebound in the New Year?",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.fool.com/investing/2027/01/01/gold-had-a-terrible-2026-can-it-rebound-in-the-new-year/?.tsrc=rss",
+      "publishedAt": "2027-01-01T19:35:02.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026",
       "source": "Decrypt",
@@ -1081,39 +1114,6 @@
       "lang": "en",
       "topics": [
         "macro"
-      ]
-    },
-    {
-      "title": "Bitcoin ve Altcoinler Ne Durumda: Piyasalara Genel Bakış (31 Aralık 2026)",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-ve-altcoinler-ne-durumda-piyasalara-genel-bakis-31-aralik-2026-297131.html",
-      "publishedAt": "2026-12-31T06:15:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin Yeniden 51 Bin Doların Üzerinde: DASH Yüzde 20’yi Aştı, ZEC Yükselişini Sürdürdü",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bitcoin-yeniden-51-bin-dolarin-uzerinde-dash-yuzde-20yi-asti-zec-yukselisini-surdurdu-297121.html",
-      "publishedAt": "2026-12-31T05:47:37.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Upbit Üç Altcoin İçin Listeleme Duyurdu, Bunlardan Biri Yüzde 14 Yükseldi!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/upbit-uc-altcoin-icin-listeleme-duyurdu-bunlardan-biri-yuzde-14-yukseldi-297116.html",
-      "publishedAt": "2026-12-31T05:25:08.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
       ]
     }
   ]
