@@ -1,7 +1,29 @@
 {
-  "fetchedAt": "2026-12-31T21:45:40.059Z",
+  "fetchedAt": "2027-01-01T02:25:36.616Z",
   "count": 100,
   "items": [
+    {
+      "title": "A 53-Year-Old Bought $80,000 of a Gold Stock in 2013 That Paid Her $1,414 a Year. Now 66, After 13 Raises in a Row, She Collects $3,456 a Year, and Her Shares Are Worth About $503,800",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2026/12/31/a-53-year-old-bought-80000-of-a-gold-stock-in-2013-that-paid-her-1414-a-year-now-66-after-13-raises-in-a-row-she-collects-3456-a-year-and-her-shares-are-worth-about-503800/?.tsrc=rss",
+      "publishedAt": "2026-12-31T23:39:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Lundin Gold Share Capital and Voting Rights Update",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/lundin-gold-share-capital-voting-220000378.html?.tsrc=rss",
+      "publishedAt": "2026-12-31T22:00:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "BC-Gold-Silver",
       "source": "Yahoo Finance GC=F",
@@ -1098,29 +1120,6 @@
         "eth",
         "memecoins",
         "altcoins"
-      ]
-    },
-    {
-      "title": "Qué corrigió Coinbase y qué sigue expuesto tras el agujero de USD 87,5 millones",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/seguridad-bitcoin/corrigio-coinbase-sigue-expuesto-tras-agujero-usd-87",
-      "publishedAt": "2026-12-30T16:42:53.000Z",
-      "lang": "es",
-      "topics": [
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Deposit Bug in Its Software",
-      "source": "Decrypt",
-      "sourceId": "decrypt",
-      "link": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
-      "publishedAt": "2026-12-30T16:36:58.000Z",
-      "lang": "en",
-      "topics": [
-        "altcoins",
-        "exchanges"
       ]
     }
   ]
