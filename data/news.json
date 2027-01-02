@@ -1,7 +1,95 @@
 {
-  "fetchedAt": "2027-01-01T23:57:15.524Z",
+  "fetchedAt": "2027-01-02T05:16:09.203Z",
   "count": 100,
   "items": [
+    {
+      "title": "Her Late Mother Kept 24 Gold Coins in a Box of Christmas Ornaments After Paying About $7,595 for Them in 2002. Her 66-Year-Old Daughter Found Them Worth $87,282, and the IRS Counts Her Cost as $80,124",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2027/01/01/her-late-mother-kept-24-gold-coins-in-a-box-of-christmas-ornaments-after-paying-about-7595-for-them-in-2002-her-66-year-old-daughter-found-them-worth-87282-and-the-irs-counts-her-cost-as-80124/?.tsrc=rss",
+      "publishedAt": "2027-01-02T04:19:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Top bank resets gold price target for 2027",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://www.thestreet.com/investing/top-bank-resets-gold-price-target-2027?.tsrc=rss",
+      "publishedAt": "2027-01-02T03:33:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Bitcoin Düştükçe Long’unu Büyütüyor: Balina 1.000 BTC Daha Almak İçin Hangi Fiyatı Bekliyor?",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoin-dustukce-longunu-buyutuyor-balina-1-000-btc-daha-almak-icin-hangi-fiyati-bekliyor-297478.html",
+      "publishedAt": "2027-01-02T03:02:04.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin 2027: Droht der größte Glaubenskrieg seit den Blocksize Wars?",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-2027-droht-der-groesste-glaubenskrieg-seit-den-blocksize-wars-243207",
+      "publishedAt": "2027-01-02T03:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin’de Savaş Düşüşü: 46.600 Doları Gördü, Gözler Trump’ın Bugünkü Açıklamasında",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/bitcoinde-savas-dususu-46-600-dolari-gordu-gozler-trumpin-bugunku-aciklamasinda-297474.html",
+      "publishedAt": "2027-01-02T02:35:05.000Z",
+      "lang": "tr",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin sinks to $47,000 as U.S. unleashes fresh attacks on Iran",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/markets/2027/01/01/bitcoin-sinks-to-usd47-000-as-u-s-unleashes-fresh-attacks-on-iran",
+      "publishedAt": "2027-01-02T02:25:08.000Z",
+      "lang": "en",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Balina Bir Haftada 26 Milyon Dolarlık Altcoin Topladı: Yarısından Fazlasını Gizli Havuza Taşıdı",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/balina-bir-haftada-26-milyon-dolarlik-altcoin-topladi-yarisindan-fazlasini-gizli-havuza-tasidi-297433.html",
+      "publishedAt": "2027-01-02T01:31:48.000Z",
+      "lang": "tr",
+      "topics": [
+        "altcoins"
+      ]
+    },
+    {
+      "title": "Her Late Brother Paid About $34,000 for a Kilo Gold Bar in 2010 and Kept It in a Bank Box. His 68-Year-Old Sister Now Owns It, It’s Worth About $116,900, and the Gain From His Lifetime Will Never Be Taxed",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/personal-finance/2027/01/01/her-late-brother-paid-about-34000-for-a-kilo-gold-bar-in-2010-and-kept-it-in-a-bank-box-his-68-year-old-sister-now-owns-it-its-worth-about-116900-and-the-gain-from-his-lifetime-will-never-be/?.tsrc=rss",
+      "publishedAt": "2027-01-01T23:47:00.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
     {
       "title": "Gold Just Had Its Worst Year Since 2013. Last Time, It Kept Falling for 2 More Years",
       "source": "Yahoo Finance GC=F",
@@ -1025,95 +1113,6 @@
       "lang": "tr",
       "topics": [
         "btc"
-      ]
-    },
-    {
-      "title": "Ethereum’un Aralık Karnesi: 2017 Hariç Tutulunca Ortalama Getiri Eksiye Dönüyor",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/ethereumun-aralik-karnesi-2017-haric-tutulunca-ortalama-getiri-eksiye-donuyor-297135.html",
-      "publishedAt": "2026-12-31T08:00:00.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Goldpreis erholt sich – schwaches Handelsjahr geht zu Ende",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/goldpreis-silberpreis-jahresausklang-2026/marktbericht-gold/264180",
-      "publishedAt": "2026-12-31T07:59:36.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bithumb’dan İki Altcoin İçin Kritik Karar: İşlemler 1 Şubat 2027’de Sona Eriyor!",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/bithumbdan-iki-altcoin-icin-kritik-karar-islemler-1-subat-2027de-sona-eriyor-297137.html",
-      "publishedAt": "2026-12-31T07:07:01.000Z",
-      "lang": "tr",
-      "topics": [
-        "altcoins"
-      ]
-    },
-    {
-      "title": "Gold Needs a 57% Rally to Revisit Its January High",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-needs-a-57-rally-to-revisit-its-january-high-200694485",
-      "publishedAt": "2026-12-31T07:06:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Hat Bitcoin seinen Boden gefunden? BTC-Kurs steigt über 50.000 US-Dollar",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/hat-bitcoin-seinen-baerenmarktboden-bereits-gefunden-243255",
-      "publishedAt": "2026-12-31T07:04:15.000Z",
-      "lang": "de",
-      "topics": [
-        "btc",
-        "macro"
-      ]
-    },
-    {
-      "title": "McEwen Still Aims to Double Gold Output by 2030",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.fool.com/earnings/takeaways/2026/12/31/mcewen-3-key-takeaways-for-long-term-investors/?.tsrc=rss",
-      "publishedAt": "2026-12-31T06:58:45.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Gold Bears Eye New Lows in 2027 as Congress May Rein In Trump",
-      "source": "Investing.com Commodities",
-      "sourceId": "investing-commodities",
-      "link": "https://www.investing.com/analysis/gold-bears-eye-new-lows-in-2027-as-congress-may-rein-in-trump-200694482",
-      "publishedAt": "2026-12-31T06:49:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "US Dollar Price Forecast: DXY Tests 107.09 as EUR/USD, GBP/USD Slide After Fed Minutes",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-062134390.html?.tsrc=rss",
-      "publishedAt": "2026-12-31T06:21:34.000Z",
-      "lang": "en",
-      "topics": [
-        "macro"
       ]
     }
   ]
