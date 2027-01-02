@@ -1,7 +1,161 @@
 {
-  "fetchedAt": "2027-01-02T12:32:15.998Z",
+  "fetchedAt": "2027-01-02T18:51:04.662Z",
   "count": 100,
   "items": [
+    {
+      "title": "Ethereum’da Eski Stake Sahiplerine Kötü Haber: Bu Adımı Atmayanın Parası Dondurulabilir",
+      "source": "Koin Bülteni",
+      "sourceId": "koinbulteni",
+      "link": "https://koinbulteni.com/ethereumda-eski-stake-sahiplerine-kotu-haber-bu-adimi-atmayanin-parasi-dondurulabilir-297678.html",
+      "publishedAt": "2027-01-02T18:49:17.000Z",
+      "lang": "tr",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Bitcoin-Crash 2026 – doch diese Coins empfiehlt BTC-ECHO für 2027",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-crash-2026-doch-diese-coins-empfiehlt-btc-echo-fuer-2027-242367",
+      "publishedAt": "2027-01-02T18:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Billionaire John Paulson Has More Money Invested in These 2 Drug Stocks Than All 3 of His Gold Mining Stocks Combined",
+      "source": "Yahoo Finance GC=F",
+      "sourceId": "yahoo-gcf",
+      "link": "https://247wallst.com/investing/2027/01/02/billionaire-john-paulson-has-more-money-invested-in-these-2-drug-stocks-than-all-3-of-his-gold-mining-stocks-combined/?.tsrc=rss",
+      "publishedAt": "2027-01-02T17:58:13.000Z",
+      "lang": "en",
+      "topics": [
+        "gold"
+      ]
+    },
+    {
+      "title": "Ethereum’s push to guard against quantum threats could lock up about $470 million in ether",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/business/2027/01/02/ethereum-s-push-to-guard-against-quantum-threats-could-lock-up-about-usd470-million-in-ether",
+      "publishedAt": "2027-01-02T17:45:47.000Z",
+      "lang": "en",
+      "topics": [
+        "eth"
+      ]
+    },
+    {
+      "title": "Strategy acumuló más bitcoin en 2026, pero redujo su BTC por acción",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mercados/strategy-acumulo-mas-bitcoin-2026-pero-redujo-su",
+      "publishedAt": "2027-01-02T16:27:02.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Iran’s largest crypto exchange paused withdrawals as U.S. and Israel launched airstrikes",
+      "source": "CoinDesk",
+      "sourceId": "coindesk",
+      "link": "https://www.coindesk.com/business/2027/01/02/iran-s-largest-crypto-exchange-freezes-withdrawals-just-as-users-may-need-them-most",
+      "publishedAt": "2027-01-02T16:04:43.000Z",
+      "lang": "en",
+      "topics": [
+        "exchanges"
+      ]
+    },
+    {
+      "title": "475 Millionen US-Dollar: USA beschlagnahmen iranisches Krypto-Vermögen",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/475-millionen-us-dollar-usa-beschlagnahmen-iranisches-krypto-vermoegen-243283",
+      "publishedAt": "2027-01-02T16:00:00.000Z",
+      "lang": "de",
+      "topics": [
+        "macro"
+      ]
+    },
+    {
+      "title": "La Ventana: Año nuevo, ¿Bitcoin nuevo?",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/opinion/ventana-ano-nuevo-bitcoin-nuevo",
+      "publishedAt": "2027-01-02T15:30:00.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Panamá acelera ley para rastrear transacciones con bitcoin y otras criptomonedas",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/regulacion/panama-acelera-ley-rastrear-transacciones-bitcoin-otras-criptomonedas",
+      "publishedAt": "2027-01-02T14:52:09.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "В интерфейсе Bitcoin Core 32.2 вернули формат PSBT v0",
+      "source": "ForkLog",
+      "sourceId": "forklog",
+      "link": "https://forklog.com/v-interfejse-bitcoin-core-32-2-vernuli-format-psbt-v0",
+      "publishedAt": "2027-01-02T14:41:16.000Z",
+      "lang": "ru",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "SDE ep. 62: Cómo sabrás que Bitcoin ya es dinero",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/podcasts/sde-ep-62-bitcoin-dinero-joel-serrano",
+      "publishedAt": "2027-01-02T14:40:38.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Bitcoin-Lightning-Anbieter Alby bestätigt Hackerangriff",
+      "source": "BTC-ECHO",
+      "sourceId": "btc-echo",
+      "link": "https://www.btc-echo.de/news/bitcoin-lightning-anbieter-alby-bestaetigt-hackerangriff-243281",
+      "publishedAt": "2027-01-02T14:30:00.000Z",
+      "lang": "de",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "La dificultad de minería de Bitcoin registra su primera caída anual de la historia",
+      "source": "CriptoNoticias",
+      "sourceId": "criptonoticias",
+      "link": "https://www.criptonoticias.com/mineria/dificultad-mineria-bitcoin-registra-su-primera-caida-anual",
+      "publishedAt": "2027-01-02T13:55:53.000Z",
+      "lang": "es",
+      "topics": [
+        "btc"
+      ]
+    },
+    {
+      "title": "Crypto.com confirma incidente em fornecedora que pode ter exposto dados de clientes da Exchange",
+      "source": "Livecoins",
+      "sourceId": "livecoins",
+      "link": "https://livecoins.com.br/crypto-com-confirma-incidente-em-fornecedora-que-pode-ter-exposto-dados-de-clientes-da-exchange",
+      "publishedAt": "2027-01-02T13:20:52.000Z",
+      "lang": "pt",
+      "topics": [
+        "exchanges"
+      ]
+    },
     {
       "title": "USA greifen Iran an – was passiert im Krieg mit dem Goldpreis?",
       "source": "Goldreporter",
@@ -157,7 +311,7 @@
       ]
     },
     {
-      "title": "Bitcoin’de Savaş Düşüşü: 46.600 Doları Gördü, Gözler Trump’ın Bugünkü Açıklamasında",
+      "title": "ABD İran’ı Vurdu, Bitcoin 47 Bin Dolara Çakıldı: Pazartesi Borsaları Ne Bekliyor?",
       "source": "Koin Bülteni",
       "sourceId": "koinbulteni",
       "link": "https://koinbulteni.com/bitcoinde-savas-dususu-46-600-dolari-gordu-gozler-trumpin-bugunku-aciklamasinda-297474.html",
@@ -958,161 +1112,6 @@
       "topics": [
         "eth",
         "altcoins"
-      ]
-    },
-    {
-      "title": "Siete promesas de Bitcoin que quedaron a medio camino en 2026",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/tecnologia/siete-promesas-bitcoin-quedaron-medio-camino-2026",
-      "publishedAt": "2026-12-31T14:00:00.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Warren Buffett's 68-Foot Gold Cube Is Still the Best Argument Against Gold",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.fool.com/investing/2026/12/31/warren-buffett-s-68-foot-gold-cube-is-still-the-best-argument-against-gold/?.tsrc=rss",
-      "publishedAt": "2026-12-31T13:50:02.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Bitcoin supera los USD 50.000, pero cerrará su segundo año consecutivo en rojo",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/mercados/precio-bitcoin-supera-usd-50000-segundo-rojo",
-      "publishedAt": "2026-12-31T13:39:22.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "XRP-Kurs vor der Wende? Dieser Wal zieht Millionen von Binance ab",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/xrp-kurs-vor-der-wende-dieser-wal-zieht-millionen-von-binance-ab-243263",
-      "publishedAt": "2026-12-31T13:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "altcoins",
-        "exchanges"
-      ]
-    },
-    {
-      "title": "Los fracasos, hackeos y escándalos que sacudieron a Bitcoin y las criptomonedas en 2026",
-      "source": "CriptoNoticias",
-      "sourceId": "criptonoticias",
-      "link": "https://www.criptonoticias.com/seguridad-bitcoin/fracasos-hackeos-escandalos-sacudieron-bitcoin-criptomonedas",
-      "publishedAt": "2026-12-31T13:00:00.000Z",
-      "lang": "es",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Monument Non-Binding Indicative Proposal to Acquire Odyssey’s 80% Interest in the Tuckanarra Gold Project for A$50.0 million",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/monument-non-binding-indicative-proposal-123000539.html?.tsrc=rss",
-      "publishedAt": "2026-12-31T12:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/news/latvia-crypto-license-hub-poland-mica-deadlock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-31T12:30:00.000Z",
-      "lang": "en",
-      "topics": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Gold Price Today on December 31, 2026",
-      "source": "Yahoo Finance GC=F",
-      "sourceId": "yahoo-gcf",
-      "link": "https://www.usatoday.com/story/money/investing/2026/12/31/gold-price-on-december-31-2026/93434961007/?.tsrc=rss",
-      "publishedAt": "2026-12-31T11:09:23.000Z",
-      "lang": "en",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Goldpreis 2027: Nach schweren Verlustjahren ging es noch tiefer",
-      "source": "Goldreporter",
-      "sourceId": "goldreporter",
-      "link": "https://www.goldreporter.de/goldpreis-2027-verlustjahre-statistik/statistik/264166",
-      "publishedAt": "2026-12-31T11:07:19.000Z",
-      "lang": "de",
-      "topics": [
-        "gold"
-      ]
-    },
-    {
-      "title": "Ethereum Araştırmacısı Gizlilik Havuzlarındaki 500 Milyon Dolar İçin Çekim Çağrısı Yaptı",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/ethereum-arastirmacisi-gizlilik-havuzlarindaki-500-milyon-dolar-icin-cekim-cagrisi-yapti-297161.html",
-      "publishedAt": "2026-12-31T10:59:54.000Z",
-      "lang": "tr",
-      "topics": [
-        "eth"
-      ]
-    },
-    {
-      "title": "Bitcoin yılın son gününde 51 bin doları aşarken piyasa değeri yükseldi",
-      "source": "BTC Haber",
-      "sourceId": "btchaber",
-      "link": "https://www.btchaber.com/bitcoin-yilin-son-gununde-51-bin-dolari-asarken-piyasa-degeri-yukseldi",
-      "publishedAt": "2026-12-31T10:51:12.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
-      "source": "Cointelegraph",
-      "sourceId": "cointelegraph",
-      "link": "https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-31T10:25:50.000Z",
-      "lang": "en",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Bitcoin-Steuer ab 2027: Kippt der Stichtag doch noch?",
-      "source": "BTC-ECHO",
-      "sourceId": "btc-echo",
-      "link": "https://www.btc-echo.de/news/das-raet-frank-schaeffler-bitcoin-anlegern-wegen-der-steuer-243184",
-      "publishedAt": "2026-12-31T10:00:00.000Z",
-      "lang": "de",
-      "topics": [
-        "btc"
-      ]
-    },
-    {
-      "title": "Kamboçya’da 1,21 Milyar Dolarlık Bitcoin İşlemleriyle Bağlantılı Tutuklama: Şüpheli Neyle Suçlanıyor?",
-      "source": "Koin Bülteni",
-      "sourceId": "koinbulteni",
-      "link": "https://koinbulteni.com/kambocyada-121-milyar-dolarlik-bitcoin-islemleriyle-baglantili-tutuklama-supheli-neyle-suclaniyor-297151.html",
-      "publishedAt": "2026-12-31T09:21:42.000Z",
-      "lang": "tr",
-      "topics": [
-        "btc"
       ]
     }
   ]
